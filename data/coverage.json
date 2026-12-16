@@ -1,0 +1,56 @@
+{
+  "modules": {
+    "api": {
+      "definitions": 11,
+      "items": 11,
+      "states": 0,
+      "inline": 3,
+      "files": 0
+    },
+    "circuitry": {
+      "definitions": 384,
+      "items": 342,
+      "states": 42,
+      "inline": 209,
+      "files": 721
+    },
+    "kinetic": {
+      "definitions": 519,
+      "items": 332,
+      "states": 187,
+      "inline": 268,
+      "files": 818
+    },
+    "signals": {
+      "definitions": 146,
+      "items": 98,
+      "states": 48,
+      "inline": 98,
+      "files": 71
+    }
+  },
+  "playerItems": 783,
+  "icons": 783,
+  "stateVariants": 277,
+  "fileRecipes": 2188,
+  "additionalRecipes": {
+    "Circuitry_Field_Accelerator": 3,
+    "Circuitry_Quantum_Research": 5,
+    "Circuitry_Cell_Reclaimer": 4,
+    "Circuitry_Crystal_Reactor": 2,
+    "Kinetic_Mechanical_Crafter": 161,
+    "Circuitry_Research_Station": 6,
+    "Circuitry_Atomic_Forge": 20,
+    "Circuitry_Refinery": 18,
+    "Circuitry_Industrial_Chiller": 6,
+    "Kinetic_Polishing_Cloth": 18,
+    "Kinetic_Spout": 8,
+    "Kinetic_Item_Drain": 8
+  },
+  "recipes": 2447,
+  "multiblocks": 26,
+  "controls": 215,
+  "missingNames": [],
+  "missingItems": [],
+  "missingSeparations": []
+}
