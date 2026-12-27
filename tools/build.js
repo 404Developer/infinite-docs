@@ -3,6 +3,7 @@ import { cpSync, copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { landscape } from './landscape.js'
 
 mkdirSync('dist', { recursive: true })
+cpSync('data/rootstock', 'dist/rootstock', { recursive: true })
 cpSync('data/icons', 'dist/icons', { recursive: true })
 await build({
   entryPoints: ['src/app.js', 'src/style.css'],

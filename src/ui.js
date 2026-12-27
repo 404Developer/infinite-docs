@@ -114,7 +114,8 @@ export const tag = (mod) => '<span class="tag ' + mod + '">' + modName(mod) + '<
 export const box = (glyph, mod = '') => '<span class="symbol ' + mod + '">' + icon(glyph) + '</span>'
 export const itemLink = (id) => link('#item/' + id, picture(getItem(id)) + esc(getItem(id).name), 'inline')
 export function rich(text, guide) {
-  if (guide) {
+  // The Rootstock walkthroughs use explicit links and calculator labels throughout.
+  if (guide && guide.mod !== 'rootstock') {
     const seen = new Set([...text.matchAll(/@(\w+)/g)].map((m) => m[1]))
     const terms = guide.items
       .filter((x) => x.name.length >= 5 && /^[\w -]+$/.test(x.name) && text.includes(x.name))
@@ -244,7 +245,7 @@ export function recipeRow(r) {
       '</div>' +
       arrow +
       '<div>' +
-      strip(r.output) +
+      (r.spawn ? esc(r.name) : strip(r.output)) +
       '</div></div>' +
       icon('ChevronRight'),
     'row recipeRow',

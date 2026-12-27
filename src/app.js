@@ -1,3 +1,4 @@
+import { updateBench, updateOreFinder } from './rootstock-planner.js'
 import { mods, byItem, byGuide, byRecipe, search } from './catalog.js'
 import { icon, link, esc, box, typeIcon, list, saved, savedKey, saveButton, arrow } from './ui.js'
 import { home, chapter, directory, detail, recipe, article, results, batch, bookmarks, about } from './pages.js'
@@ -192,6 +193,10 @@ document.addEventListener('submit', (e) => {
 })
 document.addEventListener('input', (e) => {
   if (e.target.closest('#filters')) filter()
+  const bench = e.target.closest('[data-bench-planner]')
+  if (bench) updateBench(bench)
+  const finder = e.target.closest('[data-ore-finder]')
+  if (finder) updateOreFinder(finder)
 })
 document.addEventListener('reset', (e) => {
   e.preventDefault()

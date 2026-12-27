@@ -29,7 +29,10 @@ import {
   bookmarks,
   batch,
 } from '../src/pages.js'
-import variants from '../data/variants.json' with { type: 'json' }
+import coreVariants from '../data/variants.json' with { type: 'json' }
+import { technical } from '../src/rootstock-catalog.js'
+import materials from '../data/rootstock-materials.json' with { type: 'json' }
+const variants = [...coreVariants, ...technical]
 
 test('every mod definition is inventoried once', () => {
   const totals = Object.values(coverage.modules)
@@ -77,14 +80,17 @@ test('every mod definition is inventoried once', () => {
 
 test('all obtainable items have names, usage notes, guides, images and acquisition information', () => {
   const icons = readdirSync('data/icons')
-  assert.equal(icons.length, items.length)
+  assert.equal(icons.length + mods.rootstock.items.length, items.length)
   for (const item of items) {
     const { id, description, name, hint, guides, kit } = item
     assert.ok(name && description && guides.length, id)
     assert.doesNotMatch([description, name, hint].join(' '), /\{.*\}|<\w+>/)
-    assert.ok(item.makes?.length || /Creative_|^Circuitry_Seam_|^Kinetic_(Large_)?Package$/.test(id), id)
+    if (item.mod === 'rootstock' && !item.makes?.length) {
+      assert.match(id, /^(Plant_Crop_Rootstock_|Rootstock_((Deepslate_)?(Inferium|Prosperity)_Ore|Soulium_Ore|Cognizant_Dust|Grafting_Bench|Creative_Soulium_Dagger|Fertilized_Essence)$)/)
+      assert.match(detail(item), /Plant this crop|Where to find it|Creative item|Workbench → Tinkering/, id)
+    } else assert.ok(item.makes?.length || /Creative_|^Circuitry_Seam_|^Kinetic_(Large_)?Package$/.test(id), id)
     assert.match(id, /^\w+$/)
-    const image = readFileSync('data/icons/' + id + '.png')
+    const image = readFileSync((item.mod === 'rootstock' ? 'data/rootstock/' : 'data/icons/') + id + '.png')
     assert.equal(image.readUInt32BE(0), 0x89504e47, id)
     assert.ok(image.length > 80 && image.readUInt32BE(16) > 0 && image.readUInt32BE(20) > 0, id)
     assert.doesNotMatch(image.toString('latin1'), /(?:iTXt|tEXt|zTXt|eXIf)/)
@@ -99,7 +105,7 @@ test('all obtainable items have names, usage notes, guides, images and acquisiti
 test('bidirectional production chains, probabilities, grids and material references', () => {
   for (const r of recipes) {
     assert.match(r.id, /^[\w-]+$/)
-    assert.ok(r.input.length && r.output.length && r.station, r.id)
+    assert.ok(r.input.length && (r.output.length || (r.station === 'Rootstock_Soulium_Spawner' && r.spawn)) && r.station, r.id)
     for (const [key, list] of [
       ['uses', r.input],
       ['makes', r.output],
@@ -118,10 +124,11 @@ test('bidirectional production chains, probabilities, grids and material referen
       for (const [id, n] of r.input) assert.equal(r.grid.flat().filter((x) => x === id).length, n)
     }
   }
-  assert.deepEqual(
-    allItems.filter((i) => i.reference && isPart(i.id)).map((i) => i.id),
-    [],
-  )
+  // Rootstock uses some materials introduced after the four older chapters' snapshot.
+  for (const i of allItems.filter((i) => i.reference && isPart(i.id))) {
+    assert.ok(Object.hasOwn(materials, i.id), i.id)
+    assert.ok([...(i.makes || []), ...(i.uses || [])].every((r) => r.mod === 'rootstock'), i.id)
+  }
   const wheat = byItem.get('Ingredient_Flour').makes.find((x) => x.station === 'Kinetic_Millstone')
   assert.match(batch(wheat, 3), /15×/)
   assert.ok(

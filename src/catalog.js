@@ -1,14 +1,22 @@
-import items from '../data/items.json' with { type: 'json' }
-import recipes from '../data/recipes.json' with { type: 'json' }
+import coreItems from '../data/items.json' with { type: 'json' }
+import coreRecipes from '../data/recipes.json' with { type: 'json' }
 import release from '../data/release.json' with { type: 'json' }
-import coverage from '../data/coverage.json' with { type: 'json' }
+import coreCoverage from '../data/coverage.json' with { type: 'json' }
 import { guides } from './guides.js'
-export { items, recipes, guides, coverage, release }
+import { rootstockChapter } from './rootstock.js'
+import { rootstockItems, rootstockRecipes, withRootstock } from './rootstock-catalog.js'
+import materials from '../data/rootstock-materials.json' with { type: 'json' }
+
+export const items = [...coreItems, ...rootstockItems]
+export const recipes = [...coreRecipes, ...rootstockRecipes]
+export const coverage = withRootstock(coreCoverage)
+export { guides, release }
 
 export const mods = {
   kinetic: { name: 'Kinetic', intro: 'Rotation, moving machines, belts and railways.', start: 'rotation' },
   circuitry: { name: 'Circuitry', intro: 'Electric power, processing and automation.', start: 'energy' },
   signals: { name: 'Signals', intro: 'Wiring, logic gates and machine controls.', start: 'signals' },
+  rootstock: rootstockChapter,
   api: { name: 'Infinite API', intro: 'Shared tools, measurements and connections.', start: 'controls' },
 }
 export const modName = (mod) =>
@@ -38,7 +46,7 @@ export function label(id) {
   )
 }
 export const isFluid = (id) => id.startsWith('Fluid_')
-export const isPart = (id) => /^(Kinetic|Circuitry|Signals|Infinite)_/.test(id)
+export const isPart = (id) => /^(Kinetic|Circuitry|Signals|Infinite|(?:Plant_(?:Seeds|Crop)_)?Rootstock)_/.test(id)
 export const norm = (text) =>
   text
     .toLowerCase()
@@ -91,7 +99,7 @@ export function getItem(id) {
     const mod = isFluid(id) ? 'fluid' : 'base'
     byItem.set(id, {
       id,
-      name: label(id),
+      name: materials[id] ?? label(id),
       category: mod === 'fluid' ? 'Fluid' : id.startsWith('Any_') ? 'Resource group' : 'Ingredient',
       mod,
       reference: true,
@@ -102,9 +110,15 @@ export function getItem(id) {
 const sortNames = (a, b) => a.name.localeCompare(b.name, 'en')
 for (const i of items) {
   i.name ??= label(i.id.substring(i.id.indexOf('_') + 1))
-  i.preview = !release.items.includes(i.id)
+  i.preview = !i.version && !release.items.includes(i.id)
   i.hint = i.hint?.replaceAll('[{key}]', 'F')
-  i.guides = guides.filter((g) => g.mod === i.mod && g.pattern.test(i.id.substring(i.id.indexOf('_') + 1)))
+  const key = i.id.substring(i.id.indexOf('_') + 1)
+  i.guides = guides.filter((g) => g.mod === i.mod && g.pattern.test(key))
+  if (i.mod === 'rootstock') {
+    if (i.category === 'Crops') i.guides = [byGuide.get('rootstock-growing')]
+    if (i.category === 'Seeds') i.guides.push(byGuide.get('rootstock-growing'))
+    if (!i.guides.length) i.guides.push(byGuide.get('rootstock-recipes'))
+  }
   if (i.assembly) {
     const { layers, parts } = i.assembly
     i.kit = Object.entries(parts).map(([letter, id]) => [id, layers.flat().join('').split(letter).length - 1])
@@ -144,7 +158,7 @@ for (const recipe of recipes) {
     recipe.alternativeText = alt[1]
     for (const id of equipmentFor(alt[0])) (getItem(id).processes ??= []).push(recipe)
   }
-  recipe.name = output.map(([id]) => getItem(id).name).join(' + ')
+  recipe.name = recipe.spawn ? 'Spawn ' + recipe.spawn : output.map(([id]) => getItem(id).name).join(' + ')
   recipe.text = norm(
     [
       recipe.name,
@@ -169,7 +183,9 @@ for (const i of allItems) {
 }
 for (const g of guides) {
   g.items = items.filter((i) => i.guides.includes(g))
-  g.text = norm([g.title, g.mod, g.summary, g.body].join(' '))
+  if (g.mod === 'rootstock' && g.id === rootstockChapter.start) g.aliases.push(rootstockChapter.name)
+  g.aliases = g.aliases.map(norm)
+  g.text = norm([g.title, g.mod, g.summary, g.body, ...g.aliases].join(' '))
 }
 for (const [id, m] of Object.entries(mods)) {
   m.items = items.filter((i) => i.mod === id)
@@ -207,7 +223,7 @@ export function search(query) {
       .map((x) => {
         const name = norm(title(x))
         const score =
-          name === q ? 50 : name.startsWith(q) ? 30 : name.includes(q) ? 24 : matches(name, q) ? 20 : 0
+          x.aliases?.includes(q) ? 55 : name === q ? 50 : name.startsWith(q) ? 30 : name.includes(q) ? 24 : matches(name, q) ? 20 : 0
         return { title: title(x), sub: sub(x), href: '#' + path + '/' + x.id, score, mod: x.mod, type: path }
       })
       .sort((a, b) => b.score - a.score)
@@ -223,7 +239,7 @@ export function search(query) {
     guides,
     (x) => x.title,
     'guide',
-    (g) => modName(g.mod) + ' guide',
+    (g) => modName(g.mod) + (mods[g.mod]?.version ? ' ' + mods[g.mod].version : '') + ' guide',
   )
   const c = rank(
     recipes,

@@ -2,7 +2,7 @@
 
 Hytale: Infinite is an unofficial fan project. It is not made, endorsed or supported by Hypixel Studios. Hytale is a trademark of its owners.
 
-Names, in-game hints, item and recipe facts are drawn from [Infinite](https://github.com/404Developer/infinite-mods). The unchanged inventory icons in `data/icons` are [art from the Infinite mods by 404Developer](https://github.com/404Developer/infinite-mods) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Names, in-game hints, item and recipe facts are drawn from [Infinite](https://github.com/404Developer/infinite-mods). The unchanged inventory icons in `data/icons` and `data/rootstock`, and the Rootstock crop and equipment model renders, are [art from the Infinite mods by 404Developer](https://github.com/404Developer/infinite-mods) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The ingredient illustrations, landscape and chapter emblems are original to this guide. This repository does not include game assets. The built site includes the licenses for Inter, Space Grotesk and Lucide alongside the fonts and icons.
 

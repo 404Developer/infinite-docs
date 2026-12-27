@@ -19,7 +19,7 @@ export function site() {
     const path = req.url.split('?')[0]
     const name = path === '/' ? 'index.html' : path.slice(1)
     const type = types[extname(name)]
-    if (type && /^(?:[\w.-]+|icons\/\w+\.png)$/.test(name)) {
+    if (type && /^(?:[\w.-]+|icons\/\w+\.png|rootstock\/(?:Plant_(?:Seeds|Crop)_)?Rootstock_\w+\.png)$/.test(name)) {
       try {
         const body = await readFile('dist/' + name)
         res.writeHead(200, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' })

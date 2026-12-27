@@ -45,6 +45,10 @@ import {
 } from './ui.js'
 import { emblem } from './art.js'
 import { picture } from './pictures.js'
+import {
+  benchIcon, benchPlanner, creatureCrops, cropGallery, fieldPreview, fishingOdds, gearGallery,
+  itemTips, recipeHelp, serverOptions, wateringRanges,
+} from './rootstock-planner.js'
 
 const start = ['setup', 'rotation', 'energy', 'signals', 'controls']
 function card([id, m]) {
@@ -105,9 +109,14 @@ export function home() {
 export function chapter(id) {
   const m = mods[id]
   return `<div class="wrap">${crumbs(m.name)}
-    <div class="intro ${id}">${emblem(id)}<div><h1>${m.name}</h1><p>${m.intro}</p></div></div>
-    <div class="tools">${action('#guide/' + m.start, 'Start learning ' + arrow, true)}${action('#items?mod=' + id, icon('Package') + number(m.items.length) + ' items')}${action('#recipes?mod=' + id, icon('Anvil') + number(m.recipes.length) + ' recipes')}</div>
+    <div class="intro ${id}">${emblem(id)}<div><h1>${m.name}</h1><p>${m.intro}</p>
+      ${m.version ? '<p>' + esc(m.requirements) + '</p>' : ''}</div>
+      ${id === 'rootstock' ? fieldPreview() : ''}</div>
+    <div class="tools">${action('#guide/' + m.start, 'Start learning ' + arrow, true)}${action('#items?mod=' + id, icon('Package') + number(m.items.length) + ' items')}${action('#recipes?mod=' + id, icon('Anvil') + number(m.recipes.length) + ' recipes')}
+      ${id === 'rootstock' ? action('#guide/rootstock-recipes', 'Grafting Bench calculator') : ''}</div>
     <div class="split"><section>${heading('Guides')}${moreRows(m.guides, guideRow, 50)}</section><aside>
+    ${m.limits ? '<div class="panel padded facts"><h2>' + esc(m.factsTitle) + '</h2><dl>' +
+      list(Object.entries(m.limits), ([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>') + '</dl></div>' : ''}
     ${heading('Items by category')}<div class="panel">${list(
       [...new Set(m.items.map((i) => i.category))].sort(),
       (cat) =>
@@ -122,7 +131,8 @@ export function chapter(id) {
           'row',
         ),
     )}</div>
-    ${note('Check your version', m.items.some((i) => !i.preview) ? 'Some entries cover development features. Look for the version label on each item.' : 'This chapter covers development features beyond the ' + release.tag + ' pack. ' + link('#about', 'Check coverage'))}
+    ${id === 'rootstock' ? note('Plant your first crop', 'Start with Inferium or browse all ' + m.limits['Resource crops'] + ' crops. Recipes marked with a required mod appear in game when that mod is installed.') :
+      note('Check your version', m.items.some((i) => !i.preview) ? 'Some entries cover development features. Look for the version label on each item.' : 'This chapter covers development features beyond the ' + release.tag + ' pack. ' + link('#about', 'Check coverage'))}
     </aside></div></div>`
 }
 function select(key, label, pairs, params) {
@@ -190,6 +200,7 @@ export function directory(type, params) {
               'All versions',
               [
                 ['release', 'In ' + release.tag],
+                ['rootstock', 'Rootstock ' + mods.rootstock.version],
                 ['preview', 'Development'],
                 ['materials', 'Other ingredients'],
               ],
@@ -221,7 +232,8 @@ export function results(type, params) {
       (!mod || x.mod === mod) &&
       (!cat || cat === x.category) &&
       (!station || x.station === station || x.alternate === station) &&
-      (set !== 'release' || !x.preview) &&
+      (set !== 'release' || (!x.preview && !x.version)) &&
+      (set !== 'rootstock' || x.mod === 'rootstock') &&
       (set !== 'preview' || x.preview) &&
       matches(x.text, q),
   )
@@ -297,6 +309,14 @@ function assembly(i) {
 function obtain(i) {
   if (i.makes?.length) return recipeSection('How to make it', i.makes)
   if (i.reference) return ''
+  if (i.category === 'Crops' && i.mod === 'rootstock') {
+    const seed = i.id.replace('Plant_Crop_', 'Plant_Seeds_').replace(/_Block$/, '')
+    return note('Plant this crop', 'Start with ' + itemLink(seed) + '. ' + link('#guide/rootstock-growing', 'Compare soils and growing times.'))
+  }
+  if (i.id === 'Rootstock_Grafting_Bench')
+    return note('Workbench → Tinkering', 'Combine 20 Stone, 18 Gold Ingots and 9 Wool Scraps. ' + link('#guide/rootstock', 'Make seeds at the bench.'))
+  if (i.mod === 'rootstock' && !i.id.includes('Creative_'))
+    return note('Where to find it', link('#guide/' + i.guides[0].id, esc(i.guides[0].title)))
   if (i.id.includes('Creative_'))
     return note(
       'Creative item',
@@ -322,7 +342,7 @@ function obtain(i) {
 function info(i) {
   const rows = { ...i.stats }
   if (i.stack) rows['Stack limit'] = i.stack
-  if (!i.reference) rows['Availability'] = i.preview ? 'Development' : 'In ' + release.tag
+  if (!i.reference) rows['Availability'] = i.version ? modName(i.mod) + ' ' + i.version : i.preview ? 'Development' : 'In ' + release.tag
   return (
     '<div class="panel padded facts"><h2>At a glance</h2><dl>' +
     list(Object.entries(rows), ([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>') +
@@ -426,8 +446,9 @@ export function batch(r, n = 1) {
     (r.energy ? '<p>Energy required · ' + number(r.energy * n) + ' E</p>' : '') +
     heading('Output') +
     '<div class="panel">' +
-    list(r.output, (x) => ingredient(x, n)) +
+    (r.spawn ? '<p class="padded">' + number(n) + '× ' + esc(r.spawn) + ' on successful spawns</p>' : list(r.output, (x) => ingredient(x, n))) +
     '</div>' +
+    (r.bill ? recipeHelp(r, n) : '') +
     (r.output.some((x) => x[2] != null)
       ? '<p>Chance quantities show the maximum if every batch succeeds. Each batch rolls separately.</p>'
       : '')
@@ -454,6 +475,10 @@ export function recipe(r) {
   const oil =
     r.station === 'Circuitry_Refinery' && !r.chambers && r.output.filter(([id]) => isFluid(id)).length > 1
   const method =
+    r.bill ? (r.station === 'Rootstock_Grafting_Bench' ? 'Select ' + r.page + ' at the Grafting Bench. ' +
+      (r.bill.kind ? 'The calculator credits tiers you already own.' : 'Use the calculator to plan an order by output quantity.') :
+      r.bill.cap ? 'One level I scroll is shown. To enchant equipment directly, put it in GEAR and omit the Blank Book.' :
+      'Load the ' + stationName(r.station) + ' and connect power or supply fuel in the Fuel slot.') :
     directions[r.station] || equip[0]?.description || 'Open the bench and choose the listed recipe.'
   return `<div class="wrap">${crumbs(['#recipes', 'Recipes'], stationName(r.station))}
     <div class="split article">
@@ -474,7 +499,8 @@ export function recipe(r) {
       <aside>
         ${equip.length ? '<h2>Equipment</h2>' + moreRows(equip, itemRow) : ''}
         ${action('#recipes?station=' + r.station, 'All ' + esc(stationName(r.station)) + ' recipes ' + arrow)}
-        ${note('Follow the chain', 'Open any ingredient to see how to make it. Open an output to find its uses. ' + (r.seconds ? 'Actual time can vary with drive speed, machine type and upgrades.' : ''))}
+        ${r.spawn ? note('Check the spawn area', 'Leave space within three blocks. A failed attempt spends energy and keeps the essence. ' + link('#guide/rootstock-machines', 'Check the machine settings.')) :
+          note('Follow the chain', 'Open any ingredient to see how to make it. Open an output to find its uses. ' + (r.seconds ? 'Actual time can vary with drive speed, machine type and upgrades.' : ''))}
       </aside>
     </div></div>`
 }
@@ -485,7 +511,15 @@ export function article(g) {
   return `<div class="wrap">${crumbs(['#guides', 'Guides'], [mods[g.mod] ? '#mod/' + g.mod : '#guides?mod=general', modName(g.mod)], g.title)}
     <div class="split article"><article>
       <div class="meta">${tag(g.mod)} Guide</div><h1>${esc(g.title)}</h1>
-      <p class="lead">${esc(g.summary)}</p>${tools('#guide/' + g.id)}
+      <p class="lead">${g.id === 'rootstock' ? benchIcon : ''}${esc(g.summary)}</p>${tools('#guide/' + g.id)}
+      ${g.id === 'rootstock' ? itemTips() : ''}
+      ${g.id === 'rootstock-growing' ? cropGallery() : ''}
+      ${g.id === 'rootstock-tools' ? wateringRanges() + fishingOdds() : ''}
+      ${g.id === 'rootstock-recipes' ? benchPlanner() : ''}
+      ${g.id === 'rootstock-souls' ? creatureCrops() : ''}
+      ${g.id === 'rootstock-machines' ? benchPlanner('machines') : ''}
+      ${g.id === 'rootstock-gear' ? gearGallery() : ''}
+      ${g.id === 'rootstock-scrolls' ? benchPlanner('scrolls') : ''}
       <div class="steps">${list(steps, ([title, text]) => {
         if (title.startsWith('!')) return note(title.slice(1), rich(text, g))
         if (title.startsWith('>'))
@@ -494,6 +528,7 @@ export function article(g) {
           )
         return '<section><h2>' + esc(title) + '</h2><p>' + rich(text, g) + '</p></section>'
       })}</div>
+      ${g.id === 'rootstock' ? serverOptions() : ''}
       ${next ? heading('Next guide') + moreRows([next], guideRow) : ''}
     </article><aside>
       ${g.items.length ? '<h2>Items in this guide</h2>' + moreRows(g.items, (i) => link('#item/' + i.id, picture(i) + '<strong class="grow">' + esc(i.name) + '</strong>' + icon('ChevronRight'), 'row'), 7) : ''}
@@ -523,7 +558,8 @@ export function bookmarks() {
 }
 export function about() {
   return `<article class="wrap narrow">${crumbs('About')}<h1>What’s covered</h1>
-    <p class="lead">This handbook follows the development version of Hytale: Infinite. Your pack may contain fewer features.</p>
+    <p class="lead">Check your launcher for the mods and versions installed in your world.</p>
+    <p>${link('#mod/rootstock', 'Rootstock ' + mods.rootstock.version)} covers ${mods.rootstock.items.length} player items, ${mods.rootstock.limits['Resource crops']} crops and ${number(mods.rootstock.recipes.length)} built-in recipes. The other chapters cover an earlier development build.</p>
     ${note('Which version am I playing?', 'Check the mod versions in your launcher. The ' + link('#items?set=release', release.tag + ' filter') + ' shows items with definitions in that release. Their recipes and controls here reflect newer development work.')}
     <h2>Inside the guide</h2><p>Explore ${number(items.length)} player items, ${number(recipes.length)} recipes and ${guides.length} guides. Charge levels, moving copies, cable spans and other automatic parts are counted separately from items you can collect.</p>
     <p>Recipes cover Infinite additions, including shaped crafts, processing and tool interactions. The game and other mods can supply extra recipes. For example, a Powered Furnace accepts your world’s furnace recipes. Use the in-game crafting menu for those.</p>

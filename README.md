@@ -2,7 +2,9 @@
 
 A searchable handbook for players of [Hytale: Infinite](https://github.com/404Developer/hytale-infinite). Learn how to start a world, build your first workshop, read a stopped machine and follow a recipe from raw materials to finished parts.
 
-![Infinite Field Guide home page with the four mod chapters](preview.png)
+**[Rootstock v0.8.0](Rootstock.md)** · [Getting started](Rootstock.md#your-first-field) · [Crop growth](Rootstock.md#water-and-growth) · [Calculator](#rootstock) · [Living gear](Rootstock.md#living-gear)
+
+![Infinite Field Guide home page with Rootstock and the other four chapters](preview.png)
 
 ## Open the guide
 
@@ -15,6 +17,16 @@ npm start
 
 Open [the local guide](http://127.0.0.1:4173). For a portable copy, run `npm run build` and keep the entire `dist` folder together. Open its `index.html` in a browser. Search runs locally and saved pages stay in that browser. No game installation, account, server or network connection is needed for the built copy.
 
+## Rootstock
+
+[Read the illustrated Rootstock guide](Rootstock.md) or open **Rootstock** on the Field Guide home page. The chapter covers [Rootstock v0.8.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.8.0) for Hytale 0.8.0 with Infinite API 0.8.0 or later.
+
+- [Grafting Bench calculator](http://127.0.0.1:4173/#guide/rootstock-recipes) · Choose **Seeds**, search for Diamond and enter the number of plants. Switch to **Gear** and set the tier you own to price an upgrade.
+- [Rootstock items](http://127.0.0.1:4173/#items?mod=rootstock) · Search 878 player items, including all 124 crops. Each crop links to its seeds.
+- [Rootstock recipes](http://127.0.0.1:4173/#recipes?mod=rootstock) · Browse 1,492 built-in recipes by ingredient or machine. Recipes that need another mod are marked. Your world can add more Furnace recipes.
+
+These three links open the app after you [start it locally](#open-the-guide). The illustrated guide works directly on GitHub.
+
 ## Find your way
 
 - Start with **Guides → Set up Hytale: Infinite**. For your first build, try **Power your first Millstone**.
@@ -24,7 +36,7 @@ Open [the local guide](http://127.0.0.1:4173). For a portable copy, run `npm run
 
 ## Coverage
 
-The handbook follows development builds of [Infinite](https://github.com/404Developer/infinite-mods). The **Items** version filter compares item availability to v0.4.0. Instructions and recipe values describe the documented development build even for items present in that release.
+The **Items** version filter lists Rootstock v0.8.0 separately. The four earlier [Infinite](https://github.com/404Developer/infinite-mods) chapters compare item availability in their development snapshot to v0.4.0. Those chapters retain the instructions and recipe values from that snapshot.
 
 | Chapter | Player items | Guides |
 | --- | ---: | ---: |
@@ -32,15 +44,26 @@ The handbook follows development builds of [Infinite](https://github.com/404Deve
 | Kinetic | 332 | 25 |
 | Circuitry | 342 | 18 |
 | Signals | 98 | 8 |
+| Rootstock | 878 | 11 |
 | Launcher and general help | | 4 |
 
-The current catalog has 783 illustrated player items, 2,447 recipes across 35 stations or processes, 26 multiblock layouts and 58 guides. Of 1,060 item definitions, 277 are automatic variants such as a moving part or a charge level. The [coverage report](data/coverage.json) separates 2,188 recipes in item and recipe files from 259 additional machine patterns, processing rules and interactions. Alternate machines for a shared recipe do not inflate the totals.
+The guide has 1,661 illustrated player items, 3,939 recipes across 42 stations or processes, 26 multiblock layouts and 69 guides. Of 1,939 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+
+The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) to that snapshot. Alternate machines for a shared recipe count once.
 
 The catalog covers the Infinite mods. It does not reproduce the base game’s crafting database or other packs. Use the in-game menu for inherited recipes. Names and illustrations for outside ingredients are reading aids derived from references in Infinite recipes. Gameplay such as applying a rune or moving a train is explained in the guides.
 
 ## Refresh from the mod project
 
-The committed catalog and icons are enough to build this app. To refresh, use a matching checkout of the mod project with its generated resources and English text in place. Pass its directory as an argument.
+The committed catalog and icons are enough to build this app. To refresh only Rootstock, use the matching mod release with generated resources and English text in place.
+
+```sh
+node tools/rootstock.js ../infinite-mods ../infinite-mods/mods/rootstock/build/field-revision
+```
+
+Omit the second argument to keep the existing model renders. The importer checks all English item names and tips, equipment bases, augment tiers and soul extraction rates. It refreshes the player icons, `data/rootstock-items.json` and `data/rootstock.json`. Review ingredient names in `data/rootstock-materials.json` when adding new materials. Run the tests and build after either refresh.
+
+To refresh the four earlier chapters, supply their matching mod checkout to the original importer.
 
 ```sh
 npm run refresh -- ../infinite-mods
@@ -58,6 +81,6 @@ The importer reads only project sources and generated mod resources. It never op
 
 ## Credits
 
-Unmodified inventory icons from the [Infinite mods by 404Developer](https://github.com/404Developer/infinite-mods) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits and license notices](NOTICE.md).
+Inventory icons and Rootstock model renders from the [Infinite mods by 404Developer](https://github.com/404Developer/infinite-mods) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits and license notices](NOTICE.md).
 
 Hytale: Infinite is an unofficial fan project. It is not made, endorsed or supported by Hypixel Studios. Hytale is a trademark of its owners.

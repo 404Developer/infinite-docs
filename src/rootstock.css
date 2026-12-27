@@ -1,0 +1,479 @@
+.intro.rootstock p {
+  text-wrap: balance;
+}
+.intro.rootstock .cropView {
+  width: min(44%, 490px);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.cropGallery,
+.gearGallery {
+  margin: 1.5rem 0 2rem;
+  container-type: inline-size;
+}
+.cropGallery figure {
+  margin: 0;
+}
+.cropView {
+  display: block;
+  cursor: zoom-in;
+}
+.cropView img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.intro .cropView img,
+.gearGallery img,
+.cropGrowth img {
+  border-radius: var(--radius);
+}
+.cropGallery figcaption,
+.gearGallery figcaption {
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.cropGrowth figcaption,
+.gearGallery figcaption {
+  margin-top: 0.6rem;
+}
+.gearGallery ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: center;
+  list-style: none;
+  margin: 0.65rem 0;
+  padding: 0;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink);
+}
+@container (max-width: 38rem) {
+  .gearGallery ol {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 0.45rem;
+    text-align: left;
+    list-style: decimal;
+  }
+  .gearGallery li {
+    margin-left: 1.25rem;
+  }
+  .gearGallery li::marker {
+    color: var(--tone);
+  }
+}
+@container (max-width: 23rem) {
+  .gearGallery ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.cropGallery h2 {
+  font-size: 1.34rem;
+  margin: 1.4rem 0 0.8rem;
+}
+.layoutExamples {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1rem 0 1.4rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+.layoutExamples figcaption {
+  font-size: 0.88rem;
+}
+.layoutExamples :is(strong, b) {
+  display: block;
+}
+.layoutExamples b {
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.bedPlan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: 7rem;
+  margin: 0 auto 0.6rem;
+}
+.bedPlan > * {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.bedPlan > :nth-child(5) {
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+.cropExamples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.cropExamples figure {
+  display: flex;
+  flex-direction: column;
+}
+.cropExamples figcaption {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.8rem;
+}
+.cropExamples strong {
+  color: var(--tone);
+  font-size: 1.08rem;
+  margin-bottom: 0.2rem;
+}
+.cropExamples span {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+@media (max-width: 720px) {
+  .intro.rootstock {
+    flex-wrap: wrap;
+  }
+  .intro.rootstock > div {
+    flex: 1;
+  }
+  .intro.rootstock .cropView {
+    width: 100%;
+  }
+}
+@container (max-width: 560px) {
+  .layoutExamples {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .layoutExamples figure {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .bedPlan {
+    width: min(34%, 7rem);
+    flex: none;
+    margin: 0;
+  }
+  .cropExamples {
+    grid-template-columns: 1fr;
+  }
+  .cropExamples figure {
+    flex-direction: row;
+    align-items: center;
+  }
+  .cropExamples .cropView {
+    width: min(36%, 144px);
+    flex: none;
+  }
+}
+.lead:has(> .benchIcon),
+.benchPlanner h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.benchIcon {
+  flex: none;
+  width: clamp(44px, 10vw, 64px);
+  height: auto;
+}
+.benchPlanner {
+  margin-block: 1.25rem;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+.benchPlanner h2 {
+  font-size: 1.25rem;
+}
+.oreFinder {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.oreFinder .padded {
+  --ore-icon: 44px;
+  --ore-gap: 0.9rem;
+}
+.oreAxis {
+  margin-left: calc(var(--ore-icon) + var(--ore-gap));
+}
+.oreHeading strong {
+  text-wrap: balance;
+}
+.oreHeading,
+.oreScale {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+}
+.oreFinder output {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.oreFinder input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--tone);
+  cursor: pointer;
+}
+.oreHeading span,
+.oreScale {
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+.oreRows {
+  margin-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.oreBand {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: var(--ore-icon) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ore-gap);
+  padding-block: 0.8rem;
+}
+.oreTrack {
+  position: relative;
+  background: var(--line);
+  border-radius: 4px;
+  height: 7px;
+  margin-block: 0.65rem;
+}
+.oreTrack::before,
+.oreTrack::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+.oreTrack::before {
+  inset: 0 calc((128 - var(--high)) * 100% / 129) 0 calc(var(--low) * 100% / 129);
+  background: var(--tone);
+}
+.oreTrack::after {
+  left: calc((var(--ore-y) + 0.5) * 100% / 129 - 1.5px);
+  width: 3px;
+  top: -4px;
+  bottom: -4px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+@container (max-width: 24rem) {
+  .oreFinder .padded {
+    --ore-icon: 32px;
+    --ore-gap: 0.6rem;
+  }
+  .oreBand img {
+    width: var(--ore-icon);
+    height: auto;
+  }
+}
+.fieldComparison {
+  container-type: inline-size;
+}
+.fieldComparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.fieldComparison :is(th, td) {
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.fieldComparison th:first-child {
+  text-align: left;
+}
+.fieldComparison th span {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.fieldComparison th img {
+  flex: none;
+}
+.fieldComparison thead {
+  color: var(--tone);
+}
+.fieldComparison td {
+  white-space: nowrap;
+}
+.fieldComparison td small {
+  display: block;
+  color: var(--dim);
+}
+@container (max-width: 28rem) {
+  .fieldComparison .padded {
+    padding-inline: 0.65rem;
+  }
+  .fieldComparison th img {
+    display: none;
+  }
+  .fieldComparison table {
+    font-size: 0.8rem;
+  }
+  .fieldComparison :is(th, td) {
+    padding-inline: 0.15rem;
+  }
+}
+.rootstockOptions {
+  overflow-wrap: anywhere;
+  font-size: 0.94rem;
+}
+.rootstockOptions h2 {
+  font-size: 1.18rem;
+  margin: 1.4rem 0 0.4rem;
+}
+.rootstockOptions dt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.rootstockOptions dt span {
+  font-size: 0.86rem;
+  color: var(--tone);
+}
+.rootstockOptions dd {
+  text-align: left;
+  margin: 0.4rem 0 0.75rem;
+  color: var(--text);
+}
+.rootstockOptions summary,
+.benchPlanner summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--tone);
+}
+.benchPlanner summary small {
+  color: var(--dim);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.rootstockOptions summary + .padded,
+.benchPlanner summary + .padded {
+  padding-top: 0;
+}
+.benchPlanner summary + .padded .benchInputs {
+  margin-top: 0;
+}
+.benchInputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block: 0.9rem;
+}
+.benchInputs label {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.benchInputs label:has(input[type=search]) {
+  flex: 2 1 12rem;
+}
+.benchInputs:has([name=level]) {
+  align-items: end;
+}
+.benchInputs:has([name=level]) label:has(input[type=search]) {
+  flex: 1 1 9rem;
+}
+.benchInputs label:has([name=level]) {
+  flex: 1 1 12rem;
+}
+.benchInputs :is(input, select) {
+  display: block;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #425968;
+  border-radius: 9px;
+  padding-inline: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.benchPlanner [role=status] {
+  color: var(--dim);
+  font-size: 0.88rem;
+}
+.emptyJarAction {
+  border-left: 3px solid var(--tone);
+  padding: 0.15rem 0.85rem;
+  margin-block: 0.8rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.emptyJarAction p {
+  margin-block: 0.35rem;
+}
+.emptyJarAction a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.benchPlanner ul {
+  padding: 0;
+  margin: 0.5rem 0 0;
+  list-style: none;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+.benchPlanner li {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 0.8rem 0.7rem 0.8rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.rootstock.benchPlanner li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.rootstock.benchPlanner li > img {
+  width: clamp(32px, 9vw, 48px);
+  height: auto;
+}
+.rootstock.benchPlanner li > div {
+  min-width: 0;
+}
+[data-creature-crops] li > img:last-child {
+  margin-inline-start: auto;
+}
+.creatureGallery figure {
+  margin: 0;
+}
+.creatureGallery figure + figure {
+  margin-top: 1.25rem;
+}
+.creatureGallery img {
+  border-radius: var(--radius);
+}
+.creatureGallery figcaption {
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+.benchPlanner strong {
+  font-size: 1rem;
+  color: var(--tone);
+}
+.benchPlanner small {
+  margin-block: 0.18rem;
+}

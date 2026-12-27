@@ -1,4 +1,4 @@
-// Small illustrated emblems for the four chapters.
+// Small illustrated emblems for the mod chapters.
 const gear = (x, y, r, light, face, edge) => {
   const points = []
   for (let j = 0; j < 8; j++) {
@@ -75,6 +75,20 @@ const icon = {
     <path fill="#ffb17d" d="m27 21 14-7 14 7-14 8Z"/>
     <path fill="#ffefd1" d="m30 21 11-5 7 3-11 5Zm0 5 5 3v11l-5-3Z"/>
     <path stroke="#ff8875" stroke-width="3" d="m11 17 7 6m44 1 7-6M25 5l4 7m25 0 4-7"/> `,
+  rootstock: `
+    <g stroke="#101e20" stroke-width="4" stroke-linejoin="round">
+      <path fill="#a95227" d="M11 49 39 37 69 49 59 68 39 78 20 68Z"/>
+      <path fill="#ffd36c" d="M11 49 39 37 69 49 39 63Z"/>
+      <path fill="none" stroke-width="10" d="M40 50V30"/>
+      <path fill="#45965e" d="M40 40 25 39 11 30 6 15 24 16 36 24Z"/>
+      <path fill="#69b857" d="M40 34 43 18 55 8 74 5 70 21 57 32Z"/>
+    </g>
+    <path fill="#e48d35" d="m15 53 22 11v10l-15-8Z"/>
+    <path fill="#fff1ac" d="m17 49 13-5 7 4-12 5Zm27 10 11-10 8 1Z"/>
+    <path fill="#aadd63" d="m8 17 16 1 11 8 3 11Z"/>
+    <path fill="#ceef7b" d="m42 31 3-12 11-9 16-3Z"/>
+    <path fill="none" stroke="#bce978" stroke-width="5" stroke-linecap="round" d="M40 49V34l17-14M40 41 25 29"/>
+    <path fill="#fff8c7" d="m16 49 8-3 6 3-8 3ZM48 64l8-4-3 6-5 3Z"/>`,
   api: `
     <path d="M37 8 66 22 58 48 37 72 13 44 17 22Z" fill="#492880" stroke="#15192a" stroke-width="5"/>
     <path fill="#9c71fb" d="M37 8 66 22 58 48 37 72 13 44 17 22Z"/>
