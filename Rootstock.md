@@ -2,7 +2,9 @@
 
 [Infinite Field Guide](README.md) · [Rootstock v0.8.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.8.0) · Hytale 0.8.0 · Infinite API 0.8.0 or later
 
-Start with Inferium, grow resources on 124 different crops and turn the harvest into living equipment. For exact costs, open the [interactive Field Guide](README.md#rootstock) and choose **Rootstock → Grafting Bench calculator**. The examples below use the default settings.
+Start with Inferium and turn the harvest into living equipment. **Launcher pack 0.0.9 includes 117 crops.** For exact costs, open the [interactive Field Guide](README.md#rootstock) and choose **Rootstock → Grafting Bench calculator**. The examples below use the default settings.
+
+The full catalog covers **124 crops**. The seven marked **Needs Lattice** are Lattice Silicon, Prism, Sky Stone, Ember Prism, Rift Dust, Phase Crystal and Matter Ball. The regular **Phase** crop comes with Circuitry and is available in the pack. Lattice and Glyph are separate mods outside this release.
 
 ![Model render of Gold, Amethyst and Diamond crops beside a Grafting Bench](data/rootstock/Rootstock_Field.png)
 
@@ -100,7 +102,7 @@ Face a Signals Utility Dispenser directly at the target, wrench it to **Use supp
 
 Kinetic hands and Signals Dispensers can apply both fertilisers even when machine watering is disabled. In front of a plant, the Dispenser can use **Use supplied item** or **Drop into open air**. Ripe, blocked or protected targets consume no fertiliser.
 
-The calculator includes 1,492 built-in recipes. Recipes that need another mod depend on whether it supplies the corresponding items. For additional Furnace recipes, open the handheld Field Guide, choose **Search recipes** and select **Furnace**.
+The calculator includes 1,492 built-in recipes, including optional recipes marked **Needs Lattice** or **Needs Glyph**. For additional Furnace recipes, open the handheld Field Guide, choose **Search recipes** and select **Furnace**.
 
 ## Living gear
 

@@ -3,7 +3,7 @@ import items from '../data/rootstock-items.json' with { type: 'json' }
 import materials from '../data/rootstock-materials.json' with { type: 'json' }
 import { byItem, label, matches, norm, number } from './catalog.js'
 import { esc, icon as uiIcon, itemLink, list } from './ui.js'
-import { deposits, rootstockOptions } from './rootstock.js'
+import { cropAvailability, deposits, optionalItems, outsidePack, rootstockOptions } from './rootstock.js'
 
 const names = {
   Lattice_Prism: 'Prism',
@@ -311,6 +311,8 @@ function bill({ output, count, inputs, tier, kind, anyHoe, workbench, requires, 
     level ? 'Level ' + level : perJar ? number(perJar * batches) + ' cycles' : number(batches) + (batches === 1 ? ' batch' : ' batches'),
     extra && number(extra) + ' spare',
     requires && 'Needs ' + requires,
+    outsidePack(requires) && 'Outside pack 0.0.9',
+    output === 'Rootstock_Stone_Prism_Ore' && 'Prism Essence comes from the optional Lattice crop',
     tier === 6 && 'Fit an Awakening Core',
     crystal === 'master' && 'Requires a Master Infusion Crystal (reusable)',
     crystal === 'either' && 'Infusion Crystal (' + number(batches) + (batches === 1 ? ' charge)' : ' charges)') + ' or a reusable Master Infusion Crystal',
@@ -529,10 +531,11 @@ export function benchPlanner(section = 'bench') {
     `<img class="benchIcon" src="./rootstock/Rootstock_${options[0]}.png" width="64" height="64" alt="">`
   return `<section class="panel padded rootstock benchPlanner" data-bench-planner>
     <h2>${icon}${title}</h2>
+    ${bench ? '<p>' + cropAvailability + ' The full catalog also lists optional Glyph recipes.</p>' : ''}
     <div class="benchInputs">
       ${scrolls ? `<label>Result<select name="result"><option value="scroll">Stored scroll</option><option value="gear">Enchant gear</option></select></label>` : `<label>${bench ? 'Bench page' : 'Machine'}<select name="group">${list(options, group =>
         '<option value="' + group + '">' + esc(bench ? group : name('Rootstock_' + group)) + '</option>')}</select></label>`}
-      <label>${scrolls ? 'Spell, item or gear' : 'Find a recipe'}<input type="search" placeholder="${scrolls ? 'Try Fortune' : bench ? 'Try iron or Lattice' : 'Try gold or cow'}"></label>
+      <label>${scrolls ? 'Spell, item or gear' : 'Find a recipe'}<input type="search" placeholder="${scrolls ? 'Try Fortune' : bench ? 'Try iron or diamond' : 'Try gold or cow'}"></label>
       ${scrolls ? `<label>Enchantment level<select name="level">${list(levels, n => '<option>' + n + '</option>')}<option value="highest">Highest affordable</option></select></label>` : ''}
       <label><span data-target>${scrolls ? 'Scrolls wanted' : 'Items wanted'}</span><input name="quantity" type="number" min="1" max="999999" value="1" required></label>
       ${bench ? `<label hidden>Current gear tier<select name="paid">${list(tiers, (name, index) => '<option value="' + index + '">' + name + '</option>')}</select></label>` : ''}
@@ -557,7 +560,7 @@ function tips(query) {
   return `<p role="status">${found.length} ${found.length === 1 ? 'item' : 'items'}${found.length > limit ? ' · Showing the first 40. Type more to narrow the list.' : ''}</p>
     <ul tabindex="0" aria-label="Matching items">${list(found.slice(0, limit), id =>
       `<li><img src="./rootstock/${esc(id)}.png" width="48" height="48" alt="" loading="lazy">
-       <div><strong>${esc(name(id))}</strong><div>${esc(items[id][1])}</div></div></li>`)}
+       <div><strong>${esc(name(id))}</strong>${optionalItems.has(id) ? '<small>Optional · Needs ' + esc(optionalItems.get(id)) + '</small>' : ''}<div>${esc(items[id][1])}</div></div></li>`)}
     </ul>`
 }
 

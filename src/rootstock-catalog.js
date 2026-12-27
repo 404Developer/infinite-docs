@@ -1,7 +1,7 @@
 // Project the same bills used by the calculators into the shared item and recipe directories.
 import groups from '../data/rootstock.json' with { type: 'json' }
 import tips from '../data/rootstock-items.json' with { type: 'json' }
-import { rootstockChapter } from './rootstock.js'
+import { optionalItems, outsidePack, rootstockChapter } from './rootstock.js'
 
 export const technical = [['rootstock', 'Rootstock_Frosted_Ice']]
 const bench = 'Rootstock_Grafting_Bench'
@@ -27,6 +27,7 @@ function category(id) {
 
 export const rootstockItems = Object.entries(tips).map(([id, [name, description]]) => ({
   id, name, description, category: category(id), mod: 'rootstock', version: rootstockChapter.version,
+  optionalMod: optionalItems.get(id),
 }))
 
 // A spawner's output field points to a jar or seed for lookup. It spawns a creature.
@@ -62,6 +63,7 @@ export const rootstockRecipes = Object.entries(groups).flatMap(([page, rows]) =>
       input: ingredients(row), output, spawn: creature(row),
       labels: [
         station === bench && page, row.requires && 'Needs ' + row.requires,
+        outsidePack(row.requires) && 'Outside pack 0.0.9',
         row.cap && 'Level 1 scroll', row.units && 'Full jar', row.kind && row.tier < 6 && 'From base',
         row.crystal && (row.crystal === 'master' ? 'Master crystal' : 'Infusion crystal'),
         row.tier === 6 && 'Awakening Core',

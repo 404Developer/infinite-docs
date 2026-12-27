@@ -110,7 +110,7 @@ export function chapter(id) {
   const m = mods[id]
   return `<div class="wrap">${crumbs(m.name)}
     <div class="intro ${id}">${emblem(id)}<div><h1>${m.name}</h1><p>${m.intro}</p>
-      ${m.version ? '<p>' + esc(m.requirements) + '</p>' : ''}</div>
+      ${m.version ? '<p>' + esc(m.requirements) + '</p>' : ''}${m.availability ? '<p>' + esc(m.availability) + '</p>' : ''}</div>
       ${id === 'rootstock' ? fieldPreview() : ''}</div>
     <div class="tools">${action('#guide/' + m.start, 'Start learning ' + arrow, true)}${action('#items?mod=' + id, icon('Package') + number(m.items.length) + ' items')}${action('#recipes?mod=' + id, icon('Anvil') + number(m.recipes.length) + ' recipes')}
       ${id === 'rootstock' ? action('#guide/rootstock-recipes', 'Grafting Bench calculator') : ''}</div>
@@ -131,7 +131,7 @@ export function chapter(id) {
           'row',
         ),
     )}</div>
-    ${id === 'rootstock' ? note('Plant your first crop', 'Start with Inferium or browse all ' + m.limits['Resource crops'] + ' crops. Recipes marked with a required mod appear in game when that mod is installed.') :
+    ${id === 'rootstock' ? note('Plant your first crop', 'Start with Inferium at Workbench → Tinkering. The full recipe list includes optional Lattice and Glyph recipes. Check the required mod before gathering supplies.') :
       note('Check your version', m.items.some((i) => !i.preview) ? 'Some entries cover development features. Look for the version label on each item.' : 'This chapter covers development features beyond the ' + release.tag + ' pack. ' + link('#about', 'Check coverage'))}
     </aside></div></div>`
 }
@@ -342,7 +342,7 @@ function obtain(i) {
 function info(i) {
   const rows = { ...i.stats }
   if (i.stack) rows['Stack limit'] = i.stack
-  if (!i.reference) rows['Availability'] = i.version ? modName(i.mod) + ' ' + i.version : i.preview ? 'Development' : 'In ' + release.tag
+  if (!i.reference) rows['Availability'] = i.optionalMod ? 'Needs ' + i.optionalMod + ' · Outside pack 0.0.9' : i.version ? modName(i.mod) + ' ' + i.version : i.preview ? 'Development' : 'In ' + release.tag
   return (
     '<div class="panel padded facts"><h2>At a glance</h2><dl>' +
     list(Object.entries(rows), ([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>') +
@@ -559,7 +559,7 @@ export function bookmarks() {
 export function about() {
   return `<article class="wrap narrow">${crumbs('About')}<h1>What’s covered</h1>
     <p class="lead">Check your launcher for the mods and versions installed in your world.</p>
-    <p>${link('#mod/rootstock', 'Rootstock ' + mods.rootstock.version)} covers ${mods.rootstock.items.length} player items, ${mods.rootstock.limits['Resource crops']} crops and ${number(mods.rootstock.recipes.length)} built-in recipes. The other chapters cover an earlier development build.</p>
+    <p>${link('#mod/rootstock', 'Rootstock ' + mods.rootstock.version)} covers ${mods.rootstock.items.length} player items and ${number(mods.rootstock.recipes.length)} built-in recipes, including optional Lattice and Glyph recipes. ${mods.rootstock.availability} The other chapters cover an earlier development build.</p>
     ${note('Which version am I playing?', 'Check the mod versions in your launcher. The ' + link('#items?set=release', release.tag + ' filter') + ' shows items with definitions in that release. Their recipes and controls here reflect newer development work.')}
     <h2>Inside the guide</h2><p>Explore ${number(items.length)} player items, ${number(recipes.length)} recipes and ${guides.length} guides. Charge levels, moving copies, cable spans and other automatic parts are counted separately from items you can collect.</p>
     <p>Recipes cover Infinite additions, including shaped crafts, processing and tool interactions. The game and other mods can supply extra recipes. For example, a Powered Furnace accepts your world’s furnace recipes. Use the in-game crafting menu for those.</p>

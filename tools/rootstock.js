@@ -85,7 +85,9 @@ for (const [page, tier, output, count, special, ingredients] of recipes) {
     console.log('Skipping', page, output, 'because', variant, 'is an internal variant.')
     continue
   }
-  const provider = ids.find(id => /^(Kinetic|Circuitry|Lattice|Signals|Glyph)_/.test(id))?.split('_')[0]
+  // Catalog.Bill.active checks the input seed's crop for a reprocessing job.
+  const material = page === 'Seed_Reprocessor' ? crops.get(inputs[0][0]).material : null
+  const provider = [material, ...ids].find(id => /^(Kinetic|Circuitry|Lattice|Signals|Glyph)_/.test(id))?.split('_')[0]
   const entry = { output, count: +count, inputs }
   if (workbench.has(output)) {
     assert.equal(+count, 1, output)

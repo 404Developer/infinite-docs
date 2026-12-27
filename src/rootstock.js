@@ -8,6 +8,18 @@ const seedNames = groups.Seeds
 const jarNames = new Set(groups.Soul_Extractor.map(row => items[row.output][0]))
 const builtInRecipes = Object.values(groups).flat().length.toLocaleString('en-US')
 
+// The launcher pack ships API, Kinetic, Circuitry, Signals and Rootstock.
+export const outsidePack = provider => provider === 'Lattice' || provider === 'Glyph'
+export const optionalCrops = groups.Seeds.filter(row => outsidePack(row.requires))
+const packCount = groups.Seeds.length - optionalCrops.length
+export const cropAvailability = `Launcher pack 0.0.9 includes ${packCount} of the ${groups.Seeds.length} crops. The other ${optionalCrops.length} need Lattice.`
+export const optionalItems = new Map()
+for (const { output, requires } of optionalCrops) {
+  optionalItems.set(output, requires)
+  optionalItems.set(output.replace('Plant_Seeds_', 'Plant_Crop_') + '_Block', requires)
+  optionalItems.set(output.slice('Plant_Seeds_'.length) + '_Essence', requires)
+}
+
 // Both ore variants draw from a single set of attempts per 16 × 16 column.
 export const deposits = [
   { material: 'Prosperity', low: 4, high: 88, attempts: 12, size: 8 },
@@ -50,10 +62,12 @@ export const rootstockChapter = {
   start: 'rootstock',
   version: 'v0.8.0',
   intro: 'Grow resource crops, harvest essence and upgrade living gear.',
-  requirements: 'Rootstock v0.8.0 runs on Hytale 0.8.0 with Infinite API 0.8.0 or later.',
+  requirements: 'Infinite Rootstock 0.8.0 runs on Hytale 0.8.0 with Infinite API 0.8.0 or later.',
+  availability: cropAvailability,
   factsTitle: 'At a glance',
   limits: {
-    'Resource crops': String(groups.Seeds.length),
+    'Crops in pack 0.0.9': String(packCount),
+    'Extra with Lattice': String(optionalCrops.length),
     'Item tips': String(Object.keys(items).length),
     'Built-in recipes': builtInRecipes,
     Station: 'Grafting Bench',
@@ -191,6 +205,7 @@ Pick a golem crop|On *Produce*, 8 Thunder Golem Essence makes 4 Thunder Golem Ro
 Find a creature drop|On *Produce*, use 3 Magma Rhino Toad Essence for 8 Slime Balls or 3 Cyan Jellyfish Essence for 6 Ink Sacs. For 4 Tortoise Scutes, 4 Wraith Membranes or 4 Shadow Knight Pearls, spend 8 essence from the matching crop.
 Make or reuse a jar|On *Craft*, search for *Soul Jar* to price a new jar made from 1 Soulium Ingot and 3 Soul Glass. To reuse an existing jar, search for *Empty Soul Jar*. This separate [tray operation](#guide/rootstock-souls) discards the souls in one jar at a time. The quantity field applies only to regular recipes.
 Check a rare seed|To grow Diamond, budget one Prosperity Seed Base, 4 Diamonds and 4 Supremium Essence per seed. Every diamond you make afterwards costs 9 Diamond Essence. [Refine enough Supremium](#guide/rootstock-refine) before ordering a whole row.
+Check your pack|${cropAvailability} Look for *Needs Lattice* on Lattice Silicon, Prism, Sky Stone, Ember Prism, Rift Dust, Phase Crystal and Matter Ball. Recipes marked *Needs Glyph* also require a separate mod. Neither add-on ships in this pack.
 Grow materials for other mods|With Lattice, grow Sky Stone at tier 3, Ember Prism at tier 4 and Rift Dust at tier 5. With [Circuitry](#mod/circuitry), grow Uranium and Rose Gold at tier 4 and Exotic Matter at tier 5. A batch of 8 matching essence yields 2 Uranium Dust or 3 Rose Gold Ingots. For one Rift Dust or one Exotic Matter, use 9 of the corresponding essence.
 Find a material crop|Search *Seeds* by material name. Rootstock can grow raw materials such as dusts, crystals, gems and shards. If you can’t find a metal dust, try searching for its ingot. Rootstock favours the ingot when both forms are available. Check *Produce* to see what the crop yields.
 Find an add-on recipe|The web calculator covers the ${groups.Seeds.length} built-in crops. For pack additions, open the [in-game Field Guide](#guide/rootstock). Search *Seeds* to see whether you need full Soul Jars or a cluster. Check *Soul Extractor* for the matching drop or *Craft* for the cluster ingredients. On *Produce*, search by essence to see which outputs your pack supplies. For example, look under Saltpeter Essence for Niter. Check *Ore Infuser* for supported minerals when the same mod also supplies the ore block.

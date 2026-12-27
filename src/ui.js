@@ -186,6 +186,7 @@ export function itemRow(i) {
       modName(i.mod) +
       ' · ' +
       esc(i.category) +
+      (i.optionalMod ? ' · Needs ' + esc(i.optionalMod) : '') +
       '</small><p>' +
       esc(summary(i)) +
       '</p></div>' +

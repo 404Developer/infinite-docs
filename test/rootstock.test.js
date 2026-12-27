@@ -19,7 +19,7 @@ test('the released Rootstock chapter opens the item and recipe directories', () 
   assert.doesNotMatch(card, /Unreleased/)
   assert.match(about(), /href="#mod\/rootstock"/)
   const overview = chapter('rootstock')
-  assert.match(overview, /Rootstock v0\.8\.0.*Hytale 0\.8\.0.*Infinite API 0\.8\.0 or later/)
+  assert.match(overview, /Infinite Rootstock 0\.8\.0.*Hytale 0\.8\.0.*Infinite API 0\.8\.0 or later/)
   assert.doesNotMatch(overview, /development|unreleased/i)
   for (const [page, count] of [['items', '878'], ['recipes', '1,492']]) {
     assert.ok(overview.includes('#' + page + '?mod=rootstock'))
@@ -37,6 +37,25 @@ test('the released Rootstock chapter opens the item and recipe directories', () 
     assert.doesNotMatch(article(g), /Unreleased|#mod\/(lattice|glyph)|#guide\/(lattice|glyph)/)
     assert.ok(g.items.length, g.id)
   }
+})
+
+test('pack 0.0.9 separates the 117 available crops from the seven Lattice crops', () => {
+  const extra = ['Lattice_Silicon', 'Prism', 'Sky_Stone', 'Ember_Prism', 'Rift_Dust', 'Phase_Crystal', 'Matter_Ball']
+  const seedIds = extra.map(crop => 'Plant_Seeds_Rootstock_' + crop)
+  assert.deepEqual(groups.Seeds.filter(row => row.requires === 'Lattice').map(row => row.output).sort(), seedIds.sort())
+  assert.equal(groups.Seeds.filter(row => !row.requires || ['Kinetic', 'Circuitry'].includes(row.requires)).length, 117)
+  for (const html of [chapter('rootstock'), about(), article(byGuide.get('rootstock-recipes'))])
+    assert.match(html, /Launcher pack 0\.0\.9 includes 117 of the 124 crops\. The other 7 need Lattice/)
+  for (const crop of extra) {
+    for (const id of ['Plant_Crop_Rootstock_' + crop + '_Block', 'Plant_Seeds_Rootstock_' + crop, 'Rootstock_' + crop + '_Essence'])
+      assert.match(detail(byItem.get(id)), /Needs Lattice · Outside pack 0\.0\.9/, id)
+  }
+  assert.equal(byItem.get('Plant_Seeds_Rootstock_Phase').optionalMod, undefined)
+  for (const page of ['Seeds', 'Seed_Reprocessor'])
+    assert.equal(benchResults(page, 'Lattice', 1).match(/Needs Lattice · Outside pack 0\.0\.9/g).length, 7)
+  assert.match(benchResults('Produce', 'glyph', 1), /Needs Glyph · Outside pack 0\.0\.9/)
+  assert.match(benchResults('Ore_Infuser', 'prism', 1), /Prism Essence comes from the optional Lattice crop/)
+  assert.match(benchResults('Seeds', 'phase', 1), /Phase Seeds.*Needs Circuitry/s)
 })
 
 test('the directory links all 124 crop blocks to their seeds and all mined ores to the height guide', () => {

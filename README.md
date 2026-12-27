@@ -21,6 +21,8 @@ Open [the local guide](http://127.0.0.1:4173). For a portable copy, run `npm run
 
 [Read the illustrated Rootstock guide](Rootstock.md) or open **Rootstock** on the Field Guide home page. The chapter covers [Rootstock v0.8.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.8.0) for Hytale 0.8.0 with Infinite API 0.8.0 or later.
 
+**Launcher pack 0.0.9 includes 117 crops.** Seven more require Lattice, bringing the full catalog to 124. The recipe totals include optional recipes for Lattice and Glyph. Neither mod ships in this pack.
+
 - [Grafting Bench calculator](http://127.0.0.1:4173/#guide/rootstock-recipes) · Choose **Seeds**, search for Diamond and enter the number of plants. Switch to **Gear** and set the tier you own to price an upgrade.
 - [Rootstock items](http://127.0.0.1:4173/#items?mod=rootstock) · Search 878 player items, including all 124 crops. Each crop links to its seeds.
 - [Rootstock recipes](http://127.0.0.1:4173/#recipes?mod=rootstock) · Browse 1,492 built-in recipes by ingredient or machine. Recipes that need another mod are marked. Your world can add more Furnace recipes.
