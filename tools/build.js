@@ -6,6 +6,7 @@ mkdirSync('dist', { recursive: true })
 cpSync('data/rootstock', 'dist/rootstock', { recursive: true })
 cpSync('data/icons', 'dist/icons', { recursive: true })
 cpSync('data/glyph', 'dist/glyph', { recursive: true })
+cpSync('data/stowage', 'dist/stowage', { recursive: true })
 await build({
   loader: { '.lua': 'base64' },
   entryPoints: ['src/app.js', 'src/style.css'],

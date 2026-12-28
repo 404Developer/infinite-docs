@@ -751,6 +751,62 @@ details[open] > summary .icon {
   margin-top: 11px;
   line-height: 1.82;
 }
+.stowageSetup {
+  margin: 24px 0;
+}
+.stowageSetup > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #172030;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 4px 16px;
+}
+.stowageSetup img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+.stowageSetup strong {
+  color: var(--gold);
+  font-size: clamp(0.82rem, 3vw, 1rem);
+}
+.stowageSetup small {
+  padding-inline: 4px;
+}
+.stowageBench h2 {
+  margin-block: 28px 12px;
+  font-size: 1.34rem;
+}
+.stowageBench ul {
+  list-style: none;
+  padding: 0;
+}
+.stowageBench li {
+  display: flex;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+  overflow-wrap: anywhere;
+}
+.stowageBench img {
+  flex: none;
+}
+.stowageInputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-block: 6px;
+  font-size: 0.93rem;
+}
+.stowageBench > .stowageInputs {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--card);
+}
 .stowageWall {
   margin: 24px auto;
   max-width: 600px;
@@ -760,6 +816,7 @@ details[open] > summary .icon {
   width: 100%;
   height: auto;
 }
+.stowageSetup figcaption,
 .stowageWall figcaption {
   margin-top: 8px;
   color: var(--text);

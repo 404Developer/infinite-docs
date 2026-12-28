@@ -21,7 +21,7 @@ export function site() {
     const name = path === '/' ? 'index.html' : path.slice(1)
     const checkin = name === 'glyph/examples/checkin.lua'
     const type = checkin ? 'application/octet-stream' : types[extname(name)]
-    if (type && (checkin || /^(?:[\w.-]+|glyph\/Glyph_\w+\.png|glyph\/workshop\/\w+\.(?:png|mp4)|icons\/\w+\.png|rootstock\/(?:Plant_(?:Seeds|Crop)_)?Rootstock_\w+\.png)$/.test(name))) {
+    if (type && (checkin || /^(?:[\w.-]+|glyph\/Glyph_\w+\.png|glyph\/workshop\/\w+\.(?:png|mp4)|(?:icons|stowage)\/\w+\.png|rootstock\/(?:Plant_(?:Seeds|Crop)_)?Rootstock_\w+\.png)$/.test(name))) {
       try {
         const body = await readFile('dist/' + name)
         res.writeHead(200, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' })

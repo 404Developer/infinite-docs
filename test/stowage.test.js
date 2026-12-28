@@ -1,9 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { byGuide, guides, items, mods, recipes, search } from '../src/catalog.js'
+import { byGuide, byItem, guides, items, mods, recipes, search } from '../src/catalog.js'
 import { about, article, directory, home } from '../src/pages.js'
-import { stowageChecks } from '../src/stowage.js'
+import { materials, stowageChecks } from '../src/stowage.js'
+import previewItems from '../data/stowage.json' with { type: 'json' }
+
+const chapter = readFileSync('Stowage.md', 'utf8')
+const notes = readFileSync('Stowage-API.md', 'utf8')
 
 test('Stowage is a guide-only preview outside pack 0.0.10', () => {
   assert.deepEqual(Object.keys(mods).sort(), ['api', 'circuitry', 'glyph', 'kinetic', 'rootstock', 'signals'])
@@ -15,8 +19,11 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*3 results.*Stowage · Unreleased/s)
-  for (const id of ['stowage', 'stowage-compatibility', 'stowage-api']) {
+  assert.match(index, /value="stowage" selected.*5 results.*Stowage · Unreleased/s)
+  const readme = readFileSync('README.md', 'utf8')
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*143/)
+  for (const id of ['stowage', 'stowage-recipes', 'stowage-controls', 'stowage-compatibility', 'stowage-api']) {
+    assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
     const page = article(byGuide.get(id))
     assert.match(page, /href="#guides\?mod=stowage">Stowage · Unreleased/)
@@ -24,9 +31,13 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
   }
 })
 
-test('search separates the proposed trip, compatibility trials and author reference', () => {
+test('search distinguishes the local trip, controls, recipes and proposed connections', () => {
   for (const [query, id] of [
-    ['Stowage', 'stowage'], ['Return Tag', 'stowage'], ['Travel Trunk', 'stowage'],
+    ['Stowage', 'stowage'], ['Return Tag', 'stowage'], ['stale preview', 'stowage'],
+    ['Field Pack', 'stowage-controls'], ['Lock sample', 'stowage-controls'], ['Pickup', 'stowage-controls'],
+    ['Transfer one stack', 'stowage-controls'],
+    ['Stowage Drawer recipe', 'stowage-recipes'], ['Stowage Workbench', 'stowage-recipes'],
+    ['Travel Trunk', 'stowage-compatibility'], ['StockView', 'stowage-api'], ['PortableStorage', 'stowage-api'],
     ['storage bus', 'stowage-compatibility'], ['Lattice priority', 'stowage-compatibility'],
     ['storageKey', 'stowage-api'], ['stock catalogue', 'stowage-api'],
   ]) {
@@ -34,12 +45,64 @@ test('search separates the proposed trip, compatibility trials and author refere
     assert.equal(result.href, '#guide/' + id, query)
     assert.match(result.sub, /Unreleased/)
   }
-  const preview = article(byGuide.get('stowage'))
-  assert.match(preview, /stowage\.svg.*Glyph_Field_Case.*Circuitry_Carry_Case/s)
-  assert.match(preview, /48 copper ore.*40.*eight.*16.*13.*pickaxe/s)
+  for (const key of ['S01', 'F01', 'B01', 'B02', 'C01', 'U01', 'U02', 'N01', 'N03', 'N04', 'N06']) {
+    assert.equal(search(key)[0].href, key === 'N06' ? '#guide/stowage' : '#guide/stowage-controls')
+    assert.ok(notes.includes(key))
+  }
+})
+
+test('the ten development items have nine Tinkering recipes and a single in-place upgrade', () => {
+  const bench = article(byGuide.get('stowage-recipes'))
+  assert.equal(new Set(previewItems.map(item => item.id)).size, 10)
+  assert.equal(previewItems.filter(item => item.inputs).length, 9)
+  assert.deepEqual(previewItems.filter(item => !item.inputs).map(item => item.id), ['Stowage_Iron_Pack'])
+  const totals = {}
+  for (const { id, name, inputs, description, maxStack } of previewItems) {
+    assert.equal(byItem.has(id), false, id)
+    assert.equal(search(id)[0].href, '#guide/stowage-recipes')
+    assert.ok(bench.includes(name) && bench.includes(description) && bench.includes('./stowage/' + id + '.png'), id)
+    assert.equal(maxStack, ['Stowage_Field_Chest', 'Stowage_Drawer', 'Stowage_Store_Controller'].includes(id) ? 64 : 1)
+    assert.ok(chapter.includes('data/stowage/' + id + '.png'))
+    if (!inputs) continue
+    const row = chapter.split('\n').find(line => line.includes(id + '.png'))
+    for (const [part, count] of inputs) {
+      assert.ok(byItem.has(part) && materials[part] && bench.includes('href="#item/' + part + '"'), part)
+      assert.ok(row.toLowerCase().includes(count + ' ' + materials[part].toLowerCase()), id + ' ' + part)
+      totals[part] = (totals[part] ?? 0) + count
+    }
+  }
+  assert.deepEqual(totals, {
+    Any_Wood_Planks: 18, Ingredient_Fibre: 11, Ingredient_Leather_Light: 8, Ingredient_Bar_Copper: 6, Ingredient_Bar_Iron: 9,
+  })
+  assert.match(bench, /Workbench → Tinkering.*18× .*11× .*6× .*9× .*8× .*In-place upgrade.*Stowage_Iron_Pack.*consumes the kit/s)
+  const images = [...chapter.matchAll(/src="(data\/stowage\/\w+\.png)"/g)].map(match => match[1])
+  assert.equal(new Set(images).size, 13)
+  for (const file of images) assert.equal(readFileSync(file).readUInt32BE(0), 0x89504e47, file)
+})
+
+test('the first trip uses direct neighbours, split stacks and a single confirmed transfer', () => {
+  const trip = article(byGuide.get('stowage'))
+  assert.match(trip, /Drawer\.png.*Store_Controller\.png.*Field_Chest\.png/s)
+  assert.doesNotMatch(trip, /stowage\.svg|access point|storage bus/i)
+  for (const text of [trip, chapter]) {
+    assert.match(text, /760 of 800.*48 copper ore.*25 \+ 23.*Protect.*Set list.*16.*Iron Kit.*Deposit.*Restock/s)
+    assert.match(text, /Bind held Return Tag here.*Both.*40 in.*13 out.*Equipment or fitting/s)
+    assert.match(text, /Confirm transfer.*second press.*Stock changed\. Preview again\..*Things changed\. No transfer made\..*Both/s)
+    assert.match(text, /8 copper ore|eight copper ore|8 ore in the pack/)
+  }
+  const controls = article(byGuide.get('stowage-controls'))
+  assert.match(controls, /Secondary.*27 slots.*54 slots.*Pickup.*newly added.*nine entries.*gold bar/s)
+  assert.match(controls, /Store matching stacks.*32 normal stacks.*Lock sample.*six sides.*no inventory.*without a tag/s)
+  assert.match(controls, /locked samples first.*existing matches.*Short supply/s)
+  for (const text of [controls, chapter]) {
+    assert.match(text, /Transfer one stack.*controller binding.*Deposit.*Restock.*Confirm transfer.*The offer changed\. Preview again\./s)
+  }
   const author = article(byGuide.get('stowage-api'))
   assert.match(author, /0\.9\.0.*ItemLookup\.registerComponent.*previewInsertFrom.*storageKey.*FluidLookup\.identity/s)
-  assert.match(author, /Proposed catalogue.*0\.9\.0.*revision/s)
+  for (const text of [author, notes]) {
+    assert.match(text, /StockView\.read.*member ID.*Proposed catalogue.*revision/s)
+    assert.match(text, /PortableStorage.*Containers\.holdsItems.*Released API 0\.9\.0 checks native container capacity only/s)
+  }
 })
 
 test('each integration check has an open result and no tested pairing', () => {
@@ -50,6 +113,9 @@ test('each integration check has an open result and no tested pairing', () => {
   ]
   assert.deepEqual(rows.map(([name]) => name.slice(0, 3)), expected)
   const html = article(byGuide.get('stowage-compatibility'))
+  assert.match(html, /stowage\.svg.*Future proposals only.*64 isolated inventory checks.*test items.*0\.8\.3.*Glyph_Field_Case.*Circuitry_Carry_Case/s)
+  for (const text of [chapter, html]) assert.match(text, /diagnostic.*restart.*simulated players.*Glyph Rover.*Circuitry Item Pipe.*0\.7\.7 assets.*matching assets/is)
+  assert.match(html, /Worn or placed packs.*access points.*wider networks.*Proposed network/s)
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)
@@ -58,9 +124,8 @@ test('each integration check has an open result and no tested pairing', () => {
   }
   assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 18)
   assert.match(html, /Test double only.*Verified.*real pairing/s)
-  const chapter = readFileSync('Stowage.md', 'utf8')
   const checks = [...chapter.matchAll(/^\| ([IA]\d\d) \|[^|]+\|[^|]+\| (.+?) \| (.+?) \|$/gm)]
   assert.deepEqual(checks.map(match => match.slice(1)), rows.map(([name, , versions, status]) => [name.slice(0, 3), versions, status]))
   assert.match(chapter, /\(Stowage-API\.md\).*\(src\/stowage\.svg\).*18 checks/s)
-  assert.match(readFileSync('Stowage-API.md', 'utf8'), /0\.9\.0.*Proposed catalogue extension/s)
+  assert.match(notes, /0\.9\.0.*Proposed catalogue extension/s)
 })

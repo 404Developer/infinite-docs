@@ -14,7 +14,7 @@ page.on('pageerror', (error) => errors.push(error.message))
 page.on('console', (message) => {
   if (message.type() === 'error') errors.push(message.text())
 })
-page.on('requestfailed', (r) => errors.push(r.url().split('/').at(-1) + ' failed'))
+page.on('requestfailed', (r) => errors.push([page.url().split('#').at(-1), r.url().split('/').at(-1), r.failure()?.errorText]))
 const server = site().listen(0, '127.0.0.1')
 await once(server, 'listening')
 const base = 'http://127.0.0.1:' + server.address().port + '/'
@@ -97,13 +97,23 @@ try {
   page.setDefaultTimeout(12000)
   await page.goto(pathToFileURL('dist/index.html').href + '#guides?mod=stowage')
   await page.locator('main a[href="#guide/stowage"]').click()
-  await page.locator('.stowageWall img').evaluate(img => img.decode())
+  await page.locator('.stowageSetup img').first().waitFor()
+  assert.equal(await page.locator('.stowageSetup img').count(), 3)
+  await page.locator('.stowageSetup img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
+  await page.locator('article a[href="#guide/stowage-recipes"]').first().click()
+  const stowageBench = page.locator('.stowageBench')
+  await stowageBench.waitFor()
+  assert.equal(await stowageBench.locator('ul').first().locator('li').count(), 9)
+  assert.equal(await stowageBench.locator('img').count(), 10)
+  await stowageBench.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
+  await page.locator('article a[href="#guide/stowage-controls"]').first().click()
   await page.locator('article a[href="#guide/stowage-compatibility"]').first().click()
+  await page.locator('.stowageWall img').evaluate(img => img.decode())
   await page.locator('.stowageChecks').first().waitFor()
   assert.equal(await page.locator('.stowageChecks tbody tr').count(), 18)
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
-  console.log('Offline Stowage preview, diagram, compatibility table and author page passed')
+  console.log('Offline Stowage trip, recipes, artwork, controls, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -352,6 +362,8 @@ try {
     'guide/rootstock-awakening',
     'guides?mod=stowage',
     'guide/stowage',
+    'guide/stowage-recipes',
+    'guide/stowage-controls',
     'guide/stowage-compatibility',
     'guide/stowage-api',
 
