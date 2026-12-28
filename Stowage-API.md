@@ -23,6 +23,10 @@ Automatic transfers skip Iron Kits and Return Tags. Neither can be a packing lis
 
 **Overlapping routes.** Compare `storageKey` by equality. Two different member sets can share a drawer. With a single member, the controller’s `storageBase` and parcel identity point to that member. For multiple members they point to the controller. Adding individual readings to an aggregate can count the same stock twice.
 
+**Live stock sources.** The development API adds `ItemPort.stockSources()`. Use matching development builds of Infinite API, Kinetic and Circuitry. The default returns the port itself. A Stowage controller returns one live withdrawal view per backing store. Preserve the original face, permissions, filters and lifetime checks on every view, including through a pass-through filter.
+
+Count only the returned views. Use each view’s `storageBase` to count a physical store once within the world. Omit the parent total. Withdraw through the selected view and query again for the next operation.
+
 **Return Tag on another mod’s inventory.** [Secondary previews one stack](Stowage.md#one-stack-at-another-inventory) at the hit face. The block and `storageBase` must both resolve to that position. A provider without a block entity needs a storage key that distinguishes successive placements. Deposit requires a simulated matching output as well as free input space. Restock reads `outputsOnly()`. The screen rechecks the exact offer, face permissions, rotation, identity, pack and tag before transfer. A preview reserves nothing.
 
 **Portable storage.** Both packs declare `"Tags": {"Infinite": ["PortableStorage"]}`. Use this item tag for a bag with a custom save format. The development version of `Containers.holdsItems(stack)` recognises tagged bags even when empty, so other mods can prevent nesting. The tag grants no access to the contents. Released API 0.9.0 checks native container capacity only.
@@ -36,6 +40,8 @@ In both diagnostic setups, the Return Tag restocked torches from a native chest.
 Two simulated players used the menus. Pickup collected the matching copper from ordinary storage. Once the first player confirmed **Both**, the controller refused the second player’s stale **Restock** confirmation.
 
 With all seven development mods, five real partner items went through the controller, survived the restart and came out of the chest exactly once each. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox.
+
+**Kinetic Stock Links.** In the 0.8.3 diagnostic world, one link read the controller and another read its drawer directly. They counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial. Lattice remains unverified.
 
 A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 

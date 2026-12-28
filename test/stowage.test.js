@@ -40,6 +40,7 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Travel Trunk', 'stowage-compatibility'], ['StockView', 'stowage-api'], ['PortableStorage', 'stowage-api'],
     ['storage bus', 'stowage-compatibility'], ['Lattice priority', 'stowage-compatibility'],
     ['Stowage diagnostic results', 'stowage-compatibility'],
+    ['Stowage Stock Links', 'stowage-compatibility'], ['ItemPort.stockSources()', 'stowage-api'],
     ['storageKey', 'stowage-api'], ['stock catalogue', 'stowage-api'],
   ]) {
     const result = search(query)[0]
@@ -151,6 +152,20 @@ test('the diagnostic item transfers link to the five released items and cover re
     const label = id.replaceAll('_', ' ')
     assert.ok(byItem.has(id) && chapter.includes(label), id)
     assert.ok(html.includes(`href="#item/${id}">${label}</a>`), id)
+  }
+})
+
+test('Kinetic counts overlapping live sources once and the diagnostic leaves I04 open', () => {
+  const author = article(byGuide.get('stowage-api'))
+  for (const text of [notes, author]) {
+    assert.match(text, /development API adds .*ItemPort\.stockSources\(\).*default returns the port itself/s)
+    assert.match(text, /live withdrawal view per backing store.*face, permissions, filters and lifetime checks/s)
+    assert.match(text, /returned views.*storageBase.*Omit the parent total.*selected view.*next operation/s)
+  }
+  for (const text of [chapter, article(byGuide.get('stowage-compatibility')), notes, author]) {
+    assert.match(text, /Kinetic Stock Links.*0\.8\.3 diagnostic world.*controller.*drawer directly/is)
+    assert.match(text, /7 copper ore in the drawer and 4 in the chest as 11.*all-or-nothing order for 12 moved nothing/s)
+    assert.match(text, /order for 11 emptied both stores once.*I04 remains open.*Lattice remains unverified/s)
   }
 })
 
