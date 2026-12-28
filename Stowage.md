@@ -98,13 +98,14 @@ Worn or placed packs, chest pairs, wider networks, access points and the Travel 
 
 ## Compatibility
 
-**Isolated inventory checks.** The default build includes the inventory suite. All 67 checks passed on Hytale 0.8.3 with test items. These covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views.
+**Isolated inventory checks.** The default build passed the workshop’s 64 isolated inventory checks on Hytale 0.8.3 with test items. These covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. The [mod author notes](Stowage-API.md#what-the-development-build-exposes) cover the expanded suite.
 
 **Diagnostic worlds.** The server trials used disposable void worlds on Hytale 0.8.3 with installed 0.7.7 assets. Only the diagnostic runs allowed asset errors. Strict server validation still fails even without mods. It needs matching assets.
 
 - **Infinite API and Stowage.** The [first trip](#your-first-trip-home) used real game items. The drawer took 40 of 48 copper ore, the pack went from 3 to 16 torches and the protected pickaxe stayed put. A second press, a stale preview and a simulated claim denial moved nothing. After restart the quantities, tag binding and protected slot were intact. A separate empty drawer still remembered its locked sample.
 - **All seven development mods.** The controller accepted one each of Kinetic Cogwheel, Circuitry Core Silicon, Signals Lever, Rootstock Imperium Ingot and Glyph Paper. All five survived the restart. Each came out of the Field Chest exactly once. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox as nested storage.
-- **Scripted automation.** Two simulated players tried to confirm competing previews. A Glyph Rover took one copper ore and a Circuitry Item Pipe returned it. The trial stopped the Rover before restart. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
+- **Competing previews.** Two simulated players used the menus. The first loaded 25 copper ore and fitted Pickup. With the pack closed, Pickup collected the next 23 matching ore from ordinary storage. Both players previewed the same torch supply. The first confirmed **Both** and took 13 torches. The controller refused the second player’s stale **Restock** confirmation.
+- **Scripted automation.** A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The trial stopped the Rover before restart. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 
 **Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice still need testing. A restart during an active transfer also needs a separate check that counts items in transit.
 

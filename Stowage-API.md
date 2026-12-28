@@ -6,7 +6,9 @@
 
 ## What the development build exposes
 
-These entries cover part of each gameplay group. The default `gradlew build` in the mod repository includes the isolated inventory suite. All 67 checks passed on Hytale 0.8.3. They use test items and the inventory codecs to check pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots. A drawer with missing saved contents or a newer save format stays unavailable.
+These entries cover part of each gameplay group. The default `gradlew build` in the mod repository passed the workshop’s 64 isolated inventory checks on Hytale 0.8.3 with test items. They covered pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots.
+
+The expanded suite passed all 67 checks. It also checks that Iron Kits and Return Tags cannot become packing list targets and that a drawer with missing saved contents or a newer save format stays unavailable.
 
 | Group | Behaviour to allow for |
 | --- | --- |
@@ -31,7 +33,9 @@ The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7
 
 The one-stack screen restocked from a native chest. A separate test provider offered space for eight copper ore but accepted only three. The other five went back into the same pack. Account for the quantity the port actually accepts.
 
-With all seven development mods, five real partner items went through the controller, survived the restart and came out of the chest exactly once each. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox. The trial stopped the Rover before restart. When testing an active workshop, include items in transit in the totals.
+Two simulated players used the menus. Pickup collected the matching copper from ordinary storage. Once the first player confirmed **Both**, the controller refused the second player’s stale **Restock** confirmation.
+
+With all seven development mods, five real partner items went through the controller, survived the restart and came out of the chest exactly once each. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox. A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The trial stopped the Rover before restart. When testing an active workshop, include items in transit in the totals.
 
 Strict `checkMods` still fails even without mods. Repeat with matching assets. Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice remain open.
 
