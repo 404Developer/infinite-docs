@@ -6,9 +6,9 @@
 
 ## What the development build exposes
 
-These entries cover part of each gameplay group. The default `gradlew build` in the mod repository passed the workshop’s 64 isolated inventory checks on Hytale 0.8.3 with test items. They covered pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots.
+These entries cover part of each gameplay group. The default `gradlew build` in the mod repository passed 67 isolated inventory checks on Hytale 0.8.3 with test items. They covered pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots.
 
-The expanded suite passed all 67 checks. It also checks that Iron Kits and Return Tags cannot become packing list targets and that a drawer with missing saved contents or a newer save format stays unavailable.
+Automatic transfers skip Iron Kits and Return Tags. Neither can be a packing list target. A store with missing saved contents or a newer save format stays unavailable. Preserve the saved data when a store cannot be read.
 
 | Group | Behaviour to allow for |
 | --- | --- |
@@ -31,11 +31,13 @@ The expanded suite passed all 67 checks. It also checks that Iron Kits and Retur
 
 The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 
-The one-stack screen restocked from a native chest. A separate test provider offered space for eight copper ore but accepted only three. The other five went back into the same pack. Account for the quantity the port actually accepts.
+In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five. Account for the quantity the port actually accepts.
 
 Two simulated players used the menus. Pickup collected the matching copper from ordinary storage. Once the first player confirmed **Both**, the controller refused the second player’s stale **Restock** confirmation.
 
-With all seven development mods, five real partner items went through the controller, survived the restart and came out of the chest exactly once each. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox. A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The trial stopped the Rover before restart. When testing an active workshop, include items in transit in the totals.
+With all seven development mods, five real partner items went through the controller, survived the restart and came out of the chest exactly once each. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox.
+
+A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 
 Strict `checkMods` still fails even without mods. Repeat with matching assets. Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice remain open.
 

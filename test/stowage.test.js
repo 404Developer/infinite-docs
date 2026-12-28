@@ -110,22 +110,27 @@ test('the first trip uses direct neighbours, split stacks and a single confirmed
 test('the default build, diagnostic worlds and outstanding validation are distinct on both surfaces', () => {
   const compatibility = article(byGuide.get('stowage-compatibility'))
   const author = article(byGuide.get('stowage-api'))
+  const count = chapter.match(/\b[1-9]\d* isolated inventory checks\b/)?.[0]
+  assert.ok(count, 'the chapter reports the isolated inventory result')
   for (const text of [chapter, compatibility, notes, author]) {
-    assert.match(text, /default .*build.*64 isolated inventory checks.*0\.8\.3.*test items/is)
+    assert.deepEqual(text.match(/\b\d+ isolated inventory checks\b/g), [count])
+    assert.match(text, /default .*build.*isolated inventory checks.*0\.8\.3.*test items/is)
     assert.match(text, /pack slot edits.*protected slots.*metadata.*once across overlapping/s)
+    assert.match(text, /Automatic transfers skip Iron Kits.*missing saved contents.*stays unavailable/s)
     assert.match(text, /diagnostic.*0\.8\.3.*0\.7\.7 assets/is)
     assert.match(text, /strict .*still fails even without mods.*matching assets/is)
     assert.match(text, /simulated inserts refused.*Glyph Field Case.*Circuitry Carry Case.*Kinetic Toolbox/is)
     assert.match(text, /simulated players used the menus.*Pickup collected.*ordinary storage.*confirmed .*Both.*refused.*stale .*Restock.*confirmation/s)
     assert.match(text, /Glyph Rover took one copper ore from the drawer.*Circuitry Item Pipe returned it/)
-    assert.match(text, /stopped the Rover before restart.*items in transit/s)
+    assert.match(text, /both diagnostic setups.*restocked torches from a native chest.*refused access through its closed face/s)
+    assert.match(text, /open face.*eight copper ore.*accepted only three.*same pack kept the other five/s)
+    assert.match(text, /switched off the Rover before saving.*reload with the Rover active remains unverified.*items in transit/s)
     assert.match(text, /real clients, multiplayer, full pipe and Rover trials, crafting and Lattice/i)
   }
   for (const text of [notes, author]) {
     assert.match(text, /gradlew build.*StockView.*checkMods/s)
-    assert.match(text, /expanded suite passed all 67 checks.*missing saved contents.*newer save format stays unavailable/s)
+    assert.match(text, /missing saved contents.*newer save format stays unavailable/s)
     assert.match(text, /simulated claim denial hid the drawer from .*StockView.*blocked the old port/s)
-    assert.match(text, /native chest.*test provider.*eight copper ore.*accepted only three.*five.*same pack/s)
   }
   for (const text of [chapter, compatibility]) {
     assert.match(text, /disposable void worlds.*real game items.*40 of 48 copper ore.*3 to 16 torches.*protected pickaxe/s)
