@@ -105,6 +105,7 @@ test('world access, boot approval and read-only programs have separate controls'
   assert.match(guideText('operators'), /glyph\.properties.*restart/s)
   assert.match(guideText('operators'), /Invalid web restrictions block web requests.*malformed command list disables native commands/s)
   assert.match(guideText('runic'), /Approval survives os\.reboot\(\).*section unload.*server restart.*current permissions.*item carried no approval/s)
+  assert.match(guideText('operators'), /Reboot to take control.*immediately stops.*startup settings.*remote reboot preserves.*existing approval.*approving operator’s current permissions/s)
   assert.match(guideText('runic'), /no Radio.*own world/)
 })
 
@@ -1339,7 +1340,7 @@ test('server access controls separate Runic permission, relay discovery and HTTP
   assert.match(text, /command peripheral.*commandBlockEnabled=false.*only Rune Relays.*adjacent computers.*Link Ports and Data Cable.*Other devices.*Runic Terminal’s own commands remain available/)
   assert.match(text, /Restrict Runic Terminal access.*infinite\.glyph\.commands permission is required.*commandRequireCreative=false.*authorised players in Adventure/)
   assert.match(text, /commandRequireCreative=true.*both Creative mode and permission.*including for remote viewing/)
-  assert.match(text, /infinite\.glyph\.commands is unset.*boot player has permission.*commands=.*empty value.*disable native commands.*commands=kinetic.*permissions/)
+  assert.match(text, /infinite\.glyph\.commands is unset.*approving operator has permission.*commands=.*empty value.*disable native commands.*commands=kinetic.*Rune Relay.*explicit command list.*online in the same world/)
 })
 
 test('operator settings keep web access, request limits and device logs separate', () => {
