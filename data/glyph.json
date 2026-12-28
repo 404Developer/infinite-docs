@@ -1,0 +1,56 @@
+{
+  "Components": [
+    {"id":"Glyph_Logic_Core","name":"Logic Core","count":2,"inputs":[["Ingredient_Bar_Copper",2],["Ingredient_Crystal_Cyan",1]]}
+  ],
+  "Terminals and displays": [
+    {"id":"Glyph_Terminal","name":"Terminal","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Iron",3],["Ingredient_Crystal_Cyan",1]]},
+    {"id":"Glyph_Gilded_Terminal","name":"Gilded Terminal","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Gold",3],["Ingredient_Crystal_Cyan",1]]},
+    {"id":"Glyph_Pocket_Terminal","name":"Pocket Terminal","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Iron",1],["Ingredient_Crystal_Cyan",1],["Ingredient_Fibre",2]]},
+    {"id":"Glyph_Gilded_Pocket_Terminal","name":"Gilded Pocket Terminal","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Gold",1],["Ingredient_Crystal_Cyan",2],["Ingredient_Fibre",2]]},
+    {"id":"Glyph_Display","name":"Display","count":1,"inputs":[["Ingredient_Bar_Iron",2],["Ingredient_Crystal_Cyan",1],["Ingredient_Bar_Copper",1]]},
+    {"id":"Glyph_Gilded_Display","name":"Gilded Display","count":1,"inputs":[["Ingredient_Bar_Gold",2],["Ingredient_Crystal_Cyan",1],["Ingredient_Bar_Copper",1]]}
+  ],
+  "Rovers": [
+    {"id":"Glyph_Rover","name":"Rover","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Iron",5],["Ingredient_Bar_Copper",2]]},
+    {"id":"Glyph_Quarry_Rover","name":"Quarry Rover","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Iron",8],["Ingredient_Bar_Copper",2]]},
+    {"id":"Glyph_Orchard_Rover","name":"Orchard Rover","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Iron",5],["Ingredient_Bar_Copper",2],["Ingredient_Fibre",6]]},
+    {"id":"Glyph_Gilded_Rover","name":"Gilded Rover","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Gold",5],["Ingredient_Bar_Copper",2],["Ingredient_Crystal_Blue",1]]}
+  ],
+  "Cables, signals and radios": [
+    {"id":"Glyph_Radio","name":"Radio","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Copper",3],["Ingredient_Crystal_Cyan",1]]},
+    {"id":"Glyph_Rift_Radio","name":"Rift Radio","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Gold",2],["Ingredient_Crystal_Purple",2]]},
+    {"id":"Glyph_Link_Port","name":"Link Port","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Copper",1]]},
+    {"id":"Glyph_Link_Plate","name":"Link Plate","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Fibre",1]]},
+    {"id":"Glyph_Data_Cable","name":"Data Cable","count":6,"inputs":[["Ingredient_Bar_Copper",2],["Ingredient_Fibre",1]]},
+    {"id":"Glyph_Signal_Relay","name":"Signal Relay","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Crystal_Red",2],["Ingredient_Bar_Copper",1]]}
+  ],
+  "Storage, printing and sound": [
+    {"id":"Glyph_Disk_Dock","name":"Disk Dock","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Iron",2],["Ingredient_Bar_Copper",1]]},
+    {"id":"Glyph_Field_Case","name":"Field Case","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Copper",2],["Ingredient_Leather_Light",3]]},
+    {"id":"Glyph_Copper_Sign","name":"Copper Sign","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Ingredient_Stick",2]]},
+    {"id":"Glyph_Press","name":"Press","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Iron",3],["Ingredient_Fibre",2]]},
+    {"id":"Glyph_Paper","name":"Paper","count":4,"inputs":[["Ingredient_Fibre",2]]},
+    {"id":"Glyph_Ink","name":"Ink","count":4,"inputs":[["Ingredient_Charcoal",1],["Ingredient_Fibre",1]]},
+    {"id":"Glyph_Print_Frame","name":"Print Frame","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Ingredient_Fibre",1],["Ingredient_Stick",4]]},
+    {"id":"Glyph_Script_Stand","name":"Script Stand","count":1,"inputs":[["Glyph_Print_Frame",1],["Ingredient_Bar_Iron",2],["Ingredient_Bar_Copper",1],["Ingredient_Crystal_Cyan",1]]},
+    {"id":"Glyph_Chime","name":"Chime","count":1,"inputs":[["Glyph_Logic_Core",1],["Ingredient_Bar_Copper",3],["Ingredient_Bar_Iron",1]]}
+  ],
+  "Writable Disks": [
+    {"id":"Glyph_White_Disk","name":"White Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_White",1]]},
+    {"id":"Glyph_Orange_Disk","name":"Orange Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Orange",1]]},
+    {"id":"Glyph_Magenta_Disk","name":"Magenta Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Ingredient_Crystal_Pink",1],["Ingredient_Crystal_Purple",1]]},
+    {"id":"Glyph_Light_Blue_Disk","name":"Light Blue Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Azure",1]]},
+    {"id":"Glyph_Yellow_Disk","name":"Yellow Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Yellow",1]]},
+    {"id":"Glyph_Lime_Disk","name":"Lime Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Ingredient_Crystal_Yellow",1],["Ingredient_Crystal_Green",1]]},
+    {"id":"Glyph_Pink_Disk","name":"Pink Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Pink",1]]},
+    {"id":"Glyph_Gray_Disk","name":"Gray Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Storm",1]]},
+    {"id":"Glyph_Light_Gray_Disk","name":"Light Gray Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Ingredient_Crystal_White",1],["Ingredient_Crystal_Void",1]]},
+    {"id":"Glyph_Cyan_Disk","name":"Cyan Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Cyan",1]]},
+    {"id":"Glyph_Purple_Disk","name":"Purple Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Purple",1]]},
+    {"id":"Glyph_Disk","name":"Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Ingredient_Crystal_Blue",1]]},
+    {"id":"Glyph_Brown_Disk","name":"Brown Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Ingredient_Crystal_Red",1],["Ingredient_Crystal_Green",1]]},
+    {"id":"Glyph_Green_Disk","name":"Green Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Green",1]]},
+    {"id":"Glyph_Red_Disk","name":"Red Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Red",1]]},
+    {"id":"Glyph_Black_Disk","name":"Black Disk","count":1,"inputs":[["Ingredient_Bar_Copper",1],["Plant_Petals_Black",1]]}
+  ]
+}

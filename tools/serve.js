@@ -11,6 +11,7 @@ const types = {
   '.js': 'text/javascript',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain',
+  '.mp4': 'video/mp4',
   '.md': 'text/plain; charset=utf-8',
 }
 
@@ -18,8 +19,9 @@ export function site() {
   return createServer(async (req, res) => {
     const path = req.url.split('?')[0]
     const name = path === '/' ? 'index.html' : path.slice(1)
-    const type = types[extname(name)]
-    if (type && /^(?:[\w.-]+|icons\/\w+\.png|rootstock\/(?:Plant_(?:Seeds|Crop)_)?Rootstock_\w+\.png)$/.test(name)) {
+    const checkin = name === 'glyph/examples/checkin.lua'
+    const type = checkin ? 'application/octet-stream' : types[extname(name)]
+    if (type && (checkin || /^(?:[\w.-]+|glyph\/Glyph_\w+\.png|glyph\/workshop\/\w+\.(?:png|mp4)|icons\/\w+\.png|rootstock\/(?:Plant_(?:Seeds|Crop)_)?Rootstock_\w+\.png)$/.test(name))) {
       try {
         const body = await readFile('dist/' + name)
         res.writeHead(200, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' })

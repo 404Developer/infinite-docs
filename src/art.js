@@ -75,6 +75,18 @@ const icon = {
     <path fill="#ffb17d" d="m27 21 14-7 14 7-14 8Z"/>
     <path fill="#ffefd1" d="m30 21 11-5 7 3-11 5Zm0 5 5 3v11l-5-3Z"/>
     <path stroke="#ff8875" stroke-width="3" d="m11 17 7 6m44 1 7-6M25 5l4 7m25 0 4-7"/> `,
+  glyph: `
+    <g stroke="#181326" stroke-width="4" stroke-linejoin="round">
+      <path fill="#643665" d="M6 18 25 6 74 14V60L55 74 6 65Z"/>
+      <path fill="#ffbedf" d="M6 18 25 6 74 14 55 27Z"/>
+      <path fill="#c367a0" d="M6 18 55 27V74L6 65Z"/>
+      <path fill="#122239" d="M13 27 48 33V60L13 54Z"/>
+    </g>
+    <path fill="#f093bf" d="M20 17 29 11 60 16 51 22Z"/>
+    <path stroke="#e488bd" stroke-width="3" d="m61 35 9-6m-9 13 9-6m-9 13 9-6"/>
+    <path fill="none" stroke="#95ffe2" stroke-width="5" d="m20 35 8 8-8 5m11 1 11 2"/>
+    <path fill="#ffe2ec" d="m12 58 15 3v4l-15-3Z"/>
+    <circle cx="45" cy="65" r="3" fill="#fff4a8"/>`,
   rootstock: `
     <g stroke="#101e20" stroke-width="4" stroke-linejoin="round">
       <path fill="#a95227" d="M11 49 39 37 69 49 59 68 39 78 20 68Z"/>

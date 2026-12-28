@@ -1,10 +1,10 @@
 # Rootstock
 
-[Infinite Field Guide](README.md) · [Rootstock v0.8.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.8.0) · Hytale 0.8.0 · Infinite API 0.8.0 or later
+[Infinite Field Guide](README.md) · [Rootstock v0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0) · Hytale 0.8.x · Infinite API 0.9.0 or later
 
-Start with Inferium and turn the harvest into living equipment. **Launcher pack 0.0.9 includes 117 crops.** For exact costs, open the [interactive Field Guide](README.md#rootstock) and choose **Rootstock → Grafting Bench calculator**. The examples below use the default settings.
+Start with Inferium and turn the harvest into living equipment. **Launcher pack 0.0.10 includes 117 crops.** For exact costs, open the [interactive Field Guide](README.md#rootstock) and choose **Rootstock → Grafting Bench calculator**. The examples below use the default settings.
 
-The full catalog covers **124 crops**. The seven marked **Needs Lattice** are Lattice Silicon, Prism, Sky Stone, Ember Prism, Rift Dust, Phase Crystal and Matter Ball. The regular **Phase** crop comes with Circuitry and is available in the pack. Lattice and Glyph are separate mods outside this release.
+The full catalog covers **124 crops**. The seven marked **Needs Lattice** are Lattice Silicon, Prism, Sky Stone, Ember Prism, Rift Dust, Phase Crystal and Matter Ball. The regular **Phase** crop comes with Circuitry and is available in the pack. Lattice is optional. [Glyph](Glyph.md) ships in this pack.
 
 ![Model render of Gold, Amethyst and Diamond crops beside a Grafting Bench](data/rootstock/Rootstock_Field.png)
 
@@ -102,7 +102,9 @@ Face a Signals Utility Dispenser directly at the target, wrench it to **Use supp
 
 Kinetic hands and Signals Dispensers can apply both fertilisers even when machine watering is disabled. In front of a plant, the Dispenser can use **Use supplied item** or **Drop into open air**. Ripe, blocked or protected targets consume no fertiliser.
 
-The calculator includes 1,492 built-in recipes, including optional recipes marked **Needs Lattice** or **Needs Glyph**. For additional Furnace recipes, open the handheld Field Guide, choose **Search recipes** and select **Furnace**.
+The calculator includes 1,492 built-in recipes, including the five **Needs Glyph** recipes and optional **Needs Lattice** recipes. For additional Furnace recipes, open the handheld Field Guide, choose **Search recipes** and select **Furnace**.
+
+Choose **Produce** and search for **Glyph**. One Charcoal Essence and one Nature Essence make 3 Ink. Three Nature Essence and one Wood Essence make 8 Paper. Under **Craft**, convert one Ink Sac to one Ink or back again, or combine 3 Paper and one Medium Leather to make a Blank Book.
 
 ## Living gear
 

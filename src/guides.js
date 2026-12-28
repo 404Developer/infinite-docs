@@ -1,3 +1,4 @@
+import glyph from './glyph.js'
 import rootstock from './rootstock.js'
 import basics from './basics.js'
 import kinetic from './kinetic.js'
@@ -13,3 +14,4 @@ kinetic(guide.bind(null, 'kinetic'))
 circuitry(guide.bind(null, 'circuitry'))
 signals(guide.bind(null, 'signals'))
 rootstock(guide.bind(null, 'rootstock'))
+glyph(guide.bind(null, 'glyph'))

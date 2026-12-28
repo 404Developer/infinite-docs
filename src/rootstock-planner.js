@@ -10,8 +10,6 @@ const names = {
   Lattice_Silicon: 'Lattice Silicon',
   Lattice_Phase_Crystal: 'Lattice Phase Crystal',
   Lattice_Matter_Ball: 'Matter Ball',
-  Glyph_Ink: 'Ink',
-  Glyph_Paper: 'Paper',
   Jellyfish_Blue: 'Blue Jellyfish',
   Jellyfish_Cyan: 'Cyan Jellyfish',
   Jellyfish_Green: 'Green Jellyfish',
@@ -35,7 +33,7 @@ function name(id) {
 }
 
 const part = (id, amount) => number(amount) + '× ' +
-  (/^(Infinite|Kinetic|Circuitry|Signals)_/.test(id) && byItem.has(id) ? itemLink(id) : esc(name(id)))
+  (/^(Infinite|Kinetic|Circuitry|Signals|Glyph)_/.test(id) && byItem.has(id) ? itemLink(id) : esc(name(id)))
 const inferiumSeed = 'Plant_Seeds_Rootstock_Inferium'
 const soulJar = 'Rootstock_Soul_Jar'
 const trunks = Object.keys(materials).filter(id => /^Wood_\w+_Trunk$/.test(id))
@@ -311,7 +309,7 @@ function bill({ output, count, inputs, tier, kind, anyHoe, workbench, requires, 
     level ? 'Level ' + level : perJar ? number(perJar * batches) + ' cycles' : number(batches) + (batches === 1 ? ' batch' : ' batches'),
     extra && number(extra) + ' spare',
     requires && 'Needs ' + requires,
-    outsidePack(requires) && 'Outside pack 0.0.9',
+    outsidePack(requires) && 'Outside pack 0.0.10',
     output === 'Rootstock_Stone_Prism_Ore' && 'Prism Essence comes from the optional Lattice crop',
     tier === 6 && 'Fit an Awakening Core',
     crystal === 'master' && 'Requires a Master Infusion Crystal (reusable)',
@@ -531,7 +529,7 @@ export function benchPlanner(section = 'bench') {
     `<img class="benchIcon" src="./rootstock/Rootstock_${options[0]}.png" width="64" height="64" alt="">`
   return `<section class="panel padded rootstock benchPlanner" data-bench-planner>
     <h2>${icon}${title}</h2>
-    ${bench ? '<p>' + cropAvailability + ' The full catalog also lists optional Glyph recipes.</p>' : ''}
+    ${bench ? '<p>' + cropAvailability + ' The pack includes Glyph Ink and Paper recipes.</p>' : ''}
     <div class="benchInputs">
       ${scrolls ? `<label>Result<select name="result"><option value="scroll">Stored scroll</option><option value="gear">Enchant gear</option></select></label>` : `<label>${bench ? 'Bench page' : 'Machine'}<select name="group">${list(options, group =>
         '<option value="' + group + '">' + esc(bench ? group : name('Rootstock_' + group)) + '</option>')}</select></label>`}

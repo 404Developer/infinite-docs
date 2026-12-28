@@ -26,7 +26,7 @@ const rows = (name, values) =>
 const modules = [
   'api',
   ...readdirSync(join(root, 'mods'), { withFileTypes: true })
-    .filter((f) => f.isDirectory() && existsSync(join(root, 'mods', f.name, 'src/main/resources/Server/Item')))
+    .filter((f) => ['kinetic', 'circuitry', 'signals'].includes(f.name) && f.isDirectory() && existsSync(join(root, 'mods', f.name, 'src/main/resources/Server/Item')))
     .map((f) => f.name)
     .sort(),
 ]

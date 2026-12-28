@@ -1,3 +1,19 @@
+import { updateGlyphBench } from './glyph-bench.js'
+import { updateGlyphFinish, updateGlyphMix } from './glyph-finishes.js'
+import { updateGlyphCargo, updateGlyphCraft } from './glyph-cargo.js'
+import { updateGlyphPress } from './glyph-press.js'
+import { updateGlyphBundles } from './glyph-bundles.js'
+import { updateGlyphPanels, updateGlyphWall, updateGlyphWindow } from './glyph-display.js'
+import { updateGlyphExcavation } from './glyph-excavate.js'
+import { updateGlyphHandbook } from './glyph-handbook.js'
+import { updateGlyphWheat } from './glyph-wheat.js'
+import { updateGlyphGps } from './glyph-gps.js'
+import { updateGlyphPaint } from './glyph-paint.js'
+import { updateGlyphRadio } from './glyph-radio.js'
+import checkinBase64 from '../data/glyph/examples/checkin.lua'
+import { updateGlyphReader, updateGlyphStand } from './glyph-reader.js'
+import { playGlyphClip } from './glyph-workshop.js'
+import { updateGlyphSharing } from './glyph-sharing.js'
 import { updateBench, updateOreFinder } from './rootstock-planner.js'
 import { mods, byItem, byGuide, byRecipe, search } from './catalog.js'
 import { icon, link, esc, box, typeIcon, list, saved, savedKey, saveButton, arrow } from './ui.js'
@@ -54,6 +70,10 @@ function navigate(event) {
   main.innerHTML =
     html ||
     '<div class="wrap missing"><h1>Page not found</h1><p><a href="#home">Back to the guide</a></p></div>'
+  // Browsers can ignore download links to neighbouring file:// URLs.
+  if (location.protocol === 'file:' && current === 'guide' && id === 'glyph-radio') {
+    $('a[download="checkin.lua"]').href = 'data:application/octet-stream;base64,' + checkinBase64
+  }
   if (current === 'items' && $('#filters [name=set]').value === 'materials') filter()
   document.title = $('h1').textContent + ' · Hytale: Infinite'
   if (event) main.focus({ preventScroll: true })
@@ -162,13 +182,34 @@ document.addEventListener('click', async (e) => {
   }
   if (e.target.closest('[data-search]')) return openSearch()
   if (e.target === dialog || e.target.closest('[data-close],dialog a')) dialog.close()
-  if (e.target.closest('[data-copy]')) {
+  const radioExample = e.target.closest('[data-radio-gap]')
+  const wheatSlot = e.target.closest('[data-wheat-slot]')
+  if (wheatSlot) return updateGlyphWheat(wheatSlot)
+  const cargoSlot = e.target.closest('[data-cargo-slot]')
+  if (cargoSlot) return updateGlyphCargo(cargoSlot.closest('[data-glyph-cargo]'), cargoSlot.dataset.cargoSlot)
+  const clip = e.target.closest('[data-glyph-clip]')
+  if (clip) return playGlyphClip(clip)
+  const face = e.target.closest('[data-port-face]')
+  if (face) return updateGlyphSharing(face)
+  if (radioExample) return updateGlyphRadio(radioExample.closest('[data-glyph-radio]'), radioExample.dataset)
+  const copy = e.target.closest('[data-copy], [data-copy-lua], [data-copy-command], [data-copy-path]')
+  if (copy) {
+    const command = copy.matches('[data-copy-command]')
+    const path = copy.closest('.glyphPath')?.querySelector('input')
+    const code = command ? copy.firstElementChild : copy.closest('.glyphProgram')?.querySelector('code')
+    const label = path ? 'Path' : command ? copy.dataset.copyCommand || 'Command' : 'Lua'
     try {
-      await navigator.clipboard.writeText(location.href)
-      message('Link copied')
+      await navigator.clipboard.writeText(path?.value ?? code?.textContent ?? location.href)
+      message(path || code ? label + ' copied' : 'Link copied')
     } catch {
-      message('Copy the page address from your browser.')
+      if (path) {
+        path.focus()
+        path.select()
+      } else if (code) window.getSelection().selectAllChildren(code)
+      else return message('Copy the page address from your browser.')
+      message(label + ' selected. Use your browser’s Copy command.')
     }
+    return
   }
   const button = e.target.closest('[data-save]')
   if (button) {
@@ -188,6 +229,7 @@ document.addEventListener('click', async (e) => {
   if (change) scale(Number(change.dataset.change), '[data-change="' + change.dataset.change + '"]')
 })
 document.addEventListener('submit', (e) => {
+  if (!e.target.matches('#filters')) return
   e.preventDefault()
   filter()
 })
@@ -197,8 +239,43 @@ document.addEventListener('input', (e) => {
   if (bench) updateBench(bench)
   const finder = e.target.closest('[data-ore-finder]')
   if (finder) updateOreFinder(finder)
+  const handbook = e.target.closest('[data-glyph-help]')
+  if (handbook) updateGlyphHandbook(handbook)
+  const glyph = e.target.closest('[data-glyph-bench]')
+  if (glyph) updateGlyphBench(glyph)
+  const finish = e.target.closest('[data-glyph-finish]')
+  if (finish) updateGlyphFinish(finish)
+  const mix = e.target.closest('[data-glyph-mix]')
+  if (mix) updateGlyphMix(mix)
+  const cargo = e.target.closest('[data-glyph-cargo]')
+  if (cargo) updateGlyphCargo(cargo)
+  const craft = e.target.closest('[data-glyph-craft]')
+  if (craft) updateGlyphCraft(craft)
+  const press = e.target.closest('[data-glyph-press]')
+  if (press) updateGlyphPress(press)
+  const bundles = e.target.closest('[data-glyph-bundles]')
+  if (bundles) updateGlyphBundles(bundles)
+  const radio = e.target.closest('[data-glyph-radio]')
+  if (radio) updateGlyphRadio(radio)
+  const gps = e.target.closest('[data-glyph-gps]')
+  if (gps) updateGlyphGps(gps)
+  const dig = e.target.closest('[data-glyph-excavation]')
+  if (dig) updateGlyphExcavation(dig)
+  const reader = e.target.closest('[data-glyph-reader]')
+  if (reader) updateGlyphReader(reader)
+  const stand = e.target.closest('[data-glyph-stand]')
+  if (stand) updateGlyphStand(stand, e.target)
+  const picture = e.target.closest('[data-glyph-paint]')
+  if (picture) updateGlyphPaint(picture)
+  const wall = e.target.closest('[data-glyph-wall]')
+  if (wall) updateGlyphWall(wall, e.target.name)
+  const textWindow = e.target.closest('[data-glyph-window]')
+  if (textWindow) updateGlyphWindow(textWindow)
+  const panels = e.target.closest('[data-glyph-panels]')
+  if (panels) updateGlyphPanels(panels)
 })
 document.addEventListener('reset', (e) => {
+  if (!e.target.matches('#filters')) return
   e.preventDefault()
   for (const element of e.target.elements) if (element.name) element.value = ''
   filter()

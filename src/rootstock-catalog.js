@@ -63,7 +63,7 @@ export const rootstockRecipes = Object.entries(groups).flatMap(([page, rows]) =>
       input: ingredients(row), output, spawn: creature(row),
       labels: [
         station === bench && page, row.requires && 'Needs ' + row.requires,
-        outsidePack(row.requires) && 'Outside pack 0.0.9',
+        outsidePack(row.requires) && 'Outside pack 0.0.10',
         row.cap && 'Level 1 scroll', row.units && 'Full jar', row.kind && row.tier < 6 && 'From base',
         row.crystal && (row.crystal === 'master' ? 'Master crystal' : 'Infusion crystal'),
         row.tier === 6 && 'Awakening Core',

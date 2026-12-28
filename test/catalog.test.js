@@ -80,7 +80,7 @@ test('every mod definition is inventoried once', () => {
 
 test('all obtainable items have names, usage notes, guides, images and acquisition information', () => {
   const icons = readdirSync('data/icons')
-  assert.equal(icons.length + mods.rootstock.items.length, items.length)
+  assert.equal(icons.length + mods.rootstock.items.length + mods.glyph.items.length, items.length)
   for (const item of items) {
     const { id, description, name, hint, guides, kit } = item
     assert.ok(name && description && guides.length, id)
@@ -88,9 +88,12 @@ test('all obtainable items have names, usage notes, guides, images and acquisiti
     if (item.mod === 'rootstock' && !item.makes?.length) {
       assert.match(id, /^(Plant_Crop_Rootstock_|Rootstock_((Deepslate_)?(Inferium|Prosperity)_Ore|Soulium_Ore|Cognizant_Dust|Grafting_Bench|Creative_Soulium_Dagger|Fertilized_Essence)$)/)
       assert.match(detail(item), /Plant this crop|Where to find it|Creative item|Workbench → Tinkering/, id)
+    } else if (item.mod === 'glyph' && !item.makes?.length) {
+      assert.ok(item.obtain && byGuide.has(item.guide), id)
+      assert.ok(detail(item).includes(item.obtain), id)
     } else assert.ok(item.makes?.length || /Creative_|^Circuitry_Seam_|^Kinetic_(Large_)?Package$/.test(id), id)
     assert.match(id, /^\w+$/)
-    const image = readFileSync((item.mod === 'rootstock' ? 'data/rootstock/' : 'data/icons/') + id + '.png')
+    const image = readFileSync((item.mod === 'rootstock' ? 'data/rootstock/' : item.mod === 'glyph' ? 'data/glyph/' : 'data/icons/') + id + '.png')
     assert.equal(image.readUInt32BE(0), 0x89504e47, id)
     assert.ok(image.length > 80 && image.readUInt32BE(16) > 0 && image.readUInt32BE(20) > 0, id)
     assert.doesNotMatch(image.toString('latin1'), /(?:iTXt|tEXt|zTXt|eXIf)/)

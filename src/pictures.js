@@ -162,7 +162,7 @@ export function picture(item) {
     '<span class="picture">' +
     (item.reference
       ? material(item.id)
-      : '<img alt="" width="64" height="64" loading="lazy" src="./' + (item.mod === 'rootstock' ? 'rootstock/' : 'icons/') + item.id + '.png">') +
+      : '<img alt="" width="64" height="64" loading="lazy" src="./' + (item.mod === 'glyph' ? 'glyph/' : item.mod === 'rootstock' ? 'rootstock/' : 'icons/') + item.id + '.png">') +
     '</span>'
   )
 }

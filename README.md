@@ -2,9 +2,11 @@
 
 A searchable handbook for players of [Hytale: Infinite](https://github.com/404Developer/hytale-infinite). Learn how to start a world, build your first workshop, read a stopped machine and follow a recipe from raw materials to finished parts.
 
-**[Rootstock v0.8.0](Rootstock.md)** · [Getting started](Rootstock.md#your-first-field) · [Crop growth](Rootstock.md#water-and-growth) · [Calculator](#rootstock) · [Living gear](Rootstock.md#living-gear)
+**[Glyph v0.9.0](Glyph.md)** · [Two computers by Radio](Glyph.md#connect-two-computers) · [Workbench recipes](#glyph) · [A Rover’s first trip](Glyph.md#send-out-a-rover)
 
-![Infinite Field Guide home page with Rootstock and the other four chapters](preview.png)
+**[Rootstock v0.9.0](Rootstock.md)** · [Getting started](Rootstock.md#your-first-field) · [Crop growth](Rootstock.md#water-and-growth) · [Calculator](#rootstock) · [Living gear](Rootstock.md#living-gear)
+
+![Infinite Field Guide with Rootstock and the earlier chapters](preview.png)
 
 ## Open the guide
 
@@ -17,11 +19,22 @@ npm start
 
 Open [the local guide](http://127.0.0.1:4173). For a portable copy, run `npm run build` and keep the entire `dist` folder together. Open its `index.html` in a browser. Search runs locally and saved pages stay in that browser. No game installation, account, server or network connection is needed for the built copy.
 
+## Glyph
+
+Launcher pack **0.0.10** for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, Rootstock and Glyph at version **0.9.0**. Lattice is a separate optional integration.
+
+Start with [your first Terminal](Glyph.md) or choose **Glyph** on the home page. After you [start the guide](#open-the-guide), these links open the interactive tools.
+
+- [Glyph workshop](http://127.0.0.1:4173/#guide/glyph-workshop) · Inspect the parts and play the silent clips.
+- [Workbench calculator](http://127.0.0.1:4173/#guide/glyph-recipes) · Price any of the 42 Tinkering recipes and find items made elsewhere.
+- [Two computers by Radio](http://127.0.0.1:4173/#guide/glyph-wireless) · Send a message and show it on a Display.
+- [Player guides](http://127.0.0.1:4173/#mod/glyph) · Browse 69 guides, 50 items and 169 Lua examples. Use the handbook to find the 114 in-game help topics.
+
 ## Rootstock
 
-[Read the illustrated Rootstock guide](Rootstock.md) or open **Rootstock** on the Field Guide home page. The chapter covers [Rootstock v0.8.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.8.0) for Hytale 0.8.0 with Infinite API 0.8.0 or later.
+[Read the illustrated Rootstock guide](Rootstock.md) or open **Rootstock** on the Field Guide home page. The chapter covers [Rootstock v0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0) for Hytale 0.8.x with Infinite API 0.9.0 or later.
 
-**Launcher pack 0.0.9 includes 117 crops.** Seven more require Lattice, bringing the full catalog to 124. The recipe totals include optional recipes for Lattice and Glyph. Neither mod ships in this pack.
+**Launcher pack 0.0.10 includes 117 crops.** Seven more require Lattice, bringing the full catalog to 124. The five Rootstock recipes that use or produce Glyph Paper and Ink work in the pack.
 
 - [Grafting Bench calculator](http://127.0.0.1:4173/#guide/rootstock-recipes) · Choose **Seeds**, search for Diamond and enter the number of plants. Switch to **Gear** and set the tier you own to price an upgrade.
 - [Rootstock items](http://127.0.0.1:4173/#items?mod=rootstock) · Search 878 player items, including all 124 crops. Each crop links to its seeds.
@@ -38,7 +51,7 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 
 ## Coverage
 
-The **Items** version filter lists Rootstock v0.8.0 separately. The four earlier [Infinite](https://github.com/404Developer/infinite-mods) chapters compare item availability in their development snapshot to v0.4.0. Those chapters retain the instructions and recipe values from that snapshot.
+The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The four earlier [Infinite](https://github.com/404Developer/infinite-mods) chapters compare item availability in their development snapshot to v0.4.0. Those chapters retain the instructions and recipe values from that snapshot.
 
 | Chapter | Player items | Guides |
 | --- | ---: | ---: |
@@ -47,15 +60,18 @@ The **Items** version filter lists Rootstock v0.8.0 separately. The four earlier
 | Circuitry | 342 | 18 |
 | Signals | 98 | 8 |
 | Rootstock | 878 | 11 |
+| Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The guide has 1,661 illustrated player items, 3,939 recipes across 42 stations or processes, 26 multiblock layouts and 69 guides. Of 1,939 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The guide has 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
-The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) to that snapshot. Alternate machines for a shared recipe count once.
+The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 
 The catalog covers the Infinite mods. It does not reproduce the base game’s crafting database or other packs. Use the in-game menu for inherited recipes. Names and illustrations for outside ingredients are reading aids derived from references in Infinite recipes. Gameplay such as applying a rune or moving a train is explained in the guides.
 
 ## Refresh from the mod project
+
+Run `node tools/glyph.js ../infinite-mods` to refresh Glyph’s names, descriptions, icons, recipes, help topics and downloadable radio program. Append `--workshop` to include the completed renders from the mod project.
 
 The committed catalog and icons are enough to build this app. To refresh only Rootstock, use the matching mod release with generated resources and English text in place.
 
@@ -83,6 +99,6 @@ The importer reads only project sources and generated mod resources. It never op
 
 ## Credits
 
-Inventory icons and Rootstock model renders from the [Infinite mods by 404Developer](https://github.com/404Developer/infinite-mods) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits and license notices](NOTICE.md).
+Inventory icons, Rootstock model renders and Glyph workshop stills and clips from the [Infinite mods by 404Developer](https://github.com/404Developer/infinite-mods) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [credits and license notices](NOTICE.md).
 
 Hytale: Infinite is an unofficial fan project. It is not made, endorsed or supported by Hypixel Studios. Hytale is a trademark of its owners.

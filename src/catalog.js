@@ -1,3 +1,6 @@
+import { glyphChapter } from './glyph.js'
+import { glyphPrograms } from './glyph-programs.js'
+import { glyphItems, glyphRecipes, withGlyph } from './glyph-catalog.js'
 import coreItems from '../data/items.json' with { type: 'json' }
 import coreRecipes from '../data/recipes.json' with { type: 'json' }
 import release from '../data/release.json' with { type: 'json' }
@@ -7,9 +10,9 @@ import { rootstockChapter } from './rootstock.js'
 import { rootstockItems, rootstockRecipes, withRootstock } from './rootstock-catalog.js'
 import materials from '../data/rootstock-materials.json' with { type: 'json' }
 
-export const items = [...coreItems, ...rootstockItems]
-export const recipes = [...coreRecipes, ...rootstockRecipes]
-export const coverage = withRootstock(coreCoverage)
+export const items = [...coreItems, ...rootstockItems, ...glyphItems]
+export const recipes = [...coreRecipes, ...rootstockRecipes, ...glyphRecipes]
+export const coverage = withGlyph(withRootstock(coreCoverage))
 export { guides, release }
 
 export const mods = {
@@ -17,6 +20,7 @@ export const mods = {
   circuitry: { name: 'Circuitry', intro: 'Electric power, processing and automation.', start: 'energy' },
   signals: { name: 'Signals', intro: 'Wiring, logic gates and machine controls.', start: 'signals' },
   rootstock: rootstockChapter,
+  glyph: glyphChapter,
   api: { name: 'Infinite API', intro: 'Shared tools, measurements and connections.', start: 'controls' },
 }
 export const modName = (mod) =>
@@ -46,7 +50,7 @@ export function label(id) {
   )
 }
 export const isFluid = (id) => id.startsWith('Fluid_')
-export const isPart = (id) => /^(Kinetic|Circuitry|Signals|Infinite|(?:Plant_(?:Seeds|Crop)_)?Rootstock)_/.test(id)
+export const isPart = (id) => /^(Kinetic|Circuitry|Signals|Glyph|Infinite|(?:Plant_(?:Seeds|Crop)_)?Rootstock)_/.test(id)
 export const norm = (text) =>
   text
     .toLowerCase()
@@ -114,6 +118,10 @@ for (const i of items) {
   i.hint = i.hint?.replaceAll('[{key}]', 'F')
   const key = i.id.substring(i.id.indexOf('_') + 1)
   i.guides = guides.filter((g) => g.mod === i.mod && g.pattern.test(key))
+  if (i.mod === 'glyph') {
+    const first = i.guide || (key.endsWith('Disk') ? 'glyph-colours' : undefined)
+    if (first) i.guides.sort((a, b) => Number(b.id === first) - Number(a.id === first))
+  }
   if (i.mod === 'rootstock') {
     if (i.category === 'Crops') i.guides = [byGuide.get('rootstock-growing')]
     if (i.category === 'Seeds') i.guides.push(byGuide.get('rootstock-growing'))
@@ -183,9 +191,11 @@ for (const i of allItems) {
 }
 for (const g of guides) {
   g.items = items.filter((i) => i.guides.includes(g))
-  if (g.mod === 'rootstock' && g.id === rootstockChapter.start) g.aliases.push(rootstockChapter.name)
+  if (g.id === mods[g.mod]?.start && mods[g.mod].version) g.aliases.push(mods[g.mod].name)
   g.aliases = g.aliases.map(norm)
   g.text = norm([g.title, g.mod, g.summary, g.body, ...g.aliases].join(' '))
+  for (const { title, setup, code, result } of glyphPrograms[g.id] ?? [])
+    g.text += ' ' + norm([title, setup, code, result].join(' '))
 }
 for (const [id, m] of Object.entries(mods)) {
   m.items = items.filter((i) => i.mod === id)
@@ -223,7 +233,7 @@ export function search(query) {
       .map((x) => {
         const name = norm(title(x))
         const score =
-          x.aliases?.includes(q) ? 55 : name === q ? 50 : name.startsWith(q) ? 30 : name.includes(q) ? 24 : matches(name, q) ? 20 : 0
+          path === 'item' && query.includes('_') && norm(x.id) === q ? 60 : x.aliases?.includes(q) ? 55 : name === q ? 50 : name.startsWith(q) ? 30 : name.includes(q) ? 24 : matches(name, q) ? 20 : 0
         return { title: title(x), sub: sub(x), href: '#' + path + '/' + x.id, score, mod: x.mod, type: path }
       })
       .sort((a, b) => b.score - a.score)

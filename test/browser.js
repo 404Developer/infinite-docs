@@ -2,6 +2,7 @@ import { chromium } from '@playwright/test'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { site } from '../tools/serve.js'
+import { mods } from '../src/catalog.js'
 import { once } from 'node:events'
 
 const browser = await chromium.launch(
@@ -92,13 +93,24 @@ try {
   await page.waitForURL('**#item/Circuitry_Machine_Frame')
   console.log('Search, keyboard, saved pages, filters, scaling, history, pagination and assembly links passed')
   page.setDefaultTimeout(12000)
+  await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
+  await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
+  const glyphBench = page.locator('[data-glyph-bench]')
+  await glyphBench.getByLabel('Find a recipe').fill('Script Stand')
+  await glyphBench.getByLabel('Items wanted').fill('2')
+  await glyphBench.locator('a[href="#item/Glyph_Print_Frame"]').click()
+  await page.waitForURL('**#item/Glyph_Print_Frame')
+  await page.locator('main a[href="#recipe/glyph-make-glyph-script-stand"]').first().click()
+  await page.locator('main a[href="#item/Glyph_Script_Stand"]').first().click()
+  await page.waitForURL('**#item/Glyph_Script_Stand')
+  console.log('Offline Glyph calculator, linked ingredients and recipe pages passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/rootstock')
   assert.match(await page.locator('main').innerText(), /117 of the 124 crops.*7 need Lattice/s)
   await page.locator('main a[href="#guide/rootstock-recipes"]').first().click()
   const bench = page.locator('[data-bench-planner]')
   await bench.getByLabel('Find a recipe').fill('lattice')
   assert.equal(await bench.locator('li').count(), 7)
-  assert.match(await bench.innerText(), /Needs Lattice · Outside pack 0\.0\.9/)
+  assert.match(await bench.innerText(), /Needs Lattice · Outside pack 0\.0\.10/)
   await bench.getByLabel('Find a recipe').fill('raw beef')
   await bench.getByLabel('Items wanted').fill('2')
   assert.match(await bench.innerText(), /2× Cow Seeds.*8× Cow Soul Jar.*64 souls.*128× Raw Beef/s)
@@ -169,7 +181,7 @@ try {
   await bench.getByLabel('Bench page').selectOption('Produce')
   assert.ok(await bench.getByLabel('Current gear tier').isHidden())
   await bench.getByLabel('Find a recipe').fill('phase')
-  assert.match(await bench.innerText(), /Needs Circuitry.*Needs Lattice · Outside pack 0\.0\.9/s)
+  assert.match(await bench.innerText(), /Needs Circuitry.*Needs Lattice · Outside pack 0\.0\.10/s)
   await bench.locator('a[href="#item/Circuitry_Phase_Crystal"]').click()
   await page.waitForURL('**#item/Circuitry_Phase_Crystal')
   await page.goto(pathToFileURL('dist/index.html').href + '#guide/rootstock')
@@ -302,6 +314,13 @@ try {
   await bench.getByLabel('Find a recipe').fill('hammerhead')
   assert.match(await bench.innerText(), /2× Hammerhead Shark.*32× Prismarine Essence/s)
   const routes = [
+    'mod/glyph',
+    'items?mod=glyph',
+    'recipes?mod=glyph',
+    'guides?mod=glyph',
+    'item/Glyph_Terminal',
+    'recipe/glyph-make-glyph-script-stand',
+    ...mods.glyph.guides.map(guide => 'guide/' + guide.id),
     'mod/rootstock',
     'items?mod=rootstock',
     'recipes?mod=rootstock',

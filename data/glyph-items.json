@@ -1,0 +1,202 @@
+{
+  "Glyph_Archive_Disk": [
+    "Archive Disk",
+    "Slot this read-only treasure into a Disk Dock to play Firefly or survey the workshop. Copy a program to edit it."
+  ],
+  "Glyph_Archivist_Head": [
+    "Archivist Head",
+    "A ceramic owl with a violet gaze. Wear it or place it. Made from eight Bone Fragments and a fresh Gilded Terminal in Rover Cargo."
+  ],
+  "Glyph_Black_Disk": [
+    "Black Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Brown_Disk": [
+    "Brown Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Chime": [
+    "Chime",
+    "A program-controlled loudspeaker."
+  ],
+  "Glyph_Copper_Sign": [
+    "Copper Sign",
+    "Write four lines by hand or place it with a Rover to leave a message."
+  ],
+  "Glyph_Cyan_Disk": [
+    "Cyan Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Data_Cable": [
+    "Data Cable",
+    "Join link ports. Fitted ends follow nearby connections."
+  ],
+  "Glyph_Disk": [
+    "Disk",
+    "Carry files between disk docks."
+  ],
+  "Glyph_Disk_Dock": [
+    "Disk Dock",
+    "Share files on a removable disk. Insert the disk in the tray."
+  ],
+  "Glyph_Display": [
+    "Display",
+    "Connect to a terminal and write to the display with a program."
+  ],
+  "Glyph_Field_Case": [
+    "Field Case",
+    "Carry 27 stacks. Open by hand or equip it on a Rover for a portable inventory."
+  ],
+  "Glyph_Folio": [
+    "Folio",
+    "Use a Print to join sheets with fibre. Holds up to sixteen pages."
+  ],
+  "Glyph_Gilded_Display": [
+    "Gilded Display",
+    "A colour display with touch input."
+  ],
+  "Glyph_Gilded_Pocket_Terminal": [
+    "Gilded Pocket Terminal",
+    "A portable colour terminal with a built-in radio."
+  ],
+  "Glyph_Gilded_Rover": [
+    "Gilded Rover",
+    "A colour rover with a crystal tool and a larger fuel tank."
+  ],
+  "Glyph_Gilded_Terminal": [
+    "Gilded Terminal",
+    "A colour terminal with a gold chassis."
+  ],
+  "Glyph_Gray_Disk": [
+    "Gray Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Green_Disk": [
+    "Green Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Ink": [
+    "Ink",
+    "Each press page uses one ink."
+  ],
+  "Glyph_Journal": [
+    "Journal",
+    "A leather-bound volume. Use it to read the finished pages."
+  ],
+  "Glyph_Lenskeeper_Head": [
+    "Lenskeeper Head",
+    "A watchful brass lens. Wear it or set it on a shelf. Made from eight Bone Fragments and a Display in Rover Cargo."
+  ],
+  "Glyph_Light_Blue_Disk": [
+    "Light Blue Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Light_Gray_Disk": [
+    "Light Gray Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Lime_Disk": [
+    "Lime Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Link_Plate": [
+    "Link Plate",
+    "Mount on one machine face. Use the plate to fit a Data Cable and share that device."
+  ],
+  "Glyph_Link_Port": [
+    "Link Port",
+    "Connect adjacent hardware to a wired data network."
+  ],
+  "Glyph_Logic_Core": [
+    "Logic Core",
+    "A copper circuit built around a cyan crystal."
+  ],
+  "Glyph_Magenta_Disk": [
+    "Magenta Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Orange_Disk": [
+    "Orange Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Orchard_Rover": [
+    "Orchard Rover",
+    "A tracked computer fitted with a harvesting hoe."
+  ],
+  "Glyph_Paper": [
+    "Paper",
+    "A blank sheet for the press."
+  ],
+  "Glyph_Pink_Disk": [
+    "Pink Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Pocket_Terminal": [
+    "Pocket Terminal",
+    "Hold and use to run a portable Lua terminal."
+  ],
+  "Glyph_Press": [
+    "Press",
+    "Load paper and ink to print pages from Lua."
+  ],
+  "Glyph_Print": [
+    "Print",
+    "Read a page produced by a press."
+  ],
+  "Glyph_Print_Frame": [
+    "Print Frame",
+    "Exhibit a Print, a Folio or Journal page, or a fitted Rover. Use the frame to change pages."
+  ],
+  "Glyph_Purple_Disk": [
+    "Purple Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Quarry_Rover": [
+    "Quarry Rover",
+    "A tracked computer fitted with a mining pick."
+  ],
+  "Glyph_Radio": [
+    "Radio",
+    "Reach 64 blocks at Y 96 or lower. Gain range above Y 96, up to 384 blocks."
+  ],
+  "Glyph_Red_Disk": [
+    "Red Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Rift_Radio": [
+    "Rift Radio",
+    "Send messages at any distance, even to radios in other loaded worlds."
+  ],
+  "Glyph_Rover": [
+    "Rover",
+    "Load charcoal to travel. Each move costs one fuel."
+  ],
+  "Glyph_Rune_Relay": [
+    "Rune Relay",
+    "Connect a terminal to store and run a permitted workshop command."
+  ],
+  "Glyph_Runic_Terminal": [
+    "Runic Terminal",
+    "A colour terminal for workshop commands and block inspection. Refit a server-issued Rune Relay in Rover Cargo."
+  ],
+  "Glyph_Script_Stand": [
+    "Script Stand",
+    "Set out a book or run a Pocket above another device. Page turns send a short signal."
+  ],
+  "Glyph_Signal_Relay": [
+    "Signal Relay",
+    "Control signals on six local faces from a connected terminal."
+  ],
+  "Glyph_Terminal": [
+    "Terminal",
+    "Write Lua programs and operate machines on all six sides."
+  ],
+  "Glyph_White_Disk": [
+    "White Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ],
+  "Glyph_Yellow_Disk": [
+    "Yellow Disk",
+    "Carry files in a colour-coded Disk. Change its colour in a Disk Dock."
+  ]
+}

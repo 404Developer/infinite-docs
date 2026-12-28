@@ -19,7 +19,7 @@ test('the released Rootstock chapter opens the item and recipe directories', () 
   assert.doesNotMatch(card, /Unreleased/)
   assert.match(about(), /href="#mod\/rootstock"/)
   const overview = chapter('rootstock')
-  assert.match(overview, /Infinite Rootstock 0\.8\.0.*Hytale 0\.8\.0.*Infinite API 0\.8\.0 or later/)
+  assert.match(overview, /Infinite Rootstock 0\.9\.0.*Hytale 0\.8\.x.*Infinite API 0\.9\.0 or later/)
   assert.doesNotMatch(overview, /development|unreleased/i)
   for (const [page, count] of [['items', '878'], ['recipes', '1,492']]) {
     assert.ok(overview.includes('#' + page + '?mod=rootstock'))
@@ -34,26 +34,26 @@ test('the released Rootstock chapter opens the item and recipe directories', () 
   for (const g of rootstock.guides) {
     assert.ok(overview.includes('#guide/' + g.id))
     assert.ok(topics.includes('#guide/' + g.id))
-    assert.doesNotMatch(article(g), /Unreleased|#mod\/(lattice|glyph)|#guide\/(lattice|glyph)/)
+    assert.doesNotMatch(article(g), /Unreleased|#mod\/lattice|#guide\/lattice/)
     assert.ok(g.items.length, g.id)
   }
 })
 
-test('pack 0.0.9 separates the 117 available crops from the seven Lattice crops', () => {
+test('pack 0.0.10 separates the 117 available crops from the seven Lattice crops', () => {
   const extra = ['Lattice_Silicon', 'Prism', 'Sky_Stone', 'Ember_Prism', 'Rift_Dust', 'Phase_Crystal', 'Matter_Ball']
   const seedIds = extra.map(crop => 'Plant_Seeds_Rootstock_' + crop)
   assert.deepEqual(groups.Seeds.filter(row => row.requires === 'Lattice').map(row => row.output).sort(), seedIds.sort())
   assert.equal(groups.Seeds.filter(row => !row.requires || ['Kinetic', 'Circuitry'].includes(row.requires)).length, 117)
   for (const html of [chapter('rootstock'), about(), article(byGuide.get('rootstock-recipes'))])
-    assert.match(html, /Launcher pack 0\.0\.9 includes 117 of the 124 crops\. The other 7 need Lattice/)
+    assert.match(html, /Launcher pack 0\.0\.10 includes 117 of the 124 crops\. The other 7 need Lattice/)
   for (const crop of extra) {
     for (const id of ['Plant_Crop_Rootstock_' + crop + '_Block', 'Plant_Seeds_Rootstock_' + crop, 'Rootstock_' + crop + '_Essence'])
-      assert.match(detail(byItem.get(id)), /Needs Lattice · Outside pack 0\.0\.9/, id)
+      assert.match(detail(byItem.get(id)), /Needs Lattice · Outside pack 0\.0\.10/, id)
   }
   assert.equal(byItem.get('Plant_Seeds_Rootstock_Phase').optionalMod, undefined)
   for (const page of ['Seeds', 'Seed_Reprocessor'])
-    assert.equal(benchResults(page, 'Lattice', 1).match(/Needs Lattice · Outside pack 0\.0\.9/g).length, 7)
-  assert.match(benchResults('Produce', 'glyph', 1), /Needs Glyph · Outside pack 0\.0\.9/)
+    assert.equal(benchResults(page, 'Lattice', 1).match(/Needs Lattice · Outside pack 0\.0\.10/g).length, 7)
+  assert.doesNotMatch(benchResults('Produce', 'glyph', 1), /Outside pack/)
   assert.match(benchResults('Ore_Infuser', 'prism', 1), /Prism Essence comes from the optional Lattice crop/)
   assert.match(benchResults('Seeds', 'phase', 1), /Phase Seeds.*Needs Circuitry/s)
 })
@@ -977,8 +977,9 @@ test('the calculator distinguishes harvest recipes, staff upgrades, nuggets, rec
   assert.match(benchResults('Produce', 'stone essence', 1), /20× Stone.*8× Stone Essence.*1× Coal Essence/s)
   assert.match(benchResults('Produce', 'slate essence', 1), /20× Slate.*8× Slate Essence.*1× Charcoal Essence/s)
   assert.match(benchResults('Produce', 'oak log', 1), /16× Oak Log.*3× Wood Essence/s)
-  assert.match(benchResults('Produce', 'Glyph', 1), /3× Ink.*Needs Glyph.*8× Paper.*Needs Glyph/s)
-  assert.ok(search('Glyph_Ink').every(hit => !hit.href.includes('#guide/glyph-')))
+  assert.match(benchResults('Produce', 'Glyph', 1), /3× .*#item\/Glyph_Ink.*Needs Glyph.*8× .*#item\/Glyph_Paper.*Needs Glyph/s)
+  assert.match(benchResults('Craft', 'Glyph', 1), /3× .*#item\/Glyph_Paper.*Medium Leather/s)
+  assert.equal(search('Glyph_Ink')[0].href, '#item/Glyph_Ink')
   assert.equal(search('Rootstock Glyph Ink')[0].href, '#guide/rootstock-recipes')
   assert.match(benchResults('Produce', 'Signals', 1), /Resin Block.*Needs Signals.*2× Frog Essence/s)
   assert.match(benchResults('Craft', 'chiseled', 1), /2 recipes.*Chiseled Soulstone Bricks.*1× Soulstone Bricks/s)

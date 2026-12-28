@@ -10,9 +10,10 @@ export default function basics(guide) {
 Get ready on Windows|On Windows 10 or 11, install [Hytale](https://hytale.com) and sign in through the official Hytale Launcher. Close the game. Infinite manages packs and leaves game installation and sign-in to the official launcher.
 Open Infinite|Use the [Hytale: Infinite project](https://github.com/404Developer/hytale-infinite) for the launcher and installation instructions. If the project has no packaged release available, its README explains how to build it. Already have Infinite? Start it and open the selector beside *Play*.
 Install the pack|Choose *Browse modpacks*, find *Hytale: Infinite* and select *Install*. After installation, check that the selector shows the pack. Selecting plain *Hytale* starts your separate unmodded game.
+Check your version|Pack *0.0.10* for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, [Rootstock](#mod/rootstock) and [Glyph](#mod/glyph) at version *0.9.0*. Check that the mods you want are enabled in your world.
 Launch a test world|Press *Play* once. If the official launcher comes forward, finish signing in there. Choose a new Creative world for your first experiment. The pack enables its mods by default. In an existing world check the *Mods* tab in world settings.
 Find your first machine|Open the Creative library and select *Infinite*. Look for the @Infinite_Probe, a @Kinetic_Hand_Crank and a @Kinetic_Millstone. In Adventure start with the Workbench, using Tools for the Probe and Tinkering for machinery. Try [making flour](#guide/rotation).
-!Can’t find a block?|The handbook includes development features. [Check which items were in the published pack](#about) before trying to reinstall. Signals needs its own matching build.`,
+!Can’t find a block?|Check the instance and world settings. The older chapters compare their items with a previous release. [Check the version labels](#about) before reinstalling.`,
   )
 
   player(

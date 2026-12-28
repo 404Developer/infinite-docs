@@ -8,11 +8,11 @@ const seedNames = groups.Seeds
 const jarNames = new Set(groups.Soul_Extractor.map(row => items[row.output][0]))
 const builtInRecipes = Object.values(groups).flat().length.toLocaleString('en-US')
 
-// The launcher pack ships API, Kinetic, Circuitry, Signals and Rootstock.
-export const outsidePack = provider => provider === 'Lattice' || provider === 'Glyph'
+// The launcher pack ships API, Kinetic, Circuitry, Signals, Rootstock and Glyph.
+export const outsidePack = provider => provider === 'Lattice'
 export const optionalCrops = groups.Seeds.filter(row => outsidePack(row.requires))
 const packCount = groups.Seeds.length - optionalCrops.length
-export const cropAvailability = `Launcher pack 0.0.9 includes ${packCount} of the ${groups.Seeds.length} crops. The other ${optionalCrops.length} need Lattice.`
+export const cropAvailability = `Launcher pack 0.0.10 includes ${packCount} of the ${groups.Seeds.length} crops. The other ${optionalCrops.length} need Lattice.`
 export const optionalItems = new Map()
 for (const { output, requires } of optionalCrops) {
   optionalItems.set(output, requires)
@@ -60,13 +60,13 @@ export const rootstockOptions = {
 export const rootstockChapter = {
   name: 'Rootstock',
   start: 'rootstock',
-  version: 'v0.8.0',
+  version: 'v0.9.0',
   intro: 'Grow resource crops, harvest essence and upgrade living gear.',
-  requirements: 'Infinite Rootstock 0.8.0 runs on Hytale 0.8.0 with Infinite API 0.8.0 or later.',
+  requirements: 'Infinite Rootstock 0.9.0 runs on Hytale 0.8.x with Infinite API 0.9.0 or later.',
   availability: cropAvailability,
   factsTitle: 'At a glance',
   limits: {
-    'Crops in pack 0.0.9': String(packCount),
+    'Crops in pack 0.0.10': String(packCount),
     'Extra with Lattice': String(optionalCrops.length),
     'Item tips': String(Object.keys(items).length),
     'Built-in recipes': builtInRecipes,
@@ -205,12 +205,12 @@ Pick a golem crop|On *Produce*, 8 Thunder Golem Essence makes 4 Thunder Golem Ro
 Find a creature drop|On *Produce*, use 3 Magma Rhino Toad Essence for 8 Slime Balls or 3 Cyan Jellyfish Essence for 6 Ink Sacs. For 4 Tortoise Scutes, 4 Wraith Membranes or 4 Shadow Knight Pearls, spend 8 essence from the matching crop.
 Make or reuse a jar|On *Craft*, search for *Soul Jar* to price a new jar made from 1 Soulium Ingot and 3 Soul Glass. To reuse an existing jar, search for *Empty Soul Jar*. This separate [tray operation](#guide/rootstock-souls) discards the souls in one jar at a time. The quantity field applies only to regular recipes.
 Check a rare seed|To grow Diamond, budget one Prosperity Seed Base, 4 Diamonds and 4 Supremium Essence per seed. Every diamond you make afterwards costs 9 Diamond Essence. [Refine enough Supremium](#guide/rootstock-refine) before ordering a whole row.
-Check your pack|${cropAvailability} Look for *Needs Lattice* on Lattice Silicon, Prism, Sky Stone, Ember Prism, Rift Dust, Phase Crystal and Matter Ball. Recipes marked *Needs Glyph* also require a separate mod. Neither add-on ships in this pack.
+Check your pack|${cropAvailability} Look for *Needs Lattice* on Lattice Silicon, Prism, Sky Stone, Ember Prism, Rift Dust, Phase Crystal and Matter Ball. The pack includes [Glyph](#mod/glyph), so its Ink, Paper and Blank Book recipes are available.
 Grow materials for other mods|With Lattice, grow Sky Stone at tier 3, Ember Prism at tier 4 and Rift Dust at tier 5. With [Circuitry](#mod/circuitry), grow Uranium and Rose Gold at tier 4 and Exotic Matter at tier 5. A batch of 8 matching essence yields 2 Uranium Dust or 3 Rose Gold Ingots. For one Rift Dust or one Exotic Matter, use 9 of the corresponding essence.
 Find a material crop|Search *Seeds* by material name. Rootstock can grow raw materials such as dusts, crystals, gems and shards. If you can’t find a metal dust, try searching for its ingot. Rootstock favours the ingot when both forms are available. Check *Produce* to see what the crop yields.
 Find an add-on recipe|The web calculator covers the ${groups.Seeds.length} built-in crops. For pack additions, open the [in-game Field Guide](#guide/rootstock). Search *Seeds* to see whether you need full Soul Jars or a cluster. Check *Soul Extractor* for the matching drop or *Craft* for the cluster ingredients. On *Produce*, search by essence to see which outputs your pack supplies. For example, look under Saltpeter Essence for Niter. Check *Ore Infuser* for supported minerals when the same mod also supplies the ore block.
 Make presses for Lattice|On *Produce*, spend 8 Prism Essence per press. Add a Prism for the Calculation Press, a Gold Ingot for Logic, a Diamond for Engineering or Lattice Silicon for Silicon. The separate *Phase Crystal* crop produces Lattice Phase Crystals.
-Make ink, paper and resin|With Glyph, one Charcoal Essence and one Nature Essence make 3 Ink. Combine 3 Nature Essence and one Wood Essence for 8 Paper. With [Signals](#mod/signals), 2 Frog Essence, one Wood Essence and one Glowstone Essence make 2 Resin Blocks. Search by mod name on *Produce* to see each output.
+Make ink, paper and resin|With [Glyph](#guide/glyph-press), one Charcoal Essence and one Nature Essence make 3 @Glyph_Ink. Combine 3 Nature Essence and one Wood Essence for 8 @Glyph_Paper. Trade one Ink Sac for one Ink in either direction. Combine 3 Paper and 1 Medium Leather for a Blank Book. With [Signals](#mod/signals), 2 Frog Essence, one Wood Essence and one Glowstone Essence make 2 Resin Blocks. Search by mod name on *Produce* to see each output.
 Price an upgrade|On *Gear*, set *Current gear tier* to the tier you have. Enter the number of matching pieces in *Items wanted*. The totals include every tier each piece gains, even when you skip ahead. For [mixed armour](#guide/rootstock-gear), price each piece from its own tier. Choose Supremium to see [awakened gear](#guide/rootstock-awakening).
 !Which Phase Crystal?|Search for Phase on *Produce*. With Circuitry, 9 Phase Essence makes 1 @Circuitry_Phase_Crystal. With Lattice, 8 Phase Crystal Essence makes 6 Lattice Phase Crystals. Each recipe needs its own mod.`,
     { aliases: ['Rootstock recipes', 'seed calculator', 'Grafting Bench calculator', 'Wood Essence', 'Slate Essence', 'Rootstock Exotic Matter', 'Rootstock Rift Dust', 'Rootstock Glyph ink', 'Rootstock Signals Resin Block', 'Rootstock records', 'Record Player', 'Blank Record', 'Creature sound records', 'Record Player volume', 'liquid Chocolate', 'Get Lapis Lazuli', 'Ember Golem Rod', 'Shadow Knight Pearl', 'Rootstock Lapis Lazuli Ore', 'Rootstock Blue Crystal Shards', ...new Set(groups.Produce.filter(row => row.output.endsWith('_Record')).map(row => items[row.output][0])), ...seedNames] },
@@ -386,7 +386,7 @@ Price a level|Harvest the Experience crop. Most enchantments cost *64 Experience
 Enchant gear directly|Choose a recipe at the Enchanter. Place one compatible item in *GEAR*. Most spells work on compatible Hytale equipment as well as living gear. For example, you can put Fortune on a standard Hytale Pickaxe. Press *Level* to cycle from 1 to the enchantment’s limit, then press *Enchant*. Take the enchanted item from the output. You need no book for this route.
 Check the weapon first|Search the calculator for *Rootstock only* to find the eight spells that need a [Rootstock weapon](#guide/rootstock-gear). *Infinity* requires a Rootstock Bow. *Multishot* and *Quick Charge* require a Rootstock Crossbow. *Loyalty*, *Riptide* and *Lunge* require a Rootstock Spear.
 Choose a weapon for soul magic|*Soul Siphoning* requires a Soulium Dagger. It accepts the basic, Passive, Hostile and Creative variants. *Mystical Enlightenment* requires a Rootstock Sword, Axe or Scythe of Inferium tier or higher, through Awakened Supremium. Only those weapons can earn Cognizant Dust. Set *Level* in the calculator to see the soul or dust yield at that level. For all eight spells, the Enchanter rejects an incompatible weapon before taking any materials. The Tinkering Table leaves the scroll intact.
-Store a scroll|Leave *GEAR* empty and provide one *Blank Book* along with the material and Experience Essence. Select the level and press *Enchant*. The scroll keeps the selected level across restarts, including level I. On *Craft* at the [Grafting Bench](#guide/rootstock-recipes), one Medium Leather and 3 Tall Water Reeds make a book. You can use 3 Paper from Kinetic or Glyph in place of the reeds.
+Store a scroll|Leave *GEAR* empty and provide one *Blank Book* along with the material and Experience Essence. Select the level and press *Enchant*. The scroll keeps the selected level across restarts, including level I. On *Craft* at the [Grafting Bench](#guide/rootstock-recipes), one Medium Leather and 3 Tall Water Reeds make a book. You can use 3 Paper from Kinetic or 3 @Glyph_Paper from Glyph in place of the reeds.
 Apply a scroll|At the [Tinkering Table](#guide/rootstock-augments), put the equipment in the first slot and the scroll in the second. Press *Apply* once. To improve an existing enchantment, use a higher-level scroll. The stored enchantment uses no augment socket. *Remove* returns the last fitted augment and leaves enchantments in place.
 Plan Fortune III|In the calculator, search for *Fortune* and choose level 3. One level costs 12 Gold Ingots and 64 Experience Essence. Fortune III costs *36 Gold Ingots and 192 Experience Essence*. Choose *Stored scroll* to add one Blank Book. Choose *Enchant gear* to put the effect directly on a Pickaxe. To upgrade, choose a level above the existing one. You pay the full cost of the selected level.
 Find the highest affordable level|Put all the ingredients in the tray or keep them together in your inventory. *Highest* tries the top level first and works down to the highest one you can afford. In the calculator, choose *Highest affordable* and enter your totals. With 36 Gold Ingots and 128 Experience Essence you can make one Fortune II scroll if you have a book.

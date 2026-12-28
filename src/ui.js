@@ -29,6 +29,8 @@ import {
   Info,
   Blocks,
   Boxes,
+  Download,
+  Copy,
 } from 'lucide'
 import { modName, mods, getItem, number, stationName, summary, byItem, isFluid } from './catalog.js'
 import { picture } from './pictures.js'
@@ -64,6 +66,8 @@ const icons = {
   Info,
   Blocks,
   Boxes,
+  Download,
+  Copy,
 }
 const glyphs = new Map()
 export function icon(name) {
@@ -113,16 +117,28 @@ export const list = (array, fn) => array.map(fn).join('')
 export const tag = (mod) => '<span class="tag ' + mod + '">' + modName(mod) + '</span>'
 export const box = (glyph, mod = '') => '<span class="symbol ' + mod + '">' + icon(glyph) + '</span>'
 export const itemLink = (id) => link('#item/' + id, picture(getItem(id)) + esc(getItem(id).name), 'inline')
+const keysOrItem = /~[^~\n]+~|@(\w+)/g
+export function guideItemIds(text) {
+  return [...text.matchAll(keysOrItem)].map((m) => m[1]).filter(Boolean)
+}
+function guideInput(literal, guide) {
+  // Count visible characters in the escaped text. Longer Glyph examples
+  // need space to wrap on phones while remaining one copyable value.
+  if (guide?.mod !== 'glyph' || literal.replace(/&(?:amp|quot|lt|gt|#39);/g, '_').length <= 28)
+    return '<kbd>' + literal + '</kbd>'
+  const label = literal.startsWith('mods/') ? 'Path' : literal.startsWith('[{') ? 'JSON' : 'Code'
+  return `<button type="button" class="glyphCommand glyphLiteral" data-copy-command="${label}" aria-label="Copy ${label} ${literal}"><code>${literal}</code>${icon('Copy')}</button>`
+}
 export function rich(text, guide) {
-  // The Rootstock walkthroughs use explicit links and calculator labels throughout.
-  if (guide && guide.mod !== 'rootstock') {
-    const seen = new Set([...text.matchAll(/@(\w+)/g)].map((m) => m[1]))
+  if (guide && guide.mod !== 'rootstock' && guide.mod !== 'glyph') {
+    const seen = new Set(guideItemIds(text))
     const terms = guide.items
       .filter((x) => x.name.length >= 5 && /^[\w -]+$/.test(x.name) && text.includes(x.name))
       .sort((a, b) => b.name.length - a.name.length)
     if (terms.length) {
-      const pattern = new RegExp('\\b(' + terms.map((x) => x.name).join('|') + ')\\b', 'g')
-      text = text.replace(pattern, (name) => {
+      const pattern = new RegExp('~[^~\\n]+~|\\b(' + terms.map((x) => x.name).join('|') + ')\\b', 'g')
+      text = text.replace(pattern, (part, name) => {
+        if (!name) return part
         const item = terms.find((x) => x.name === name)
         if (seen.has(item.id) || seen.size >= 3) return name
         seen.add(item.id)
@@ -131,9 +147,13 @@ export function rich(text, guide) {
     }
   }
   return esc(text)
-    .replace(/@(\w+)/g, (_, id) => (byItem.has(id) ? itemLink(id) : id.replaceAll('_', ' ')))
-    .replace(/~([^~]+)~/g, '<kbd>$1</kbd>')
-    .replace(/\*([^*]+)\*/g, '<strong>$1</strong>')
+    .replace(keysOrItem, (part, id) => {
+      if (!id) return part
+      return byItem.has(id) ? itemLink(id) : id.replaceAll('_', ' ')
+    })
+    // Parse both together so a multiplication sign in a command stays literal.
+    .replace(/~([^~]+)~|\*([^*]+)\*/g, (_, keys, bold) =>
+      keys ? guideInput(keys, guide) : '<strong>' + bold + '</strong>')
     .replace(/\[([^\]]+)\]\((#[\w/-]+|https:\/\/[\w./-]+)\)/g, '<a href="$2">$1</a>')
 }
 export const crumbs = (...steps) =>

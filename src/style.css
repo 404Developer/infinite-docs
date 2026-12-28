@@ -1,4 +1,5 @@
 @import './rootstock.css';
+@import './glyph.css';
 
 @font-face {
   font-family: Space;
@@ -170,6 +171,7 @@ small {
   line-height: 1.55;
 }
 p a,
+.glyphCheckin li a,
 .note a {
   text-decoration: underline;
   text-decoration-color: #38706b;
@@ -389,7 +391,7 @@ header nav .icon,
 }
 .chapters {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 .kinetic {
