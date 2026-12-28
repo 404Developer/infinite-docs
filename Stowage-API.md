@@ -6,7 +6,7 @@
 
 ## What the development build exposes
 
-These entries cover part of each gameplay group. All 64 isolated Hytale 0.8.3 inventory checks passed with test items. [Diagnostic worlds](Stowage.md#compatibility) exercised transfers, block replacement and restart with older assets. Full server validation, real clients and partner trials remain open.
+These entries cover part of each gameplay group. The default `gradlew build` in the mod repository includes the isolated inventory suite. All 67 checks passed on Hytale 0.8.3. They use test items and the inventory codecs to check pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots. A drawer with missing saved contents or a newer save format stays unavailable.
 
 | Group | Behaviour to allow for |
 | --- | --- |
@@ -24,6 +24,16 @@ These entries cover part of each gameplay group. All 64 isolated Hytale 0.8.3 in
 **Return Tag on another mod’s inventory.** [Secondary previews one stack](Stowage.md#one-stack-at-another-inventory) at the hit face. The block and `storageBase` must both resolve to that position. A provider without a block entity needs a storage key that distinguishes successive placements. Deposit requires a simulated matching output as well as free input space. Restock reads `outputsOnly()`. The screen rechecks the exact offer, face permissions, rotation, identity, pack and tag before transfer. A preview reserves nothing.
 
 **Portable storage.** Both packs declare `"Tags": {"Infinite": ["PortableStorage"]}`. Use this item tag for a bag with a custom save format. The development version of `Containers.holdsItems(stack)` recognises tagged bags even when empty, so other mods can prevent nesting. The tag grants no access to the contents. Released API 0.9.0 checks native container capacity only.
+
+## What the server trials established
+
+The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
+
+The one-stack screen restocked from a native chest. A separate test provider offered space for eight copper ore but accepted only three. The other five went back into the same pack. Account for the quantity the port actually accepts.
+
+With all seven development mods, five real partner items went through the controller, survived the restart and came out of the chest exactly once each. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox. The trial stopped the Rover before restart. When testing an active workshop, include items in transit in the totals.
+
+Strict `checkMods` still fails even without mods. Repeat with matching assets. Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice remain open.
 
 ## Register a port in Infinite API 0.9.0
 

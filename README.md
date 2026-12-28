@@ -46,7 +46,7 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 
 ## Stowage preview
 
-[Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. All 64 isolated inventory checks passed with test items on Hytale 0.8.3. [Diagnostic worlds](Stowage.md#compatibility) exercised the trip and restart. Real clients, full server validation and partner trials are still outstanding.
+[Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. [Diagnostic worlds](Stowage.md#compatibility) reproduced the trip with real items and preserved the contents across a restart. Strict server validation still fails with mismatched assets. Real clients, multiplayer and full partner trials remain open.
 
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 

@@ -4,7 +4,7 @@
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
-These instructions follow the development source. **64 isolated inventory checks passed** against Hytale 0.8.3 with test items. The [diagnostic trials](#compatibility) also exercised the trip and restart. Real clients, multiplayer, full server validation and partner trials remain open.
+The [diagnostic trials](#compatibility) reproduced this trip with real game items and preserved the contents across a restart. The server used older assets. Strict server validation, real clients, multiplayer and full partner trials remain open.
 
 ## Your first trip home
 
@@ -15,8 +15,8 @@ The goal is to unload copper ore and top up your torches without moving your pic
 | **Drawer** · room for 40 ore | **Store Controller** · hold the Return Tag here | **Field Chest** · 16 torches |
 
 1. **Place the three blocks in a row.** The controller checks the six blocks touching its faces, including the blocks above and below. Place the Drawer and Field Chest directly against it. Leave the other sides clear.
-2. **Prepare the stores.** Open the Drawer with **Use** (normally **F**), deposit copper ore and choose **Lock sample**. Fill all 32 stacks and take out 40 ore in total. Check the count with the Probe. With the test limit of 25 per stack, that leaves 760 of 800. Put 16 torches in the chest. Keep copper out of the chest so it cannot take the surplus.
-3. **Load the Field Pack.** Select it on your hotbar and use **Secondary**. In **Move**, click stacks to put in 48 copper ore in total. Split them at the item’s normal stack limit. The test example uses **25 + 23**. Check the limit in your world. Add three matching torches and an iron pickaxe. Choose **Protect** and click the pickaxe slot. A gold bar marks the slot.
+2. **Prepare the stores.** Open the Drawer with **Use** (normally **F**), deposit copper ore and choose **Lock sample**. Fill all 32 stacks and take out 40 ore in total. Check the count with the Probe. At 25 per stack, that leaves 760 of 800. Put 16 torches in the chest. Keep copper out of the chest so it cannot take the surplus.
+3. **Load the Field Pack.** Select it on your hotbar and use **Secondary**. In **Move**, click stacks to put in 48 copper ore in total. The diagnostic trip used **25 + 23**. If your stack limit differs, split the 48 to fit. Add three matching torches and an iron pickaxe. Choose **Protect** and click the pickaxe slot. A gold bar marks the slot.
 4. **Set the reserve.** Choose **Set list**, click the three torches and select **16**. Leave copper off the list.
 5. **Upgrade without unpacking.** Return to **Move** and click the Iron Kit in your inventory. The Iron Pack keeps your cargo, list, protected slots and any fitting. If you used Pickup on the trip, click its socket to recover it. Fit **Deposit** and **Restock**.
 6. **Bind the tag.** Keep the pack in your hotbar or ordinary storage. Hold the Return Tag, use the controller and select **Bind held Return Tag here**. Keep holding it and stay within six blocks of the controller’s centre. The tag gives no remote access.
@@ -58,7 +58,7 @@ Choose **Workbench → Tinkering**. Each of these nine recipes makes one item. F
 - **Fittings** install when you click them in your inventory in **Move**. Click an occupied socket to recover its fitting with space free. Each type can go in once. A Field Pack can use one transfer fitting at a time.
 - **Pickup** matches an exact variant already in the pack or on its list. With custom screens closed, only the newly added quantity in ordinary storage is eligible. Existing stacks and hotbar additions stay put. Pickup can collect beyond a list target.
 - **Set list** copies the amount of a supply stack from your pack, inventory or hotbar. Each of the nine entries can request up to one native stack. Select an entry and use **-1**, **+1**, **16**, **Max** or **Clear**. Right-click an entry to remove it.
-- **Protect** toggles a slot, even an empty one. Automatic transfers skip that slot. Its contents still count towards the target. You can move them manually. Automatic transfers also skip equipment, items with durability, fittings and the tag.
+- **Protect** toggles a slot, even an empty one. Automatic transfers skip that slot. Its contents still count towards the target. You can move them manually. Equipment, items with durability, fittings, Iron Kits and Return Tags are ineligible for the packing list and automatic transfers.
 - **Pack selection** starts with the held pack, then the first pack on the hotbar, then the first in ordinary storage. Holding the tag leaves the other hotbar slots first in line.
 
 ### Local stores
@@ -98,11 +98,17 @@ Worn or placed packs, chest pairs, wider networks, access points and the Travel 
 
 ## Compatibility
 
-**What the diagnostic trials covered.** Two local Hytale 0.8.3 worlds exercised the Return Tag trip and restart, first with Infinite API and Stowage, then with all seven development jars. In the second trial two simulated players tried to confirm competing previews. A Glyph Rover took one copper ore and a Circuitry Item Pipe returned it. Individual items from five other mods went in through the controller and came back out through the chest.
+**Isolated inventory checks.** The default build includes the inventory suite. All 67 checks passed on Hytale 0.8.3 with test items. These covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views.
 
-Both runs allowed validation errors from older 0.7.7 assets. Full server validation needs matching assets.
+**Diagnostic worlds.** The server trials used disposable void worlds on Hytale 0.8.3 with installed 0.7.7 assets. Only the diagnostic runs allowed asset errors. Strict server validation still fails even without mods. It needs matching assets.
 
-All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check.
+- **Infinite API and Stowage.** The [first trip](#your-first-trip-home) used real game items. The drawer took 40 of 48 copper ore, the pack went from 3 to 16 torches and the protected pickaxe stayed put. A second press, a stale preview and a simulated claim denial moved nothing. After restart the quantities, tag binding and protected slot were intact. A separate empty drawer still remembered its locked sample.
+- **All seven development mods.** The controller accepted one each of Kinetic Cogwheel, Circuitry Core Silicon, Signals Lever, Rootstock Imperium Ingot and Glyph Paper. All five survived the restart. Each came out of the Field Chest exactly once. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox as nested storage.
+- **Scripted automation.** Two simulated players tried to confirm competing previews. A Glyph Rover took one copper ore and a Circuitry Item Pipe returned it. The trial stopped the Rover before restart. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
+
+**Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice still need testing. A restart during an active transfer also needs a separate check that counts items in transit.
+
+All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested versions | Status |
 | --- | --- | --- | --- | --- |

@@ -39,6 +39,7 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Stowage Drawer recipe', 'stowage-recipes'], ['Stowage Workbench', 'stowage-recipes'],
     ['Travel Trunk', 'stowage-compatibility'], ['StockView', 'stowage-api'], ['PortableStorage', 'stowage-api'],
     ['storage bus', 'stowage-compatibility'], ['Lattice priority', 'stowage-compatibility'],
+    ['Stowage diagnostic results', 'stowage-compatibility'],
     ['storageKey', 'stowage-api'], ['stock catalogue', 'stowage-api'],
   ]) {
     const result = search(query)[0]
@@ -95,6 +96,7 @@ test('the first trip uses direct neighbours, split stacks and a single confirmed
   assert.match(controls, /Store matching stacks.*32 normal stacks.*Lock sample.*six sides.*no inventory.*without a tag/s)
   assert.match(controls, /locked samples first.*existing matches.*Short supply/s)
   for (const text of [controls, chapter]) {
+    assert.match(text, /Iron Kits and Return Tags.*packing list and automatic transfers/)
     assert.match(text, /Transfer one stack.*controller binding.*Deposit.*Restock.*Confirm transfer.*The offer changed\. Preview again\./s)
   }
   const author = article(byGuide.get('stowage-api'))
@@ -105,7 +107,47 @@ test('the first trip uses direct neighbours, split stacks and a single confirmed
   }
 })
 
-test('each integration check has an open result and no tested pairing', () => {
+test('the default build, diagnostic worlds and outstanding validation are distinct on both surfaces', () => {
+  const compatibility = article(byGuide.get('stowage-compatibility'))
+  const author = article(byGuide.get('stowage-api'))
+  for (const text of [chapter, compatibility, notes, author]) {
+    assert.match(text, /default .*build.*inventory suite.*67 checks passed.*0\.8\.3.*test items/is)
+    assert.match(text, /pack slot edits.*protected slots.*metadata.*once across overlapping/s)
+    assert.match(text, /diagnostic.*0\.8\.3.*0\.7\.7 assets/is)
+    assert.match(text, /strict .*still fails even without mods.*matching assets/is)
+    assert.match(text, /simulated inserts refused.*Glyph Field Case.*Circuitry Carry Case.*Kinetic Toolbox/is)
+    assert.match(text, /stopped the Rover before restart.*items in transit/s)
+    assert.match(text, /real clients, multiplayer, full pipe and Rover trials, crafting and Lattice/i)
+  }
+  for (const text of [notes, author]) {
+    assert.match(text, /gradlew build.*StockView.*checkMods/s)
+    assert.match(text, /missing saved contents.*newer save format stays unavailable/)
+    assert.match(text, /simulated claim denial hid the drawer from .*StockView.*blocked the old port/s)
+    assert.match(text, /native chest.*test provider.*eight copper ore.*accepted only three.*five.*same pack/s)
+  }
+  for (const text of [chapter, compatibility]) {
+    assert.match(text, /disposable void worlds.*real game items.*40 of 48 copper ore.*3 to 16 torches.*protected pickaxe/s)
+    assert.match(text, /second press.*stale preview.*simulated claim denial moved nothing.*empty drawer.*locked sample/s)
+    assert.match(text, /simulated players.*Glyph Rover.*Circuitry Item Pipe.*inconsistent stock count/s)
+  }
+  const pages = guides.filter(g => g.mod === 'stowage').map(article)
+  for (const text of [...pages, chapter, notes, readFileSync('README.md', 'utf8')])
+    assert.doesNotMatch(text, /--ignore-broken-mods/)
+})
+
+test('the diagnostic item transfers link to the five released items and cover retrieval after restart', () => {
+  const html = article(byGuide.get('stowage-compatibility'))
+  for (const text of [chapter, html]) {
+    assert.match(text, /all seven development mods.*controller accepted.*survived the restart.*Field Chest exactly once/is)
+  }
+  for (const id of ['Kinetic_Cogwheel', 'Circuitry_Core_Silicon', 'Signals_Lever', 'Rootstock_Imperium_Ingot', 'Glyph_Paper']) {
+    const label = id.replaceAll('_', ' ')
+    assert.ok(byItem.has(id) && chapter.includes(label), id)
+    assert.ok(html.includes(`href="#item/${id}">${label}</a>`), id)
+  }
+})
+
+test('all integration checks stay open until the full versioned trials', () => {
   const rows = stowageChecks.flatMap(table => table.rows)
   const expected = [
     ...Array.from({ length: 10 }, (_, i) => 'I' + String(i + 1).padStart(2, '0')),
@@ -113,8 +155,7 @@ test('each integration check has an open result and no tested pairing', () => {
   ]
   assert.deepEqual(rows.map(([name]) => name.slice(0, 3)), expected)
   const html = article(byGuide.get('stowage-compatibility'))
-  assert.match(html, /stowage\.svg.*Future proposals only.*64 isolated inventory checks.*test items.*0\.8\.3.*Glyph_Field_Case.*Circuitry_Carry_Case/s)
-  for (const text of [chapter, html]) assert.match(text, /diagnostic.*restart.*simulated players.*Glyph Rover.*Circuitry Item Pipe.*0\.7\.7 assets.*matching assets/is)
+  assert.match(html, /stowage\.svg.*Future proposals only.*Glyph_Field_Case.*Circuitry_Carry_Case/s)
   assert.match(html, /Worn or placed packs.*access points.*wider networks.*Proposed network/s)
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
