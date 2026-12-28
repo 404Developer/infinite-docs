@@ -86,6 +86,8 @@ try {
   await page.getByRole('link', { name: 'Next', exact: true }).click()
   assert.match(page.url(), /page=2/)
   await page.locator('header a[href="#items"]').click()
+  // Both directories have a mod filter. Wait for the hash change to replace Recipes.
+  await page.getByRole('heading', { level: 1, name: 'Items', exact: true }).waitFor()
   await page.locator('[name=mod]').selectOption('circuitry')
   await page.locator('[name=q]').fill('Grinder')
   await page.locator('main a[href="#item/Circuitry_Grinder"]').first().click()

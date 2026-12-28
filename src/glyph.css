@@ -328,6 +328,7 @@
 }
 .glyphShell tbody th {
   width: 35%;
+  overflow-wrap: anywhere;
   color: #ffb2d9;
   font: 500 0.9rem/1.6 monospace;
 }
