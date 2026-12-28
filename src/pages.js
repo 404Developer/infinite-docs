@@ -4,6 +4,7 @@ import {
   items,
   recipes,
   guides,
+  guideTopics,
   byGuide,
   byRecipe,
   byItem,
@@ -66,6 +67,7 @@ import { glyphReader, glyphStand } from './glyph-reader.js'
 import { glyphWorkshop } from './glyph-workshop.js'
 import { glyphSharing } from './glyph-sharing.js'
 import { glyphPrograms } from './glyph-programs.js'
+import { stowageChecks } from './stowage.js'
 import {
   dawnRoute, glyphChatLines, glyphChatShell, glyphDevices, glyphDigShell, glyphDjShell, glyphEditShell, glyphEquipmentShell, glyphFileShell, glyphGameShell, glyphGpsShell, glyphLibrary, glyphRoverPractice,
   glyphEntitySelectors, glyphFamilies, glyphFocusedShell, glyphModules, glyphMotion, glyphNestedShell, glyphPromptLines, glyphRomShell, glyphRoverMaterials, glyphRoverShell, glyphRunicShell, glyphScreenShell, glyphShell, glyphSpeakerShell,
@@ -187,8 +189,7 @@ const pageSize = 24
 export function directory(type, params) {
   const isItems = type === 'items',
     isGuides = type === 'guides'
-  const modules = Object.keys(mods)
-  if (isGuides) modules.unshift('general')
+  const modules = isGuides ? guideTopics : Object.keys(mods)
   const categories = Array.from(new Set(items.map((x) => x.category))).sort()
   return `<div class="wrap">${crumbs(titles[type])}<h1>${titles[type]}</h1>
     <p class="lead">${isItems ? 'Choose an item for its controls, crafting routes and uses.' : isGuides ? 'Follow a build from start to finish or look up a particular skill.' : 'Search by input, output or machine. Select a recipe to scale the batch.'}</p>
@@ -301,7 +302,7 @@ export function results(type, params) {
   if (type === 'guides')
     return (
       html +
-      list(['general', ...Object.keys(mods)], (id) => {
+      list(guideTopics, (id) => {
         const group = found.filter((g) => g.mod === id)
         return group.length
           ? heading(modName(id), mods[id] ? '#mod/' + id : null, 'Overview') + moreRows(group, guideRow, 100)
@@ -704,10 +705,14 @@ export function article(g) {
   const steps = g.body.split('\n').map((line) => line.split('|'))
   const family = guides.filter((x) => x.mod === g.mod),
     next = family[family.indexOf(g) + 1]
-  return `<div class="wrap">${crumbs(['#guides', 'Guides'], [mods[g.mod] ? '#mod/' + g.mod : '#guides?mod=general', modName(g.mod)], g.title)}
+  return `<div class="wrap">${crumbs(['#guides', 'Guides'], [mods[g.mod] ? '#mod/' + g.mod : '#guides?mod=' + g.mod, modName(g.mod)], g.title)}
     <div class="split article"><article>
       <div class="meta">${tag(g.mod)} Guide</div><h1>${esc(g.title)}</h1>
       <p class="lead">${g.id === 'rootstock' ? benchIcon : ''}${esc(g.summary)}</p>${tools('#guide/' + g.id)}
+      ${g.id === 'stowage' ? `<figure class="stowageWall">
+        <img src="./stowage.svg" alt="One drawer holds 64 copper ore. A Store Controller would let a Lattice storage bus and a Glyph Link Port see the same 64." width="600" height="340">
+        <figcaption>Proposed connections. The network and the Display would each read the same drawer. Either could work on its own.</figcaption>
+      </figure>` : ''}
       ${g.id === 'rootstock' ? itemTips() : ''}
       ${g.id === 'rootstock-growing' ? cropGallery() : ''}
       ${g.id === 'rootstock-tools' ? wateringRanges() + fishingOdds() : ''}
@@ -749,6 +754,7 @@ export function article(g) {
           )
         return '<section><h2>' + esc(title) + '</h2><p>' + rich(text, g) + '</p></section>'
       })}</div>
+      ${g.id === 'stowage-compatibility' ? list(stowageChecks, referenceTable) : ''}
       ${g.id === 'rootstock' ? serverOptions() : ''}
       ${g.id === 'glyph' ? glyphAnimations() : ''}
       ${g.id === 'glyph-recipes' ? glyphBench() : ''}
@@ -813,10 +819,10 @@ export function bookmarks() {
 export function about() {
   return `<article class="wrap narrow">${crumbs('About')}<h1>What’s covered</h1>
     <p class="lead">Check your launcher for the mods and versions installed in your world.</p>
-    <p>Launcher pack 0.0.10 for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, ${link('#mod/rootstock', 'Rootstock')} and ${link('#mod/glyph', 'Glyph')} at v0.9.0. Lattice is optional and separate.</p>
+    <p>Launcher pack 0.0.10 for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, ${link('#mod/rootstock', 'Rootstock')} and ${link('#mod/glyph', 'Glyph')} at v0.9.0. The pack includes neither ${link('#guide/stowage', 'Stowage (unreleased)')} nor Lattice.</p>
     <p>Glyph covers 50 items and 42 Workbench recipes. Rootstock includes ${mods.rootstock.items.length} items and ${number(mods.rootstock.recipes.length)} recipes, including the Glyph recipes. ${mods.rootstock.availability} The four earlier catalog chapters retain their original comparison with v0.4.0.</p>
     ${note('Which version am I playing?', 'Check the mod versions in your launcher. The ' + link('#items?set=release', release.tag + ' filter') + ' shows items with definitions in that release. Their recipes and controls here reflect newer development work.')}
-    <h2>Inside the guide</h2><p>Explore ${number(items.length)} player items, ${number(recipes.length)} recipes and ${guides.length} guides. Charge levels, moving copies, cable spans and other automatic parts are counted separately from items you can collect.</p>
+    <h2>Inside the guide</h2><p>Explore ${number(items.length)} player items, ${number(recipes.length)} recipes and ${guides.length} guides, including the ${link('#guides?mod=stowage', 'Stowage preview')}. Charge levels, moving copies, cable spans and other automatic parts are counted separately from items you can collect.</p>
     <p>Recipes cover Infinite additions, including shaped crafts, processing and tool interactions. The game and other mods can supply extra recipes. For example, a Powered Furnace accepts your world’s furnace recipes. Use the in-game crafting menu for those.</p>
     <p>Ingredient names and illustrations outside Infinite are reading aids based on recipe references. Your inventory may look different. Each item page gives the ID under At a glance.</p>
     <p>Unchanged item icons from the <a href="https://github.com/404Developer/infinite-mods">Infinite mods by 404Developer</a> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

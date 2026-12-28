@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed Stowage drawer wall</title>
+  <desc id="desc">A drawer holds 64 copper ore. The Store Controller has two independent connections. A storage bus shows the 64 on Lattice. A Glyph Link Port lets a Terminal show the same count and a low stock warning on a Display.</desc>
+  <rect width="600" height="340" fill="#121c2b" rx="16"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="22" text-anchor="middle" fill="#f1f6fd">
+    <text x="139" y="41" font-weight="bold">Drawer wall</text>
+    <rect x="24" y="58" width="230" height="166" rx="8" fill="#382724" stroke="#b87333" stroke-width="4"/>
+    <g fill="#704226" stroke="#d39b61" stroke-width="2">
+      <rect x="32" y="66" width="214" height="91" rx="4"/>
+      <rect x="32" y="165" width="103" height="51" rx="4"/>
+      <rect x="143" y="165" width="103" height="51" rx="4"/>
+    </g>
+    <g fill="#efc47a">
+      <rect x="111" y="133" width="56" height="8" rx="3"/>
+      <rect x="63" y="185" width="40" height="8" rx="3"/>
+      <rect x="174" y="185" width="40" height="8" rx="3"/>
+    </g>
+    <text x="139" y="111" fill="#fff4d6">Copper ore · <tspan font-weight="bold">64</tspan></text>
+    <path d="M139 226v18" stroke="#efc47a" stroke-width="5"/>
+    <rect x="24" y="244" width="230" height="72" rx="8" fill="#2b2e33" stroke="#efc47a" stroke-width="3"/>
+    <text x="139" y="278">Store Controller</text>
+    <path d="M114 295h10m10 0h10m10 0h10" stroke="#5ee7d2" stroke-width="6"/>
+    <g fill="none" stroke-width="4" stroke-linejoin="round">
+      <path d="M255 264h25V89h44" stroke="#5ee7d2"/>
+      <path d="M255 294h47v-51h22" stroke="#ffb2d9"/>
+    </g>
+    <rect x="324" y="24" width="252" height="125" rx="9" fill="#11282f" stroke="#5ee7d2" stroke-width="2"/>
+    <text x="450" y="61" font-weight="bold" fill="#5ee7d2">Lattice</text>
+    <text x="450" y="96">Storage bus</text>
+    <text x="450" y="129">Copper ore · 64</text>
+    <rect x="324" y="170" width="252" height="146" rx="9" fill="#322338" stroke="#ffb2d9" stroke-width="2"/>
+    <text x="450" y="202" font-weight="bold" fill="#ffb2d9">Glyph</text>
+    <text x="450" y="231">Link Port → Terminal</text>
+    <rect x="338" y="242" width="224" height="63" rx="4" fill="#0b111c"/>
+    <text x="450" y="267" font-family="monospace">Copper ore · 64</text>
+    <text x="450" y="294" fill="#ffc473" font-family="monospace">Low stock</text>
+  </g>
+</svg>

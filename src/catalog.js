@@ -23,8 +23,10 @@ export const mods = {
   glyph: glyphChapter,
   api: { name: 'Infinite API', intro: 'Shared tools, measurements and connections.', start: 'controls' },
 }
+// Guide-only topics have no entries in the mod, item or recipe directories.
+export const guideTopics = ['general', ...Object.keys(mods), 'stowage']
 export const modName = (mod) =>
-  mods[mod]?.name || ({ general: 'Getting started', base: 'Ingredients', fluid: 'Fluids' }[mod] ?? mod)
+  mods[mod]?.name || ({ general: 'Getting started', stowage: 'Stowage · Unreleased', base: 'Ingredients', fluid: 'Fluids' }[mod] ?? mod)
 export const number = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 3 })
 const normalize = (s) => s.replaceAll('_', ' ').replace(/([a-z])([A-Z])/g, '$1 $2')
 export function label(id) {

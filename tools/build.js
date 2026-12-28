@@ -16,7 +16,7 @@ await build({
   target: 'es2022',
   logLevel: 'info',
 })
-for (const file of ['index.html', 'mark.svg']) copyFileSync('src/' + file, 'dist/' + file)
+for (const file of ['index.html', 'mark.svg', 'stowage.svg']) copyFileSync('src/' + file, 'dist/' + file)
 for (const font of ['inter', 'space-grotesk']) {
   const dir = 'node_modules/@fontsource-variable/' + font + '/'
   copyFileSync(dir + 'files/' + font + '-latin-wght-normal.woff2', 'dist/' + font + '.woff2')

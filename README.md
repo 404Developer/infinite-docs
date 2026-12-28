@@ -6,6 +6,8 @@ A searchable handbook for players of [Hytale: Infinite](https://github.com/404De
 
 **[Rootstock v0.9.0](Rootstock.md)** · [Getting started](Rootstock.md#your-first-field) · [Crop growth](Rootstock.md#water-and-growth) · [Calculator](#rootstock) · [Living gear](Rootstock.md#living-gear)
 
+**[Stowage · Unreleased](Stowage.md)** · [Compatibility](Stowage.md#compatibility) · [For mod authors](Stowage-API.md)
+
 ![Infinite Field Guide with Rootstock and the earlier chapters](preview.png)
 
 ## Open the guide
@@ -21,7 +23,7 @@ Open [the local guide](http://127.0.0.1:4173). For a portable copy, run `npm run
 
 ## Glyph
 
-Launcher pack **0.0.10** for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, Rootstock and Glyph at version **0.9.0**. Lattice is a separate optional integration.
+Launcher pack **0.0.10** for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, Rootstock and Glyph at version **0.9.0**. Neither Stowage nor Lattice ships in this pack.
 
 Start with [your first Terminal](Glyph.md) or choose **Glyph** on the home page. After you [start the guide](#open-the-guide), these links open the interactive tools.
 
@@ -41,6 +43,12 @@ Start with [your first Terminal](Glyph.md) or choose **Glyph** on the home page.
 - [Rootstock recipes](http://127.0.0.1:4173/#recipes?mod=rootstock) · Browse 1,492 built-in recipes by ingredient or machine. Recipes that need another mod are marked. Your world can add more Furnace recipes.
 
 These three links open the app after you [start it locally](#open-the-guide). The illustrated guide works directly on GitHub.
+
+## Stowage preview
+
+[Stowage](Stowage.md) is in development. The drawer wall, Field Pack and Return Tag are planned. Lattice is the optional Applied Energistics 2 project for Hytale. All 18 integration checks remain open.
+
+After you [start the guide](#open-the-guide), open [the preview](http://127.0.0.1:4173/#guide/stowage), [the compatibility table](http://127.0.0.1:4173/#guide/stowage-compatibility) or [the mod author guide](http://127.0.0.1:4173/#guide/stowage-api). These pages appear under **Guides → Stowage · Unreleased**.
 
 ## Find your way
 
@@ -63,7 +71,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The guide has 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The three unreleased Stowage pages bring the guide total to 141 without adding any items or recipes. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 

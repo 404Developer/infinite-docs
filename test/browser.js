@@ -95,6 +95,15 @@ try {
   await page.waitForURL('**#item/Circuitry_Machine_Frame')
   console.log('Search, keyboard, saved pages, filters, scaling, history, pagination and assembly links passed')
   page.setDefaultTimeout(12000)
+  await page.goto(pathToFileURL('dist/index.html').href + '#guides?mod=stowage')
+  await page.locator('main a[href="#guide/stowage"]').click()
+  await page.locator('.stowageWall img').evaluate(img => img.decode())
+  await page.locator('article a[href="#guide/stowage-compatibility"]').first().click()
+  await page.locator('.stowageChecks').first().waitFor()
+  assert.equal(await page.locator('.stowageChecks tbody tr').count(), 18)
+  await page.locator('main a[href="#guide/stowage-api"]').first().click()
+  await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
+  console.log('Offline Stowage preview, diagram, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -341,6 +350,10 @@ try {
     'guide/rootstock-augments',
     'guide/rootstock-scrolls',
     'guide/rootstock-awakening',
+    'guides?mod=stowage',
+    'guide/stowage',
+    'guide/stowage-compatibility',
+    'guide/stowage-api',
 
     'home',
     'items',
@@ -360,7 +373,7 @@ try {
       await layout(
         route,
         width,
-        width === 1440 || (width === 390 && ['home', 'items', 'guide/rotation'].includes(route)),
+        width === 1440 || (width === 390 && ['home', 'items', 'guide/rotation', 'guide/stowage-compatibility'].includes(route)),
       )
   }
   await page.keyboard.press('/')

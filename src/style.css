@@ -751,6 +751,73 @@ details[open] > summary .icon {
   margin-top: 11px;
   line-height: 1.82;
 }
+.stowageWall {
+  margin: 24px auto;
+  max-width: 600px;
+}
+.stowageWall img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stowageWall figcaption {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.tag.stowage {
+  --tone: var(--gold);
+}
+article:has(.tag.stowage) .steps {
+  overflow-wrap: anywhere;
+}
+.stowageChecks {
+  width: 100%;
+  margin-block: 28px;
+  border-collapse: collapse;
+  text-align: left;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+.stowageChecks caption {
+  color: var(--ink);
+  text-align: left;
+  font: 700 1.3rem Space, sans-serif;
+}
+.stowageChecks :is(th, td) {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.stowageChecks tbody th {
+  color: var(--gold);
+  width: 23%;
+}
+@media (max-width: 950px) {
+  .stowageChecks thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .stowageChecks tbody :is(th, td) {
+    display: block;
+    width: auto;
+    padding: 4px 0;
+    border: 0;
+  }
+  .stowageChecks tbody th {
+    padding-top: 16px;
+  }
+  .stowageChecks td:nth-child(3)::before {
+    content: 'Tested versions · ';
+  }
+  .stowageChecks td:last-child {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+}
 .steps section:before {
   position: absolute;
   left: 0;

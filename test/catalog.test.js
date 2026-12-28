@@ -152,7 +152,8 @@ test('bidirectional production chains, probabilities, grids and material referen
 })
 test('all guide references resolve', () => {
   for (const g of guides) {
-    if (g.mod !== 'general') assert.ok(g.items.length, g.id)
+    if (g.mod === 'general' || g.mod === 'stowage') assert.equal(g.items.length, 0, g.id)
+    else assert.ok(g.items.length, g.id)
     for (const [, id] of g.body.matchAll(/@(\w+)/g)) assert.ok(byItem.has(id), g.id + ' ' + id)
     for (const line of g.body.split('\n')) {
       const fields = line.split('|')
