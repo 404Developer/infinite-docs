@@ -915,7 +915,7 @@ article:has(.tag.stowage) .steps {
   padding-block: 6px;
 }
 .stowageTiers {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-variant-numeric: tabular-nums;
 }
 .stowageChecks tbody th {

@@ -122,6 +122,16 @@ try {
   await decodeImages(stowageBench.locator('img'))
   const workshopGroup = stowageBench.getByLabel('Workshop group')
   const workshopSearch = stowageBench.getByLabel('Find an item or ingredient')
+  await workshopGroup.selectOption({ label: 'Pack and store fittings' })
+  await workshopSearch.fill('Stowage_Nesting')
+  assert.match(await stowageBench.innerText(), /Blank Fitting.*Light Leather.*Gold Bar.*Stowage_Nesting/s)
+  await workshopSearch.fill('Stowage_Magnet')
+  assert.match(await stowageBench.innerText(), /Recipe only.*under development/s)
+  await workshopSearch.fill('')
+  await workshopGroup.selectOption({ label: 'Drawer utilities' })
+  assert.equal(await stowageBench.locator('li').count(), 9)
+  await workshopGroup.selectOption({ label: 'Drawer capacity' })
+  assert.equal(await stowageBench.locator('li').count(), 6)
   await workshopGroup.selectOption({ label: 'Finishing benches' })
   assert.equal(await stowageBench.locator('li').count(), 1)
   assert.match(await stowageBench.locator('li').innerText(), /Finishing Bench.*Stowage_Finishing_Bench/s)
@@ -137,14 +147,20 @@ try {
   assert.match(await stowageBench.getByRole('status').innerText(), /No matches/)
   await workshopSearch.fill('Adamantite')
   assert.match(await stowageBench.innerText(), /No (?:Workbench|primary) recipe.*Adamantite Pack/s)
-  for (const id of ['controls', 'stores', 'liquids']) {
+  for (const [id, caption, count] of [
+    ['controls', 'Pack capacity and fittings', 6], ['fittings', 'Filter choices', 2],
+    ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6], ['liquids', 'Cistern capacity', 6],
+  ]) {
     await page.locator('article a[href="#guide/stowage-' + id + '"]').first().click()
     await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
-    await page.locator('.stowageTiers').waitFor()
-    assert.equal(await page.locator('.stowageTiers tbody tr').count(), 6)
+    await page.getByRole('table', { name: caption, exact: true }).waitFor()
+    assert.equal(await page.locator('.stowageTiers tbody tr').count(), count)
     assert.equal(await page.locator('.stowageSetup img').count(), 3)
     await decodeImages(page.locator('.stowageSetup img'))
+    if (id === 'fittings') assert.match(await page.locator('article').innerText(), /Exact stack.*Outer pack.*Pick up in child first/s)
+    if (id === 'drawers') assert.match(await page.locator('article').innerText(), /82 bars.*81 bars.*Confirm discard/s)
     if (id === 'stores') {
+      assert.match(await page.locator('article').innerText(), /Slots \+ moves.*Reserve.*Turn display.*Take matching/s)
       await page.locator('article a[href="#guide/stowage-settings"]').first().click()
       await page.getByRole('heading', { name: 'Preview before applying' }).waitFor()
       await decodeImages(page.locator('.stowageExample img'))
@@ -193,13 +209,16 @@ try {
   const section = checklist.getByLabel('Family')
   assert.equal(await checklist.locator('dt').count(), 63)
   await findCheck.fill('F04')
-  assert.match(await checklist.locator('dt').innerText(), /Compacting drawers.*Planned/s)
+  assert.match(await checklist.locator('dt').innerText(), /Compacting drawers.*Playable in part/s)
+  await findCheck.fill('F05')
   await progress.selectOption({ label: 'Playable in part' })
   assert.match(await checklist.getByRole('status').innerText(), /No matches/)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 20)
-  await progress.selectOption({ label: 'Blocked' })
+  assert.equal(await checklist.locator('dt').count(), 25)
+  await progress.selectOption({ label: 'Under test' })
   await section.selectOption({ label: 'Lattice' })
+  assert.match(await checklist.locator('dd').innerText(), /displayed 18.*11 for both.*reload/s)
+  await progress.selectOption({ label: 'All stages' })
   assert.equal(await checklist.locator('dt').count(), 8)
   await findCheck.fill('priority')
   await checklist.getByRole('link', { name: 'Priority', exact: true }).click()
@@ -457,6 +476,8 @@ try {
     'guide/stowage-recipes',
     'guide/stowage-controls',
     'guide/stowage-stores',
+    'guide/stowage-fittings',
+    'guide/stowage-drawers',
     'guide/stowage-settings',
     'guide/stowage-finishes',
     'guide/stowage-liquids',

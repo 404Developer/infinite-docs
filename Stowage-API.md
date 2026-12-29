@@ -12,16 +12,19 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 
 | Group | Behaviour to allow for |
 | --- | --- |
-| S01, S02, S03, S04, F01, C01, C03 | The 47 `StowageCabinet` definitions cover [chests, ordinary and Limited Barrels, Travel Trunks, item drawers](Stowage.md#local-stores) and the controller. One front holds one exact variant. A lock at zero retains a sample without adding stock. |
+| S01, S02, S03, S04, F01, C01, C03 | The 50 `StowageCabinet` definitions cover [chests, ordinary and Limited Barrels, Travel Trunks, item drawers](Stowage.md#local-stores), the controller, two compacting drawers and the Armoury. An ordinary drawer front holds one exact variant. A lock at zero retains a sample without adding stock. |
+| F04, F06 | [Presses](Stowage.md#compacting-drawers-and-armoury) expose a single base balance. The Armoury preserves up to 4,096 unstackable tools, weapons or armour pieces as individual stacks. |
+| F07, F08 | [Drawer capacity and utilities](Stowage.md#drawer-capacity-and-utilities) have separate sockets. Use actual accepted quantities. An enabled Drawer Signal can report a single front. |
 | S05, F02 | Nine `StowageCistern` definitions provide [liquid storage](#liquid-ports). Columns share a view. Fluid Drawer channels remain independent. |
 | S06 | [Converting a small chest](Stowage.md#convert-a-small-chest) replaces a native inventory. Upgrading an existing cabinet preserves its member identity. A joined chest needs two matching higher kits. Split the pair before packing. |
 | C02 | [Personal settings](Stowage.md#personal-settings-and-store-cards) live on the player. A Store Card copies the preset name and options. |
 | S07 | The [Finishing Bench](Stowage.md#finish-a-store) registers `StowageFinishingTable` and opens `StowageFinishing`. The bench has no `ItemPort`. Each finish belongs to the same physical cabinet. |
 | B01, U01 | All [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. |
 | B02 | `Stowage_Refill` tops up each existing hotbar stack on request from unprotected, exact matches in the pack. The limit per stack is its list target or, for an unlisted variant, its native stack limit. Restock supplies the pack from a store. |
-| U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to a matching pack. |
+| B03 | [Nesting](Stowage.md#nest-a-pack) permits one level of manually inserted packs. Keep child inventories private and recheck the outer stack before a write. |
+| U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to an eligible pack. Both the action and its direction must allow the variant. |
 | N01, N03 | `Stowage_Store_Controller` owns no cargo. It checks six adjacent faces for accessible cabinets and includes the accessible partner of a joined chest. It counts each store UUID once and skips other controllers, placed packs and liquid stores. |
-| N04 | Ordinary inserts try a matching locked drawer, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
+| N04 | Ordinary inserts try a matching locked drawer or remembered slot, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
 | N06 | The tag records the bound controller UUID in `StowageHome`. A preview is single-use. Recheck reach, pack and tag, membership and revisions before committing. A stale confirmation moves nothing. [See the worked example](Stowage.md#your-first-trip-home). |
 
 ### Conversion, preferences and finishes
@@ -36,6 +39,8 @@ On confirmation Stowage rechecks the watched inventory, hand, orientation and ex
 
 **Tray search.** All terms must match the same stack. `@source` checks the asset pack or the item ID prefix before the first underscore. `#tag` checks tag keys, tag values, categories and subcategories. Plain terms match the localised name or ID. Try `@stowage #tools kit`. Tag sorting uses the first tag key alphabetically, falling back to category and then subcategory.
 
+**Physical slots.** C01 stores reservations, samples, sort exclusions and the display slot on the selected tray. A filtered grid maps back to physical indices. Reserved and excluded slots stay put when sorting. A remembered empty sample is a routing preference with zero stock. Recheck the route and the actual slot before applying a move.
+
 **Applying a finish.** `StowageUseBrush` reads `StowageFinish` from a saved brush. The version 1 design stores body and trim. A cosmetic block state shares the cabinet’s identity and stock. Keep the join or barrel profile when changing colours. The quote covers the whole selected route, including matching members. Stowage rechecks the brush, membership, revisions and permissions before charging for changed surfaces. Refresh stale views. A controller can target linked cabinets or just its own block.
 
 ### Pack and port behaviour
@@ -43,6 +48,10 @@ On confirmation Stowage rechecks the watched inventory, hand, orientation and ex
 **Pack metadata.** The item ID determines capacity. One higher `Stowage_<tier>_Kit` can skip tiers while preserving the `StowagePack` UUID, cargo, fittings, nine packing list entries and slot protection. Automatic transfers skip every tier of kit.
 
 Version 1 Field and Iron packs migrate to version 2 on the next write. The two 64-bit fields `Protected` and `ProtectedHigh` cover slots 1–64 and 65–120 respectively, counting from one. Bit zero of `ProtectedHigh` marks slot 65. Preserve unreadable metadata. Separate inventory checks covered every upgrade path and protection in slots 64, 65 and 120.
+
+**Fitting rules.** `StowageFitting` travels with the item. Validate the role, mode, pause state, Allow or Deny, child order and one-item samples. Basic filters use the first four of nine sample slots. Advanced filters can use all nine. An installed grade occupies the whole role. A paused filter adds no restriction. Pickup and Restock also check the Input Filter. Deposit and Refill check the Output Filter. A paired chest has a separate fitting tray on each half.
+
+**Child edits.** A pack with active `Stowage_Nesting` can accept child packs manually. Assign new shells an identity before insertion. Reject repeated UUIDs, a child with Nesting, grandchildren and a changed outer stack. Save edits by replacing the original outer stack. Check the parent input rule first for Pickup, then respect each child’s input and Pickup filters and skip protected child slots. Neither pausing nor removing Nesting is safe until all children are out.
 
 **Placed packs.** `StowagePlacedPack` holds one pack item shared by the screen and its own `ItemPort`. Inserts and pulls skip protected slots and ineligible cargo. A packing list does not reserve stock against a pipe. Re-resolve the port after lifting or replacement.
 
@@ -56,6 +65,17 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 Count only the returned views. Use each view’s `storageBase` to count a physical store once within the world. Omit the parent total. Withdraw through the selected view and query again for the next operation.
 
+**Counted transfers in development.** Use `visitStock` on each distinct output view. Sum repeated entries for each exact variant within a view. Use `stockInputs(sample)` separately for ordered destinations. A designated destination can be empty. Only use quantities above the native stack size when `bulkStock()` opts in. Pass the sample and count separately to `insertStock` or `extractStock`. Simulate first, recheck the route and use the amount actually returned. These methods require matching development builds.
+
+**Compaction.** Register two or three plain, safe, stackable forms in increasing order. Each step takes an integer ratio from 2 to 64. Keep IDs namespaced and forms unique across chains. For example, retain this registration and call `registration.close()` on unload.
+
+```java
+var registration = Compaction.register(new Compaction.Recipe(
+    "example:metal", List.of("Example_Bar", "Example_Bundle", "Example_Crate"), List.of(9, 9)));
+```
+
+A changed or missing chain leaves the base units recoverable. A press with 82 bars can display nine bundles or one crate. Count 82 once through the controller and direct port. A drawer utility can move the selected form. The representative stack is already included in the balance.
+
 **Return Tag on another mod’s inventory.** [Secondary previews one stack](Stowage.md#one-stack-at-another-inventory) at the hit face. The block and `storageBase` must both resolve to that position. A provider without a block entity needs a storage key that distinguishes successive placements. Deposit requires a simulated matching output as well as free input space. Restock reads `outputsOnly()`. The screen rechecks the exact offer, face permissions, rotation, identity, pack and tag before transfer. A preview reserves nothing.
 
 **Portable storage.** Packs and Travel Trunks include the `PortableStorage` tag under `Infinite`. Use this item tag for a bag with a custom save format. The development version of `Containers.holdsItems(stack)` recognises tagged bags even when empty and checks `StowageStore` metadata on packed item stores. The tag grants no access to the contents. Released API 0.9.0 checks native container capacity only.
@@ -64,13 +84,15 @@ Count only the returned views. Use each view’s `storageBase` to count a physic
 
 Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) directly on the world thread. `FluidLookup.find` returns one channel. South, up, down or a null face starts at 1, east at 2, north at 3 and west at 4, wrapping for fewer channels. These are world faces. `FluidLookup.findAll` returns all permitted channels starting at that preference, then wraps in channel order.
 
-- Compare `FluidLookup.identity` by reference. Count each live column once even if a pipe reaches several sections. Preserve independent drawer channels. Use the original ports for transfers.
+- Compare `FluidLookup.identity` by reference. Count each live column once even if a pipe reaches several sections. Preserve independent drawer channels. Use the original ports for transfers. On the development branch, `FluidLookup.storageKey(port, adjacentBase)` identifies the physical bank behind wrappers.
 - Check the exact fluid ID and simulate the amount in mB. A locked empty reservoir reports no stock and can still refuse an incompatible liquid. Re-query after joins, splits or permission changes. A denied section can close the whole view.
 - The Probe shows levels. `SignalReadings` supplies item or fluid fullness. Fluid readings combine accessible volume and capacity. A lifted section carries only its own cells in `StowageLiquid` metadata.
 
 ## What the server trials established
 
-The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
+**Standard workshop.** Standard `checkMods` passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players.
+
+**Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 
 The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. All seven development mods also ran these trials together.
 
@@ -89,11 +111,13 @@ Two simulated players used the menus. Pickup collected the matching copper from 
 
 With all seven development mods, five real partner items went through the controller, survived the restart and came out of the chest exactly once each. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox.
 
-**Kinetic Stock Links.** In the 0.8.3 diagnostic world, one link read the controller and another read its drawer directly. They counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial. Lattice remains unverified.
+**Kinetic Stock Links.** In the 0.8.3 diagnostic world, one link read the controller and another read its drawer directly. They counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial.
 
 A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 
-Strict `checkMods` still fails even without mods. Repeat with matching assets. Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice remain open.
+**Lattice two-bus test.** Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+
+Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing.
 
 ## Register a port in Infinite API 0.9.0
 
@@ -115,4 +139,4 @@ The optional, versioned interface still needs agreement with Lattice, the Hytale
 3. **Transfer** on the world thread. Recheck the revision, owner, claim, face and filters. Reject stale requests and duplicate commits. Return the amount moved.
 4. **Refresh** changed pages on edits, access changes and unloads. Release watchers on disconnect. Avoid forced chunk loads.
 
-The [A01 trial](Stowage.md#compatibility) would read a drawer containing 64 ore through multiple paths and still find 64. A test double can exercise the counting rule. Compatibility requires the real builds and their recorded versions.
+The full [A01 trial](Stowage.md#compatibility) still needs 64 ore seen through multiple paths including access points, followed by disconnection with all 64 left in the drawer. Record the paired builds and distinguish a simulated withdrawal from a committed one.

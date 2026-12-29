@@ -1,10 +1,10 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Stores](#local-stores) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Fittings](#fittings-and-filters) · [Stores](#local-stores) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
-The [diagnostic trials](#compatibility) reproduced the first trip with real game items and preserved the contents across a restart. The server used older assets. Strict server validation, real clients, multiplayer and full partner trials remain open.
+The [standard workshop](#compatibility) passed with matching server and asset versions on Hytale 0.8.3, including a reload. Real clients, multiplayer and full partner trials remain open.
 
 For a playtest, use a separate instance with matching server and game assets, the development jars together and a fresh world. Keep validation enabled. After the first trip, try [converting a loaded chest](#convert-a-small-chest), [sharing a preset](#personal-settings-and-store-cards) and [finishing a drawer](#finish-a-store).
 
@@ -36,7 +36,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 
 ## Workbench recipes
 
-The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **78 items and 73 Workbench recipes**. You can place 63 items, including 47 item stores and controllers, nine liquid stores, six packs and the Finishing Bench. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
+The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **116 items and 111 Workbench recipes**. You can place 66 items, including 50 item stores and controllers, nine liquid stores, six packs and the Finishing Bench. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
 
 For your first trip, choose **Workbench → Tinkering**. Each of the nine recipes below makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**.
 
@@ -85,21 +85,53 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 1. **Choose how to carry it.** Hold the pack and press **Secondary** to open it. To wear it, put it in the **Chest** armour slot in your inventory. Every tier gives **zero damage resistance** and takes the place of chest armour or a Utility Pack.
 2. **Open it with a Return Tag.** Hold the tag and press **Primary**. Stowage checks the held pack first, then the worn pack, then the hotbar in slot order, then ordinary storage. With the tag in hand, your worn pack comes first. To inspect a different pack, hold that pack and press **Secondary**.
 3. **Skip straight to the tier you want.** At **Workbench → Tinkering**, make a kit with four bars of the target metal and two Light Leather. Open the pack, choose **Move** and click the kit in your inventory. One Gold Kit takes a Field Pack straight to Gold, skipping Copper and Iron. Only a higher tier works. Cargo, fittings, list and protected slots stay with the pack.
-4. **Choose fittings.** In **Move**, click a fitting in your inventory to install it. Click an occupied socket to recover its fitting with space free. There are four different fittings, each usable once, even with seven sockets. Iron has room for Deposit and Restock together. Gold adds a third socket for Pickup or Refill.
+4. **Choose fittings.** In **Move**, click a fitting in your inventory to install it. Click an occupied socket to recover its fitting with space free. Each role fits once. Choose [Fittings](#fittings-and-filters) to change its rules. Iron has room for Deposit and Restock together. Gold adds a third socket for Pickup or Refill.
 
-**Move** transfers as much of a stack as fits. Right-click for one. The upper arrows switch between pages of up to 27 slots. Packs cannot go inside one another. Older Field and Iron Packs keep their protected slots when you first edit them.
+**Move** transfers as much of a stack as fits. Right-click for one. The upper arrows switch between pages of up to 27 slots. To carry another pack, install [Nesting](#nest-a-pack) first. Older Field and Iron Packs keep their protected slots when you first edit them.
 
 **Put a pack down.** Hold the pack itself and press **Primary** to place it. Press **Use** to open it. Pipes can move only ordinary supplies in unprotected slots through permitted faces. Leave inventory space and choose **Lift pack into inventory** before applying a kit. Breaking it returns one pack with its contents.
 
 ### Keep supplies on hand
 
-- **Pickup** matches an exact variant already in the pack or on its list. With custom screens closed, only the newly added quantity in ordinary storage is eligible. Existing stacks and hotbar additions stay put. Pickup can collect beyond a list target.
+- **Pickup** in Default mode matches an exact variant already in the pack or on its list. With custom screens closed, only the newly added quantity in ordinary storage is eligible. Existing stacks and hotbar additions stay put. Pickup can collect beyond a list target.
 - **Set list** copies the amount of a supply stack from your pack, inventory or hotbar. Each of the nine entries can request up to one native stack. Select an entry and use **-1**, **+1**, **16**, **Max** or **Clear**. Right-click an entry to remove it.
 - **Protect** toggles a slot, even an empty one. A gold bar marks it. Automatic transfers skip that slot. Its contents still count towards the target. You can move them manually. Equipment, items with durability, fittings, tape, upgrade kits and Return Tags are ineligible for the packing list and automatic transfers.
 
 **Refill your hotbar.** Make **Refill** at **Workbench → Tinkering** with 2 Copper Bars and 2 Plant Fibre. If Pickup fills your only socket, remove it first. Fit Refill, put three torches on your hotbar, keep matching torches in the pack and set the torch target to **16**. Press **Refill matching hotbar stacks** in the pack. Up to 13 torches move from unprotected pack slots to the hotbar. Press again at 16 and that stack stays put.
 
 The button checks each existing hotbar stack in slot order. Two stacks of torches can each reach 16 if you have enough supplies. Unlisted supplies top up to their native stack limit. Empty slots stay empty. To bring more torches **into the pack** from a store, use [Restock](#local-stores).
+
+### Fittings and filters
+
+| <img src="data/stowage/Stowage_Input_Filter.png" alt="Input Filter" width="56"> | <img src="data/stowage/Stowage_Advanced_Pickup.png" alt="Advanced Pickup" width="56"> | <img src="data/stowage/Stowage_Nesting.png" alt="Nesting" width="56"> |
+| :---: | :---: | :---: |
+| **Input Filter** · incoming items | **Advanced Pickup** · nine samples | **Nesting** · one level |
+
+At **Workbench → Tinkering**, combine one Copper Bar and two Plant Fibre for a **Blank Fitting**. Add one Light Leather for an **Input Filter** or one Iron Bar for an **Output Filter**. To make an advanced Pickup, Deposit, Restock, Refill, Input Filter or Output Filter, combine the basic fitting with one Gold Bar and one unit of Blue Crystal Shards. The [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes) mark fittings awaiting a gameplay check as **Recipe only**.
+
+1. **Pack.** Install or remove fittings in **Move**, then choose **Fittings** to edit them. Type a label of up to 32 characters and press **Rename**. Save a blank label to restore the tier name.
+2. **Store.** Open **Fittings** above the inventory in a chest, ordinary or Limited Barrel or placed Travel Trunk. Click a compatible fitting in your inventory to install it. Right-click a socket to remove it. Each half of a chest pair has its own sockets. From Field to Adamantite, a store has **1, 1, 2, 3, 4 or 5** sockets. [Drawer hardware](#drawer-capacity-and-utilities) is separate.
+3. **Try a shortcut.** Hold an Input Filter and press **Secondary** on a nearby store or placed pack. Each role fits once, even across grades. Select a socket, use the arrows to swap positions and choose **Pause** or **Enable**. A paused fitting keeps its settings and occupies its socket. Leave space before removing a fitting. Its settings travel with it.
+4. **Try a copper filter.** Select the Input Filter, then click a Copper Bar in your inventory or the open tray. This copies a sample and switches Default or In stock to **Exact stack**. With **Allow**, try depositing copper and iron. Copper should go in and iron should stay with you. Switch to **Deny** to reverse the rule.
+
+| Filter | Samples | Match modes |
+| --- | ---: | --- |
+| Basic | 4 | Default, Exact stack, Item type, In stock |
+| Advanced | 9 | All basic modes plus Category, Source mod, Item data, Durability and Shared tag |
+
+**Default** adds no extra rule. Default Pickup uses the pack or list. **Exact stack** compares the variant regardless of quantity. **Item type** follows the ID. **In stock** uses existing contents. Advanced rules can match a category, source mod or shared tag. **Item data** compares metadata for the same type. **Durability** checks current and maximum durability for that type.
+
+Click a sample to clear it. In a sample mode, an empty Allow list blocks everything and an empty Deny list allows everything. **Restore default filter** clears the samples and resets matching. A sample cannot be withdrawn.
+
+**Input Filter** checks incoming supplies, including pack Pickup and Restock. **Output Filter** checks outgoing automation, Deposit and Refill. Each pack action also checks its own rule. If a preview says **Filtered**, check both rules. A paused filter adds no restriction. Use **Move** for manual recovery.
+
+### Nest a pack
+
+1. Craft **Nesting** with one Blank Fitting, four Light Leather and two Gold Bars. Install it in the outer pack. In **Move**, click another pack in your inventory to put it inside.
+2. Right-click that pack in the grid to open it. Choose **Outer pack** to return. Left-click the child in Move to take it out.
+3. Try Nesting and Pickup in an Iron Pack and Pickup in a Field Pack. Add the same copper sample to both Pickup filters and nest the Field Pack. Select Nesting in **Fittings** and switch between **Pick up in parent first** and **Pick up in child first**. Close the screen and collect more copper. The first eligible pack takes what fits and the next can take the rest.
+
+Check the outer Input Filter first. Each child needs its own enabled Pickup and must pass its own input rule. Children are tried in slot order, skipping protected child slots. Nesting allows one level. A child cannot carry Nesting or another pack. Self-storage, duplicate identities, unsafe bags and automatic nesting are refused. Remove every child before pausing or removing Nesting.
 
 ### Local stores
 
@@ -123,10 +155,61 @@ Press **Use** to open a store. Click an inventory or hotbar stack to deposit it,
 - **Join chests.** Put two unpaired chests of the same tier side by side, facing the same way. Leave both lids clear. Choose **Join chest**. Look for joining boards, straps and brass studs at the seam. Choose **Other half** to switch trays. Two Iron Chests give 108 slots. Manual moves affect the half on screen. Choose **Split pair** with both halves loaded and accessible. Each keeps its own stock.
 - **Turn an ordinary barrel.** It opens under a solid block. **Turn** cycles the top through up, north, east, south and west. Toggle **Oak** or **Cedar** for oiled oak or smoked cedar. **Inset** gives the head a brass bung. **Flat** covers it with boards.
 - **Find a stack.** In a chest, ordinary barrel or placed trunk, open **Controls** and type in **Find**. Combine a name or item ID with `@source` for a mod or ID prefix and `#tag` for a tag or category. Try `@stowage #tools kit` to find Stowage kits. Every term must match the same stack. Case makes no difference. **Clear search** restores the full tray.
-- **Sort the tray.** Cycle **Sort by** through Name, Source, Count and Tag, then press **Sort**. This sorts the entire tray, including items outside the search. Count puts larger stacks first. Tag uses the first tag key alphabetically, then falls back to category or subcategory. Enter a label and press **Name** to rename a store.
-- **Pick a front.** Item Drawers hold 32, 16, 10 or 8 native stacks per front for one, two, three or four fronts respectively. Aim at the front of a Drawer or Limited Barrel and press **Use**. Multi-front stores open in Controls by default. Select a numbered **Front** or sample icon to change compartments.
+- **Sort the tray.** Cycle **Sort by** through Name, Source, Count and Tag, then press **Sort**. This sorts the entire tray, including items outside the search. Reserved slots and slots marked **Skip in sort** stay put. Count puts larger stacks first. Tag uses the first tag key alphabetically, then falls back to category or subcategory. Enter a label of up to 28 characters and press **Name** to rename a store.
+- **Pick a front.** Item Drawers start with 32, 16, 10 or 8 native stacks per front for one, two, three or four fronts respectively. Aim at the front of a Drawer or Limited Barrel and press **Use**. Multi-front stores open in Controls by default. The grid shows up to one stack at a time. Select a numbered **Front** or sample icon to change compartments.
 - **Keep a sample.** Deposit a stack or hold a sample for an empty front. Choose **Lock** to remember the variant at zero. **Unlock** releases it. Use **Hide icon** or **Show icon** and cycle the readout between count, fill, both and no figures. A smaller sample at zero holds no stock. Locking consumes nothing and grants no ownership.
 - **Put matches away.** **Stow like** moves eligible matches from ordinary storage to the selected half or front, leaving your hotbar and pack alone. On the Transfers screen, general stores offer **Store matching stacks**. Divided stores offer **Lock sample** or **Unlock sample**.
+
+### Slots and pocket moves
+
+Choose **Controls → Slots + moves** on a chest, ordinary barrel or placed Travel Trunk. On a pair, use **Other half** to switch trays first. Select a slot in the grid. The number identifies the physical slot even during a search. These rules follow the tray through upgrades and tape moves.
+
+| Control | What to expect |
+| --- | --- |
+| **Reserve** | A gold line reserves this space for the current variant or a held sample. With neither, it keeps the space empty. |
+| **Remember** | A teal line marks a sample. Matching stock prefers that slot, even after withdrawal. Other items can use it unless reserved. Use **Release** before **Forget sample**. Samples add zero stock and grant no access. |
+| **Skip in sort** | A red line marks a slot that stays put. Choose **Include in sort** to undo it. Reserved slots stay put too. |
+| **Display slot** | Show the item on the front, falling back to its remembered sample. Use **Turn display** for a quarter turn. The button shows **Turn** and the current angle while that slot is on display. Select the same slot and choose **Remove display** to clear it. |
+
+Choose **Stow all**, **Stow matching**, **Take all** or **Take matching** to move ordinary supplies between your pockets and the whole selected tray or front. On an item drawer, look under **Controls → Fittings**. A matching deposit can follow a remembered sample. A matching withdrawal needs a match in your pockets. The hotbar, equipment, protected and incompatible supplies stay put. Leave the panel for individual moves.
+
+### Compacting drawers and Armoury
+
+| Workbench → Tinkering | Planks | Other materials |
+| --- | ---: | --- |
+| <img src="data/stowage/Compacting_Drawer_2.png" alt="" width="78"> **Compacting Drawer 2** | 8 | 4 Iron Bars and 2 Copper Bars |
+| <img src="data/stowage/Compacting_Drawer_3.png" alt="" width="78"> **Compacting Drawer 3** | 8 | 6 Iron Bars and 3 Copper Bars |
+| <img src="data/stowage/Armoury.png" alt="" width="78"> **Armoury** | 12 | 8 Iron Bars and 4 Light Leather |
+
+**Count one balance.** Nine Copper, Iron or Gold Bars make a matching Bundle. Nine bundles make one Crate. A two-front press accepts bars and bundles. Three fronts add crates. Deposit a supported form through any front. **Lock** applies to the whole press.
+
+Put 82 copper bars in a three-front press. The fronts show **82 bars**, **nine bundles** or **one crate**. Select the crate front and right-click for one. This spends 81 bars and leaves one bar. Click for a stack. Pipes and controllers see base units. A press starts at 32 native stacks of bars.
+
+**Armoury.** Store up to 4,096 unstackable tools, weapons and armour pieces through the menu or external ports. Each keeps its condition and item data. Search for a piece and click it. Bulk pocket moves skip equipment. The Armoury takes no drawer fittings or tier kits.
+
+### Drawer capacity and utilities
+
+Use **Controls → Fittings** on an item drawer or press. Hold the fitting and press **Fit held capacity upgrade**. On a [Fluid Drawer](#cisterns-and-fluid-drawers), use **Fit held capacity** below the reservoirs. Regular item and fluid drawers have four capacity sockets, presses have three. Click an occupied socket to recover the fitting. Take out excess stock or liquid before reducing capacity.
+
+| Capacity fitting | Workbench materials | Effect per compartment |
+| --- | --- | --- |
+| ×8, ×16, ×24, ×32 | 3 planks plus 4 Copper, 5 Iron, 6 Gold or 7 Cobalt Bars respectively | Multiply the starting capacity. Two ×8 fittings give 64 times the original capacity, up to the Max ceiling. |
+| Max | 3 planks, 8 Adamantite Bars, 2 Obsidian | Set the ceiling of 2,147,483,647 base units or mB. |
+| Single | 1 plank, 1 Copper Bar | Limit to one native stack or 1,000 mB. |
+
+**Max** and **Single** each need all capacity sockets to themselves. The separate utility socket takes one plain part. Choose **Fit held utility**. It starts paused. For a timed action, choose the front, world side (initially Up) and interval of 30, 100 or 10 server ticks. Test **Run once** before **Paused / start**. Use **Running / pause** to stop it. Scheduled work needs loaded chunks. Press **Remove** with room for the part.
+
+| Utility | Workbench materials | What to try |
+| --- | --- | --- |
+| Pusher or Puller | 2 planks plus 2 Iron or Gold Bars respectively | Send or receive up to 16 items or 250 mB per operation. A press uses the selected form. Check permissions and face settings. A neighbour can take less. A drawer cannot feed its own controller. |
+| Collector | 2 planks, 2 Copper Bars | Gather up to 16 loose items in the adjacent block. |
+| Signal | 2 planks, 2 Cobalt Bars | Enable to report one front’s fill while stock counts cover the whole drawer. |
+| Spring or Drip | 3 planks plus 3 Iron or Gold Bars respectively | Add up to 250 mB of water or 25 mB of lava to a Fluid Drawer. Put the corresponding source or an accessible tank with a full bucket on the selected side. The source stays in place. |
+| Drawer Obsidian | 3 planks, 3 Cobalt Bars | On an ordinary item drawer, put water on the selected side and lava opposite. Each operation grows one Obsidian. You can also craft one from 2 Basalt and 2 Volcanic Rock. |
+| Overflow | 2 planks, 2 Adamantite Bars | Hold matching plain supplies at a full locked item front. **Discard surplus** shows the amount. **Confirm discard** within 150 ticks destroys only the held stack. |
+| Provider | 3 planks, 3 Copper Bars | Creative mode is required for installation and use. Lock a plain sample and choose **Supply stack** for up to one stack. |
+
+Overflow and Provider are manual only. Neither changes what a pipe can take. See the [illustrated drawer walkthrough](http://127.0.0.1:4173/#guide/stowage-drawers).
 
 ### Convert a small chest
 
@@ -146,13 +229,13 @@ An open chest window, unopened loot, extra components, unsafe cargo and denied a
 
 ### Connect a controller
 
-The Store Controller has no slots. It checks the six adjacent faces for chests, barrels, Limited Barrels, placed trunks and item drawers. A joined chest can bring its accessible partner into the route. Each store counts once. Other controllers, placed packs and liquid stores stay separate. The screen reports unavailable sides and shows the selected pack for review.
+The Store Controller has no slots. It checks the six adjacent faces for chests, barrels, Limited Barrels, placed trunks, the Armoury and item drawers including presses. A joined chest can bring its accessible partner into the route. Each store counts once. Other controllers, placed packs and liquid stores stay separate. The screen reports unavailable sides and shows the selected pack for review.
 
 **Set a port.** In Controls, choose a world face. Cycle **Port** through Both ways, Output only, Input only and Closed. Automation must satisfy the controller face and the connected store’s face. Manual access still depends on permissions.
 
-An item store can preview a pack transfer directly without a tag. A controller requires the bound tag. **Stow** uses Deposit to reserve the packing list and put away surplus, trying locked samples first and existing matches next. **Restock** uses Restock to fetch only the missing amounts. **Both** needs both fittings.
+An item store can preview a pack transfer directly without a tag. A controller requires the bound tag. **Stow** uses Deposit to reserve the packing list and put away surplus, trying locked or remembered samples first and existing matches next. **Restock** uses Restock to fetch only the missing amounts. **Both** needs both fittings.
 
-**No matching store** means you may need to lock a drawer or seed a chest. **Protected** marks supplies that cannot move automatically. **Pack full** calls for space in unprotected slots. **Short supply** means the accessible stores cannot meet a target.
+**No matching store** means you may need to lock a drawer or seed a chest. **Filtered** points to a [fitting rule](#fittings-and-filters). **Protected** marks supplies that cannot move automatically. **Pack full** calls for space in unprotected slots. **Short supply** means the accessible stores cannot meet a target.
 
 ### One stack at another inventory
 
@@ -241,7 +324,7 @@ Stack matching cisterns vertically for one liquid. Choose a Fluid Drawer for ind
 2. **Pour or collect.** Hold a compatible container, press **Use** on any section and choose **Pour into tank** or **Fill held container**. Each press exchanges one container. Stay within six blocks. Check the level again if it changes.
 3. **Read the level.** Cisterns fill from the bottom and draw from the top. Pour 10,000 mB into two empty Field Cisterns. The bottom holds 8,000 mB and the top holds 2,000 mB. Take 1,000 mB and the top has 1,000 mB left. Lift that section and it keeps its own 1,000 mB. The lower section still has 8,000 mB.
 
-**Choose a drawer channel.** Each Fluid Drawer holds 32,000 mB overall. Choose one reservoir of 32,000 mB, two of 16,000 mB or four of 8,000 mB. Press **Select** beside the channel before pouring or collecting. Pour some liquid first, then choose **Lock type**. The channel remembers it even when empty. **Unlock type** releases an empty channel.
+**Choose a drawer channel.** Each Fluid Drawer starts with 32,000 mB overall before [capacity fittings](#drawer-capacity-and-utilities). Choose one reservoir of 32,000 mB, two of 16,000 mB or four of 8,000 mB. Press **Select** beside the channel before pouring or collecting. Pour some liquid first, then choose **Lock type**. The channel remembers it even when empty. **Unlock type** releases an empty channel.
 
 **Choose a pipe face.** These are world directions. A single-port pipe sees one channel. A [multi-port connection](Stowage-API.md#liquid-ports) can see all permitted channels starting with the preferred one.
 
@@ -252,15 +335,15 @@ Stack matching cisterns vertically for one liquid. Choose a Fluid Drawer for ind
 | North | 1 | 1 | 3 |
 | West | 1 | 2 | 4 |
 
-Check the Probe for liquid, level and capacity. The fluid signal reading combines accessible volume and capacity. Each cistern section reports its group, so count a column only once.
+Check the Probe for liquid, level and capacity. The default fluid signal reading combines accessible volume and capacity. Enable [Drawer Signal](#drawer-capacity-and-utilities) to read one channel. Each cistern section reports its group, so count a column only once.
 
 ## Future connections
 
-The unreleased workshop covers worn, carried and placed packs, chest pairs, barrels, Travel Trunks and liquid stores. Glyph’s Field Case and Circuitry’s Carry Case are separate items. Access points, wider networks and the Lattice storage bus remain proposals. The diagram shows two proposed integrations.
+The unreleased workshop covers worn, carried and placed packs, chest pairs, barrels, Travel Trunks and liquid stores. Glyph’s Field Case and Circuitry’s Carry Case are separate items. Stowage access points and wider networks remain planned. A real Lattice build has run a [two-bus test](#compatibility). The diagram shows a separate planned trial with 64 ore.
 
 ![Proposed drawer wall. The Store Controller connects to a Lattice storage bus and a Glyph Link Port. Both read the same 64 copper ore.](src/stowage.svg)
 
-- **Lattice** is the Applied Energistics 2 (AE2) project for Hytale. A storage bus would let a network terminal list the permitted contents of the wall and use them for crafting. Seeing the same drawer through another access point should still give a total of 64. Disconnecting the bus should leave all 64 in the drawer.
+- **Lattice** is the Applied Energistics 2 (AE2) project for Hytale. In the full trial, use a storage bus to expose permitted stock to a network terminal and try a crafting job. Seeing the same drawer through another access point should still give a total of 64. Disconnecting the bus should leave all 64 in the drawer.
 - **Glyph** could read the count through a Link Port. In this example a Terminal would show 64 copper ore on a Display and warn when the count falls below 80. The alert level is an example for a script.
 
 **How priority would work.** In a separate network trial, a copper drawer has priority over an empty cell. Of 48 ore offered, 40 fit in the drawer and the remaining eight go to the cell. A request for ten should take eight from the cell and two from the drawer. Lattice would choose the storage destination. Stowage would choose the matching drawer.
@@ -273,9 +356,11 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Six pack tiers.** Checks covered every upgrade path and protection in slots 64, 65 and 120. See the [mod author notes](Stowage-API.md#what-the-development-build-exposes) for the save format.
 
-**Open workshop checks.** These include physical client controls and labels, crafting, conversion with matching assets, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
+**Standard workshop.** Standard checkMods passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players.
 
-**Diagnostic worlds.** The server trials used Hytale 0.8.3 with installed 0.7.7 assets. Only the diagnostic runs allowed asset errors. Strict server validation still fails even without mods. It needs matching assets.
+**Open workshop checks.** These include physical client controls and labels, crafting and chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
+
+**Earlier diagnostic worlds.** The earlier server trials used Hytale 0.8.3 with installed 0.7.7 assets. Only the diagnostic runs allowed asset errors. The results below belong to those earlier builds.
 
 The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. All seven development mods also ran these trials together.
 
@@ -288,18 +373,20 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 - **Liquids.** Removing the middle of three Field Cisterns left 8,000 mB below and 3,000 mB above. Replacing it restored all 19,000 mB of water. Channel 3 of a Fluid Drawer accepted only 250 mB of an offered 1,000 mB. The column retained 18,750 mB after restart. The drained fourth channel kept its water lock and refused lava.
 - **Infinite API and Stowage.** The [first trip](#your-first-trip-home) used real game items. The drawer took 40 of 48 copper ore, the pack went from 3 to 16 torches and the protected pickaxe stayed put. A second press, a stale preview and a simulated claim denial moved nothing. After restart the quantities, tag binding and protected slot were intact. A separate empty drawer still remembered its locked sample.
 - **All seven development mods.** The controller accepted one each of Kinetic Cogwheel, Circuitry Core Silicon, Signals Lever, Rootstock Imperium Ingot and Glyph Paper. All five survived the restart. Each came out of the Field Chest exactly once. Simulated inserts refused the Glyph Field Case, Circuitry Carry Case and brown Kinetic Toolbox as nested storage.
-- **Kinetic Stock Links.** In the 0.8.3 diagnostic world, one link read the Store Controller and another read its Drawer directly. The network counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial. Lattice remains unverified.
+- **Kinetic Stock Links.** In the 0.8.3 diagnostic world, one link read the Store Controller and another read its Drawer directly. The network counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial.
 - **Competing previews.** Two simulated players used the menus. The first loaded 25 copper ore and fitted Pickup. With the pack closed, Pickup collected the next 23 matching ore from ordinary storage. Both players previewed the same torch supply. The first confirmed **Both** and took 13 torches. The controller refused the second player’s stale **Restock** confirmation.
 - **Other inventories.** In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.
 - **Scripted automation.** A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 
-**Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice still need testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
+**Lattice two-bus test.** Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
 
-All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. A01–A08 are blocked until a Lattice build is available.
+**Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
+
+All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. A01 is under test with a real partner build. The wider Lattice trials need separate evidence.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested versions | Status |
 | --- | --- | --- | --- | --- |
-| I01 | Stowage with only Infinite API | Infinite API 0.9.0 | None | Planned |
+| I01 | Stowage with only Infinite API | Infinite API 0.9.0 | None | Under test |
 | I02 | Native containers and third-party ports | Hytale 0.8.x, add-ons separate | None | Planned |
 | I03 | Custom variants, fluids and recipes | Separate add-ons | None | Planned |
 | I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | None | Planned |
@@ -309,15 +396,15 @@ All **18 checks** are open. The pack column shows what is available today. The t
 | I08 | Glyph Terminal, Display and Rover | 0.9.0 | None | Planned |
 | I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | None | Planned |
 | I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | None | Planned |
-| A01 | Lattice storage bus and overlapping views | Outside the pack | None | Blocked |
-| A02 | Drawer and cell priority | Outside the pack | None | Blocked |
-| A03 | Filtered imports and exports | Outside the pack | None | Blocked |
-| A04 | Crafting reservations and cancellation | Outside the pack | None | Blocked |
-| A05 | Compacting and shared balances | Outside the pack | None | Blocked |
-| A06 | Fluid drawers and cisterns | Outside the pack | None | Blocked |
-| A07 | Loss of power or access | Outside the pack | None | Blocked |
-| A08 | Simultaneous requests and large networks | Outside the pack | None | Blocked |
+| A01 | Lattice storage bus and overlapping views | Outside the pack | None | Under test |
+| A02 | Drawer and cell priority | Outside the pack | None | Planned |
+| A03 | Filtered imports and exports | Outside the pack | None | Planned |
+| A04 | Crafting reservations and cancellation | Outside the pack | None | Planned |
+| A05 | Compacting and shared balances | Outside the pack | None | Planned |
+| A06 | Fluid drawers and cisterns | Outside the pack | None | Planned |
+| A07 | Loss of power or access | Outside the pack | None | Planned |
+| A08 | Simultaneous requests and large networks | Outside the pack | None | Planned |
 
-**Planned** means the test is open. **Test double only** covers a simulation. **Verified** requires a real pairing at the listed versions. **Limited** records a tested restriction. **Blocked** identifies an obstacle to testing.
+**Planned** means the test is open. **Under test** records partial evidence. **Test double only** covers a simulation. **Verified** requires a real pairing at the listed versions. **Limited** records a tested restriction. **Blocked** identifies an obstacle to testing.
 
 For the item ports, development stock view and proposed shared catalogue, see [Stowage for mod authors](Stowage-API.md).

@@ -16,6 +16,14 @@ const layouts = {
     stores: [['Iron_Chest', 'Join a pair'], ['Iron_Limited_Barrel_3', '20 stacks per front'], ['Iron_Travel_Trunk', 'Carry 54 slots']],
     caption: 'Three Iron stores. Join two chests for 108 slots, separate three supplies in a barrel or take a trunk with you.',
   },
+  'stowage-fittings': {
+    stores: [['Stowage_Input_Filter', 'Check incoming items'], ['Stowage_Advanced_Pickup', 'Nine sample spaces'], ['Stowage_Nesting', 'One level of packs']],
+    caption: 'Choose a fitting for each job. A basic fitting and its advanced version share one role.',
+  },
+  'stowage-drawers': {
+    stores: [['Compacting_Drawer_2', 'Bars and bundles'], ['Compacting_Drawer_3', 'Add crates'], ['Armoury', '4,096 individual pieces']],
+    caption: 'Choose a press for interchangeable forms of one metal. The Armoury keeps equipment separate.',
+  },
   'stowage-liquids': {
     stores: [['Field_Cistern', '8,000 mB'], ['Fluid_Drawer_2', '2 × 16,000 mB'], ['Fluid_Drawer_4', '4 × 8,000 mB']],
     caption: 'Stack matching cisterns for one liquid. Choose a Fluid Drawer for independent reservoirs.',
@@ -27,7 +35,7 @@ export function stowageLayout(id) {
   return `<figure class="stowageSetup">
     <div>${list(stores, ([id, detail]) => `<div>
       <img src="./stowage/${id}.png" alt="" width="320" height="320">
-      <strong>${id.replaceAll('_', ' ')}</strong><small>${detail}</small>
+      <strong>${id.replace(/^Stowage_/, '').replaceAll('_', ' ')}</strong><small>${detail}</small>
     </div>`)}</div>
     <figcaption>${esc(caption)}</figcaption>
   </figure>`

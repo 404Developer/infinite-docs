@@ -21,10 +21,12 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
   assert.deepEqual([...markdown.matchAll(/^\| ([A-Z]\d\d) · /gm)].map(match => match[1]), codes)
   assert.deepEqual([...html.matchAll(/<dt>([A-Z]\d\d) · /g)].map(match => match[1]), codes)
   for (const page of [markdown, html]) {
-    assert.ok(page.includes('20 of 45 gameplay groups have playable parts. All 18 integration trials remain open.'))
+    assert.ok(page.includes('playable examples from 25 of 45 gameplay groups. All 18 integration trials remain open.'))
     for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
     assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
-    assert.match(page, /Strict validation.*matching assets/)
+    assert.match(page, /Standard checkMods.*solo workshop passed with matching 0\.8\.3 assets/)
+    assert.match(page, /Lattice 0\.1\.0 at 4b724e0d8/)
+    assert.doesNotMatch(page, /need a partner build|blocked until matching assets|A01–A08 need a Lattice build/i)
     assert.match(page, /Record a trial[\s\S]*restart[\s\S]*log or screenshot/)
     assert.doesNotMatch(page, /#(?:item|recipe|mod)\/(?:Stowage|Lattice)|--ignore-broken-mods/i)
   }
@@ -46,8 +48,8 @@ test('examples and next steps agree for each code in Markdown, the full article 
 })
 
 test('partial groups link to current controls and planned groups lead to the checklist', () => {
-  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 20)
-  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 25)
+  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 25)
+  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 20)
   for (const row of gameplay) {
     const result = search(row.id)
     assert.ok(result.some(entry => entry.href === checklist), row.id)
@@ -55,25 +57,27 @@ test('partial groups link to current controls and planned groups lead to the che
     assert.equal(Boolean(row.guide), Boolean(row.now), row.id)
     if (!row.now) assert.equal(result[0].href, checklist, row.id)
   }
-  for (const term of ['Stowage checklist', 'Echo Drawer', 'Armoury Cabinet'])
+  for (const term of ['Stowage checklist', 'Echo Drawer', 'Bedroll'])
     assert.equal(search(term)[0].href, checklist, term)
-  assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 2 of 63 checks/)
-  assert.match(checklistResults('nesting', 'Packs', 'Planned'), /B03 · Nesting/)
-  assert.match(checklistResults('nesting', 'Packs', 'Playable in part'), /No matches/)
+  assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 3 of 63 checks/)
+  assert.match(checklistResults('nesting', 'Packs', 'Playable in part'), /B03 · .*Nesting/)
+  assert.match(checklistResults('nesting', 'Packs', 'Planned'), /No matches/)
 })
 
-test('limited diagnostic observations and blocked Lattice tests keep all compatibility results open', () => {
+test('the standard solo workshop and partial two-bus trial leave formal compatibility checks open', () => {
   for (const row of trials) {
-    const blocked = row.id.startsWith('A')
-    assert.equal(row.status, blocked ? 'Blocked' : 'Diagnostic only')
-    assert.equal(Boolean(row.now), !blocked)
-    assert.equal(row.result, blocked ? 'Blocked' : 'Planned')
+    const status = { I01: 'Server tested', A01: 'Under test' }[row.id] ?? (row.id.startsWith('A') ? 'Planned' : 'Diagnostic only')
+    assert.equal(row.status, status, row.id)
+    assert.equal(Boolean(row.now), status !== 'Planned')
+    assert.equal(row.result, ['I01', 'A01'].includes(row.id) ? 'Under test' : 'Planned')
     assert.equal(row.versions, 'None')
     assert.equal(search(row.id)[0].href, '#guide/stowage-compatibility')
   }
-  assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 10 of 63 checks/)
+  assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 9 of 63 checks/)
+  assert.match(checklistResults('', 'Partner trials', 'Server tested'), /I01 · .*API and Stowage/)
   assert.match(checklistResults('Rover', 'Partner trials'), /switched off before saving/)
-  assert.match(checklistResults('', 'Lattice', 'Blocked'), /Showing 8 of 63 checks/)
-  assert.match(checklistResults('Priority', 'Lattice', 'Blocked'), /A02 · .*Priority/)
+  assert.match(checklistResults('', 'Lattice', 'Under test'), /Showing 1 of 63 checks.*A01 · .*18 and previewed 14.*11 for both/s)
+  assert.match(checklistResults('', 'Lattice', 'Planned'), /Showing 7 of 63 checks/)
+  assert.match(checklistResults('Priority', 'Lattice', 'Planned'), /A02 · .*Priority/)
   assert.match(checklistResults('', 'Lattice', 'Diagnostic only'), /No matches/)
 })

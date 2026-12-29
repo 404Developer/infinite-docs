@@ -46,19 +46,21 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 
 ## Stowage preview
 
-[Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. [Diagnostic worlds](Stowage.md#compatibility) reproduced the trip with real items and preserved the contents across a restart. Strict server validation still fails with mismatched assets. Real clients, multiplayer and full partner trials remain open.
+[Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. The [standard workshop](Stowage.md#compatibility) passed validation and reload with a matching 0.8.3 server and assets. Real clients, multiplayer and full partner trials remain open.
 
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
-- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 78 unreleased items and 73 recipes by group, item or ingredient.
+- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 116 unreleased items and 111 recipes by group, item or ingredient.
 - [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.
+- [Fittings and filters](http://127.0.0.1:4173/#guide/stowage-fittings) covers [filter rules](Stowage.md#fittings-and-filters), [nesting](Stowage.md#nest-a-pack) and Pickup order.
 - [Chests, barrels, drawers and trunks](http://127.0.0.1:4173/#guide/stowage-stores) covers [conversion](Stowage.md#convert-a-small-chest), [joining, sorting, packing and port settings](Stowage.md#local-stores).
+- [Compacting drawers and Armoury](http://127.0.0.1:4173/#guide/stowage-drawers) explains [metal forms](Stowage.md#compacting-drawers-and-armoury), [capacity and utilities](Stowage.md#drawer-capacity-and-utilities).
 - [Personal settings and Store Cards](http://127.0.0.1:4173/#guide/stowage-settings) explains [personal overrides and sharing a preset](Stowage.md#personal-settings-and-store-cards).
 - [Finishing Bench and Brush](http://127.0.0.1:4173/#guide/stowage-finishes) compares [three finish designs](Stowage.md#compare-body-and-trim) and their material costs.
 - [Cisterns and Fluid Drawers](http://127.0.0.1:4173/#guide/stowage-liquids) explains [column capacity, channel selection and pipe faces](Stowage.md#cisterns-and-fluid-drawers).
 - [Preview checklist](http://127.0.0.1:4173/#guide/stowage-coverage) lets you search [45 gameplay groups and 18 trials](Stowage-Coverage.md) by code, family or progress.
-- [Compatibility](http://127.0.0.1:4173/#guide/stowage-compatibility) tracks 18 open trials including the proposed Lattice storage bus.
+- [Compatibility](http://127.0.0.1:4173/#guide/stowage-compatibility) tracks 18 open trials including the ongoing Lattice two-bus test.
 - [For mod authors](http://127.0.0.1:4173/#guide/stowage-api) covers item and fluid ports, portable storage and the read-only Stowage stock view.
 
 ## Find your way
@@ -82,7 +84,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The ten Stowage pages bring the guide total to 148. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The twelve Stowage pages bring the guide total to 150. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 
@@ -94,7 +96,7 @@ For the unreleased Stowage pages, run `node tools/stowage.js ../infinite-mods --
 
 The importer reads inline `Recipe` and `Recipes` entries and separate JSON files under `Server/Item/Recipes`. A separate file needs a primary output. Each path keeps its inputs, quantities, stations, categories, tier, time and secondary products. Several eligible stations for one recipe still count as one path. The combined bill skips items with alternatives until a station filter leaves one path. Unrecognised fields stop the import for review. Check Java-only processing, conditional yields and custom station costs against the mod before describing them.
 
-For an item without a recipe, record the exact ID in [stowage-guide.json](data/stowage-guide.json) with a reviewed `route` (`upgrade`, `loot` or `admin-only`), reader-facing `detail` and an `evidence` source. Unclassified items show “Acquisition unconfirmed”. A new recipe for a reviewed route needs reconciliation. An optional `family` sets a workshop filter independently of block type. Internal visual states belong under their parent item.
+For an item without a recipe, record the exact ID in [stowage-guide.json](data/stowage-guide.json) with a reviewed `route` (`upgrade`, `loot` or `admin-only`), reader-facing `detail` and an `evidence` source. Unclassified items show “Acquisition unconfirmed”. A new recipe for a reviewed route needs reconciliation. An optional `family` sets a workshop filter independently of block type. Set `recipeOnly` to `true` for a confirmed recipe with unfinished behaviour. This hides provisional gameplay text in the workshop and search. Internal visual states belong under their parent item.
 
 The importer counts each item with a `BlockType` once. It checks storage components, port tags, menu bindings and portable item controls, and handles workstations separately.
 

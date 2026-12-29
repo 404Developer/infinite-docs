@@ -719,7 +719,7 @@ export function article(g) {
       ${workshopTables[g.id] ? referenceTable(workshopTables[g.id]) : ''}
       ${g.id === 'stowage-compatibility' ? `<figure class="stowageWall">
         <img src="./stowage.svg" alt="One drawer holds 64 copper ore. A Store Controller would let a Lattice storage bus and a Glyph Link Port see the same 64." width="600" height="340">
-        <figcaption>Future proposals only. A Lattice bus and a Glyph Display would each read the same 64 ore independently.</figcaption>
+        <figcaption>Planned test with 64 ore. The separate two-bus trial used 11 ore and a real Lattice build.</figcaption>
       </figure>` : ''}
       ${g.id === 'rootstock' ? itemTips() : ''}
       ${g.id === 'rootstock-growing' ? cropGallery() : ''}

@@ -23,12 +23,19 @@ export function withGuide(rows, guide) {
     const item = byId.get(id)
     if (!item) throw new Error('Unknown Stowage guide item ' + id)
     const text = value => typeof value === 'string' && value.trim().length > 0
-    if (!entry || (!entry.family && !entry.route) ||
+    if (!entry || (!entry.family && !entry.route && !entry.recipeOnly) ||
+      (entry.recipeOnly !== undefined && (entry.recipeOnly !== true || !pathsFor(item).length)) ||
       (entry.family !== undefined && !text(entry.family)) ||
       (entry.route !== undefined && (!Object.hasOwn(routeLabels, entry.route) || !text(entry.detail) || !text(entry.evidence))))
       throw new Error('Invalid family or acquisition evidence for ' + id)
     if (entry.route && (pathsFor(item).length || item.byproductOf))
       throw new Error('Review acquisition after recipe change for ' + id)
   }
-  return rows.map(row => Object.hasOwn(guide, row.id) ? { ...row, guide: guide[row.id] } : row)
+  return rows.map(row => {
+    if (!Object.hasOwn(guide, row.id)) return row
+    const entry = guide[row.id]
+    // Keep provisional item text out of the walkthrough and search index.
+    const description = entry.recipeOnly ? 'Recipe only. Behaviour is still under development.' : row.description
+    return { ...row, description, guide: entry }
+  })
 }

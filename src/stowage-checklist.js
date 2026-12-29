@@ -22,15 +22,15 @@ export function checklistResults(query = '', section = '', status = '') {
 export function stowageChecklist() {
   return `<section class="stowageChecklist" data-stowage-checklist>
     <p>Filter by family or enter a code, item or test. Linked names open walkthroughs.
-    Diagnostic evidence comes from simulated players on server 0.8.3 with 0.7.7 assets.
-    Strict validation needs matching assets. The eight Lattice trials need a partner build.</p>
+    Standard checkMods and the solo workshop passed with matching 0.8.3 assets.
+    Earlier diagnostic runs used server 0.8.3 with 0.7.7 assets. Lattice 0.1.0 at 4b724e0d8 was tested separately. Real clients and full trials remain open.</p>
     <div class="benchInputs">
       <label>Find a check<input type="search" placeholder="Try F04 or Rover"></label>
       <label>Family<select data-family><option value="">All families</option>${choices('section')}</select></label>
       <label>Progress<select data-progress><option value="">All stages</option>${choices('status')}</select></label>
     </div>
     <div data-checks>${checklistResults()}</div>
-    <p>Based on ${link('https://github.com/404Developer/infinite-mods/blob/' + workshopRevision + '/docs/stowage/development.md', 'mods ' + workshopRevision.slice(0, 9))} and
+    <p>Workshop source and previous guide · ${link('https://github.com/404Developer/infinite-mods/blob/' + workshopRevision + '/docs/stowage/development.md', 'mods ' + workshopRevision.slice(0, 9))} and
     ${link('https://github.com/404Developer/infinite-docs/tree/' + guideRevision, 'guide ' + guideRevision.slice(0, 7))}.</p>
   </section>`
 }

@@ -12,15 +12,20 @@ const docs = 'https://github.com/404Developer/infinite-docs/tree/' + guideRevisi
 const anchors = {
   stores: 'local-stores', settings: 'personal-settings-and-store-cards', finishes: 'finish-a-store',
   liquids: 'cisterns-and-fluid-drawers', controls: 'pack-and-store-controls', compatibility: 'compatibility',
+  fittings: 'fittings-and-filters', drawers: 'compacting-drawers-and-armoury',
+}
+const specific = {
+  N06: 'your-first-trip-home', S06: 'convert-a-small-chest', C01: 'slots-and-pocket-moves',
+  B03: 'nest-a-pack', F07: 'drawer-capacity-and-utilities', F08: 'drawer-capacity-and-utilities',
 }
 
 if (repo) {
   for (const [name, rows] of [['coverage', gameplay], ['compatibility', trials]]) {
     const path = 'docs/stowage/' + name + '.md'
     const upstream = execFileSync('git', ['-C', repo, 'show', workshopRevision + ':' + path], { encoding: 'utf8' })
-    // The introduction also mentions individual codes before the detailed tables.
-    const tables = upstream.slice(upstream.indexOf('## '))
-    const ids = [...tables.matchAll(/^\| ([A-Z]\d\d) \|/gm)].map(match => match[1])
+    // The separate results tables can repeat a subset of the formal trial IDs.
+    const tables = upstream.split(/\r?\n\r?\n/).filter(block => block.startsWith('| ID |'))
+    const ids = [...tables.join('\n').matchAll(/^\| ([A-Z]\d\d) \|/gm)].map(match => match[1])
     assert.deepEqual(rows.map(row => row.id), ids, path + ' has different checks at the pinned revision')
   }
 }
@@ -34,21 +39,21 @@ const output = [
   '',
   '**' + coverageSummary + '** Pack 0.0.10 includes neither Stowage nor Lattice.',
   '',
-  'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. **Planned** rows describe work still to do.',
+  'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. **Planned** means the full check still needs evidence here. The development branch may contain further work.',
   '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',
-  '**Diagnostic only.** Both the API and Stowage setup and the seven-mod setup reopened their worlds on server 0.8.3 with 0.7.7 assets. The players were simulated. Strict validation is blocked until matching assets are available. Physical clients, multiplayer and full partner tests remain open.',
+  '**Server tested.** Standard checkMods and the solo workshop passed with matching 0.8.3 assets. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.',
   '',
-  '**Blocked.** A01–A08 need a Lattice build and agreed interfaces. Keep simulations separate from real network results.',
+  '**Under test.** Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. The two-bus result covers a count and simulated withdrawal. The wider checks remain open.',
   '',
-  'Based on [mods ' + workshopRevision.slice(0, 9) + '](' + source + 'development.md) and [guide ' + guideRevision.slice(0, 7) + '](' + docs + '). See the [full plan](' + source + 'coverage.md), [registered variants](' + source + 'variants.md) and [partner tests](' + source + 'compatibility.md).',
+  'Workshop source and previous guide · [mods ' + workshopRevision.slice(0, 9) + '](' + source + 'development.md) and [guide ' + guideRevision.slice(0, 7) + '](' + docs + '). See the [full plan](' + source + 'coverage.md), [registered variants](' + source + 'variants.md) and [partner tests](' + source + 'compatibility.md).',
 ]
 
 for (const [title, rows] of sections) {
   output.push('', '## ' + title, '', '| Check | Status | Current example or evidence | Still to build or test |', '| --- | --- | --- | --- |')
   for (const { id, name, status, now, next, guide } of rows) {
-    const anchor = id === 'N06' ? 'your-first-trip-home' : id === 'S06' ? 'convert-a-small-chest' : anchors[guide?.slice(8)]
+    const anchor = specific[id] ?? anchors[guide?.slice(8)]
     if (guide) assert.ok(anchor, id + ' needs a Markdown walkthrough')
     const link = anchor ? '[' + name + '](Stowage.md#' + anchor + ')' : name
     output.push('| ' + id + ' · ' + link + ' | ' + status + ' | ' + (now ?? '—') + ' | ' + next + ' |')
