@@ -13,10 +13,12 @@ const anchors = {
   stores: 'local-stores', settings: 'personal-settings-and-store-cards', finishes: 'finish-a-store',
   liquids: 'cisterns-and-fluid-drawers', controls: 'pack-and-store-controls', compatibility: 'compatibility',
   fittings: 'fittings-and-filters', drawers: 'compacting-drawers-and-armoury',
+  'pack-tools': 'open-and-equip-a-pack', network: 'link-a-storage-wall',
 }
 const specific = {
   N06: 'your-first-trip-home', S06: 'convert-a-small-chest', C01: 'slots-and-pocket-moves',
   B03: 'nest-a-pack', F07: 'drawer-capacity-and-utilities', F08: 'drawer-capacity-and-utilities',
+  B05: 'select-a-tool', B06: 'fit-a-reservoir-or-cell', N03: 'choose-a-wall-entrance', N04: 'choose-a-wall-entrance',
 }
 
 if (repo) {
@@ -43,7 +45,7 @@ const output = [
   '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',
-  '**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.',
+  '**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through a restart. A real charging trial remains open. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.',
   '',
   '**Under test.** Lattice 0.1.0 at 4b724e0d8 ran separately in build 362ac99d8. A01, A02, A05 and A06 have partial evidence. The two-bus count and withdrawal preview are separate from the priority and compacting transfers.',
   '',

@@ -2,17 +2,17 @@
 
 [Field Guide](Stowage.md) · [Search the checklist](http://127.0.0.1:4173/#guide/stowage-coverage) · [Compatibility](Stowage.md#compatibility) · [For mod authors](Stowage-API.md)
 
-**This guide covers playable examples from 25 of 45 gameplay groups. All 18 integration trials remain open.** Pack 0.0.10 includes neither Stowage nor Lattice.
+**This guide covers playable examples from 29 of 45 gameplay groups. All 18 integration trials remain open.** Pack 0.0.10 includes neither Stowage nor Lattice.
 
 Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. **Planned** means the full check still needs evidence here. The development branch may contain further work.
 
 [Stores](#stores) · [Controls](#controls) · [Drawers and cabinets](#drawers-and-cabinets) · [Packs](#packs) · [Upgrades](#upgrades) · [Controllers and links](#controllers-and-links) · [Partner trials](#partner-trials) · [Lattice](#lattice)
 
-**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.
+**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through a restart. A real charging trial remains open. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.
 
 **Under test.** Lattice 0.1.0 at 4b724e0d8 ran separately in build 362ac99d8. A01, A02, A05 and A06 have partial evidence. The two-bus count and withdrawal preview are separate from the priority and compacting transfers.
 
-Workshop source and previous guide · [mods 5c390b148](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/development.md) and [guide b30433b](https://github.com/404Developer/infinite-docs/tree/b30433bd0d2c4a2bd8716afb303a4ce65b1b9b80). See the [full plan](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/coverage.md), [registered variants](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/variants.md) and [partner tests](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/compatibility.md).
+Workshop source and previous guide · [mods 9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) and [guide 28e3419](https://github.com/404Developer/infinite-docs/tree/28e3419aca628435acbfc3c26de42f99e8c69d93). See the [full plan](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/coverage.md), [registered variants](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/variants.md) and [partner tests](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/compatibility.md).
 
 ## Stores
 
@@ -32,7 +32,7 @@ Workshop source and previous guide · [mods 5c390b148](https://github.com/404Dev
 | --- | --- | --- | --- |
 | C01 · [Inventory screen](Stowage.md#slots-and-pocket-moves) | Playable in part | Reserve, remember, exclude from sorting or display a slot. Move matching pocket supplies in either direction. | Try a filtered view with two players, then reconnect and check the display. |
 | C02 · [Preferences and presets](Stowage.md#personal-settings-and-store-cards) | Playable in part | Two viewers kept separate settings and previewed a shared Store Card. | Reconnect a real player and check saved settings and translated labels. |
-| C03 · [Tools and inspection](Stowage.md#local-stores) | Playable in part | Choose sample icons, counts and fill indicators. A lock grants no ownership. | Reveal hidden details with a tool and restrict operator recovery. |
+| C03 · [Tools and inspection](Stowage.md#link-a-storage-wall) | Playable in part | Inspect highlights loaded links. The Linking Tool reveals hidden labels. A sample lock grants no ownership. | Test operator recovery on stale and live links with claims. |
 
 ## Drawers and cabinets
 
@@ -51,16 +51,16 @@ Workshop source and previous guide · [mods 5c390b148](https://github.com/404Dev
 
 | Check | Status | Current example or evidence | Still to build or test |
 | --- | --- | --- | --- |
-| B01 · [Field Pack](Stowage.md#pack-and-store-controls) | Playable in part | Carry, wear, place and lift six pack tiers. Skip grades with a higher kit. | Check armour conflicts, appearance, dyes and controls on a client. |
+| B01 · [Field Pack](Stowage.md#pack-and-store-controls) | Playable in part | Carry, wear, place and lift six pack tiers. Dye or wash the canvas and keep the colour through an upgrade. | Check armour conflicts, appearance, dyes and controls on a client. |
 | B02 · [Deposit, Restock and Refill](Stowage.md#pack-and-store-controls) | Playable in part | Filter surplus, collect a shortfall or refill an existing hotbar stack. | Check transfer limits with simultaneous filters and a real client. |
 | B03 · [Nesting](Stowage.md#nest-a-pack) | Playable in part | Open a child pack, return with Outer pack and choose parent or child first for Pickup. | Test child edits across disconnects, other bags and simultaneous pickups. |
 | B04 · Dropped pack protection | Planned | — | Test fire, destruction and despawning separately from slot protection and death rules. |
-| B05 · Tool selection | Planned | — | Test automatic tool choice, filters and manual swaps without losing durability. |
-| B06 · Reservoir and cell | Planned | — | Trade slots for fluid or energy and check charging, pumping and capacity changes. |
+| B05 · [Tool selection](Stowage.md#select-a-tool) | Playable in part | Press Y with a Tool Selector or right-click a tool in Fittings for a manual swap. | Check durability, weapon choice and conflicts with a real client. |
+| B06 · [Reservoir and cell](Stowage.md#fit-a-reservoir-or-cell) | Playable in part | Trade nine slots for each Reservoir or Energy Cell. Choose a face and use cargo slot 1 for automatic service. | Test real charging, pumping and both balances across placement and reload. |
 | B07 · Portable trades | Planned | — | Try anvil repairs, renaming and smithing with valid costs and recipes. |
 | B08 · Bedroll | Planned | — | Check safe sleeping, waking and recovery after a disconnect. |
 | B09 · Creature carrier | Planned | — | Check ownership, exclusions, reserved space and safe release. |
-| B10 · Discovery and management | Planned | — | Check loot and drops, carrying limits, slowdown, templates and inspection. |
+| B10 · [Discovery and management](Stowage.md#open-and-equip-a-pack) | Playable in part | Inspect the pack tooltip and press O to pause or enable the first fitting. | Check loot, drops, carry limits, slowdown, templates and recovery after a disconnect. |
 
 ## Upgrades
 
@@ -82,10 +82,10 @@ Workshop source and previous guide · [mods 5c390b148](https://github.com/404Dev
 
 | Check | Status | Current example or evidence | Still to build or test |
 | --- | --- | --- | --- |
-| N01 · [Connected stores](Stowage.md#local-stores) | Playable in part | A controller checks six touching sides and includes the accessible half of a pair. | Test longer links, gaps and unloaded boundaries. |
-| N02 · Marked drawers | Planned | — | Link one drawer or a region, test range and refuse two owners. |
-| N03 · [Ports and access points](Stowage.md#local-stores) | Playable in part | Set input, output, both ways or closed on a world face. | Test remote access blocks, disconnection and filtered feeds. |
-| N04 · [Routing](Stowage.md#pack-and-store-controls) | Playable in part | Pack Stow favours locked or remembered samples, then existing matches. | Check reservations, remembered slots and tie-breaking across wider routes. |
+| N01 · [Connected stores](Stowage.md#link-a-storage-wall) | Playable in part | Start with six touching sides. Discover connected stores, bridge a gap with a Store Connector or start a group with a Wall Link. | Repeat discovery under load and across unloaded boundaries. |
+| N02 · [Marked drawers](Stowage.md#link-a-storage-wall) | Playable in part | Mark one drawer or confirm a region with the Linking Tool. Range fittings add eight blocks each. Another controller must wait for unlinking. | Test the maximum radius and stale regions with concurrent edits. |
+| N03 · [Ports and access points](Stowage.md#choose-a-wall-entrance) | Playable in part | Store Input and Store Output enforce direction. Store IO allows both ways and Store Access opens a local panel. | Test filtered pipes, buses and disconnection while running. |
+| N04 · [Routing](Stowage.md#choose-a-wall-entrance) | Playable in part | Stow held can use free space. Stow matches leaves unfamiliar supplies in your pockets. A locked drawer takes priority. | Check reservations and tie-breaking across wider routes. |
 | N05 · Shared stores | Planned | — | Pair empty stores, reset a link and remove one view without losing shared stock. |
 | N06 · [Return Tag](Stowage.md#your-first-trip-home) | Playable in part | Preview Stow, Restock or Both. Repeated and stale confirmations move nothing. | Race a craft reservation and a Rover for the same stock. |
 
@@ -93,7 +93,7 @@ Workshop source and previous guide · [mods 5c390b148](https://github.com/404Dev
 
 | Check | Status | Current example or evidence | Still to build or test |
 | --- | --- | --- | --- |
-| I01 · [API and Stowage](Stowage.md#compatibility) | Server tested | Standard 0.8.3 validation passed. The solo workshop checked 111 Workbench outputs and passed after reload. | With just these two mods enabled, make, fill, dye, upgrade, pack and reopen each type of store. |
+| I01 · [API and Stowage](Stowage.md#compatibility) | Server tested | The 5c390b148 solo workshop checked 111 Workbench outputs. The 9b45ce5aa storage wall test preserved the routes, 19 copper bars and 560 mB after reload. | With just these two mods enabled, make, fill, dye, upgrade, pack and reopen each type of store. |
 | I02 · [Hytale and other mods](Stowage.md#compatibility) | Diagnostic only | A native chest restocked torches. A test provider accepted three of eight copper. | Try a chest, a furnace and an independent mod’s ports. Rotate, close and replace the block. Old connections must stop working. |
 | I03 · [Custom content](Stowage.md#compatibility) | Diagnostic only | Five companion items kept their data through a restart. | Keep two variants of an item distinct, preserve a named fluid and check filters, recipes, finishes and fittings from add-ons. |
 | I04 · [Kinetic](Stowage.md#compatibility) | Diagnostic only | Two overlapping Stock Links counted eleven copper once and refused an order for twelve. | Feed a drawer through a chute and funnel. Repeat the overlapping Stock Links order with matching assets. Test a vault and a moving build. Moving the store must preserve the goods or stop safely. |

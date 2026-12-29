@@ -12,18 +12,20 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 
 | Group | Behaviour to allow for |
 | --- | --- |
-| S01, S02, S03, S04, F01, C01, C03 | The 50 `StowageCabinet` definitions cover [chests, ordinary and Limited Barrels, Travel Trunks, item drawers](Stowage.md#local-stores), the controller, two compacting drawers and the Armoury. An ordinary drawer front holds one exact variant. A lock at zero retains a sample without adding stock. |
+| S01, S02, S03, S04, F01, C01, C03 | The 56 `StowageCabinet` definitions cover [chests, ordinary and Limited Barrels, Travel Trunks, item drawers](Stowage.md#local-stores), two compacting drawers, the Armoury, the controller and six network blocks. An ordinary drawer front holds one exact variant. A lock at zero retains a sample without adding stock. |
 | F04, F06 | [Presses](Stowage.md#compacting-drawers-and-armoury) expose a single base balance. The Armoury preserves up to 4,096 unstackable tools, weapons or armour pieces as individual stacks. |
 | F07, F08 | [Drawer capacity and utilities](Stowage.md#drawer-capacity-and-utilities) have separate sockets. Use actual accepted quantities. An enabled Drawer Signal can report a single front. |
 | S05, F02 | Nine `StowageCistern` definitions provide [liquid storage](#liquid-ports). Columns share a view. Fluid Drawer channels remain independent. |
 | S06 | [Converting a small chest](Stowage.md#convert-a-small-chest) replaces a native inventory. Upgrading an existing cabinet preserves its member identity. A joined chest needs two matching higher kits. Split the pair before packing. |
 | C02 | [Personal settings](Stowage.md#personal-settings-and-store-cards) live on the player. A Store Card copies the preset name and options. |
 | S07 | The [Finishing Bench](Stowage.md#finish-a-store) registers `StowageFinishingTable` and opens `StowageFinishing`. The bench has no `ItemPort`. Each finish belongs to the same physical cabinet. |
-| B01, U01 | All [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. |
+| B01, B10, U01 | All [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. |
 | B02 | `Stowage_Refill` tops up each existing hotbar stack on request from unprotected, exact matches in the pack. The limit per stack is its list target or, for an unlisted variant, its native stack limit. Restock supplies the pack from a store. |
 | B03 | [Nesting](Stowage.md#nest-a-pack) permits one level of manually inserted packs. Keep child inventories private and recheck the outer stack before a write. |
+| B05 | A [Tool Selector](Stowage.md#select-a-tool) checks the selected hand, cargo slot, tool condition and fitting filters. Manual swaps use the outer pack. |
+| B06 | A [Reservoir or Energy Cell](Stowage.md#fit-a-reservoir-or-cell) costs nine slots per fitting. Only a placed pack offers block ports. |
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to an eligible pack. Both the action and its direction must allow the variant. |
-| N01, N03 | `Stowage_Store_Controller` owns no cargo. It checks six adjacent faces for accessible cabinets and includes the accessible partner of a joined chest. It counts each store UUID once and skips other controllers, placed packs and liquid stores. |
+| N01, N02, N03 | `Stowage_Store_Controller` owns no cargo. Its six adjacent faces are the starting point for [linked routes](Stowage.md#link-a-storage-wall). Include the accessible partner of a joined chest and count each store UUID once. Other controllers and placed packs stay separate. |
 | N04 | Ordinary inserts try a matching locked drawer or remembered slot, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
 | N06 | The tag records the bound controller UUID in `StowageHome`. A preview is single-use. Recheck reach, pack and tag, membership and revisions before committing. A stale confirmation moves nothing. [See the worked example](Stowage.md#your-first-trip-home). |
 
@@ -45,7 +47,7 @@ On confirmation Stowage rechecks the watched inventory, hand, orientation and ex
 
 ### Pack and port behaviour
 
-**Pack metadata.** The item ID determines capacity. One higher `Stowage_<tier>_Kit` can skip tiers while preserving the `StowagePack` UUID, cargo, fittings, nine packing list entries and slot protection. Automatic transfers skip every tier of kit.
+**Pack metadata.** The tier determines the starting capacity. One higher `Stowage_<tier>_Kit` can skip tiers while preserving the `StowagePack` UUID, cargo, fittings, nine packing list entries and slot protection. Automatic transfers skip every tier of kit.
 
 Version 1 Field and Iron packs migrate to version 2 on the next write. The two 64-bit fields `Protected` and `ProtectedHigh` cover slots 1–64 and 65–120 respectively, counting from one. Bit zero of `ProtectedHigh` marks slot 65. Preserve unreadable metadata. Separate inventory checks covered every upgrade path and protection in slots 64, 65 and 120.
 
@@ -54,6 +56,26 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 **Child edits.** A pack with active `Stowage_Nesting` can accept child packs manually. Assign new shells an identity before insertion. Reject repeated UUIDs, a child with Nesting, grandchildren and a changed outer stack. Save edits by replacing the original outer stack. Check the parent input rule first for Pickup, then respect each child’s input and Pickup filters and skip protected child slots. Neither pausing nor removing Nesting is safe until all children are out.
 
 **Placed packs.** `StowagePlacedPack` holds one pack item shared by the screen and its own `ItemPort`. Inserts and pulls skip protected slots and ineligible cargo. A packing list does not reserve stock against a pipe. Re-resolve the port after lifting or replacement.
+
+### Pack equipment
+
+**Shells and shortcuts.** `PackCanvas` resolves the tier and shade from the item ID. Each of the six grades has an original and six dyed shells. Preserve the `StowagePack` UUID on recolour and the shade on upgrade. Leave another mod’s `ItemDisplayMetadata` intact. The default actions are `Stowage_Open_Pack` (P), `Stowage_Toggle_Fitting` (O) and `Stowage_Select_Tool` (Y).
+
+**Tool swaps.** Recheck the selected pack and hand before swapping. Both tools must be single, usable items. The outgoing slot must be unprotected and pass the selector and output rules. Check the incoming tool against the input rule. An empty hand needs no return slot.
+
+**Reservoirs and cells.** `PackUnit` stores the balance and a fresh mounting UUID on the fitting. Subtract nine slots per unit from the tier capacity. Reject occupied or protected slots in the removed range. A non-empty unit blocks pausing and removal. Automatic service checks only cargo slot 1.
+
+**Placed connections.** Use `FluidLookup` for the Reservoir and `EnergyLookup` for the Energy Cell. Check the live placement, mounting UUID, flow, face and permissions on every transfer. Simulate first and re-resolve after changes. A tank shares one identity across faces. Each cell transfer is capped at 1,024 E or 4,096 E for Advanced.
+
+**Charging contract.** The development API adds `Rechargeable.find` for a single item. An input-enabled pack cell can expose a chargeable item without opening the cargo. When servicing a tool inside a pack, re-read the returned item and require unchanged capacity and an exact increase before debiting the cell. A real charging trial remains open.
+
+### Storage walls and endpoints
+
+**Resolve an entrance.** `Wall.open` resolves a bound endpoint to one loaded controller. Verify both placement UUIDs and the reciprocal link. Store Access uses the controller UUID for `StowageHome`. Store Input, Store Output and Store IO are automation entrances. Neither a Store Connector nor a Wall Link exposes stock. Never extend discovery through an entrance.
+
+**Follow the route.** `Routes` caches physical paths. Recheck the endpoint, controller, intervening faces and members on every operation. Direct marks take precedence over incidental neighbours. Reject stale placements and overlapping feedback. The permission `stowage.network.recover` gates Prune missing links and Clear orphan. Recovery requires loaded positions and cannot clear a live binding.
+
+**Route liquids.** `FluidLookup.findAll` on the controller or a linked entrance exposes permitted Fluid Drawer cells through `FluidStore.gated`. Preserve the direction and access checks of each view. Count the same fluid identity once across entrances. Cistern columns and placed pack tanks keep their own connections.
 
 **Permissions and modes.** Automation supplies a null actor. A registered `MachinePermissions` check applies to the requested face, or every face for a whole-block query. Cabinet automation combines restrictions on the controller, the connected store and any partner connection. A null side combines the restrictions on all sides. Manual access still checks permissions and ignores automation modes.
 
@@ -90,7 +112,11 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 ## What the server trials established
 
-**Standard workshop.** Standard `checkMods` passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.
+**Standard workshop.** Standard `checkMods` passed with the original launcher server and matching 0.8.3 assets. At `5c390b148` the solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.
+
+**Storage wall test.** The standalone storage wall test on the matching 0.8.3 server and assets passed before and after restart. Blocking a connector gap cut off the branch. A protected region stayed unchanged. Two access points shared the same six stores. After reload the locked drawer held 19 copper bars and the linked Fluid Drawer held 560 mB of water. The input still refused extraction.
+
+**Workshop snapshot.** The workshop snapshot at [9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The server run preceded dedicated pack utility tests. Real charging, physical clients, multiplayer and full partner trials remain open.
 
 **Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 

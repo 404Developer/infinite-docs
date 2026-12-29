@@ -12,6 +12,14 @@ const layouts = {
     stores: [['Field_Pack', 'One socket'], ['Iron_Pack', 'Deposit + Restock'], ['Gold_Pack', 'Add Refill']],
     caption: 'Use one kit to reach any higher tier. You can go straight from Field to Gold.',
   },
+  'stowage-pack-tools': {
+    stores: [['Iron_Orange_Pack', 'Red + yellow'], ['Iron_Green_Pack', 'Blue + yellow'], ['Iron_Violet_Pack', 'Red + blue']],
+    caption: 'Use one common flower of each colour. All three Iron packs start with 54 slots and two sockets.',
+  },
+  'stowage-network': {
+    stores: [['Store_Controller', 'Select controller'], ['Store_Connector', 'Bridge a gap'], ['Wall_Link', 'Link a separate group']],
+    caption: 'Use a connector to cross one empty block in a straight line. Mark a Wall Link with the Linking Tool to start a separate group.',
+  },
   'stowage-stores': {
     stores: [['Iron_Chest', 'Join a pair'], ['Iron_Limited_Barrel_3', '20 stacks per front'], ['Iron_Travel_Trunk', 'Carry 54 slots']],
     caption: 'Three Iron stores. Join two chests for 108 slots, separate three supplies in a barrel or take a trunk with you.',
@@ -35,7 +43,7 @@ export function stowageLayout(id) {
   return `<figure class="stowageSetup">
     <div>${list(stores, ([id, detail]) => `<div>
       <img src="./stowage/${id}.png" alt="" width="320" height="320">
-      <strong>${id.replace(/^Stowage_/, '').replaceAll('_', ' ')}</strong><small>${detail}</small>
+      <strong>${esc(items.find(item => item.id === (id.startsWith('Stowage_') ? id : 'Stowage_' + id)).name)}</strong><small>${detail}</small>
     </div>`)}</div>
     <figcaption>${esc(caption)}</figcaption>
   </figure>`

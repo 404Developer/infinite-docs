@@ -147,9 +147,27 @@ try {
   assert.match(await stowageBench.getByRole('status').innerText(), /No matches/)
   await workshopSearch.fill('Adamantite')
   assert.match(await stowageBench.innerText(), /No (?:Workbench|primary) recipe.*Adamantite Pack/s)
+  await workshopSearch.fill('')
+  await workshopGroup.selectOption({ label: 'Dyed packs' })
+  assert.equal(await stowageBench.locator('li').count(), 36)
+  assert.doesNotMatch(await stowageBench.innerText(), /Direct ingredients|Upgrade ·/)
+  await decodeImages(stowageBench.locator('img'))
+  await workshopSearch.fill('Iron Fern Pack')
+  assert.match(await stowageBench.locator('li').innerText(), /Stowage_Iron_Green_Pack.*Fittings → Canvas.*press Dye/s)
+  await workshopSearch.fill('')
+  await workshopGroup.selectOption({ label: 'Pack tools, tanks and cells' })
+  assert.equal(await stowageBench.locator('li').count(), 6)
+  await workshopSearch.fill('Stowage_Advanced_Energy_Cell')
+  assert.match(await stowageBench.innerText(), /1× Energy Cell.*5× Gold Bar.*5× Blue Crystal Shards/s)
+  await workshopSearch.fill('')
+  await workshopGroup.selectOption({ label: 'Wall links and ports' })
+  assert.equal(await stowageBench.locator('li').count(), 8)
+  await workshopSearch.fill('Store Access')
+  assert.match(await stowageBench.locator('li').innerText(), /Stowage_Store_Access.*8× Wood planks/s)
   for (const [id, caption, count] of [
-    ['controls', 'Pack capacity and fittings', 6], ['fittings', 'Filter choices', 2],
-    ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6], ['liquids', 'Cistern capacity', 6],
+    ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3], ['fittings', 'Filter choices', 2],
+    ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
+    ['network', 'Storage wall entrances', 4], ['liquids', 'Cistern capacity', 6],
   ]) {
     await page.locator('article a[href="#guide/stowage-' + id + '"]').first().click()
     await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
@@ -157,6 +175,8 @@ try {
     assert.equal(await page.locator('.stowageTiers tbody tr').count(), count)
     assert.equal(await page.locator('.stowageSetup img').count(), 3)
     await decodeImages(page.locator('.stowageSetup img'))
+    if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*real charging trial remains open/s)
+    if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
     if (id === 'fittings') assert.match(await page.locator('article').innerText(), /Exact stack.*Outer pack.*Pick up in child first/s)
     if (id === 'drawers') assert.match(await page.locator('article').innerText(), /82 bars.*81 bars.*Confirm discard/s)
     if (id === 'stores') {
@@ -214,7 +234,12 @@ try {
   await progress.selectOption({ label: 'Playable in part' })
   assert.match(await checklist.getByRole('status').innerText(), /No matches/)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 25)
+  assert.equal(await checklist.locator('dt').count(), 29)
+  await findCheck.fill('B06')
+  assert.match(await checklist.locator('dd').innerText(), /Reservoir.*real charging/s)
+  await findCheck.fill('N02')
+  assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*eight blocks/s)
+  await findCheck.fill('')
   await progress.selectOption({ label: 'Under test' })
   await section.selectOption({ label: 'Lattice' })
   assert.equal(await checklist.locator('dt').count(), 4)
@@ -227,7 +252,7 @@ try {
   await findCheck.fill('priority')
   await checklist.getByRole('link', { name: 'Priority', exact: true }).click()
   await page.locator('.stowageChecks').first().waitFor()
-  console.log('Offline Stowage trip, recipes, artwork, controls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
+  console.log('Offline Stowage trip, recipes, artwork, pack equipment, storage walls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -479,7 +504,9 @@ try {
     'guide/stowage',
     'guide/stowage-recipes',
     'guide/stowage-controls',
+    'guide/stowage-pack-tools',
     'guide/stowage-stores',
+    'guide/stowage-network',
     'guide/stowage-fittings',
     'guide/stowage-drawers',
     'guide/stowage-settings',

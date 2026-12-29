@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*12 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*14 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*150/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*152/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -38,6 +38,12 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Stowage', 'stowage'], ['Return Tag', 'stowage'], ['stale preview', 'stowage'],
     ['Field Pack', 'stowage-controls'], ['Lock sample', 'stowage-controls'], ['Pickup', 'stowage-controls'],
     ['worn pack', 'stowage-controls'], ['Adamantite Pack', 'stowage-controls'], ['Refill', 'stowage-controls'],
+    ['Pack canvas', 'stowage-pack-tools'], ['Stowage_Open_Pack', 'stowage-pack-tools'], ['Tool Selector', 'stowage-pack-tools'],
+    ['Manual tool swap', 'stowage-pack-tools'], ['Advanced Reservoir', 'stowage-pack-tools'], ['Energy Cell', 'stowage-pack-tools'],
+    ['Iron Fern Pack', 'stowage-recipes'], ['Dyed packs', 'stowage-recipes'], ['Energy Cell recipe', 'stowage-recipes'],
+    ['Linking Tool', 'stowage-network'], ['Wall Link', 'stowage-network'], ['Store Access', 'stowage-network'],
+    ['Link region', 'stowage-network'], ['Store IO', 'stowage-network'], ['Stow matches', 'stowage-network'],
+    ['Rechargeable.find', 'stowage-api'], ['FluidStore.gated', 'stowage-api'], ['stowage.network.recover', 'stowage-api'],
     ['StowagePack', 'stowage-api'], ['ProtectedHigh', 'stowage-api'],
     ['Transfer one stack', 'stowage-controls'],
     ['Stowage Drawer recipe', 'stowage-recipes'], ['Stowage Workbench', 'stowage-recipes'],
@@ -66,15 +72,19 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     assert.equal(result.href, '#guide/' + id, query)
     assert.match(result.sub, /Unreleased/)
   }
-  for (const key of ['S01', 'F01', 'B01', 'B02', 'N01', 'N03', 'N04', 'N06']) {
+  for (const key of ['S01', 'F01', 'B01', 'B02', 'N06']) {
     assert.equal(search(key)[0].href, key === 'N06' ? '#guide/stowage' : '#guide/stowage-controls')
     assert.ok(notes.includes(key))
+  }
+  for (const key of ['C03', 'N01', 'N02', 'N03', 'N04', 'B05', 'B06', 'B10']) {
+    assert.equal(search(key)[0].href, key.startsWith('B') ? '#guide/stowage-pack-tools' : '#guide/stowage-network')
+    assert.ok(notes.includes(key), key)
   }
   for (const key of ['B03', 'U01', 'U02', 'F04', 'F06', 'F07', 'F08']) {
     assert.equal(search(key)[0].href, key.startsWith('F') ? '#guide/stowage-drawers' : '#guide/stowage-fittings')
     assert.ok(notes.includes(key))
   }
-  for (const key of ['S02', 'S03', 'S04', 'S05', 'S06', 'F02', 'C01', 'C03']) {
+  for (const key of ['S02', 'S03', 'S04', 'S05', 'S06', 'F02', 'C01']) {
     assert.equal(search(key)[0].href, ['S05', 'F02'].includes(key) ? '#guide/stowage-liquids' : '#guide/stowage-stores')
     assert.ok(notes.includes(key))
   }
@@ -141,7 +151,7 @@ test('each illustrated tier and compartment matches the imported capacity and re
   const liquids = workshopTables['stowage-liquids'].rows
   const packs = workshopTables['stowage-controls'].rows
   const blocks = previewItems.filter(item => ['StowageCabinet', 'StowageCistern'].includes(item.component))
-  assert.equal(blocks.length, 59)
+  assert.equal(blocks.length, 65)
   assert.equal(blocks.filter(item => item.component === 'StowageCistern').length, 9)
   for (const [i, [tier, slots, limits]] of stores.entries()) {
     const fronts = limits.split(' / ')
@@ -252,6 +262,65 @@ test('the six pack tiers, worn selection and hotbar refill agree across the walk
   }
 })
 
+test('each tier has six dyed pack shells without additional recipes', () => {
+  const shells = previewItems.filter(item => item.canvas)
+  const colours = { Red: 'Madder', Yellow: 'Saffron', Blue: 'Indigo', Orange: 'Amber', Green: 'Fern', Violet: 'Heather' }
+  assert.equal(shells.length, 36)
+  const dyed = stowageBills(previewItems, '', 'canvas')
+  assert.match(dyed, /Showing 36 of .*No Workbench recipe/s)
+  assert.doesNotMatch(dyed, /Direct ingredients|Acquisition unconfirmed|Upgrade ·/)
+  for (const [tier, slots, sockets] of workshopTables['stowage-controls'].rows) {
+    for (const [colour, dye] of Object.entries(colours)) {
+      const id = 'Stowage_' + tier + '_' + colour + '_Pack'
+      const item = shells.find(row => row.id === id)
+      assert.deepEqual(item.canvas, { base: 'Stowage_' + tier + '_Pack', colour })
+      assert.equal(item.name, tier + ' ' + dye + ' Pack')
+      assert.equal(item.component, 'StowagePlacedPack')
+      assert.ok(item.description.startsWith(slots + ' slots and ' + sockets + ' socket'))
+      assert.deepEqual(pathsFor(item), [])
+      assert.equal(readFileSync('data/stowage/' + id.slice(8) + '.png').readUInt32BE(0), 0x89504e47)
+    }
+    assert.ok(dyed.includes('Dyed pack · Carry the ' + tier + ' Pack and choose Fittings → Canvas'))
+  }
+  const match = stowageBills(previewItems, 'Iron Fern Pack', 'canvas')
+  assert.match(match, /Showing 1 of .*Stowage_Iron_Green_Pack.*Fittings → Canvas.*press Dye/s)
+})
+
+test('pack walkthroughs explain shortcuts, dyes, tool swaps and the cost of both units', () => {
+  const equipment = article(byGuide.get('stowage-pack-tools'))
+  assert.match(equipment, /Iron Amber Pack.*Iron Fern Pack.*Iron Heather Pack/s)
+  for (const text of [chapter.split('### Open and equip a pack')[1].split('### Keep supplies')[0], equipment]) {
+    assert.match(text, /press .*P.*held pack.*worn pack.*hotbar.*ordinary storage.*O.*first socket.*game controls/s)
+    assert.match(text, /first three stacks.*Fittings → Canvas.*Dye.*Madder.*Saffron.*Indigo.*Amber.*Fern.*Heather.*Wash.*one Plant Fibre/s)
+    assert.match(text, /Tool Selector.*Y.*gathering tool.*weapon.*right-click a tool.*Broken tools.*protected slots.*Output Filter.*Input Filter/s)
+    assert.match(text, /last nine cargo slots.*protection.*36 usable slots.*before pausing or removing/s)
+    assert.match(text, /bucket or canister.*Cargo slot 1.*Automatic.*Input.*Output.*Only a placed pack.*real charging trial remains open/s)
+    for (const value of ['8,000 mB', '32,000 mB', '100,000 E', '500,000 E', '1,024 E per transfer', '4,096 E per transfer'])
+      assert.ok(text.includes(value), value)
+  }
+  for (const text of [notes, article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /PackCanvas.*Stowage_Open_Pack.*Stowage_Toggle_Fitting.*Stowage_Select_Tool/s)
+    assert.match(text, /PackUnit.*mounting UUID.*nine slots.*FluidLookup.*EnergyLookup.*Rechargeable\.find.*unchanged capacity.*exact increase/s)
+  }
+})
+
+test('linked walls keep the same stock behind directional entrances and recheck the route', () => {
+  const wall = article(byGuide.get('stowage-network'))
+  for (const text of [chapter.split('### Link a storage wall')[1].split('### One stack')[0], wall]) {
+    assert.match(text, /Store_Controller\.png.*Store_Connector\.png.*Wall_Link\.png/s)
+    assert.match(text, /Select controller.*Discover connected.*one empty block.*Inspect.*eight seconds.*Use adjacent only/s)
+    assert.match(text, /Wall Link.*15 blocks.*Fluid Drawer.*Fit range.*eight-block.*32 blocks.*Recover range/s)
+    assert.match(text, /First corner.*Link region.*press again.*4,096 loaded blocks.*256 direct links/s)
+    assert.match(text, /Store Input.*deliveries.*Store Output.*collection.*Store IO.*both.*Fluid Drawers.*cistern columns directly/s)
+    assert.match(text, /Store Access.*bound Return Tag.*Stow held.*Stow matches.*Unlink region.*Allow discovery/s)
+    assert.doesNotMatch(text, /Stowage access points and wider networks remain planned|Store Controller handles items/)
+  }
+  for (const text of [notes, article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /Wall\.open.*placement UUIDs.*StowageHome.*discovery through an entrance.*stowage\.network\.recover/s)
+    assert.match(text, /FluidLookup\.findAll.*Fluid Drawer.*FluidStore\.gated.*same fluid identity once/s)
+  }
+})
+
 test('store, fluid and author walkthroughs describe the same controls and port boundaries', () => {
   const stores = article(byGuide.get('stowage-stores'))
   const liquids = article(byGuide.get('stowage-liquids'))
@@ -279,11 +348,11 @@ test('store, fluid and author walkthroughs describe the same controls and port b
 })
 
 test('the workshop lists four new crafts and keeps the finish examples out of item totals', () => {
-  assert.deepEqual(stowageCounts, { items: 116, recipes: 111, stores: 50, liquids: 9, placeable: 66 })
+  assert.deepEqual(stowageCounts, { items: 166, recipes: 125, stores: 56, liquids: 9, placeable: 108 })
   for (const text of [chapter, article(byGuide.get('stowage-recipes'))])
-    assert.match(text, /116 items and 111 Workbench recipes.*place 66 items.*Finishing Bench/s)
+    assert.match(text, /166 items and 125 Workbench recipes.*place 108 items.*Finishing Bench/s)
   const table = stowageBills(previewItems, '', 'StowageFinishingTable')
-  assert.match(table, /Showing 1 of 116.*Stowage_Finishing_Bench/s)
+  assert.match(table, /Showing 1 of 166.*Stowage_Finishing_Bench/s)
   for (const key of ['Field_Kit', 'Store_Card', 'Finishing_Bench', 'Finishing_Brush']) {
     const id = 'Stowage_' + key
     const row = previewItems.find(item => item.id === id)
@@ -316,7 +385,7 @@ test('tray rules and pocket moves apply to the selected physical tray', () => {
   }
 })
 
-test('the workshop keeps original art, distinct hardware groups and 38 separate new recipes', () => {
+test('the workshop keeps original art, distinct hardware groups and 52 hardware and material recipes', () => {
   const bench = article(byGuide.get('stowage-recipes'))
   const byId = new Map(previewItems.map(row => [row.id.slice('Stowage_'.length), row]))
   const checked = new Set()
@@ -359,8 +428,21 @@ test('the workshop keeps original art, distinct hardware groups and 38 separate 
   recipe('Protection', [blank, bars('Iron', 3), ['Ingredient_Fire_Essence', 1]])
   for (const part of ['Pickup', 'Restock', 'Deposit', 'Refill', 'Input_Filter', 'Output_Filter', 'Magnet'])
     recipe('Advanced_' + part, [['Stowage_' + part, 1], bars('Gold', 1), crystal])
-  assert.equal(checked.size, 38)
-  for (const [family, count] of [['Pack and store fittings', 17], ['Drawer capacity', 6], ['Drawer utilities', 9], ['Compressed metals', 6]]) {
+  recipe('Tool_Selector', [blank, bars('Iron', 2), ['Ingredient_Leather_Light', 2]])
+  recipe('Reservoir', [blank, bars('Copper', 4), ['Ingredient_Crystal_Blue', 2]])
+  recipe('Energy_Cell', [blank, bars('Iron', 4), ['Ingredient_Crystal_Blue', 3]])
+  for (const [part, count] of [['Tool_Selector', 1], ['Reservoir', 4], ['Energy_Cell', 5]])
+    recipe('Advanced_' + part, [['Stowage_' + part, 1], bars('Gold', count), ['Ingredient_Crystal_Blue', count]])
+  for (const [part, wood, copper, iron] of [
+    ['Linking_Tool', 2, 2, 1], ['Store_Connector', 3, 2, 1], ['Wall_Link', 4, 3, 1], ['Store_Input', 5, 4, 2],
+    ['Store_Output', 6, 2, 2], ['Store_IO', 7, 3, 3], ['Store_Access', 8, 4, 3],
+  ]) recipe(part, [planks(wood), bars('Copper', copper), bars('Iron', iron)])
+  recipe('Range_Fitting', [bars('Copper', 4), bars('Iron', 2), bars('Gold', 1)])
+  assert.equal(checked.size, 52)
+  for (const [family, count] of [
+    ['Pack and store fittings', 17], ['Drawer capacity', 6], ['Drawer utilities', 9], ['Compressed metals', 6],
+    ['Pack tools, tanks and cells', 6], ['Wall links and ports', 8],
+  ]) {
     const html = stowageBills(previewItems, '', 'family:' + family)
     assert.equal(html.match(/<li>/g).length, count, family)
     assert.doesNotMatch(html, /#item\/Stowage_/)
@@ -493,6 +575,8 @@ test('the default build, standard workshop, two-bus trial and earlier diagnostic
     assert.match(text, /8,000 mB below and 3,000 mB above.*19,000 mB.*Channel 3.*250 mB.*18,750 mB.*fourth channel.*refused lava/s)
     assert.match(text, /Standard .*checkMods.*passed.*matching 0\.8\.3 assets.*111 Workbench outputs.*after reload/s)
     assert.match(text, /seven JARs supplied for the playtest.*strict 0\.8\.3 workshop and reload.*pack and store fitting tests/s)
+    assert.match(text, /standalone storage wall test.*matching 0\.8\.3.*after restart.*19 copper bars.*560 mB.*refused extraction/s)
+    assert.match(text, /9b45ce5aa.*isolated checks.*resources.*previews byte for byte.*preceded dedicated pack utility tests.*Real charging.*remain open/s)
     assert.match(text, /combined build 362ac99d8.*Stowage 5c390b148.*Lattice 0\.1\.0 at 4b724e0d8.*Four trials have partial evidence/s)
     assert.match(text, /Lattice 0\.1\.0 at 4b724e0d8.*7 copper ore.*4 in a chest.*displayed 18.*extracting 14.*stockSources\(\).*both readings were 11 before and after reload.*A01 remains open/s)
     assert.match(text, /A02 · Priority.*760 copper ore.*40 of 48.*eight from the cell and two from the drawer.*798.*cell was empty/s)
@@ -557,7 +641,7 @@ test('all integration checks stay open until the full versioned trials', () => {
   assert.deepEqual(rows.map(([name]) => name.slice(0, 3)), expected)
   const html = article(byGuide.get('stowage-compatibility'))
   assert.match(html, /stowage\.svg.*Planned test with 64 ore.*Glyph_Field_Case.*Circuitry_Carry_Case/s)
-  assert.match(html, /worn, carried and placed packs.*chest pairs.*liquid stores.*access points.*wider networks.*Planned network test/s)
+  assert.match(html, /worn, carried and placed packs.*chest pairs.*liquid stores.*storage wall.*access points.*Planned network test/s)
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)

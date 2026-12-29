@@ -21,10 +21,11 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
   assert.deepEqual([...markdown.matchAll(/^\| ([A-Z]\d\d) · /gm)].map(match => match[1]), codes)
   assert.deepEqual([...html.matchAll(/<dt>([A-Z]\d\d) · /g)].map(match => match[1]), codes)
   for (const page of [markdown, html]) {
-    assert.ok(page.includes('playable examples from 25 of 45 gameplay groups. All 18 integration trials remain open.'))
+    assert.ok(page.includes('playable examples from 29 of 45 gameplay groups. All 18 integration trials remain open.'))
     for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
     assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
     assert.match(page, /Standard checkMods.*solo workshop.*seven playtest JARs passed with matching 0\.8\.3 assets/)
+    assert.match(page, /5c390b148.*standalone storage wall test at 9b45ce5aa.*restart.*real charging trial remains open/is)
     assert.match(page, /Lattice 0\.1\.0 at 4b724e0d8.*362ac99d8.*A01, A02, A05 and A06 have partial evidence/s)
     assert.doesNotMatch(page, /need a partner build|blocked until matching assets|A01–A08 need a Lattice build/i)
     assert.match(page, /Record a trial[\s\S]*restart[\s\S]*log or screenshot/)
@@ -48,8 +49,8 @@ test('examples and next steps agree for each code in Markdown, the full article 
 })
 
 test('partial groups link to current controls and planned groups lead to the checklist', () => {
-  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 25)
-  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 20)
+  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 29)
+  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 16)
   for (const row of gameplay) {
     const result = search(row.id)
     assert.ok(result.some(entry => entry.href === checklist), row.id)
@@ -59,7 +60,10 @@ test('partial groups link to current controls and planned groups lead to the che
   }
   for (const term of ['Stowage checklist', 'Echo Drawer', 'Bedroll'])
     assert.equal(search(term)[0].href, checklist, term)
-  assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 3 of 63 checks/)
+  assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 6 of 63 checks/)
+  assert.match(checklistResults('B06', 'Packs', 'Playable in part'), /pack-tools.*Reservoir.*nine slots.*real charging/s)
+  assert.match(checklistResults('N02', 'Controllers and links', 'Playable in part'), /stowage-network.*Marked drawers.*Linking Tool/s)
+  assert.match(checklistResults('N05', 'Controllers and links', 'Planned'), /Shared stores/)
   assert.match(checklistResults('nesting', 'Packs', 'Playable in part'), /B03 · .*Nesting/)
   assert.match(checklistResults('nesting', 'Packs', 'Planned'), /No matches/)
 })

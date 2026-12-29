@@ -1,6 +1,6 @@
 // Pin the workshop and the preceding guide. Only reviewed examples count here.
-export const workshopRevision = '5c390b148b70e4d43672627d97aec7033ac9b9b5'
-export const guideRevision = 'b30433bd0d2c4a2bd8716afb303a4ce65b1b9b80'
+export const workshopRevision = '9b45ce5aab81681d961befb7324b4c2a6e8a53d5'
+export const guideRevision = '28e3419aca628435acbfc3c26de42f99e8c69d93'
 
 function family(section, rows) {
   return rows.map(([id, name, next, now, page]) => ({
@@ -23,7 +23,7 @@ export const gameplay = [
   ...family('Controls', [
     ['C01', 'Inventory screen', 'Try a filtered view with two players, then reconnect and check the display.', 'Reserve, remember, exclude from sorting or display a slot. Move matching pocket supplies in either direction.', 'stores'],
     ['C02', 'Preferences and presets', 'Reconnect a real player and check saved settings and translated labels.', 'Two viewers kept separate settings and previewed a shared Store Card.', 'settings'],
-    ['C03', 'Tools and inspection', 'Reveal hidden details with a tool and restrict operator recovery.', 'Choose sample icons, counts and fill indicators. A lock grants no ownership.', 'stores'],
+    ['C03', 'Tools and inspection', 'Test operator recovery on stale and live links with claims.', 'Inspect highlights loaded links. The Linking Tool reveals hidden labels. A sample lock grants no ownership.', 'network'],
   ]),
   ...family('Drawers and cabinets', [
     ['F01', 'Item drawers', 'Try front targeting and the remaining transfer and display modes.', 'Each front remembers a locked sample even at zero stock.', 'stores'],
@@ -36,16 +36,16 @@ export const gameplay = [
     ['F08', 'Utility fittings', 'Test rates, full destinations and permissions with partner ports across reload.', 'Use a separate utility socket for transfers, signals, collection, generation or manual disposal and Creative supply.', 'drawers'],
   ]),
   ...family('Packs', [
-    ['B01', 'Field Pack', 'Check armour conflicts, appearance, dyes and controls on a client.', 'Carry, wear, place and lift six pack tiers. Skip grades with a higher kit.', 'controls'],
+    ['B01', 'Field Pack', 'Check armour conflicts, appearance, dyes and controls on a client.', 'Carry, wear, place and lift six pack tiers. Dye or wash the canvas and keep the colour through an upgrade.', 'controls'],
     ['B02', 'Deposit, Restock and Refill', 'Check transfer limits with simultaneous filters and a real client.', 'Filter surplus, collect a shortfall or refill an existing hotbar stack.', 'controls'],
     ['B03', 'Nesting', 'Test child edits across disconnects, other bags and simultaneous pickups.', 'Open a child pack, return with Outer pack and choose parent or child first for Pickup.', 'fittings'],
     ['B04', 'Dropped pack protection', 'Test fire, destruction and despawning separately from slot protection and death rules.'],
-    ['B05', 'Tool selection', 'Test automatic tool choice, filters and manual swaps without losing durability.'],
-    ['B06', 'Reservoir and cell', 'Trade slots for fluid or energy and check charging, pumping and capacity changes.'],
+    ['B05', 'Tool selection', 'Check durability, weapon choice and conflicts with a real client.', 'Press Y with a Tool Selector or right-click a tool in Fittings for a manual swap.', 'pack-tools'],
+    ['B06', 'Reservoir and cell', 'Test real charging, pumping and both balances across placement and reload.', 'Trade nine slots for each Reservoir or Energy Cell. Choose a face and use cargo slot 1 for automatic service.', 'pack-tools'],
     ['B07', 'Portable trades', 'Try anvil repairs, renaming and smithing with valid costs and recipes.'],
     ['B08', 'Bedroll', 'Check safe sleeping, waking and recovery after a disconnect.'],
     ['B09', 'Creature carrier', 'Check ownership, exclusions, reserved space and safe release.'],
-    ['B10', 'Discovery and management', 'Check loot and drops, carrying limits, slowdown, templates and inspection.'],
+    ['B10', 'Discovery and management', 'Check loot, drops, carry limits, slowdown, templates and recovery after a disconnect.', 'Inspect the pack tooltip and press O to pause or enable the first fitting.', 'pack-tools'],
   ]),
   ...family('Upgrades', [
     ['U01', 'Fitting sockets', 'Try all hosts and conflicts and remove a fitting during work.', 'Install, pause and reorder fittings on packs and individual trays. Each role fits once.', 'fittings'],
@@ -61,10 +61,10 @@ export const gameplay = [
     ['U11', 'Infinite supply', 'Check operator permissions. Survival supply awaits an approved economy.'],
   ]),
   ...family('Controllers and links', [
-    ['N01', 'Connected stores', 'Test longer links, gaps and unloaded boundaries.', 'A controller checks six touching sides and includes the accessible half of a pair.', 'stores'],
-    ['N02', 'Marked drawers', 'Link one drawer or a region, test range and refuse two owners.'],
-    ['N03', 'Ports and access points', 'Test remote access blocks, disconnection and filtered feeds.', 'Set input, output, both ways or closed on a world face.', 'stores'],
-    ['N04', 'Routing', 'Check reservations, remembered slots and tie-breaking across wider routes.', 'Pack Stow favours locked or remembered samples, then existing matches.', 'controls'],
+    ['N01', 'Connected stores', 'Repeat discovery under load and across unloaded boundaries.', 'Start with six touching sides. Discover connected stores, bridge a gap with a Store Connector or start a group with a Wall Link.', 'network'],
+    ['N02', 'Marked drawers', 'Test the maximum radius and stale regions with concurrent edits.', 'Mark one drawer or confirm a region with the Linking Tool. Range fittings add eight blocks each. Another controller must wait for unlinking.', 'network'],
+    ['N03', 'Ports and access points', 'Test filtered pipes, buses and disconnection while running.', 'Store Input and Store Output enforce direction. Store IO allows both ways and Store Access opens a local panel.', 'network'],
+    ['N04', 'Routing', 'Check reservations and tie-breaking across wider routes.', 'Stow held can use free space. Stow matches leaves unfamiliar supplies in your pockets. A locked drawer takes priority.', 'network'],
     ['N05', 'Shared stores', 'Pair empty stores, reset a link and remove one view without losing shared stock.'],
     ['N06', 'Return Tag', 'Race a craft reservation and a Rover for the same stock.', 'Preview Stow, Restock or Both. Repeated and stale confirmations move nothing.', 'controls'],
   ]),
@@ -72,7 +72,7 @@ export const gameplay = [
 
 // Diagnostic observations do not close a versioned partner trial.
 export const trials = [
-  ['I01', 'API and Stowage', 'With just these two mods enabled, make, fill, dye, upgrade, pack and reopen each type of store.', 'Standard 0.8.3 validation passed. The solo workshop checked 111 Workbench outputs and passed after reload.', 'Server tested'],
+  ['I01', 'API and Stowage', 'With just these two mods enabled, make, fill, dye, upgrade, pack and reopen each type of store.', 'The 5c390b148 solo workshop checked 111 Workbench outputs. The 9b45ce5aa storage wall test preserved the routes, 19 copper bars and 560 mB after reload.', 'Server tested'],
   ['I02', 'Hytale and other mods', 'Try a chest, a furnace and an independent mod’s ports. Rotate, close and replace the block. Old connections must stop working.', 'A native chest restocked torches. A test provider accepted three of eight copper.'],
   ['I03', 'Custom content', 'Keep two variants of an item distinct, preserve a named fluid and check filters, recipes, finishes and fittings from add-ons.', 'Five companion items kept their data through a restart.'],
   ['I04', 'Kinetic', 'Feed a drawer through a chute and funnel. Repeat the overlapping Stock Links order with matching assets. Test a vault and a moving build. Moving the store must preserve the goods or stop safely.', 'Two overlapping Stock Links counted eleven copper once and refused an order for twelve.'],

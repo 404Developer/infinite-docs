@@ -27,7 +27,9 @@ const dyedPacks = stowageItems.filter(item => item.canvas)
 const packSummary = dyedPacks.length ? 'six pack tiers with ' + dyedPacks.length + ' dyed variants' : 'six packs'
 
 // Keep previous diagnostic results separate from the current workshop catalogue.
-const standardWorkshop = 'Standard checkMods passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.'
+const standardWorkshop = 'Standard checkMods passed with the original launcher server and matching 0.8.3 assets. At 5c390b148 the solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.'
+const networkTrial = 'The standalone storage wall test on the matching 0.8.3 server and assets passed before and after restart. Blocking a connector gap cut off the branch. A protected region stayed unchanged. Two access points shared the same six stores. After reload the locked drawer held 19 copper bars and the linked Fluid Drawer held 560 mB of water. The input still refused extraction.'
+const snapshotTrial = 'The workshop snapshot at 9b45ce5aa passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The server run preceded dedicated pack utility tests. Real charging, physical clients, multiplayer and full partner trials remain open.'
 const latticeTrial = 'The separate combined build 362ac99d8 paired Stowage 5c390b148 with Lattice 0.1.0 at 4b724e0d8. Strict server tests passed with matching 0.8.3 assets, including after reload. Four trials have partial evidence. A01 tested shared views. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used stockSources() to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.'
 const priorityTrial = 'With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.'
 const pressTrial = 'One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.'
@@ -70,6 +72,25 @@ export const workshopTables = {
     caption: 'Pack capacity and fittings', className: 'stowageTiers',
     headers: ['Pack', 'Slots', 'Sockets'],
     rows: tiers.map(([tier, slots, sockets]) => [tier, slots, sockets]),
+  },
+  'stowage-pack-tools': {
+    caption: 'Pack equipment limits', className: 'stowageTiers',
+    headers: ['Fitting', 'Standard', 'Advanced'],
+    rows: [
+      ['Reservoir', '8,000 mB', '32,000 mB'],
+      ['Energy Cell', '100,000 E', '500,000 E'],
+      ['Cell transfer limit', '1,024 E per transfer', '4,096 E per transfer'],
+    ],
+  },
+  'stowage-network': {
+    caption: 'Storage wall entrances', className: 'stowageTiers',
+    headers: ['Entrance', 'Automation', 'Local pack transfers'],
+    rows: [
+      ['Store Input', 'Insert only', 'No'],
+      ['Store Output', 'Extract only', 'No'],
+      ['Store IO', 'Both ways', 'No'],
+      ['Store Access', 'Both ways', 'Yes, with Return Tag'],
+    ],
   },
   'stowage-fittings': {
     caption: 'Filter choices', className: 'stowageTiers',
@@ -128,7 +149,7 @@ Confirm once|Choose *Confirm transfer*. Expect eight copper ore, 16 torches and 
   guide(
     'stowage-recipes',
     'Stowage workshop recipes',
-    `Unreleased. The workshop covers ${stowageCounts.items} items and ${workshopRecipes}. You can place ${stowageCounts.placeable} items, including the Finishing Bench, ${packSummary}, ${stowageCounts.stores} item stores and controllers, and ${stowageCounts.liquids} liquid stores.`,
+    `Unreleased. The workshop covers ${stowageCounts.items} items and ${workshopRecipes}. You can place ${stowageCounts.placeable} items, including the Finishing Bench, ${packSummary}, ${stowageCounts.stores} item stores, controllers and network blocks, and ${stowageCounts.liquids} liquid stores.`,
     '',
     `
 In-place upgrade|Only the Field Pack has a recipe. Keep an Iron Kit in ordinary storage or on the hotbar. Hold the Field Pack, use *Secondary*, choose *Move* and click the kit once. This consumes the kit and upgrades the same pack. The five higher [pack tiers](#guide/stowage-controls) all use this method.
@@ -136,9 +157,10 @@ Make a higher tier store|Use the Field recipe with one kit of the target metal t
 Convert a native chest|All six kits can [convert a small chest](#guide/stowage-stores). The *Field Kit* takes four wood planks and two Plant Fibre. It works only for conversion. The five metal kits also upgrade lower tiers in place.
 Outfit the workshop|Use a [Store Card](#guide/stowage-settings) to share personal preferences. Make a [Finishing Bench and Brush](#guide/stowage-finishes) to change the body and trim of a store. The workshop bill covers crafting. Check the cost of applying colours at the store.
 Choose fittings|Use [pack and store fittings](#guide/stowage-fittings) to filter transfers or nest a pack. [Drawer hardware](#guide/stowage-drawers) has its own capacity and utility sockets. Entries marked *Recipe only* still await a gameplay check.
+Expand your setup|Choose *Dyed packs* for [canvas colours](#guide/stowage-pack-tools) without extra recipes. Filter by *Pack tools, tanks and cells* for portable equipment or *Wall links and ports* for the [Linking Tool and entrances](#guide/stowage-network).
 !Looking in the launcher?|These items are outside pack 0.0.10 and its item and recipe counts. Return to [your first trip](#guide/stowage) or [check the controls](#guide/stowage-controls).`,
     { aliases: ['Stowage recipes', 'Stowage Workbench', ...tiers.slice(1).map(([tier]) => tier + ' Kit'), ...Object.values(materials).map(name => 'Stowage ' + name),
-      ...(dyedPacks.length ? ['Dyed packs', 'Pack canvas', ...dyedPacks.map(item => item.name)] : []),
+      ...(dyedPacks.length ? ['Dyed packs', ...dyedPacks.map(item => item.name)] : []),
       ...stowageItems.flatMap(item => [item.id, 'Stowage ' + item.name, item.description, item.guide?.family, item.guide?.route,
         ...pathsFor(item).flatMap(path => [item.name + ' recipe', 'Stowage ' + item.name + ' recipe', path.key,
           ...path.inputs.map(([id]) => id), ...path.stations.map(station => station.id)])]).filter(Boolean)] },
@@ -152,7 +174,8 @@ Choose fittings|Use [pack and store fittings](#guide/stowage-fittings) to filter
     `
 Open or wear a pack|Hold a pack and press *Secondary* to open it. To wear one, move it to the *Chest* armour slot in your inventory. Every tier gives *zero damage resistance* and takes the place of chest armour or a Utility Pack.
 Choose the right pack|Hold a [Return Tag](#guide/stowage) and press *Primary* to open the selected pack. Stowage checks the held pack first, then the worn pack, then the hotbar in slot order, then ordinary storage. With the tag in hand, your worn pack comes first. To inspect a different pack, hold that pack and press *Secondary*.
-Put a pack down|With the pack itself in hand, press *Primary* to place it. Press *Use* to open the placed pack. Pipes can move only ordinary supplies in unprotected slots through permitted faces. Leave inventory space, choose *Lift pack into inventory* and upgrade it after lifting. Breaking it returns one pack with its contents.
+Use a shortcut|Press *P* to open the selected pack. *O* toggles the first socket. Fit a Tool Selector and press *Y* to choose a tool. See [pack canvas, tools and tanks](#guide/stowage-pack-tools) for dyes, manual swaps and cargo slot costs.
+Put a pack down|With the pack itself in hand, press *Primary* to place it. Press *Use* to open the placed pack. Item pipes can move only ordinary supplies in unprotected slots through permitted faces. Leave inventory space, choose *Lift pack into inventory* and upgrade it after lifting. Breaking it returns one pack with its contents.
 Upgrade in place|Start with a [Field Pack](#guide/stowage-recipes). Make a kit at *Workbench → Tinkering* with four bars of the target metal and two Light Leather. Open the pack, choose *Move* and click the kit in your inventory. One Gold Kit takes a Field Pack straight to Gold, skipping Copper and Iron. Only a higher tier works. Cargo, fittings, list and protected slots stay with the pack.
 Load supplies|The Field Pack has 27 slots and one socket. The Iron Pack has 54 slots and two sockets. Older Field and Iron Packs keep their protected slots when you first edit them. The upper arrows switch between pages of up to 27 slots. In *Move*, click to transfer as much of a stack as fits or right-click for one. To carry another pack, install [Nesting](#guide/stowage-fittings) first.
 Fit Pickup for the trip|In *Move*, click a fitting in your inventory to install it. Click an occupied socket to recover it with space free. Each role fits once. In *Default* mode, *Pickup* looks for an exact variant already in the pack or on its list. With custom screens closed, it tries to move only the newly added amount from ordinary storage. It skips hotbar additions and existing supplies. Pickup can collect more than the target.
@@ -161,12 +184,35 @@ Refill your hotbar|Make *Refill* at *Workbench → Tinkering* with 2 Copper Bars
 Check the limits|Refill checks each existing hotbar stack in slot order. Two stacks with the same target can each reach it if you have enough supplies. Unlisted supplies top up to their native stack limit. Empty slots stay empty. To bring supplies into the pack from a store, use *Restock*. Armour, weapons, tools, items with durability, fittings, tape, upgrade kits and Return Tags are ineligible for the packing list and automatic transfers.
 Use a Field Chest|Open the block with *Use* (normally ~F~). Click to move a stack or right-click for one. A single chest has 27 slots. *Store matching stacks* immediately moves eligible supplies from ordinary storage that match its contents. It skips the hotbar and pack.
 Mark a Drawer|A single-front Drawer starts at 32 normal stacks of one exact variant. The grid shows up to one stack at a time. *Lock sample* remembers the contents at zero. For an empty drawer, hold the sample first. The lock takes no item and grants no ownership. *Unlock sample* releases the lock. The front sample shrinks at zero. Check precise counts on the page or with the @Infinite_Probe.
-Check the six sides|The Store Controller has no inventory. It checks the four horizontal neighbours, the block above and the block below for accessible [item stores](#guide/stowage-stores). A joined chest can bring in its other half. Each store counts once. Chains, placed packs, [liquid stores](#guide/stowage-liquids) and other controllers do not extend its reach. The summary counts linked stores and unavailable sides. Its grid shows the chosen pack for review. Open a store directly to move stacks by hand.
+Check the six sides|The Store Controller has no inventory. It checks the four horizontal neighbours, the block above and the block below for accessible [item stores](#guide/stowage-stores). A joined chest can bring in its other half. Each store counts once. For more than direct neighbours, [link a storage wall](#guide/stowage-network) with the Linking Tool. Placed packs, cistern columns and other controllers stay separate. Its grid shows the chosen pack for review. Open a store directly to move stacks by hand.
 Choose a transfer|A chest, barrel, placed trunk or item drawer can preview a pack transfer on its own without a tag. In *Controls*, choose *Transfers* to return to the preview. At a controller, hold the bound tag. *Stow* needs Deposit and keeps the listed reserve. It tries locked or remembered samples first, then existing matches. It leaves unassigned space alone unless the store already matches. *Restock* needs Restock and fills only shortages. *Both* needs both fittings. Review before confirming.
 Transfer one stack|Hold the Return Tag and use *Secondary* on a permitted face of a compatible inventory outside Stowage. Stay within six blocks. This uses the face you clicked and keeps the controller binding. With *Deposit*, click an unprotected pack stack to stow surplus where the face offers a match and has room. With *Restock*, click a packing list entry. Check the amount and choose *Confirm transfer* once. Select again for another stack or if you see *The offer changed. Preview again.* If collection changes mid-transfer, check your inventory and the ground nearby.
 !Why did supplies stay behind?|*No matching store* means you may need to seed a chest or lock a drawer. *Filtered* points to a [fitting rule](#guide/stowage-fittings). *Protected* marks supplies that cannot move automatically. *Pack full* calls for room in unprotected slots. *Short supply* means the stores cannot meet the target. See [compatibility and future features](#guide/stowage-compatibility).`,
     { aliases: [...tiers.map(([tier]) => tier + ' Pack'), 'worn pack', 'wear a pack', 'placed pack', 'Lift pack', 'Refill', 'hotbar refill',
-      'Drawer', 'Field Chest', 'Stowage controls', 'Pickup', 'Deposit', 'Restock', 'packing list', 'Lock sample', 'Transfer one stack', 'S01', 'F01', 'B01', 'B02', 'N01', 'N03', 'N04'] },
+      'Drawer', 'Field Chest', 'Stowage controls', 'Pickup', 'Deposit', 'Restock', 'packing list', 'Lock sample', 'Transfer one stack', 'S01', 'F01', 'B01', 'B02'] },
+  )
+
+  guide(
+    'stowage-pack-tools',
+    'Stowage pack canvas, tools and tanks',
+    'Unreleased. Change a pack’s colour, swap tools or trade cargo space for liquid and energy. The capacities below apply to one fitted unit.',
+    '',
+    `
+Open the right pack|Close other menus and press *P*. Stowage checks the held pack, then the worn pack, then the hotbar in slot order and finally ordinary storage. *O* pauses or enables the fitting in the first socket. Rebind these keys and *Y* in the game controls. You can still use *Secondary* with a pack or *Primary* with a Return Tag.
+Check the tooltip|Look for the pack name, occupied slots, fittings, gauges and first three stacks. Another mod’s display override can take precedence.
+Dye the canvas|Carry or wear the pack. Lift a placed one first. Open *Fittings → Canvas*, cycle to a colour and check the cost. Press *Dye*. Madder, Saffron and Indigo each cost one common red, yellow or blue flower respectively. For Amber use red and yellow, for Fern blue and yellow, and for Heather red and blue.
+Wash or upgrade|Select *Original* and press *Wash* for one Plant Fibre. Reapplying the current colour costs nothing. The six colours across six tiers give 36 dyed variants. Changing colour keeps the same pack, cargo, fittings and settings. A higher kit keeps the colour.
+Select a tool|In *Move*, install a *Tool Selector*. Put a pickaxe in unprotected cargo, then select an empty hotbar slot or hold a usable tool or weapon. Aim at a block within six blocks and press *Y* for the strongest suitable gathering tool. Aim at a creature for a weapon. An equally good tool stays in hand.
+Swap by hand|Press *P*, open *Fittings*, select the Tool Selector and right-click a tool in cargo. The previous tool takes its place. Use the outer pack and leave it out of your hand. Broken tools, protected slots and blocked matches are skipped. Check the selector and Output Filter for the tool coming out and the Input Filter for the one going back. The basic selector takes four samples and the advanced one takes nine.
+Make room for a tank or cell|Empty the last nine cargo slots and remove their protection before fitting each unit in *Move*. Each takes one socket and nine slots. An Iron Pack with a *Reservoir* and an *Energy Cell* has 36 usable slots left. Empty a unit before pausing or removing it. Removing it restores the slots.
+Exchange liquid|Select the Reservoir in *Fittings*. Click a single compatible bucket or canister in an unprotected cargo slot. A full container pours into the tank and an empty one takes liquid out. Check the gauge. Only one liquid fits at a time and the container stays in its slot.
+Set up slot 1|Switch *Cargo slot 1* from *Manual* to *Automatic*. Only the first slot is serviced. Protection there stops the exchange. Set *Flow* to *Input* to empty containers into the tank or *Output* to fill them. *Both* and *Off* leave automatic tank service idle.
+Connect a pipe or cable|Choose *All faces* or a world face and set *Flow*. Only a placed pack exposes these connections. To try an Energy Cell, select it and click a single compatible rechargeable tool in unprotected cargo. A real charging trial remains open.
+Choose a fitting|See the [Workbench recipes](#guide/stowage-recipes) for all six fittings and the [filter choices](#guide/stowage-fittings) for advanced matching. Return to [pack controls](#guide/stowage-controls) for upgrades and protection.`,
+    { aliases: ['Pack canvas', 'Canvas', 'Dye a pack', 'Wash a pack', 'Pack colours', 'Open Pack', 'Toggle fitting', 'Pack shortcuts',
+      'Select Tool', 'Tool Selector', 'Advanced Tool Selector', 'Manual swap', 'Reservoir', 'Advanced Reservoir', 'Pack tank',
+      'Stowage_Open_Pack', 'Stowage_Toggle_Fitting', 'Stowage_Select_Tool', 'Manual tool swap', 'Pack tooltip',
+      'Energy Cell', 'Advanced Energy Cell', 'Cargo slot 1', 'B05', 'B06', 'B10'] },
   )
 
   guide(
@@ -190,7 +236,7 @@ Fit a barrel under a shelf|An ordinary barrel opens under a solid block. Choose 
 Divide your stock|An item Drawer has one, two, three or four fronts with *32, 16, 10 or 8* native stacks per front respectively. A Limited Barrel uses the tier table above. For example, an Iron Limited Barrel 3 gives each of three variants 20 stacks. Aim at a front and press *Use*, or choose a numbered *Front* or sample icon in Controls. Multi-front stores open in Controls by default.
 Keep a sample|Put in a stack or hold a sample for an empty front. Choose *Lock* to remember that variant at zero. *Unlock* frees an empty front. Use *Hide icon* or *Show icon* and cycle the readout between count, fill, both and no figures. A small sample at zero holds no stock. Each front has its own settings.
 Put matches away|Choose *Stow like* to move matching supplies from ordinary storage into the selected half or front. Your hotbar and pack stay put. The Transfers screen calls this *Store matching stacks* on general stores. On divided stores it offers *Lock sample* or *Unlock sample* instead.
-Set a port|Choose a world face. Cycle *Port* through Both ways, Output only, Input only and Closed. This sets automation on that face. The controller also checks the connected store’s face. Manual access still depends on permissions. Test a pipe on the intended side before filling the line.
+Set a port|Choose a world face. Cycle *Port* through Both ways, Output only, Input only and Closed. This sets automation on that face. The controller also checks the connected store’s face. Manual access still depends on permissions. Test a pipe on the intended side before filling the line. Use the [Linking Tool](#guide/stowage-network) to connect a separate group or add directional entrances.
 Choose the right socket|Chests, barrels and placed trunks accept [general fittings](#guide/stowage-fittings). See [compacting drawers and the Armoury](#guide/stowage-drawers) for metal forms, tool storage, capacity and utilities.
 Upgrade without unloading|Hold one higher [tier kit](#guide/stowage-recipes) and choose *Apply held kit* on a chest, ordinary or Limited Barrel, or placed Travel Trunk. A joined pair needs two identical higher kits in hand. You can skip tiers. Drawers, the Armoury and the controller have no kit upgrade.
 Move a loaded store|Split a pair first. Hold *Packing Tape* or *Reinforced Tape*, then choose *Pack up*. One seal keeps stock, locks and colours with the item. The placed store gets a new ID. Reinforced Tape makes four seals per recipe. Place it to reopen. If it cannot be packed safely, take some stock out. Breaking an ordinary store with up to 27 occupied stacks drops loose cargo. Above 27 it tries to pack automatically. If that fails, the contents drop separately.
@@ -202,7 +248,27 @@ Add a finish|Use a [Finishing Brush](#guide/stowage-finishes) for a single drawe
       '@stowage #tools kit', 'Find a stack', 'Stowage search', 'Sort by Tag',
       'C01', 'Slots + moves', 'Reserve', 'Skip in sort', 'Turn display', 'Remember', 'Stow matching', 'Take matching',
       'Field Kit', 'native chest', 'convert a small chest', 'chest conversion', 'Confirm conversion',
-      'S02', 'S03', 'S04', 'S06', 'C03', ...stowageItems.filter(i => i.component === 'StowageCabinet' && !/Compacting|Armoury/.test(i.id)).map(i => i.name)] },
+      'S02', 'S03', 'S04', 'S06', ...stowageItems.filter(i => i.component === 'StowageCabinet' && !i.guide?.family && !/Compacting|Armoury/.test(i.id)).map(i => i.name)] },
+  )
+
+  guide(
+    'stowage-network',
+    'Stowage · Link a storage wall',
+    'Unreleased. Start with a Store Controller and a chest. Extend the wall, mark a distant drawer and choose an entrance for players or pipes.',
+    '',
+    `
+Select the controller|Begin with the six touching sides. At *Workbench → Tinkering*, make a *Linking Tool* from two wood planks, two Copper Bars and one Iron Bar. Hold it, press *Secondary* on the Store Controller and choose *Select controller*. Keep the same tool for the targets.
+Cross a gap|Choose *Discover connected*. Try a row of controller, chest, *Store Connector*, one empty block and barrel. *Inspect* highlights loaded members for eight seconds. Fill the gap and the barrel drops out. Clear it to restore the route. *Use adjacent only* turns off the longer search from the controller.
+Start a separate group|Place a *Wall Link* beside a separate group of chests or barrels. Use *Secondary* with the selected tool on the Wall Link and press *Link*. Connected routes and entrances reach up to 15 blocks from the controller along each axis. A port beside a stray chest does not add it to the group.
+Mark a drawer|Drawers beside the controller can join directly. For a distant item or Fluid Drawer, use *Secondary* on it and choose *Link*. Discovery stops at drawers. *Fit range* on the controller spends one *Range Fitting* to extend the initial eight-block drawer radius by eight. Three fittings reach 32 blocks. Unlink distant drawers before *Recover range*.
+Link several drawers|Choose *First corner* on one drawer, then *Link region* on the opposite corner. Check the count and press again to confirm. The box can cover up to 4,096 loaded blocks. A protected target or a changed selection stops the edit. A controller can hold up to 256 direct links.
+Choose an entrance|Place the endpoint, then use *Secondary → Link* on it. Choose *Store Input* for deliveries, *Store Output* for collection or *Store IO* for both. These directions also apply to linked Fluid Drawers. Connect cistern columns directly. Each entrance shares the original stock and has no tray of its own.
+Use Store Access|Press *Use* on a linked *Store Access* with the controller’s bound Return Tag to preview a pack transfer. For loose supplies, open *Controls*. *Stow held* can use eligible free space. *Stow matches* takes only matching supplies from ordinary storage. A locked drawer takes priority over a chest with the same sample.
+Inspect or unlink|The tool reveals hidden labels. Check the selected controller and target, then choose *Unlink* or press *Unlink region* twice. Unlinked stores stay isolated until you choose *Allow discovery* or link them again. A marked target must leave its old controller before joining another.
+!Missing stock?|Check the loaded path, clear gaps, permissions and [port settings](#guide/stowage-stores). For liquids, check the [Fluid Drawer](#guide/stowage-liquids) and the direction of the entrance. See the [workshop recipes](#guide/stowage-recipes) for all eight parts. The separate [Lattice tests](#guide/stowage-compatibility) remain open.`,
+    { aliases: ['Linking Tool', 'Store Connector', 'Wall Link', 'Range Fitting', 'Store Input', 'Store Output', 'Store IO',
+      'Store Access', 'access point', 'storage wall', 'Stowage network', 'Discover connected', 'Select controller',
+      'Link region', 'Fit range', 'First corner', 'Stow held', 'Stow matches', 'C03', 'N01', 'N02', 'N03', 'N04'] },
   )
 
   guide(
@@ -289,7 +355,7 @@ Wash a finish|At the bench choose *Original* for one surface or *Wash both*, the
   guide(
     'stowage-liquids',
     'Stowage cisterns and Fluid Drawers',
-    'Unreleased. Use a cistern column for a single liquid or separate different liquids in a Fluid Drawer. Connect to the liquid store directly. The Store Controller handles items.',
+    'Unreleased. Use a cistern column for a single liquid or separate different liquids in a Fluid Drawer. Connect a column directly. A Fluid Drawer also works through a linked entrance.',
     '',
     `
 Make a column|Stack [cisterns of the same tier](#guide/stowage-recipes) vertically, with no gaps. Each connected group holds one liquid. A different tier breaks the column. Incompatible liquids form separate groups. Empty sections between two different liquids join the lower group.
@@ -298,6 +364,7 @@ Read the level|Cisterns fill from the bottom and draw from the top. Pour 10,000 
 Choose a reservoir|Each Fluid Drawer starts with 32,000 mB in total before [capacity fittings](#guide/stowage-drawers). Choose one reservoir of 32,000 mB, two of 16,000 mB or four of 8,000 mB. Press *Select* beside the channel before pouring or collecting. Each channel has a separate liquid and level.
 Reserve a type|Pour some liquid first, then choose *Lock type*. The channel remembers it when drained and refuses other liquids. Use *Unlock type* to release the empty channel. A remembered type at zero supplies nothing.
 Choose a pipe face|On a four-channel drawer, a single-port pipe uses channel 1 on south, up or down, 2 on east, 3 on north and 4 on west. These are world directions. With two channels, north wraps to 1 and west to 2. With one channel every face uses 1. A [multi-port connection](#guide/stowage-api) can see all permitted channels, starting with that face’s choice.
+Route the drawer|Use a [linked Store Input or Store Output](#guide/stowage-network) for one-way flow. Test a small amount before filling the line.
 Check the total|Read the @Infinite_Probe for the liquid, level and capacity. The default fluid signal reading combines accessible volume and capacity. An enabled [Drawer Signal](#guide/stowage-drawers) reads one selected channel. Each section reports its group, so count a column only once. [Partner trials](#guide/stowage-compatibility) remain open.`,
     { aliases: ['Cistern', 'Cisterns', 'Fluid Drawer', 'Fluid Drawers', 'Pour into tank', 'Fill held container', 'Lock type',
       'Stowage liquids', 'S05', 'F02', ...stowageItems.filter(i => i.component === 'StowageCistern').map(i => i.name)] },
@@ -325,6 +392,8 @@ Check shared storage|Count each backing store once. Repeat a confirmation and ch
 Workshop build|The default build passed isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip upgrade kits. A store with missing saved contents stays unavailable.
 Six pack tiers|Checks covered every upgrade path and protection in slots 64, 65 and 120. See the [mod author notes](#guide/stowage-api) for the save format. Equipping and opening a worn pack still need a physical client trial.
 Standard workshop|${standardWorkshop}
+Storage wall test|${networkTrial}
+Workshop snapshot|${snapshotTrial}
 Earlier diagnostic worlds|The diagnostic runs used a 0.8.3 server with installed 0.7.7 assets. Only those runs allowed asset errors. Keep the following earlier observations separate from the standard workshop. See the [preview checklist](#guide/stowage-coverage).
 Diagnostic results|${diagnosticResults}
 Small chest conversions|${conversionTrial}
@@ -344,8 +413,8 @@ A02 · Priority|${priorityTrial}
 A05 · Compacting|${pressTrial}
 A06 · Fluids|${fluidTrial}
 What still needs testing?|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
-What is in the pack?|[Pack 0.0.10](#guide/setup) ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](#mod/glyph) at 0.9.0. Neither Stowage nor Lattice is included. The unreleased workshop covers [worn, carried and placed packs](#guide/stowage-controls), [chest pairs, barrels and trunks](#guide/stowage-stores), [Store Cards](#guide/stowage-settings), [finishes](#guide/stowage-finishes) and [liquid stores](#guide/stowage-liquids). Glyph’s @Glyph_Field_Case and Circuitry’s @Circuitry_Carry_Case are separate items.
-What is still planned?|Stowage access points and wider networks are still planned. Open workshop checks include client controls and labels, crafting, chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
+What is in the pack?|[Pack 0.0.10](#guide/setup) ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](#mod/glyph) at 0.9.0. Neither Stowage nor Lattice is included. The unreleased workshop covers [worn, carried and placed packs](#guide/stowage-controls), [chest pairs, barrels and trunks](#guide/stowage-stores), [Store Cards](#guide/stowage-settings), [finishes](#guide/stowage-finishes) and [liquid stores](#guide/stowage-liquids). The [storage wall](#guide/stowage-network) now includes access points. Glyph’s @Glyph_Field_Case and Circuitry’s @Circuitry_Carry_Case are separate items.
+What still needs a client?|Try the [pack shortcuts and dyes](#guide/stowage-pack-tools) and the wall controls. Open workshop checks include client controls and labels, crafting, chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
 Planned network test|Lattice is the Applied Energistics 2 (AE2) project for Hytale. Try a storage bus with 64 ore, its access points and a crafting job. An independent Glyph Link Port could let a Terminal warn on a [Display](#guide/glyph-display) below 80 ore. Reading the same drawer twice should still show 64. Disconnect each bus and check all 64 remain in the drawer.
 Check a missing stack|For missing stock, check local access, the sample, available space and loaded neighbours before investigating network power or crafting reservations.
 !How to read the results|*Planned* means the trial is open. *Under test* records partial evidence. *Test double only* means a simulation exercised the interface. *Verified* needs a real pairing at the listed versions. *Limited* records a tested restriction. *Blocked* means an obstacle prevents the trial. See the [author notes](#guide/stowage-api) for the current ports.`,
@@ -359,7 +428,10 @@ Check a missing stack|For missing stock, check local access, the sample, availab
     '',
     `
 Use the existing port|Implement ItemPorts on your component and call ItemLookup.registerComponent(type) during setup, or use ItemLookup.registerProvider for an adapter. On the owning world thread call ItemLookup.find with the current face. A null result means no port. See the [0.9.0 standard](https://github.com/404Developer/infinite-mods/blob/v0.9.0/docs/standard.md).
-What Stowage exposes|Cabinet covers [chests, barrels, Limited Barrels, placed trunks and item drawers](#guide/stowage-stores) plus the Store Controller. A controller checks its six adjacent faces and includes the accessible partner of a joined chest. It skips duplicate store IDs, other controllers, placed packs and liquid stores.
+What Stowage exposes|Cabinet covers [chests, barrels, Limited Barrels, placed trunks and item drawers](#guide/stowage-stores) plus the Store Controller and six [network blocks](#guide/stowage-network). A controller starts with its six adjacent faces and includes the accessible partner of a joined chest. It skips duplicate store IDs, other controllers and placed packs. Linked Fluid Drawers use separate fluid ports.
+Resolve an entrance|Wall.open resolves a bound endpoint to one loaded controller. Verify both placement UUIDs and the reciprocal link. Store Access uses the controller UUID for StowageHome. Store Input, Store Output and Store IO are automation entrances. Neither a Store Connector nor a Wall Link exposes stock. Never extend discovery through an entrance.
+Follow the route|Routes caches physical paths. Recheck the endpoint, controller, intervening faces and members on every operation. Direct marks take precedence over incidental neighbours. Reject stale placements and overlapping feedback. The permission stowage.network.recover gates Prune missing links and Clear orphan. Recovery requires loaded positions and cannot clear a live binding.
+Route liquids|FluidLookup.findAll on the controller or a linked entrance exposes permitted Fluid Drawer cells through FluidStore.gated. Preserve the direction and access checks of each view. Count the same fluid identity once across entrances. Cistern columns and placed pack tanks keep their own connections.
 Replace a native chest|S06 uses StowageConvert on a single, closed Furniture_*_Chest_Small with 1–27 slots. Only native storage and block state components qualify. Recheck stock, orientation, access and placement at confirmation. An active viewer blocks conversion. After payment Stowage rechecks break and placement permissions before replacing the chest. One kit replaces the shell and preserves slot indices and exact item data. Discard old ports and resolve the new Cabinet. Use a [Return Tag](#guide/stowage-controls) for other compatible inventories.
 Keep preferences personal|C02 stores StowagePreferences on the player. Each player has a default and up to 64 records keyed by the root store UUID. If all 64 hold overrides, *Replace oldest* rechecks the oldest store ID before replacing it. Packing and placing assigns a new ID. A [Store Card](#guide/stowage-settings) carries StowagePreset version 1 with Name, Order and Options. Order selects Name, Source, Count or Tag. History, stock, IDs and permissions stay off the card. Reading only previews the preset.
 Preserve the finish|S07 uses StowageFinishingTable for the bench. It has no ItemPort. StowageFinish on the [brush](#guide/stowage-finishes) records the two surfaces. A cosmetic state shares the cabinet’s identity and stock. Recheck the whole route, revisions, permissions and brush before charging for changed surfaces, even if a member already matches. Re-query after moving the store.
@@ -374,7 +446,12 @@ Register reversible forms|F04 accepts two or three plain, safe, stackable forms 
 Read the drawer balance|Count 82 bars once across overlapping ports. The representative stack and the alternative forms already belong to that balance. The [drawer utility](#guide/stowage-drawers) can move the selected form. F06 preserves up to 4,096 individual unstackable tools, weapons and armour pieces. F07 and F08 use separate capacity and utility sockets.
 Offer one stack|[Secondary with a Return Tag](#guide/stowage-controls) uses the hit face of another inventory. Both the block base and storageBase must be at that position. Without a block entity, use a key that distinguishes replacements. Deposit also checks for a matching output. The page rechecks identity, permissions and the exact offer before transferring.
 Select a pack|All [six pack tiers](#guide/stowage-controls) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. Stowage_Refill tops up existing hotbar stacks on request from unprotected, exact matches in the pack. Each stack stops at its list target or, for an unlisted variant, its native stack limit.
-Preserve pack metadata|The item ID determines capacity. A higher kit can skip tiers while preserving the StowagePack UUID, cargo, fittings, nine packing list entries and slot protection. Automatic transfers skip every tier of kit. Version 1 Field and Iron packs migrate to version 2 on the next write. The two 64-bit fields Protected and ProtectedHigh cover slots 1–64 and 65–120 respectively, counting from one. Bit zero of ProtectedHigh marks slot 65. Preserve unreadable metadata.
+Preserve pack metadata|The tier determines the starting capacity. A higher kit can skip tiers while preserving the StowagePack UUID, cargo, fittings, nine packing list entries and slot protection. Automatic transfers skip every tier of kit. Version 1 Field and Iron packs migrate to version 2 on the next write. The two 64-bit fields Protected and ProtectedHigh cover slots 1–64 and 65–120 respectively, counting from one. Bit zero of ProtectedHigh marks slot 65. Preserve unreadable metadata.
+Shells and shortcuts|PackCanvas resolves the tier and shade from the item ID. Each of the six grades has an original and six dyed shells. Preserve the StowagePack UUID on recolour and the shade on upgrade. Leave another mod’s ItemDisplayMetadata intact. The default actions are Stowage_Open_Pack (P), Stowage_Toggle_Fitting (O) and Stowage_Select_Tool (Y).
+Tool swaps|Recheck the selected pack and hand before swapping. Both tools must be single, usable items. The outgoing slot must be unprotected and pass the selector and output rules. Check the incoming tool against the input rule. An empty hand needs no return slot.
+Reservoirs and cells|PackUnit stores the balance and a fresh mounting UUID on the fitting. Subtract nine slots per unit from the tier capacity. Reject occupied or protected slots in the removed range. A non-empty unit blocks pausing and removal. Automatic service checks only cargo slot 1.
+Placed connections|Use FluidLookup for the Reservoir and EnergyLookup for the Energy Cell. Check the live placement, mounting UUID, flow, face and permissions on every transfer. Simulate first and re-resolve after changes. A tank shares one identity across faces. Each cell transfer is capped at 1,024 E or 4,096 E for Advanced.
+Charging contract|The development API adds Rechargeable.find for a single item. An input-enabled pack cell can expose a chargeable item without opening the cargo. When servicing a tool inside a pack, re-read the returned item and require unchanged capacity and an exact increase before debiting the cell. A real charging trial remains open.
 Use a placed pack|PlacedPack exposes a separate ItemPort while placed and permitted. It shares the pack item with the menu. Inserts and pulls skip protected slots and ineligible cargo. A packing list does not reserve stock against a pipe. Re-resolve the port after lifting or replacement.
 Check fitting metadata|StowageFitting records the role’s settings on the fitting. Basic filters use the first four of nine sample slots. Advanced filters can use all nine. Validate the mode, one-item samples, pause state, Allow or Deny and child order. Reject duplicate roles. Pickup and Restock also check the Input Filter. Deposit and Refill check the Output Filter.
 Save a child edit|B03 allows one level of manual insertion with active [Stowage_Nesting](#guide/stowage-fittings). Assign new shells an identity. Reject repeated UUIDs, children with Nesting, grandchildren and a changed outer stack. Save by replacing the original outer stack. Check the parent input rule first for Pickup. Respect each child’s input and Pickup filters and skip protected child slots. Remove children before pausing or removing Nesting.
@@ -396,12 +473,14 @@ Competing previews|Two simulated players used the menus. Pickup collected the ma
 Kinetic Stock Links|${kineticTrial}
 Partial transfers|${externalTransfers} Account for the quantity the port actually accepts.
 Standard workshop|${standardWorkshop}
+Storage wall test|${networkTrial}
+Workshop snapshot|${snapshotTrial}
 Lattice two-bus test|${latticeTrial}
 A02 · Priority|${priorityTrial}
 A05 · Compacting|${pressTrial}
 A06 · Fluids|${fluidTrial}
 !Still open|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals. See the [preview checklist](#guide/stowage-coverage) for each remaining test.
 !Proposed catalogue|The optional interface still needs agreement with Lattice. It would page through permitted variants and fluids by persistent member ID. Keep visible, extractable and reserved amounts separate from capacity. Recheck caller, face, claim and revision before committing. Reject stale or repeated transfers. Refresh changed pages and release watchers on disconnect. See the [open trials](#guide/stowage-compatibility).`,
-    { aliases: ['StowageFitting', 'visitStock', 'stockInputs', 'Compaction.register', 'Compaction.Recipe', 'bulkStock', 'FluidLookup.storageKey', 'StowageConvert', 'StowagePreferences', 'StowagePreset', 'StowageFinish', 'StowageFinishingTable', 'Stowage API', 'StowagePack', 'ProtectedHigh', 'ItemPort', 'storageKey', 'stockSources', 'ItemPort.stockSources()', 'StockView', 'PortableStorage', 'stock catalogue', 'FluidLookup.findAll', 'FluidLookup.identity', 'StowageLiquid', 'StowageStore'] },
+    { aliases: ['PackUnit', 'PackCanvas', 'Rechargeable.find', 'EnergyLookup', 'FluidStore.gated', 'stowage.network.recover', 'StowageFitting', 'visitStock', 'stockInputs', 'Compaction.register', 'Compaction.Recipe', 'bulkStock', 'FluidLookup.storageKey', 'StowageConvert', 'StowagePreferences', 'StowagePreset', 'StowageFinish', 'StowageFinishingTable', 'Stowage API', 'StowagePack', 'ProtectedHigh', 'ItemPort', 'storageKey', 'stockSources', 'ItemPort.stockSources()', 'StockView', 'PortableStorage', 'stock catalogue', 'FluidLookup.findAll', 'FluidLookup.identity', 'StowageLiquid', 'StowageStore'] },
   )
 }
