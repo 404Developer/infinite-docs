@@ -53,6 +53,16 @@ function image(file, source) {
   files.set('data/stowage/' + file, bytes)
 }
 
+// Placed packs and store finishes use block models. The extra states share the
+// base item's icon and recipe and do not add entries to the workshop.
+function checkModel(block, key) {
+  const path = 'Blocks/Infinite/Stowage/' + key
+  assert.equal(block?.CustomModel, path + '.blockymodel', key + ' block model')
+  assert.equal(block.CustomModelTexture?.[0]?.Texture, path + '.png', key + ' block texture')
+  for (const extension of ['.blockymodel', '.png'])
+    assert.ok(existsSync(join(root, 'Common', path + extension)), 'Missing ' + key + extension)
+}
+
 function readItem(id) {
   const key = id.slice('Stowage_'.length)
   const item = JSON.parse(readFileSync(definitions.get(id), 'utf8').replace(/^\uFEFF/, ''))
@@ -79,6 +89,10 @@ function readItem(id) {
     const tag = liquid ? 'FluidPort' : 'ItemPort'
     assert.equal(block.Interactions?.Use?.Interactions?.[0]?.Page?.Id, liquid ? 'StowageCistern' : 'StowageStore', id)
     assert.ok(item.Tags?.Infinite?.includes(tag), id + ' missing ' + tag)
+    const states = key.endsWith('_Chest') ? ['JoinEast', 'JoinWest']
+      : key.endsWith('_Barrel') ? ['Flat', 'Cedar', 'CedarFlat'] : []
+    if (states.length || type === 'StowagePlacedPack') checkModel(block, key)
+    for (const state of states) checkModel(block.State?.Definitions?.[state], key + '_' + state)
   }
   const render = join(previews, key + '.png')
   if (layout.includes(key) || (block && existsSync(render))) image(key + '.png', render)

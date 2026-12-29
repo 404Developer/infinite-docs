@@ -27,6 +27,12 @@ function workshop(t) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, data)
   }
+  function model(key) {
+    const base = 'Blocks/Infinite/Stowage/' + key
+    write(join(root, 'Common', base + '.blockymodel'), '{}')
+    write(join(root, 'Common', base + '.png'), render)
+    return { CustomModel: base + '.blockymodel', CustomModelTexture: [{ Texture: base + '.png' }] }
+  }
   function define(key, { folder = '', store = false, liquid = false, craft = true, overrides } = {}) {
     const id = 'Stowage_' + key
     const item = {
@@ -39,9 +45,16 @@ function workshop(t) {
       const component = liquid ? 'StowageCistern' : pack ? 'StowagePlacedPack' : 'StowageCabinet'
       item.Tags = { Infinite: [liquid ? 'FluidPort' : 'ItemPort'] }
       item.BlockType = {
+        ...model(key),
         BlockEntity: { Components: { [component]: { Kind: id } } },
         Interactions: { Use: { Interactions: [{ Page: { Id: liquid ? 'StowageCistern' : 'StowageStore' } }] } },
       }
+      if (key.endsWith('_Chest')) item.BlockType.State = { Definitions: {
+        JoinEast: model(key + '_JoinEast'), JoinWest: model(key + '_JoinWest'),
+      } }
+      if (key.endsWith('_Barrel')) item.BlockType.State = { Definitions: {
+        Flat: model(key + '_Flat'), Cedar: model(key + '_Cedar'), CedarFlat: model(key + '_CedarFlat'),
+      } }
       write(join(cwd, 'build/stowage/previews', key + '.png'), render)
     }
     if (pack) {
@@ -120,6 +133,33 @@ test('new families, language namespaces and multiple non-recipe entries round-tr
   write(image, originalIcon)
   write(join(cwd, 'data/stowage/Unused.png'), render)
   assert.match(run('--check').stderr, /unused Stowage image Unused.png/)
+})
+
+test('joined chest, barrel finish and placed pack models are required without adding recipes', t => {
+  const { define, write, lang, run, output } = workshop(t)
+  write(join(lang, 'extra.lang'), 'name = Test Barrel\ndescription = Example')
+  const barrel = define('Test_Barrel', { store: true, overrides: {
+    TranslationProperties: { Name: 'extra.name', Description: 'extra.description' },
+  } })
+  const chest = define('Field_Chest', { store: true })
+  const pack = define('Field_Pack')
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  const rows = JSON.parse(output('stowage.json'))
+  assert.equal(rows.filter(row => row.id.startsWith('Stowage_Test_Barrel')).length, 1)
+  for (const [path, state, expected] of [
+    [chest, 'JoinWest', /Field_Chest_JoinWest block model/],
+    [barrel, 'CedarFlat', /Test_Barrel_CedarFlat block model/],
+    [pack, null, /Field_Pack block model/],
+  ]) {
+    const original = readFileSync(path)
+    const item = JSON.parse(original.toString())
+    if (state) delete item.BlockType.State.Definitions[state]
+    else delete item.BlockType.CustomModel
+    write(path, JSON.stringify(item))
+    assert.match(run('--check').stderr, expected)
+    write(path, original)
+  }
 })
 
 test('liquid stores require their own component, port tag and menu', t => {

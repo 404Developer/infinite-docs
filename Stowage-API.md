@@ -54,11 +54,11 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 
-Both diagnostic setups placed and reopened all 62 placeable items.
+The tests ran in separate disposable void worlds. Infinite API and Stowage passed 711 checks before shutdown and 192 after restart. All seven mods together passed 764 checks before shutdown and 218 after restart. Both diagnostic setups placed all 62 block variants and verified their inventories or fluid cells after restart.
 
 - A joined pair upgraded to Cobalt and kept both trays. The stock view counted 216 slots once. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.
-- A simulated player upgraded a worn Copper Pack to Adamantite and used Refill to take a hotbar stack from 3 to 16 torches. Lifting the placed pack closed its old pipe connection. A second pack kept seven torches through breaking, replacement and restart.
-- Removing the middle of three Field Cisterns invalidated the old port and left 8,000 mB below and 3,000 mB above. Replacing it restored all 19,000 mB of water. A partly filled Fluid Drawer accepted only 250 mB of an offered 1,000 mB. The column retained 18,750 mB after restart. A drained fourth channel kept its water lock and refused lava.
+- A simulated player upgraded a worn Copper Pack to Adamantite and used Refill to take a hotbar stack from 3 to 16 torches. Slots 65 and 120 stayed protected after restart. Lifting the placed pack closed its old pipe connection. The testers broke a Field Pack and placed it again. It still held seven torches after restart.
+- Removing the middle of three Field Cisterns invalidated the old port and left 8,000 mB below and 3,000 mB above. Replacing it restored all 19,000 mB of water. Channel 3 of a Fluid Drawer accepted only 250 mB of an offered 1,000 mB. The column retained 18,750 mB after restart. The drained fourth channel kept its water lock and refused lava.
 
 In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five. Account for the quantity the port actually accepts.
 

@@ -89,7 +89,7 @@ The catalog covers the Infinite mods. It does not reproduce the base game’s cr
 
 For the unreleased Stowage pages, run `node tools/stowage.js ../infinite-mods --check` to compare the snapshot with the mod without writing files. Omit `--check` to refresh `data/stowage.json` and `data/stowage/`. The importer keeps the first trip in reading order, then adds new item definitions in ID order. It follows the translation keys across the mod’s `en-US` language files, copies inventory icons and picks up block renders from `build/stowage/previews`. The three renders used in the first trip are required.
 
-Only Workbench recipes in Tinkering contribute to the workshop bill. Items without a recipe appear separately. The importer checks component kinds, port tags, menu bindings and portable item controls. Review the capacities and transfer examples against the Java sources, `Stowage.ui` and `Stowage_Cistern.ui` separately. The committed snapshot is enough to build and test the guide.
+Only Workbench recipes in Tinkering contribute to the workshop bill. Items without a recipe appear separately. The importer checks component kinds, port tags, menu bindings, portable item controls and the models and textures for placed packs, paired chests and barrel finishes. Review the capacities and transfer examples against the Java sources, `Stowage.ui` and `Stowage_Cistern.ui` separately. The committed snapshot is enough to build and test the guide.
 
 Run `node tools/glyph.js ../infinite-mods` to refresh Glyph’s names, descriptions, icons, recipes, help topics and downloadable radio program. Append `--workshop` to include the completed renders from the mod project.
 

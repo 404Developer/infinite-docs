@@ -217,7 +217,7 @@ test('the six pack tiers, worn selection and hotbar refill agree across the walk
   for (const text of [controls, chapter]) {
     assert.match(text, /Secondary.*Chest.*armour slot.*zero damage resistance.*Utility Pack/s)
     assert.match(text, /Return Tag.*Primary.*held pack.*worn pack.*hotbar in slot order.*ordinary storage/s)
-    assert.match(text, /Primary.*place it.*Use.*Lift pack into inventory/s)
+    assert.match(text, /Primary.*place it.*Use.*ordinary supplies in unprotected slots.*Lift pack into inventory.*one pack with its contents/s)
     assert.match(text, /Gold Kit.*skipping Copper and Iron.*higher tier.*fittings.*protected slots/s)
     assert.match(text, /Refill.*three torches on your hotbar.*16.*Refill matching hotbar stacks.*13 torches.*unprotected pack slots/s)
     assert.match(text, /each existing hotbar stack in slot order.*native stack limit.*Empty slots stay empty.*Restock/s)
@@ -232,7 +232,8 @@ test('store, fluid and author walkthroughs describe the same controls and port b
   const stores = article(byGuide.get('stowage-stores'))
   const liquids = article(byGuide.get('stowage-liquids'))
   for (const text of [stores, chapter]) {
-    assert.match(text, /Join chest.*Other half.*Split pair.*own stock/s)
+    assert.match(text, /Join chest.*joining boards.*brass studs.*Other half.*Split pair.*own stock/s)
+    assert.match(text, /Turn.*oiled oak or smoked cedar.*Inset.*brass bung.*Flat.*boards/s)
     assert.match(text, /Clear search.*Sort by.*Count.*entire tray/s)
     assert.match(text, /Hide icon.*Show icon.*Stow like.*ordinary storage/s)
     assert.match(text, /Both ways.*Output only.*Input only.*Closed/s)
@@ -258,6 +259,11 @@ test('the default build, diagnostic worlds and outstanding validation are distin
   const author = article(byGuide.get('stowage-api'))
   const count = chapter.match(/\b[1-9][\d,]* isolated inventory checks\b/)?.[0]
   assert.ok(count, 'the chapter reports the isolated inventory result')
+  const results = text => [...text.matchAll(/(Infinite API and Stowage|All seven mods together) passed ([\d,]+) checks before shutdown and ([\d,]+) after restart/g)]
+    .map(match => match.slice(1))
+  const trials = results(chapter)
+  assert.deepEqual(trials.map(([name]) => name), ['Infinite API and Stowage', 'All seven mods together'])
+  const placeable = previewItems.filter(item => item.component).length
   for (const text of [chapter, compatibility, notes, author]) {
     assert.deepEqual(text.match(/\b\d[\d,]* isolated inventory checks\b/g), [count])
     assert.match(text, /default .*build.*isolated inventory checks.*0\.8\.3.*test items/is)
@@ -265,11 +271,12 @@ test('the default build, diagnostic worlds and outstanding validation are distin
     assert.match(text, /every upgrade path.*slots 64, 65 and 120/s)
     assert.match(text, /Automatic transfers skip upgrade kits.*missing saved contents.*stays unavailable/s)
     assert.match(text, /diagnostic.*0\.8\.3.*0\.7\.7 assets/is)
-    const placeable = previewItems.filter(item => item.component).length
-    assert.ok(text.includes('placed and reopened all ' + placeable + ' placeable items'))
+    assert.match(text, /separate disposable void worlds/)
+    assert.deepEqual(results(text), trials)
+    assert.ok(text.includes('placed all ' + placeable + ' block variants and verified their inventories or fluid cells after restart'))
     assert.match(text, /joined pair upgraded to Cobalt.*cedar barrel.*taped three-front barrel.*Travel Trunk/s)
-    assert.match(text, /worn Copper Pack to Adamantite.*Refill.*3 to 16 torches.*closed its old pipe.*seven torches.*restart/s)
-    assert.match(text, /8,000 mB below and 3,000 mB above.*19,000 mB.*250 mB.*18,750 mB.*fourth channel.*refused lava/s)
+    assert.match(text, /worn Copper Pack to Adamantite.*Refill.*3 to 16 torches.*65 and 120 stayed protected.*closed its old pipe.*Field Pack.*seven torches.*restart/s)
+    assert.match(text, /8,000 mB below and 3,000 mB above.*19,000 mB.*Channel 3.*250 mB.*18,750 mB.*fourth channel.*refused lava/s)
     assert.match(text, /strict .*still fails even without mods.*matching assets/is)
     assert.match(text, /simulated inserts refused.*Glyph Field Case.*Circuitry Carry Case.*Kinetic Toolbox/is)
     assert.match(text, /simulated players used the menus.*Pickup collected.*ordinary storage.*confirmed .*Both.*refused.*stale .*Restock.*confirmation/s)
