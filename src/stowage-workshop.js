@@ -16,6 +16,14 @@ const layouts = {
     stores: [['Iron_Orange_Pack', 'Red + yellow'], ['Iron_Green_Pack', 'Blue + yellow'], ['Iron_Violet_Pack', 'Red + blue']],
     caption: 'Use one common flower of each colour. All three Iron packs start with 54 slots and two sockets.',
   },
+  'stowage-field-kit': {
+    stores: [['Mat', 'Use at night', 'Deployed Bedroll'], ['Creature_Carrier', '9 cargo slots'], ['Advanced_Creature_Carrier', '18 cargo slots']],
+    caption: 'Place the pack to deploy the Bedroll. Lift the pack to catch or release a creature. Each fitting takes one socket.',
+  },
+  'stowage-stacks': {
+    stores: [['Stack_1_5', '37 ore'], ['Stack_4', '100 ore'], ['Stack_Divide_8', '3 ore']],
+    caption: 'Capacity per slot for copper ore with a normal limit of 25. A regular pipe still takes at most 25 at a time.',
+  },
   'stowage-network': {
     stores: [['Store_Controller', 'Select controller'], ['Store_Connector', 'Bridge a gap'], ['Wall_Link', 'Link a separate group']],
     caption: 'Use a connector to cross one empty block in a straight line. Mark a Wall Link with the Linking Tool to start a separate group.',
@@ -53,9 +61,9 @@ const layouts = {
 export function stowageLayout(id) {
   const { stores, caption } = layouts[id]
   return `<figure class="stowageSetup">
-    <div>${list(stores, ([id, detail]) => `<div>
+    <div>${list(stores, ([id, detail, title]) => `<div>
       <img src="./stowage/${id}.png" alt="" width="320" height="320">
-      <strong>${esc(items.find(item => item.id === (id.startsWith('Stowage_') ? id : 'Stowage_' + id)).name)}</strong><small>${detail}</small>
+      <strong>${esc(title ?? items.find(item => item.id === (id.startsWith('Stowage_') ? id : 'Stowage_' + id)).name)}</strong><small>${detail}</small>
     </div>`)}</div>
     <figcaption>${esc(caption)}</figcaption>
   </figure>`

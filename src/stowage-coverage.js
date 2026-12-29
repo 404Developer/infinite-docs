@@ -1,9 +1,9 @@
 // Pin the workshop and the preceding guide. Only reviewed examples count here.
-export const workshopRevision = 'd5723129edc56b486b035236c954e0716b4e9934'
-export const guideRevision = '41120103a872f92d0bc2932f738825ab102dccf1'
+export const workshopRevision = '28aecb123445689a09ac5f673324dc0d3ee73475'
+export const guideRevision = 'c29ac6cf13972a077778e827d0ea85f0c4d5093d'
 
-export const workshopEvidence = 'Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through restart. Its strict seven-mod run passed after reload. An Electric Drill took 512 E and left 988 E. The shortcuts were simulated. At 33feae103 the strict two-mod and seven-mod runs covered timed transfers and shared balances through restart. All seven JARs matched the playtest ZIP checksums. At d5723129e the build, isolated inventory checks, strict checkMods and seven-mod trials for Disposal and the Compactor passed with matching 0.8.3 assets, including a restart. Earlier diagnostics used server 0.8.3 with 0.7.7 assets.'
-export const latticeEvidence = 'Lattice 0.1.0 at 4b724e0d8 ran separately with the seven 0.9.0 JARs from 9b45ce5aa in combined build 3324b9b9c. The follow-up at e25eb0903 included the network changes from 6ce1b3863 and passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08, physical clients and full partner trials remain open.'
+export const workshopEvidence = 'Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through restart. Its strict seven-mod run passed after reload. An Electric Drill took 512 E and left 988 E. The shortcuts were simulated. At 33feae103 the strict two-mod and seven-mod runs covered timed transfers and shared balances through restart. All seven JARs matched the playtest ZIP checksums. At d5723129e the build, isolated inventory checks, strict checkMods and seven-mod trials for Disposal and the Compactor passed with matching 0.8.3 assets, including a restart. At 28aecb123 the strict seven-mod workshop checked 151 Workbench outputs, the field kit and stack limits through restart on Hytale 0.8.3. Earlier diagnostics used server 0.8.3 with 0.7.7 assets.'
+export const latticeEvidence = 'Lattice 0.1.0 at 4b724e0d8 ran separately with the seven 0.9.0 JARs from 9b45ce5aa in combined build 3324b9b9c. The follow-up at e25eb0903 included the network changes from 6ce1b3863 and passed strict Hytale 0.8.3 server tests through restart. The repeat at b1528a205 used 178 Stowage items. The 192-item workshop still needs separate network tests. A01–A07 have partial evidence. A08, physical clients and full partner trials remain open.'
 
 function family(section, rows) {
   return rows.map(([id, name, next, now, page]) => ({
@@ -46,20 +46,20 @@ export const gameplay = [
     ['B05', 'Tool selection', 'Check weapon choice, filters and shortcuts with a physical client.', 'With simulated keys and a live stone target, Y selected a pickaxe over a hatchet. Right-click swapped back without changing durability.', 'pack-tools'],
     ['B06', 'Reservoir and cell', 'Try continuous pumping, automatic service and more rechargeable items.', 'A Reservoir and an Energy Cell each cost nine slots. After the drill took 512 E, 988 E and 1,750 mB of water survived restart with the port settings.', 'pack-tools'],
     ['B07', 'Portable trades', 'Try anvil repairs, renaming and smithing with valid costs and recipes.'],
-    ['B08', 'Bedroll', 'Check safe sleeping, waking and recovery after a disconnect.'],
-    ['B09', 'Creature carrier', 'Check ownership, exclusions, reserved space and safe release.'],
-    ['B10', 'Discovery and management', 'Check loot, drops, carry limits, slowdown, templates and recovery after a disconnect.', 'Inspect the pack tooltip and press O to pause or enable the first fitting.', 'pack-tools'],
+    ['B08', 'Bedroll', 'Check the sleeping pose and exit on real clients and in multiplayer.', 'Deploy a two-block mat beside a placed pack. Use it at night and fold before lifting. A visitor disconnected and the mat was free again.', 'field-kit'],
+    ['B09', 'Creature carrier', 'Try other eligible roles, add-on equipment and interrupted recovery on a copied save.', 'The keeper released the original Chicken once. The basic carrier refused a Spider. The advanced carrier kept it through restart.', 'field-kit'],
+    ['B10', 'Discovery and management', 'Check movement with other modifiers and measure stash and scout finds in fresh worlds.', 'Save four personal templates. Four carried packs gave 80% speed. Stowage refused a fifth pickup and checked operator recovery against claims.', 'field-kit'],
   ]),
   ...family('Upgrades', [
     ['U01', 'Fitting sockets', 'Try all hosts and conflicts and remove a fitting during work.', 'Install, pause and reorder fittings on packs and individual trays. Each role fits once.', 'fittings'],
     ['U02', 'Pickup, magnets and filters', 'Check ranged collection and placed behaviour separately.', 'Basic filters hold four samples, advanced filters nine. Input and output rules are separate.', 'fittings'],
     ['U03', 'Feeding and consumables', 'Test automatic use, effects, cooldowns and container returns.'],
-    ['U04', 'Filtered disposal', 'Check third-party items, translated warnings, physical clients and packing-list interactions.', 'Review an allow list before enabling deletion for direct deposits or collectors. A manual deposit discarded one copper ore. A port stored the other six through restart.', 'intake'],
-    ['U05', 'Automatic compaction', 'Test add-on recipes, real clients and combined fittings. Check packing lists with automatic processing.', 'A Compactor packs four Fibre per bale. The advanced fitting also bundles nine bars at a time. The barrel turned 17 Fibre into four bales and one loose Fibre. Only an explicit choice enabled irreversible felt.', 'intake'],
+    ['U04', 'Filtered disposal', 'Check third-party items, translated warnings and real clients.', 'Review an allow list before enabling deletion for direct deposits or collectors. A manual deposit discarded one copper ore. A port stored the other six through restart.', 'intake'],
+    ['U05', 'Automatic compaction', 'Test add-on recipes, real clients and combined fittings. Check other packing-list targets.', 'A Compactor packs four Fibre per bale. The advanced fitting also bundles nine bars at a time. The barrel turned 17 Fibre into four bales and one loose Fibre. Felt is irreversible and opt-in. Restock kept nine loose bars with an Advanced Compactor.', 'intake'],
     ['U06', 'Compression and hoppers', 'Try compression across slots, conflicts and full receivers.', 'An Advanced Hopper moved four copper ore between barrels and left two torches behind.', 'automation'],
     ['U07', 'Crafting and processing', 'Check crafting, stonecutting, smelting, smoking and blasting through a restart.'],
     ['U08', 'Audio player', 'Check slot limits, play, skip, shuffle and repeat with authorised test media.'],
-    ['U09', 'Stack size', 'Check store and pack multipliers, reductions, rounding and normal withdrawals.'],
+    ['U09', 'Stack size', 'Check client counts, mixed builds and competing requests from partner networks.', 'Eleven stack fittings change per-slot limits. A barrel kept 2,147,483,718 ore through restart. A placed pack accepted 90, supplied 45 by count and 25 by pipe, leaving 20.', 'stacks'],
     ['U10', 'Pumps and experience', 'Check continuous pumping, experience levels and repairs separately.', 'A Pump relayed 250 mB through a barrel. A placed pack received 500 mB in two pulses.', 'automation'],
     ['U11', 'Infinite supply', 'Check operator permissions. Survival supply awaits an approved economy.'],
   ]),

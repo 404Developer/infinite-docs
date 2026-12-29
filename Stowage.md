@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Field kit](#open-the-field-kit) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -36,7 +36,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 
 ## Workbench recipes
 
-The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **178 items and 137 Workbench recipes**. You can place 109 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants and the Finishing Bench. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
+The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **192 items and 151 Workbench recipes**. You can place 110 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants, the Finishing Bench and the deployed Bedroll. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
 
 For your first trip, choose **Workbench → Tinkering**. Each of the nine recipes below makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**.
 
@@ -137,6 +137,54 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 | <img src="data/stowage/Stowage_Reservoir.png" alt="" width="36"> Reservoir | 4 Copper Bars + 2 units of Blue Crystal Shards | 4 Gold Bars + 4 units of Blue Crystal Shards |
 | <img src="data/stowage/Stowage_Energy_Cell.png" alt="" width="36"> Energy Cell | 4 Iron Bars + 3 units of Blue Crystal Shards | 5 Gold Bars + 5 units of Blue Crystal Shards |
 
+### Open the field kit
+
+**Open the panel.** Press **P** for your active carried pack or use a placed one. In the outer pack choose **Field kit** at the bottom right. The panel shows the pack ID, load and speed. Click a socket to pause or enable a fitting. **O** still toggles the first socket. The pack description and placed pack inspector show whether the Bedroll is stowed or deployed and which creature is inside.
+
+**Fit the pack.** Choose **Camp and carriers** in the [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes). Craft at **Workbench → Tinkering**. Click the fitting in **Move** or use **Secondary** on a placed pack. Each needs one socket. The [Field Kit for converting chests](#convert-a-small-chest) is a separate item.
+
+| Fitting | Workbench materials | Cargo cost |
+| --- | --- | --- |
+| <img src="data/stowage/Bedroll.png" alt="" width="80"> **Bedroll** | 1 Blank Fitting, 2 Light Leather, 8 Plant Fibre | None |
+| <img src="data/stowage/Creature_Carrier.png" alt="" width="80"> **Creature Carrier** | 1 Blank Fitting, 3 Iron Bars, 3 Light Leather | 9 slots |
+| <img src="data/stowage/Advanced_Creature_Carrier.png" alt="" width="80"> **Advanced Creature Carrier** | 1 Creature Carrier, 4 Gold Bars, 3 Blue Crystal Shards | 18 slots |
+
+#### Camp with a bedroll
+
+<img src="data/stowage/Mat.png" alt="Bedroll deployed as a two-block mat" width="160">
+
+**Make room.** Place a pack with an active Bedroll on dry, level ground. Leave two clear blocks running north–south beside it, three blocks of headroom and a separate two-block-high exit east or west of the head. Both mat cells must allow placement.
+
+**Sleep.** Choose **Field kit → Deploy bedroll**. Close the pack and use the mat during sleep hours. A visitor with access to both the pack and mat can sleep there too, one sleeper at a time. The server controls sleep and time progression. Your respawn point stays unchanged.
+
+**Pack up.** Wake or dismount, then choose **Fold bedroll**. A sleeper blocks folding. A disconnected sleeper frees the mat. While deployed, the Bedroll stays enabled and attached. Fold it before removing the fitting, lifting the pack or breaking it.
+
+#### Carry a creature
+
+**Choose a carrier.** Clear the last nine cargo slots and their protection for a Creature Carrier, or the last 18 for the advanced one. Add nine more for each fitted Reservoir or Energy Cell. Leave at least one usable slot. Both carrier grades share one role. Pausing keeps the space reserved. Remove the empty carrier to free it.
+
+**Check the role.** The basic carrier accepts `Bunny`, `Rabbit`, `Chicken`, `Cow`, `Pig`, `Sheep`, `Goat`, `Mouse` and `Squirrel`. Advanced adds `Spider`, `Spider_Cave`, `Scorpion`, `Rat` and `Bear_Grizzly`.
+
+**Catch one creature.** Lift the pack first. Aim directly at an eligible wild creature within five blocks, press **P** and choose **Field kit → Catch creature**. The panel shows the creature’s role and the first eight characters of its keeper’s ID. Players, bosses, companions, mounts and passengers, creatures with storage, equipment or cargo, and reserved, dying, invulnerable or despawning targets are excluded. Claims and incompatible saved data can also block capture.
+
+**Release.** Carry the pack back to the capture world. Aim at solid ground within five blocks, stand outside the landing area and choose **Release**. Leave a dry 3 × 3 area clear to a height of three blocks. Every cell must permit placement. A blocked release keeps the animal. Only its keeper or an authorised operator can release it.
+
+**Keep the pack safe.** An occupied carrier stays enabled and cannot be removed. Its pack cannot go inside another pack or join shared storage. You can still place, lift or upgrade it and use the remaining slots. A dropped occupied pack resists damage and despawning. The world’s death rules still apply.
+
+#### Manage lists and load
+
+**Save a template.** Use the arrows to select one of four personal templates. Enter a name of 1–20 characters and choose **Save list + guards**. Press again to overwrite. Choose **Apply template** twice to replace the packing list and protected slots. A protected slot outside the new pack’s capacity cancels the whole change. Cargo, fittings, identities and creatures stay out of templates.
+
+**Check your load.** Count worn, carried and nested packs. Up to two keep full speed. Three give 90% speed and four give 80%. This affects walking, running and crouching forwards, backwards and sideways. The sprint penalty applies only when moving forwards. Lifting, interactive pickup and operator recovery stop at four. If another inventory system adds more, each extra pack costs ten percentage points down to 50%. No pack is ejected. Lighten the load to restore speed.
+
+**Look in stashes.** An eligible zone or portal stash has a 1 in 32 chance to add a Field Pack with three Plant Fibre. Its usual loot must already have generated, with something inside and a slot free.
+
+**Spot a scout.** Eligible unarmoured scouts have a 1 in 128 chance on spawn to wear a Field Pack with three Plant Fibre and a Bedroll. Look for Trork Unarmed, Hunter or Sentry, or Outlander Hunter, Peon or Stalker. The equipped pack drops once on death.
+
+**Recover a drop.** With `stowage.wilds.recover`, open a pack and choose **Recover drop** within five blocks of a loose pack. This moves the original to the operator, subject to local access, inventory space and the carry limit. It cannot recreate lost inventory.
+
+**Rescue an animal.** With the same permission, carry the occupied pack and choose **Rescue animal** twice. The same world and clearance checks apply. An already retired receipt can be cleared without creating a second creature. Both operator actions are logged. If a record is missing or interrupted, keep the original pack and [check the backups](Stowage-API.md#camp-and-creature-records).
+
 ### Keep supplies on hand
 
 - **Pickup** in Default mode matches an exact variant already in the pack or on its list. With custom screens closed, only the newly added quantity in ordinary storage is eligible. Existing stacks and hotbar additions stay put. Pickup can collect beyond a list target.
@@ -179,6 +227,38 @@ Click a sample to clear it. In a sample mode, an empty Allow list blocks everyth
 
 Check the outer Input Filter first. Each child needs its own enabled Pickup and must pass its own input rule. Children are tried in slot order, skipping protected child slots. Nesting allows one level. A child cannot carry Nesting or another pack. Self-storage, duplicate identities, unsafe bags and automatic nesting are refused. Remove every child before pausing or removing Nesting.
 
+### Change the stack limit
+
+**Choose the host.** A store here means a chest, ordinary or Limited Barrel or placed Travel Trunk. Each half of a joined chest has its own fitting. Limited Barrel fronts stay separate. [Drawers](#drawer-capacity-and-utilities) use their own capacity fittings. Pack fittings work in carried and placed packs.
+
+**Craft and fit.** Filter the [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes) by **Stack fittings**. Craft at **Workbench → Tinkering**. In a store choose **Fittings**. In a pack choose **Move**. Click the new fitting in your inventory to install it or swap directly. You get the previous fitting back. Only one stack fitting applies at a time.
+
+| Fitting | Fits | Workbench materials |
+| --- | --- | --- |
+| <img src="data/stowage/Stowage_Stack_1_5.png" alt="" width="44"> **Stack x1.5** | Packs | 1 Blank Fitting, 4 Plant Fibre |
+| <img src="data/stowage/Stowage_Stack_2.png" alt="" width="44"> **Stack x2** | Both | 1 Blank Fitting, 3 Copper Bars |
+| <img src="data/stowage/Stowage_Stack_3.png" alt="" width="44"> **Stack x3** | Stores | 1 Stack x2, 2 Iron Bars |
+| <img src="data/stowage/Stowage_Stack_4.png" alt="" width="44"> **Stack x4** | Both | 1 Stack x2, 4 Iron Bars |
+| <img src="data/stowage/Stowage_Stack_8.png" alt="" width="44"> **Stack x8** | Both | 1 Stack x4, 4 Gold Bars |
+| <img src="data/stowage/Stowage_Stack_16.png" alt="" width="44"> **Stack x16** | Both | 1 Stack x8, 4 Cobalt Bars |
+| <img src="data/stowage/Stowage_Stack_32.png" alt="" width="44"> **Stack x32** | Stores | 1 Stack x16, 4 Adamantite Bars |
+| <img src="data/stowage/Stowage_Stack_Extreme.png" alt="" width="44"> **Extreme Stack** | Both | 1 Stack x32, 8 Blue Crystal Shards |
+| <img src="data/stowage/Stowage_Stack_Divide_8.png" alt="" width="44"> **Stack Divider 8** | Both | 1 Blank Fitting, 1 Pressed Felt |
+| <img src="data/stowage/Stowage_Stack_Divide_16.png" alt="" width="44"> **Stack Divider 16** | Both | 1 Stack Divider 8, 1 unit of Blue Crystal Shards |
+| <img src="data/stowage/Stowage_Stack_Divide_32.png" alt="" width="44"> **Stack Divider 32** | Both | 1 Stack Divider 16, 2 Blue Crystal Shards |
+
+**Check the limit.** For stackable items that automation can move, multiply or divide the normal limit, round down and keep at least one. Copper ore normally stacks to 25. A pack at ×1.5 holds 37 per slot. A store at ×3 holds 75. Either at ÷8 holds three. Tools and other unique items stay single.
+
+**Use Extreme.** Extreme Stack allows up to 2,147,483,647 eligible items per slot, with that same ceiling for a whole Limited Barrel front. It fits both packs and stores even though its Stack x32 ingredient fits stores only.
+
+**Withdraw or reduce.** The grid includes the reserve. A normal click or an ordinary pipe takes at most one native stack. Right-click for one. Move excess stock out of every affected slot before pausing, removing or replacing a fitting with a lower limit. Lifting a pack, packing a barrel or upgrading the host keeps its balance.
+
+**Try a smaller fitting.** At ×4, 97 copper ore fit in one Field Barrel slot. A pipe takes 25, leaving 72. A ×2 fitting would allow only 50, so the change fails and you keep the new fitting. Swap to Extreme, collect the returned Stack x4 and right-click the ore to leave 71.
+
+**Check the direction.** A Store Input accepts deliveries only. A Store Output allows withdrawals only. Store IO allows both. Check the chosen face and both [fitting filters](#fittings-and-filters). Only a placed pack has a block port. Pack automation skips protected slots and equipment. A counted request can move more than a native stack through a compatible port.
+
+See [the server trials](#compatibility) for exact totals after restart and [the author notes](Stowage-API.md#storage-walls-and-endpoints) for counted transfers.
+
 ### Disposal and compaction
 
 Filter the [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes) by **Disposal and compaction**. At **Workbench → Tinkering**, make four Fibre Bales from 16 Plant Fibre, then turn all four bales into one Pressed Felt. This gives you the felt for your first Compactor.
@@ -220,7 +300,7 @@ Use a fresh Field Barrel for each example. Open **Fittings** above the inventory
 
 **If nothing changes.** Check the ingredient filter, the trigger and room for the result. A batch needs plain items and space for its entire output. Custom item data, protected pack slots and reserved, fixed or remembered tray slots are left alone.
 
-**Still under test.** Keep packing-list supplies separate from automatic processing for this playtest. Their interaction, combined fittings, third-party recipes and real client controls still need testing.
+**Restock with a Compactor.** In a Gold Pack fit Deposit, Restock and an Advanced Compactor. Set a target of nine Copper Bars. Open a barrel containing 19 bars and preview **Both**. Confirm once. The pack gets nine loose bars and the barrel keeps ten. A second confirmation moves nothing. Packing-list transfers bypass compaction and disposal. Other fitting combinations still need testing.
 
 ### Move supplies on a timer
 
@@ -576,6 +656,22 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **U05 · Compactor.** A port preview left the barrel empty. Inserting 17 Plant Fibre made four bales and left one Fibre. Unpacking one bale restored five loose Fibre. Enabling the irreversible recipe and pressing Compact now made one Pressed Felt. Inserting 19 Copper Bars made two bundles and left one loose bar. The felt, one Fibre, both bundles and the bar survived restart.
 
+**Field kit and stack tests.** The 192-item workshop at 28aecb123 passed isolated inventory checks, strict checkMods and the seven-mod server trial through restart on matching Hytale 0.8.3. The server checked all 151 Workbench outputs, stack fittings, the Bedroll and creature carriers.
+
+**B08 · Camp.** The server refused daytime sleep, a blocked exit and a second sleeper. A permitted visitor could sleep and a disconnect freed the mat. The deployed camp stayed linked after restart.
+
+**B09 · Carrier.** The keeper released the same Chicken UUID once. Another player and a copied shell could not release it. The basic carrier refused a Spider. The advanced one carried it through restart. A separate focused run lifted the pack and released the original Spider.
+
+**B10 · Travel.** A template restored a guard without cargo. Four packs reduced movement to 80% and the fifth pickup failed. The server checked local claims, recovery of the original drop and a player death. The stash and scout tests chose winning locations and IDs deliberately. They did not measure discovery rates.
+
+**U09 · Barrel.** A ×4 Field Barrel accepted 97 copper ore. A normal withdrawal took 25 and left 72. The barrel refused ×2 and pause. After a swap to Extreme, a right-click left 71. A counted insert of 2,147,483,647 brought the total to 2,147,483,718 across slots. After restart a simulated withdrawal left it intact. Taking 2,147,483,647 once left 71.
+
+**U09 · Placed pack.** An Iron Pack at ×1.5 with its first slot protected accepted 90 ore. A counted withdrawal took 45 and an ordinary pipe took 25. The remaining 20 survived restart.
+
+**Packing-list Restock.** A Gold Pack with an Advanced Compactor previewed nine Copper Bars from a barrel of 19. The preview changed neither inventory. Confirming Both left nine loose bars in the pack and ten in the barrel. A repeated confirmation and a fresh preview moved nothing.
+
+**Still to test.** Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, large networks and full partner trials remain open.
+
 **Open workshop checks.** These include physical client controls and labels, crafting and chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
 
 **Earlier diagnostic worlds.** The earlier server trials used Hytale 0.8.3 with installed 0.7.7 assets. Only the diagnostic runs allowed asset errors. The results below belong to those earlier builds.
@@ -596,7 +692,7 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 - **Other inventories.** In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.
 - **Scripted automation.** A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 
-**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Lattice has yet to repeat the counted stack tests from the 192-item workshop.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
 - **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. The Armoury still needs testing.

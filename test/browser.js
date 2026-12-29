@@ -178,8 +178,18 @@ try {
   await decodeImages(stowageBench.locator('img'))
   await workshopSearch.fill('Stowage_Pressed_Felt')
   assert.match(await stowageBench.locator('li').innerText(), /Pressed Felt.*4× Fibre Bale.*irreversible/s)
+  await workshopSearch.fill('')
+  await workshopGroup.selectOption({ label: 'Camp and carriers' })
+  assert.equal(await stowageBench.locator('li').count(), 3)
+  await decodeImages(stowageBench.locator('img'))
+  assert.match(await stowageBench.innerText(), /Advanced Creature Carrier.*Bedroll.*8× Plant Fibre/s)
+  await workshopGroup.selectOption({ label: 'Stack fittings' })
+  assert.equal(await stowageBench.locator('li').count(), 11)
+  await workshopSearch.fill('Stowage_Stack_1_5')
+  assert.match(await stowageBench.locator('li').innerText(), /Stack x1\.5.*Blank Fitting.*4× Plant Fibre/s)
   for (const [id, caption, count] of [
-    ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3], ['fittings', 'Filter choices', 2],
+    ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3],
+    ['field-kit', 'Camp and carrier recipes', 3], ['stacks', 'Stack fitting recipes', 11], ['fittings', 'Filter choices', 2],
     ['intake', 'Disposal and compaction recipes', 6], ['automation', 'Timed transfer settings', 5],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
@@ -192,6 +202,12 @@ try {
     await decodeImages(page.locator('.stowageSetup img'))
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
+    if (id === 'field-kit') {
+      const text = await page.locator('article').innerText()
+      assert.match(text, /Deploy bedroll.*Fold bedroll.*Catch creature.*Release.*3 × 3/s)
+      assert.match(text, /Save list \+ guards.*Apply template.*90%.*80%.*Recover drop.*Rescue animal/s)
+    }
+    if (id === 'stacks') assert.match(await page.locator('article').innerText(), /Stack x1\.5.*Packs.*Stack x32.*Stores.*Extreme Stack.*Both.*2,147,483,647.*97 copper ore.*72/s)
     if (id === 'intake') {
       const pageText = await page.locator('article').innerText()
       assert.match(pageText, /Deletion settings.*Overflow only.*Review rule.*Cancel.*Confirm deletion.*Discarded 1.*Stored 0/s)
@@ -262,11 +278,15 @@ try {
   await findCheck.fill('F05')
   assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*between worlds/s)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 35)
+  assert.equal(await checklist.locator('dt').count(), 38)
+  await findCheck.fill('B09')
+  assert.match(await checklist.locator('dd').innerText(), /Chicken.*Spider.*restart/s)
+  await findCheck.fill('U09')
+  assert.match(await checklist.locator('dd').innerText(), /2,147,483,718.*90.*45.*25.*20/s)
   await findCheck.fill('U04')
   assert.match(await checklist.locator('dd').innerText(), /allow list.*six through restart/s)
   await findCheck.fill('U05')
-  assert.match(await checklist.locator('dd').innerText(), /17 Fibre.*irreversible felt.*packing lists/s)
+  assert.match(await checklist.locator('dd').innerText(), /17 Fibre.*irreversible.*nine loose bars/s)
   await findCheck.fill('B06')
   assert.match(await checklist.locator('dd').innerText(), /Reservoir.*512 E.*988 E.*1,750 mB/s)
   await findCheck.fill('N02')
@@ -543,6 +563,8 @@ try {
     'guide/stowage-recipes',
     'guide/stowage-controls',
     'guide/stowage-pack-tools',
+    'guide/stowage-field-kit',
+    'guide/stowage-stacks',
     'guide/stowage-stores',
     'guide/stowage-network',
     'guide/stowage-shared',

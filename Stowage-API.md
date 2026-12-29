@@ -25,9 +25,13 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | B03 | [Nesting](Stowage.md#nest-a-pack) permits one level of manually inserted packs. Keep child inventories private and recheck the outer stack before a write. |
 | B05 | A [Tool Selector](Stowage.md#select-a-tool) checks the selected hand, cargo slot, tool condition and fitting filters. Manual swaps use the outer pack. |
 | B06 | A [Reservoir or Energy Cell](Stowage.md#fit-a-reservoir-or-cell) costs nine slots per fitting. Only a placed pack offers block ports. |
+| B08 | A [Bedroll](Stowage.md#camp-with-a-bedroll) pairs a placed pack with its mat. This block accounts for the 110th placeable definition. |
+| B09 | A [Creature Carrier](Stowage.md#carry-a-creature) reserves 9 or 18 cargo slots. Keep its receipt and the server archive together. |
+| B10 | [Field kit templates and recovery](Stowage.md#manage-lists-and-load) use personal records and live permissions. |
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to an eligible pack. Both the action and its direction must allow the variant. |
 | U04 | [Disposal](Stowage.md#review-a-disposal-rule) needs a reviewed allow list. Never include discarded items in available storage. |
 | U05 | A [Compactor](Stowage.md#compact-a-tray) produces separate, withdrawable stacks. The fitting can process hand deposits and automated input independently. |
+| U09 | Eleven [stack fittings](Stowage.md#change-the-stack-limit) change storage limits. Ordinary extractions still return at most one native stack. |
 | U06, U10 | [Hoppers and Pumps](Stowage.md#move-supplies-on-a-timer) transfer timed batches. A Pump can relay between tanks or service a placed pack’s Reservoir. |
 | N01, N02, N03 | `Stowage_Store_Controller` owns no cargo. Its six adjacent faces are the starting point for [linked routes](Stowage.md#link-a-storage-wall). Include the accessible partner of a joined chest and count each store UUID once. Other controllers and placed packs stay separate. |
 | N04 | Ordinary inserts try a matching locked drawer or remembered slot, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
@@ -73,6 +77,16 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Charging contract.** The development API adds `Rechargeable.find` for a single item. An input-enabled pack cell can expose a chargeable item without opening the cargo. When servicing a tool inside a pack, re-read the returned item and require unchanged capacity and an exact increase before debiting the cell. Allow charge bands to change item IDs. In the trial `Circuitry_Electric_Drill` became `Circuitry_Electric_Drill_Low`.
 
+### Camp and creature records
+
+**Bind the mat.** B08 uses `StowageCamp` and `StowageCampSleep` on the deployed Bedroll. Match the placed pack and `StowageWilds` receipt by world, position and serial. Check both cells, occupancy, exit space and live permissions. Leave sleep and dismount to the server.
+
+**Keep one creature.** B09 stores a single-use receipt on the fitting, bound to the pack, keeper and capture world. The server unloads the original entity and archives its serialisable components under its UUID. Reject unknown data or a failed round trip. Release moves the same UUID and leash point, then retires the receipt. A copied shell cannot release twice.
+
+**Back up carriers.** Stop the server and save the Stowage plugin data, including `Carriers/*.bson` and `Channels.bson`, with all world and player saves. Each animal has a versioned record. Keep retirement records. Atomic replacement of one file cannot commit the archive, entity and inventory together. If a record is missing, incompatible, malformed or interrupted, preserve the pack and reconcile the matching saves. Never delete or duplicate a record to unlock a receipt.
+
+**Preserve personal plans.** B10 uses `StowagePlans` on the player. Each of four templates stores a label, nine target samples with quantities and a protection mask. Resolve the available slots after all reservations before applying. Count child packs in the carry limit. Check `stowage.wilds.recover` and local permissions again on recovery.
+
 ### Storage walls and endpoints
 
 **Resolve an entrance.** `Wall.open` resolves a bound endpoint to one loaded controller. Verify both placement UUIDs and the reciprocal link. Store Access uses the controller UUID for `StowageHome`. Store Input, Store Output and Store IO are automation entrances. Neither a Store Connector nor a Wall Link exposes stock. Never extend discovery through an entrance.
@@ -93,7 +107,11 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 Count only the returned views. Use `storageKey` to count each backing store once. Two endpoints can have different `storageBase` positions and still share one balance. Omit the parent total. Withdraw through the selected view and query again for the next operation.
 
-**Counted transfers in development.** Use `visitStock` on each distinct output view. Sum repeated entries for each exact variant within a view. Use `stockInputs(sample)` separately for ordered destinations. A designated destination can be empty. Only use quantities above the native stack size when `bulkStock()` opts in. Pass the sample and count separately to `insertStock` or `extractStock`. Simulate first, recheck the route and use the amount actually returned. These methods require matching development builds.
+**Counted transfers in development.** Use matching development builds. Call `visitStock` on each distinct output view and sum repeated entries per exact variant as `long`. Use `stockInputs(sample)` to find ordered destinations, including empty ones. Only exceed a native stack when the selected view opts in with `bulkStock()`. Pass a one-item sample and a positive `int` count up to 2,147,483,647 to `insertStock` or `extractStock`. Simulate first, recheck the route and use the amount actually returned.
+
+**Count extended stacks.** U09 uses the prefix `Stowage_Stack_`. Only packs accept `1_5`. Only stores accept `3` and `32`. Both accept `2`, `4`, `8`, `16`, `Extreme`, `Divide_8`, `Divide_16` and `Divide_32`. Only stackable items eligible for automation change limit. `StackSpace` tracks the reserve for each exact variant in `Scaled`. Check the fitted scale and capacity on every edit. The grid already includes the reserve.
+
+**Respect port direction.** Read and extract through `stockSources()`. Supply through `stockInputs(sample)`. A wall input view cannot extract and an output view cannot insert. Recheck face, identity, permissions and filters. A placed pack lists only unprotected automatic supplies allowed by its Output Filter. Its Input Filter controls insertion. Ordinary transfers stay within a native stack.
 
 **Compaction.** Register two or three plain, safe, stackable forms in increasing order. Each step takes an integer ratio from 2 to 64. Keep IDs namespaced and forms unique across chains. For example, retain this registration and call `registration.close()` on unload.
 
@@ -126,7 +144,9 @@ A changed or missing chain leaves the base units recoverable. A press with 82 ba
 
 **Keep compacted stacks distinct.** U05 stores `Hand`, `Automatic` and `Felt` in `Press`. `Compactor.after` processes the incoming ingredient chain after a successful insert. `Compact now` checks eligible tray contents. Each step tries payment and output on a copy. If the output cannot fit, that step leaves its inputs intact. Re-read the actual stacks after commit.
 
-**Register a chain.** The Compactor uses reversible steps of four from `Compaction.register`. The advanced fitting also accepts steps of nine. `Stowage:Fibre` pairs Plant Fibre with Fibre Bales. Four bales to Pressed Felt is a separate one-way option outside the registered chain. Preserve custom variants, protected slots, reservations, sort exclusions and remembered samples. Combined packing-list behaviour is still under test.
+**Register a chain.** The Compactor uses reversible steps of four from `Compaction.register`. The advanced fitting also accepts steps of nine. `Stowage:Fibre` pairs Plant Fibre with Fibre Bales. Four bales to Pressed Felt is a separate one-way option outside the registered chain. Preserve custom variants, protected slots, reservations, sort exclusions and remembered samples.
+
+**Packing-list Restock.** For a packing-list return, `Pack.restock` checks input and skips protected slots, compaction and disposal. The nine-bar trial left nine loose bars on repeat. Test other combinations separately.
 
 ### Transfer fittings
 
@@ -174,6 +194,22 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 **U05 · Compactor.** A port preview left the barrel empty. Inserting 17 Plant Fibre made four bales and left one Fibre. Unpacking one bale restored five loose Fibre. Enabling the irreversible recipe and pressing Compact now made one Pressed Felt. Inserting 19 Copper Bars made two bundles and left one loose bar. The felt, one Fibre, both bundles and the bar survived restart.
 
+**Field kit and stack tests.** The 192-item workshop at 28aecb123 passed isolated inventory checks, strict checkMods and the seven-mod server trial through restart on matching Hytale 0.8.3. The server checked all 151 Workbench outputs, stack fittings, the Bedroll and creature carriers.
+
+**B08 · Camp.** The server refused daytime sleep, a blocked exit and a second sleeper. A permitted visitor could sleep and a disconnect freed the mat. The deployed camp stayed linked after restart.
+
+**B09 · Carrier.** The keeper released the same Chicken UUID once. Another player and a copied shell could not release it. The basic carrier refused a Spider. The advanced one carried it through restart. A separate focused run lifted the pack and released the original Spider.
+
+**B10 · Travel.** A template restored a guard without cargo. Four packs reduced movement to 80% and the fifth pickup failed. The server checked local claims, recovery of the original drop and a player death. The stash and scout tests chose winning locations and IDs deliberately. They did not measure discovery rates.
+
+**U09 · Barrel.** A ×4 Field Barrel accepted 97 copper ore. A normal withdrawal took 25 and left 72. The barrel refused ×2 and pause. After a swap to Extreme, a right-click left 71. A counted insert of 2,147,483,647 brought the total to 2,147,483,718 across slots. After restart a simulated withdrawal left it intact. Taking 2,147,483,647 once left 71.
+
+**U09 · Placed pack.** An Iron Pack at ×1.5 with its first slot protected accepted 90 ore. A counted withdrawal took 45 and an ordinary pipe took 25. The remaining 20 survived restart.
+
+**Packing-list Restock.** A Gold Pack with an Advanced Compactor previewed nine Copper Bars from a barrel of 19. The preview changed neither inventory. Confirming Both left nine loose bars in the pack and ten in the barrel. A repeated confirmation and a fresh preview moved nothing.
+
+**Still to test.** Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, large networks and full partner trials remain open.
+
 **Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 
 The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. All seven development mods also ran these trials together.
@@ -197,7 +233,7 @@ With all seven development mods, five real partner items went through the contro
 
 A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 
-**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Lattice has yet to repeat the counted stack tests from the 192-item workshop.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
 - **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. The Armoury still needs testing.
@@ -210,7 +246,7 @@ A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe retu
 - **A07 · Lost access.** A denied claim hid the stock. Cutting power or removing a bus left 64 torches available locally. A replacement bus restored access while the old handle stayed invalid.
 - **A08 · Still open.** The Rover and the crafting CPU each competed with Restock in separate tests. The simultaneous four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores. Measure idle and busy tick times, catalogue updates and save size.
 
-**Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at e25eb0903, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
+**Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at b1528a205, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
 
 Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing.
 

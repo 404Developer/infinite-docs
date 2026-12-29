@@ -111,6 +111,29 @@ test('illustrated fittings retain both sizes without becoming placeable or impor
   assert.equal(run('--check').status, 0)
 })
 
+test('the Bedroll has two renders, one recipe and a camp interaction independent of storage', t => {
+  const { define, model, write, lang, run, output, render, cwd } = workshop(t)
+  write(join(lang, 'stowagewilds.lang'), 'roll = Bedroll\nuse = Deploy the mat')
+  const file = define('Bedroll', { overrides: {
+    TranslationProperties: { Name: 'stowagewilds.roll', Description: 'stowagewilds.use' },
+    Interactions: { Secondary: { Interactions: [{ Type: 'StowageUseFitting' }] } },
+    BlockType: {
+      ...model('Bedroll'), BlockEntity: { Components: { StowageCamp: {} } },
+      Interactions: { Use: { Interactions: [{ Type: 'StowageCampSleep' }] } },
+    },
+  } })
+  for (const name of ['Bedroll', 'Mat']) write(join(cwd, 'build/stowage/previews', name + '.png'), render)
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  assert.deepEqual(workshopCounts(JSON.parse(output('stowage.json'))),
+    { items: 11, recipes: 10, stores: 3, liquids: 0, placeable: 6 })
+  assert.deepEqual(output('stowage/Mat.png'), render)
+  const item = JSON.parse(readFileSync(file, 'utf8'))
+  delete item.BlockType.BlockEntity.Components.StowageCamp
+  write(file, JSON.stringify(item))
+  assert.match(run('--check').stderr, /independent camp component/)
+})
+
 test('new families, language namespaces and multiple non-recipe entries round-trip without catalogue links', t => {
   const { define, write, lang, run, output, render, cwd } = workshop(t)
   write(join(lang, 'extra.lang'), '\uFEFFtitle = Test & Store\r\npack = Test Pack\r\n')
