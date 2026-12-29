@@ -16,6 +16,8 @@ const anchors = {
   'pack-tools': 'open-and-equip-a-pack', network: 'link-a-storage-wall',
   shared: 'share-one-inventory', automation: 'move-supplies-on-a-timer',
   intake: 'disposal-and-compaction', compression: 'link-slots-with-compression',
+  services: 'feeding-and-consumables', trades: 'portable-anvil-and-smithy',
+  experience: 'store-experience-and-mend-gear', reels: 'listen-to-a-field-reel',
   'field-kit': 'open-the-field-kit', stacks: 'change-the-stack-limit',
 }
 const specific = {

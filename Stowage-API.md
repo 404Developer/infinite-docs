@@ -25,15 +25,19 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | B03 | [Nesting](Stowage.md#nest-a-pack) permits one level of manually inserted packs. Keep child inventories private and recheck the outer stack before a write. |
 | B05 | A [Tool Selector](Stowage.md#select-a-tool) checks the selected hand, cargo slot, tool condition and fitting filters. Manual swaps use the outer pack. |
 | B06 | A [Reservoir or Energy Cell](Stowage.md#fit-a-reservoir-or-cell) costs nine slots per fitting. Only a placed pack offers block ports. |
+| B07 | [Portable Anvil and Smithy](Stowage.md#portable-anvil-and-smithy) use the pack’s gear, materials and live recipe access. |
 | B08 | A [Bedroll](Stowage.md#camp-with-a-bedroll) pairs a placed pack with its mat. This block accounts for the 110th placeable definition. |
 | B09 | A [Creature Carrier](Stowage.md#carry-a-creature) reserves 9 or 18 cargo slots. Keep its receipt and the server archive together. |
 | B10 | [Field kit templates and recovery](Stowage.md#manage-lists-and-load) use personal records and live permissions. |
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to an eligible pack. Both the action and its direction must allow the variant. |
+| U03 | [Feeding and consumables](Stowage.md#feeding-and-consumables) use personal effects, cooldowns and explicit consent for automatic use. |
 | U04 | [Disposal](Stowage.md#review-a-disposal-rule) needs a reviewed allow list. Never include discarded items in available storage. |
 | U05 | A [Compactor](Stowage.md#compact-a-tray) produces separate, withdrawable stacks. The fitting can process hand deposits and automated input independently. |
 | U06 | [Compression](Stowage.md#link-slots-with-compression) links consecutive physical slots. Offer one balance in the base form to automated readers. |
+| U08 | [Reel Players](Stowage.md#listen-to-a-field-reel) load physical items and send private sound events to the listener. |
 | U09 | Eleven [stack fittings](Stowage.md#change-the-stack-limit) change storage limits. Ordinary extractions still return at most one native stack. |
 | U06, U10 | [Hoppers and Pumps](Stowage.md#move-supplies-on-a-timer) transfer timed batches. A Pump can relay between tanks or service a placed pack’s Reservoir. |
+| U10 | The [Experience Pump](Stowage.md#store-experience-and-mend-gear) uses a single registered personal XP provider. |
 | N01, N02, N03 | `Stowage_Store_Controller` owns no cargo. Its six adjacent faces are the starting point for [linked routes](Stowage.md#link-a-storage-wall). Include the accessible partner of a joined chest and count each store UUID once. Other controllers and placed packs stay separate. |
 | N04 | Ordinary inserts try a matching locked drawer or remembered slot, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
 | N06 | The tag records the bound controller UUID in `StowageHome`. A preview is single-use. Recheck reach, pack and tag, membership and revisions before committing. A stale confirmation moves nothing. [See the worked example](Stowage.md#your-first-trip-home). |
@@ -165,6 +169,20 @@ In a Compacting Drawer, a changed or missing chain leaves the base units recover
 
 **Avoid fluid loops.** Resolve `FluidLookup.findAll` at the connected faces. Reject the same fluid identity or storage key. Simulate extraction and insertion before committing the smaller amount. Offer any shortfall back to the source. A third-party refusal to take it back still needs testing.
 
+### Personal services and Field Reels
+
+**Check the local service.** B07, U03 and U10 use `ServiceHost` for the current physical tray or outer pack. Recheck access, host revision, fitting identity, filters and eligible slots. `ServicePanel` rebuilds the `ServiceJob` quote on confirmation. A changed quote needs review. Anvil and Smithy trades require a selected slot. Resolve the actual repair kit or donor and check the live recipe bill before committing.
+
+**Keep consent personal.** `StowageServices` stores a player’s `Food`, `Drink` and `Experience` bindings. Each identifies the host, fitting and mode. Experience also records the target level and provider name. Check the player, Adventure mode, active pack or placement range, claim and current filters on each attempt. A selected preview slot does not restrict automatic use. Harmful food requires `stowage.services.harmful` and manual confirmation. Keep the dose and native potion cooldowns together.
+
+**Register experience.** On the development Infinite API, implement `com.hytaleinfinite.api.entity.ExperienceProvider`. Keep a stable unique name and level curve. Save the `Runnable` returned by `ExperienceProvider.register` and run it on shutdown. `ExperienceProvider.current()` selects exactly one provider. With zero or several, suspend exchange. A negative `points` result means no usable account. Validate `level` and `threshold` for the target.
+
+**Quote and exchange.** Use `inspect` to check the exact vessel. Return a replacement from `fill` or a repair quote from `mend` without changing the input. Decline unsupported items. In `exchange`, compare the expected balance and reserve the replacement on the player’s world thread. Call the inventory commit once, synchronously. On false or exception, restore the old balance and leave inventory unchanged. Rootstock’s `PersonalExperience` rejects recursive exchange. Mending must preserve maximum durability.
+
+**Register a Field Reel.** For U08, use the optional Stowage class `com.hytaleinfinite.stowage.ReelMedia`. Call `ReelMedia.register(itemId, recording)` with a `ReelMedia.Recording` containing a non-blank title of up to 42 characters without control characters, 1–1,024 ordered installed sound event IDs and an interval of 100–1,000 ms. Item and event IDs accept 1–140 letters or digits from the ASCII set, underscores, colons and hyphens. Duplicate registrations fail.
+
+**End a session safely.** Use short effects you have permission to distribute. Stowage sends one sound event at a time to the listener. Each built-in reel uses eight events spaced 550 ms apart. Never resolve a URL or path from item data. Keep the returned registration and call `close()` on plug-in unload. A loaded item can still be ejected after its recording is unregistered. Migrate saved items before removing the item definition.
+
 ## Liquid ports
 
 Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) directly on the world thread. `FluidLookup.find` returns one channel. South, up, down or a null face starts at 1, east at 2, north at 3 and west at 4, wrapping for fewer channels. These are world faces. `FluidLookup.findAll` returns all permitted channels starting at that preference, then wraps in channel order.
@@ -220,6 +238,16 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 **U06 · Compression.** The 193-item workshop at 1417ffc78 passed the build, isolated inventory checks, strict checkMods and a restart on matching Hytale 0.8.3. The server checked all 152 Workbench outputs. An Iron Barrel linked 19 Copper Bars and nine bundles as 100 bars. A conflicting Compactor stayed in the player’s inventory. The loaded fitting could not be removed.
 
 **One balance after restart.** A crate, a bundle and a bar left nine bars. A preview added nothing. Inserting eight bundles brought the balance to 81 bars. The port offered no separate crate. After restart a request for 82 previewed 81 and took 81 once. A further request returned zero.
+
+**Personal services and Field Reels.** The 205-item workshop at 8f92b2501 passed the build, isolated checks and strict checkMods on matching Hytale 0.8.3. The server checked 164 Workbench outputs. Infinite API with Stowage and the full seven-mod family both passed through restart. The separate Lattice run at 66cc27991 still covers 192 items.
+
+**B07 · Portable trades.** The server checked cancellation, kit costs and explicit donor selection. The Anvil named a Copper Sword Foxglove for one Plant Fibre. The Smithy checked the recipe, spent the required materials and kept the name on the Iron Sword.
+
+**U03 · Personal use.** A protected serving stayed put. Apple pie applied regeneration and a food buff. A full pack blocked a bottle return. The server checked stamina, cooldowns, permission for harmful food, automatic Antidote and immunity. A claim change stopped automatic feeding. When access returned, one serving was spent.
+
+**U10 · Experience.** The solo run found no provider and created no XP. With Rootstock, a stale balance, rejected commit and withdrawn claim each blocked payment. After restart the carried capsule held 1,141 XP, the barrel capsule 28 and the player 27. Mending spent four of the original 1,200 points to repair seven durability.
+
+**U08 · Private playback.** The server checked sound packets for two simulated players. Only the listener received events from Rain on Canvas and Hearth Embers. Pause, resume, skip, shuffle, repeat, stop and walking away were exercised. Ejecting twice returned one reel. After restart only the ejected reel was available to automation. Real-client listening and partner media remain open.
 
 **Still to test.** Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, large networks and full partner trials remain open.
 

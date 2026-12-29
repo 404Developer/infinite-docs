@@ -215,6 +215,17 @@ test('a mixed batch keeps two grades distinct from their accessories even when n
   assert.doesNotMatch(cards, /#item\/Stowage_|Admin only|Loot|Upgrade/)
   assert.match(stowageBills(rows, '', 'family:Accessories', 'Workbench'), /Showing 1 of 22/)
   assert.ok(added.every(({ id }) => !byItem.has(id)))
+
+  // A pair of operator-issued items must remain searchable without adding recipes or costs.
+  const confirmed = { ...reviewed }
+  for (const item of added.filter(item => !pathsFor(item).length))
+    confirmed[item.id] = { family: 'Test supplies', route: 'admin-only', detail: 'Operator-issued', evidence: 'fixture' }
+  const checked = withGuide(JSON.parse(output('stowage.json')), confirmed)
+  const supplies = stowageBills(checked, '', 'family:Test supplies')
+  assert.match(supplies, /Showing 2 of 22.*No Workbench recipe.*Admin only.*Operator-issued.*Admin only.*Operator-issued/s)
+  assert.doesNotMatch(supplies, /Direct ingredients|#item\/Stowage_/)
+  assert.match(stowageBills(checked, '', 'family:Test supplies', 'Workbench'), /No matches/)
+  assert.equal(workshopCounts(checked).recipes, workshopCounts(rows).recipes)
   assert.equal(run('--check').status, 0)
 })
 

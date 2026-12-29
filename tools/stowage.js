@@ -44,7 +44,10 @@ for (const file of paths(dir, '.json')) {
 const layout = ['Field_Chest', 'Drawer', 'Store_Controller']
 // Selected fittings need full-size renders even when they have no block form.
 const illustrated = new Set([...layout, 'Disposal', 'Compactor', 'Bedroll', 'Creature_Carrier', 'Advanced_Creature_Carrier',
-  'Stack_1_5', 'Stack_4', 'Stack_Divide_8', 'Compression', 'Copper_Bundle', 'Copper_Crate'])
+  'Stack_1_5', 'Stack_4', 'Stack_Divide_8', 'Compression', 'Copper_Bundle', 'Copper_Crate',
+  'Feeding', 'Advanced_Feeding', 'Consumable', 'Advanced_Consumable', 'Experience_Pump',
+  'Portable_Anvil', 'Portable_Smithy', 'Reel_Player', 'Advanced_Reel_Player',
+  'Field_Reel_Rain', 'Field_Reel_Hearth', 'Field_Reel_Shore'])
 const grades = ['Field', 'Copper', 'Iron', 'Gold', 'Cobalt', 'Adamantite']
 // PackCanvas.SWATCHES defines these six changes of shell. Keep the translated
 // display name (e.g. Indigo) separate from the colour in the asset ID (Blue).

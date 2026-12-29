@@ -189,11 +189,25 @@ try {
   assert.equal(await stowageBench.locator('li').count(), 11)
   await workshopSearch.fill('Stowage_Stack_1_5')
   assert.match(await stowageBench.locator('li').innerText(), /Stack x1\.5.*Blank Fitting.*4× Plant Fibre/s)
-  for (const [id, caption, count] of [
+  for (const [family, n, id, materials] of [
+    ['Portable trades', 2, 'Stowage_Portable_Smithy', /4× Iron Bar.*3× Gold Bar.*Light Leather/s],
+    ['Personal services', 5, 'Stowage_Consumable', /2× Copper Bar.*Empty Potion Bottle/s],
+    ['Field reels', 5, 'Stowage_Field_Reel_Shore', /Pebble Shore|2× Plant Fibre.*Copper Bar.*Iron Bar/s],
+  ]) {
+    await workshopSearch.fill('')
+    await workshopGroup.selectOption({ label: family })
+    assert.equal(await stowageBench.locator('li').count(), n)
+    await decodeImages(stowageBench.locator('img'))
+    await workshopSearch.fill(id)
+    assert.match(await stowageBench.locator('li').innerText(), materials)
+  }
+  for (const [id, caption, count, images = 3] of [
     ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3],
     ['field-kit', 'Camp and carrier recipes', 3], ['stacks', 'Stack fitting recipes', 11], ['fittings', 'Filter choices', 2],
     ['intake', 'Disposal and compaction recipes', 7], ['compression', 'Spend a balance of 100 Copper Bars', 4],
     ['automation', 'Timed transfer settings', 5],
+    ['services', 'Personal service recipes', 5, 4], ['trades', 'Portable trade recipes', 2],
+    ['experience', 'Experience Pump operations', 4], ['reels', 'Reel Player and Field Reel recipes', 5, 5],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
   ]) {
@@ -201,7 +215,7 @@ try {
     await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
     await page.getByRole('table', { name: caption, exact: true }).waitFor()
     assert.equal(await page.locator('.stowageTiers tbody tr').count(), count)
-    assert.equal(await page.locator('.stowageSetup img').count(), 3)
+    assert.equal(await page.locator('.stowageSetup img').count(), images)
     await decodeImages(page.locator('.stowageSetup img'))
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
@@ -223,6 +237,13 @@ try {
       assert.match(await page.locator('article').innerText(), /Iron Barrel.*Fittings.*11 bundles.*right-click.*nine bars.*2,147,483,647.*empty group/s)
     }
     if (id === 'automation') assert.match(await page.locator('article').innerText(), /Transfer settings.*Advanced Hopper.*250 mB.*Clear face filter/s)
+    if (id === 'services') assert.match(await page.locator('article').innerText(), /First eligible slot.*Poison myself.*Enable auto.*Confirm auto.*Stop other host/s)
+    if (id === 'trades') assert.match(await page.locator('article').innerText(), /Iron 10%.*Goblin 0%.*right-click.*donor.*Thorium.*Memories/s)
+    if (id === 'experience') assert.match(await page.locator('article').innerText(), /No unique XP provider.*0 to 999.*1,040.*1,141.*28.*27/s)
+    if (id === 'reels') {
+      assert.match(await page.locator('article').innerText(), /Rain on Canvas.*Hearth Embers.*Pebble Shore.*Play.*Pause.*Resume.*Restart.*Shuffle.*ten blocks.*two simulated players/s)
+      assert.equal(await page.locator('audio, video, embed, iframe').count(), 0)
+    }
     if (id === 'shared') assert.match(await page.locator('article').innerText(), /Copy code.*64 drawers.*Reset channel.*Channels\.bson/s)
     if (id === 'fittings') assert.match(await page.locator('article').innerText(), /Exact stack.*Outer pack.*Pick up in child first/s)
     if (id === 'drawers') assert.match(await page.locator('article').innerText(), /82 bars.*81 bars.*Confirm discard/s)
@@ -289,7 +310,11 @@ try {
   await findCheck.fill('F05')
   assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*between worlds/s)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 38)
+  assert.equal(await checklist.locator('dt').count(), 41)
+  await findCheck.fill('U08')
+  assert.match(await checklist.locator('dd').innerText(), /one or twelve reels.*two-player simulation.*real clients/s)
+  await findCheck.fill('U10')
+  assert.match(await checklist.locator('dd').innerText(), /250 mB.*Rootstock.*1,200 points/s)
   await findCheck.fill('B09')
   assert.match(await checklist.locator('dd').innerText(), /Chicken.*Spider.*restart/s)
   await findCheck.fill('U09')
@@ -591,6 +616,10 @@ try {
     'guide/stowage-intake',
     'guide/stowage-compression',
     'guide/stowage-automation',
+    'guide/stowage-services',
+    'guide/stowage-trades',
+    'guide/stowage-experience',
+    'guide/stowage-reels',
     'guide/stowage-fittings',
     'guide/stowage-drawers',
     'guide/stowage-settings',

@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*20 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*24 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*158/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*162/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -52,6 +52,13 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Echo Drawer', 'stowage-shared'], ['Link Key', 'stowage-shared'], ['Channels.bson', 'stowage-shared'],
     ['F05', 'stowage-shared'], ['N05', 'stowage-shared'], ['U06', 'stowage-automation'], ['U10', 'stowage-automation'],
     ['Advanced Hopper', 'stowage-automation'], ['Transfer settings', 'stowage-automation'], ['Pump fitting', 'stowage-automation'],
+    ['B07', 'stowage-trades'], ['Portable Anvil', 'stowage-trades'], ['Portable Smithy', 'stowage-trades'],
+    ['U03', 'stowage-services'], ['Advanced Feeding', 'stowage-services'], ['Consumables', 'stowage-services'],
+    ['Poison myself', 'stowage-services'], ['Enable auto', 'stowage-services'], ['Stop other host', 'stowage-services'],
+    ['U10 experience', 'stowage-experience'], ['Experience Pump', 'stowage-experience'], ['Balance to level', 'stowage-experience'],
+    ['U08', 'stowage-reels'], ['Advanced Reel Player', 'stowage-reels'], ['Field Reel Rain', 'stowage-reels'],
+    ['Rain on Canvas', 'stowage-reels'], ['Hearth Embers', 'stowage-reels'], ['Pebble Shore', 'stowage-reels'],
+    ['Feeding recipe', 'stowage-recipes'], ['ExperienceProvider', 'stowage-api'], ['ReelMedia.register', 'stowage-api'],
     ['U04', 'stowage-intake'], ['U05', 'stowage-intake'], ['Review rule', 'stowage-intake'], ['Confirm deletion', 'stowage-intake'],
     ['Advanced Disposal', 'stowage-intake'], ['Compactor', 'stowage-intake'], ['Unpack one', 'stowage-intake'],
     ['Fibre Bale', 'stowage-intake'], ['Pressed Felt', 'stowage-intake'], ['Compactor recipe', 'stowage-recipes'],
@@ -437,11 +444,11 @@ test('overlapping Lattice buses, crafting and compacting preserve one balance th
 })
 
 test('the workshop includes the conversion and finishing recipes and keeps the finish examples out of item totals', () => {
-  assert.deepEqual(stowageCounts, { items: 193, recipes: 152, stores: 57, liquids: 9, placeable: 110 })
+  assert.deepEqual(stowageCounts, { items: 205, recipes: 164, stores: 57, liquids: 9, placeable: 110 })
   for (const text of [chapter, article(byGuide.get('stowage-recipes'))])
-    assert.match(text, /193 items and 152 Workbench recipes.*place 110 items.*Finishing Bench/s)
+    assert.match(text, /205 items and 164 Workbench recipes.*place 110 items.*Finishing Bench/s)
   const table = stowageBills(previewItems, '', 'StowageFinishingTable')
-  assert.match(table, /Showing 1 of 193.*Stowage_Finishing_Bench/s)
+  assert.match(table, /Showing 1 of 205.*Stowage_Finishing_Bench/s)
   for (const key of ['Field_Kit', 'Store_Card', 'Finishing_Bench', 'Finishing_Brush']) {
     const id = 'Stowage_' + key
     const row = previewItems.find(item => item.id === id)
@@ -474,7 +481,7 @@ test('tray rules and pocket moves apply to the selected physical tray', () => {
   }
 })
 
-test('the workshop keeps original art, distinct hardware groups and 79 hardware and material recipes', () => {
+test('the workshop keeps original art, distinct hardware groups and 91 hardware and material recipes', () => {
   const bench = article(byGuide.get('stowage-recipes'))
   const byId = new Map(previewItems.map(row => [row.id.slice('Stowage_'.length), row]))
   const checked = new Set()
@@ -550,11 +557,23 @@ test('the workshop keeps original art, distinct hardware groups and 79 hardware 
   recipe('Stack_Divide_8', [blank, ['Stowage_Pressed_Felt', 1]])
   recipe('Stack_Divide_16', [['Stowage_Stack_Divide_8', 1], crystal])
   recipe('Stack_Divide_32', [['Stowage_Stack_Divide_16', 1], ['Ingredient_Crystal_Blue', 2]])
-  assert.equal(checked.size, 79)
+  recipe('Portable_Anvil', [blank, bars('Iron', 6), ['Ingredient_Leather_Light', 1]])
+  recipe('Portable_Smithy', [blank, bars('Iron', 4), bars('Gold', 3), ['Ingredient_Leather_Light', 1]])
+  recipe('Feeding', [blank, ['Ingredient_Leather_Light', 2], ['Ingredient_Fibre', 4]])
+  recipe('Consumable', [blank, bars('Copper', 2), ['Potion_Empty', 1]])
+  for (const part of ['Feeding', 'Consumable'])
+    recipe('Advanced_' + part, [['Stowage_' + part, 1], bars('Gold', 2), crystal])
+  recipe('Experience_Pump', [blank, bars('Copper', 3), ['Ingredient_Crystal_Blue', 2], bars('Gold', 2)])
+  recipe('Reel_Player', [blank, bars('Copper', 3), crystal])
+  recipe('Advanced_Reel_Player', [['Stowage_Reel_Player', 1], bars('Gold', 3), ['Ingredient_Crystal_Blue', 3]])
+  for (const [title, material] of [['Rain', crystal], ['Hearth', planks(2)], ['Shore', bars('Iron', 1)]])
+    recipe('Field_Reel_' + title, [['Ingredient_Fibre', 2], bars('Copper', 1), material])
+  assert.equal(checked.size, 91)
   for (const [family, count] of [
     ['Pack and store fittings', 17], ['Drawer capacity', 6], ['Drawer utilities', 9], ['Compressed metals', 6],
     ['Pack tools, tanks and cells', 6], ['Wall links and ports', 8],
     ['Shared storage', 2], ['Transfer fittings', 4], ['Disposal and compaction', 7],
+    ['Personal services', 5], ['Portable trades', 2], ['Field reels', 5],
     ['Camp and carriers', 3], ['Stack fittings', 11],
   ]) {
     const html = stowageBills(previewItems, '', 'family:' + family)
@@ -571,6 +590,9 @@ for (const [page, family, size, costIndex, art] of [
   ['stowage-intake', 'Disposal and compaction', 7, 1, ['Disposal', 'Compactor']],
   ['stowage-field-kit', 'Camp and carriers', 3, 1, ['Mat', 'Creature_Carrier', 'Advanced_Creature_Carrier']],
   ['stowage-stacks', 'Stack fittings', 11, 2, ['Stack_1_5', 'Stack_4', 'Stack_Divide_8']],
+  ['stowage-services', 'Personal services', 5, 1, ['Feeding', 'Advanced_Feeding', 'Consumable', 'Advanced_Consumable']],
+  ['stowage-trades', 'Portable trades', 2, 1, ['Portable_Anvil', 'Portable_Smithy']],
+  ['stowage-reels', 'Field reels', 5, 1, ['Reel_Player', 'Advanced_Reel_Player', 'Field_Reel_Rain', 'Field_Reel_Hearth', 'Field_Reel_Shore']],
 ]) test(family + ' illustrations and costs match the workshop items in both guides', () => {
   const guide = article(byGuide.get(page))
   for (const render of art) {
@@ -587,7 +609,7 @@ for (const [page, family, size, costIndex, art] of [
     const [name] = row
     const cost = row[costIndex]
     const { id, inputs, description } = items.find(item => item.name === name)
-    const icon = page === 'stowage-field-kit' ? id.slice('Stowage_'.length) : id
+    const icon = ['stowage-intake', 'stowage-stacks'].includes(page) ? id : id.slice('Stowage_'.length)
     const line = chapter.split('\n').find(line => line.includes('/' + icon + '.png') && line.includes('**' + name + '**'))
     assert.ok(line?.includes('**' + name + '** | ' + row.slice(1).join(' | ') + ' |'), id)
     assert.ok(guide.includes(cost), id)
@@ -627,6 +649,73 @@ test('field kit templates, load, loot and recovery protect stock and identities'
   }
   for (const text of [notes, article(byGuide.get('stowage-api'))])
     assert.match(text, /StowagePlans.*four templates.*nine target samples.*protection mask.*child packs.*stowage\.wilds\.recover/s)
+})
+
+test('personal doses need local stock, live confirmation and explicit consent for automatic use', () => {
+  for (const text of [chapter, article(byGuide.get('stowage-services'))]) {
+    assert.match(text, /First eligible slot.*Preview.*Close to cancel.*Confirm.*stock, effects, costs and access.*new preview/s)
+    assert.match(text, /physical tray or outer pack.*protected, reserved, remembered.*Compression slots.*joined half.*shared channel.*nested pack/s)
+    assert.match(text, /missing health.*no default hunger.*50% or 75%.*95%.*Bread.*raw regeneration.*regeneration and a meat or fruit and vegetable buff/s)
+    assert.match(text, /health below 50%.*stamina below 40%.*Poisoned.*75% and 95%.*70%.*Antidote.*stacked poison.*immunity/s)
+    assert.match(text, /Lesser and small potions.*small empty bottle.*ordinary empty bottle.*cannot fit.*dose stays put/s)
+    assert.match(text, /three-second delay.*15-second.*30 seconds.*two seconds.*even if interrupted.*blocks a native drink/s)
+    assert.match(text, /Poison myself.*stowage\.services\.harmful.*glowing mushroom.*warning.*second deliberate click.*cannot run automatically/s)
+    assert.match(text, /Enable auto.*Confirm auto.*Close the page.*all matching cargo.*once a second.*Adventure.*three blocks.*blocked lid.*automation sides open/s)
+    assert.match(text, /one host per service.*Stop auto.*Stop other host.*cannot transfer consent/s)
+  }
+})
+
+test('portable trades charge one donor or the full accessible recipe and respect pack tier', () => {
+  for (const text of [chapter, article(byGuide.get('stowage-trades'))]) {
+    assert.match(text, /outer pack, carried or placed.*Anvil.*Smithy.*Preview.*Confirm.*never run automatically/s)
+    assert.match(text, /Iron 10%, Crude 20%, Rare 15% and Goblin 0%.*50 of its original 100.*95.*no gain costs nothing/s)
+    assert.match(text, /1–28 characters.*One Plant Fibre.*right-click.*plain matching donor.*first eligible donor.*excess is lost/s)
+    assert.match(text, /Copper → Iron → Thorium → Cobalt → Adamantite.*full crafting bill.*remaining durability fraction.*rounded down/s)
+    assert.match(text, /tier 1.*Gold.*tier 2.*Cobalt and Adamantite.*tier 3.*Memories.*fixed item costs.*heat, fuel.*enchantments/s)
+  }
+})
+
+test('experience requires one provider, exchanges one vessel and reconciles all points', () => {
+  const page = article(byGuide.get('stowage-experience'))
+  assert.ok(page.includes('./stowage/Experience_Pump.png'))
+  assert.ok(page.includes('#guide/rootstock-scrolls'))
+  assert.equal(byItem.has('Stowage_Experience_Pump'), false)
+  for (const text of [chapter, page]) {
+    for (const [mode] of workshopTables['stowage-experience'].rows) assert.ok(text.includes(mode))
+    assert.match(text, /exactly one compatible XP provider.*No unique XP provider.*ordinary Pump.*fluids separately/s)
+    assert.match(text, /0 to 999.*one vessel.*original slot.*locked Limited Barrel.*1,200 XP.*level 10.*160 XP.*1,040/s)
+    assert.match(text, /Seven missing durability costs four XP.*156.*level 5.*55.*1,141.*level 3.*28 points.*27/s)
+    assert.match(text, /stale balance.*denied access.*spends nothing.*original provider/s)
+  }
+  for (const text of [notes, article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /StowageServices.*Food.*Drink.*Experience.*host, fitting and mode.*provider name/s)
+    assert.match(text, /ExperienceProvider\.register.*shutdown.*ExperienceProvider\.current.*zero or several.*negative.*account/s)
+    assert.match(text, /inspect.*fill.*mend.*without changing.*exchange.*expected balance.*world thread.*once, synchronously.*restore the old balance.*recursive/s)
+  }
+})
+
+test('Field Reel controls preserve physical media and keep sound events in the game', () => {
+  const page = article(byGuide.get('stowage-reels'))
+  for (const text of [chapter, page]) {
+    assert.match(text, /one physical reel.*up to twelve.*Skip.*Shuffle.*unprotected cargo.*Click a loaded reel/s)
+    assert.match(text, /Play.*Pause.*Resume.*Restart.*Stop.*0\.6 seconds.*Repeat off.*Repeat all.*Repeat one/s)
+    assert.match(text, /server restart.*Play.*ten blocks.*disconnecting.*Right-click.*input filter.*Empty the player/s)
+    assert.match(text, /packets for two simulated players.*graphical client/s)
+    assert.doesNotMatch(text, /<(audio|video|embed|iframe)\b|\.(ogg|wav|mp3)\b/i)
+  }
+  for (const text of [notes, article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /ReelMedia\.register.*ReelMedia\.Recording.*42 characters.*1–1,024.*100–1,000 ms.*Duplicate registrations fail/s)
+    assert.match(text, /eight events.*550 ms.*close\(\).*unload.*ejected.*unregistered.*Migrate/s)
+  }
+})
+
+test('service and reel evidence distinguishes the solo and family runs from Lattice and client listening', () => {
+  for (const text of [chapter, notes, article(byGuide.get('stowage-compatibility')), article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /205-item workshop at 8f92b2501.*strict checkMods.*0\.8\.3.*164 Workbench outputs.*seven-mod.*restart.*66cc27991.*192 items/s)
+    assert.match(text, /B07 · Portable trades.*donor selection.*Foxglove.*Iron Sword.*U03 · Personal use.*protected serving.*Antidote.*claim change/s)
+    assert.match(text, /U10 · Experience.*no provider.*no XP.*rejected commit.*1,141 XP.*28.*27.*four of the original 1,200.*seven durability/s)
+    assert.match(text, /U08 · Private playback.*two simulated players.*listener.*Ejecting twice returned one.*ejected reel.*Real-client listening.*open/s)
+  }
 })
 
 test('stack limits preserve native withdrawals and enforce port direction', () => {
@@ -833,7 +922,8 @@ test('local Stowage chapter links, heading anchors and offline guide routes reso
       if (url.startsWith('https://')) continue
       const [path, anchor] = url.split('#')
       if (path === 'http://127.0.0.1:4173/') {
-        assert.equal(byGuide.get(anchor.slice('guide/'.length))?.mod, 'stowage', url)
+        const mod = anchor === 'guide/rootstock-scrolls' ? 'rootstock' : 'stowage'
+        assert.equal(byGuide.get(anchor.slice('guide/'.length))?.mod, mod, url)
         continue
       }
       const target = files.get(path || name) ?? readFileSync(path, 'utf8')

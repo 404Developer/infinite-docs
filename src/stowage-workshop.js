@@ -40,6 +40,41 @@ const layouts = {
     stores: [['Compression', 'One socket'], ['Copper_Bundle', '9 bars'], ['Copper_Crate', '81 bars']],
     caption: 'Each bundle costs nine bars and each crate costs nine bundles. The three slots draw on the same stock.',
   },
+  'stowage-services': {
+    stores: [
+      ['Feeding', 'Food'],
+      ['Advanced_Feeding', 'More conditions'],
+      ['Consumable', 'Potions'],
+      ['Advanced_Consumable', 'More thresholds'],
+    ],
+    caption: 'The basic fittings take four samples each. The advanced versions take nine. Each pair shares a socket role.',
+  },
+  'stowage-trades': {
+    stores: [
+      ['Portable_Anvil', 'Repair or rename'],
+      ['Iron_Pack', 'Two sockets'],
+      ['Portable_Smithy', 'Upgrade gear'],
+    ],
+    caption: 'An Iron Pack has space for both fittings. Keep the equipment, kit and materials in the same pack.',
+  },
+  'stowage-experience': {
+    stores: [
+      ['Experience_Pump', 'Set a target'],
+      ['Field_Pack', '1,141 XP in cargo'],
+      ['Iron_Barrel', '28 XP in cargo'],
+    ],
+    caption: 'In the Rootstock trial each store held a capsule. The player kept 27 XP and spent four on repairs.',
+  },
+  'stowage-reels': {
+    stores: [
+      ['Reel_Player', 'One reel'],
+      ['Advanced_Reel_Player', 'Up to 12 reels'],
+      ['Field_Reel_Rain', 'Rain on Canvas'],
+      ['Field_Reel_Hearth', 'Hearth Embers'],
+      ['Field_Reel_Shore', 'Pebble Shore'],
+    ],
+    caption: 'The two players take the same reels. The name on the reel can differ from the title shown during playback.',
+  },
   'stowage-automation': {
     stores: [['Stowage_Hopper', 'Move items'], ['Field_Barrel', 'Fit the middle store'], ['Stowage_Pump', 'Move liquid']],
     caption: 'Use a Hopper between two item stores or a Pump between two tanks. Choose the world faces in Transfer settings.',
@@ -65,7 +100,7 @@ const layouts = {
 export function stowageLayout(id) {
   const { stores, caption } = layouts[id]
   return `<figure class="stowageSetup">
-    <div>${list(stores, ([id, detail, title]) => `<div>
+    <div data-count="${stores.length}">${list(stores, ([id, detail, title]) => `<div>
       <img src="./stowage/${id}.png" alt="" width="320" height="320">
       <strong>${esc(title ?? items.find(item => item.id === (id.startsWith('Stowage_') ? id : 'Stowage_' + id)).name)}</strong><small>${detail}</small>
     </div>`)}</div>

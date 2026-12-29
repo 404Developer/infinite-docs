@@ -47,6 +47,11 @@ U09 · Placed pack|An Iron Pack at ×1.5 with its first slot protected accepted 
 Packing-list Restock|A Gold Pack with an Advanced Compactor previewed nine Copper Bars from a barrel of 19. The preview changed neither inventory. Confirming Both left nine loose bars in the pack and ten in the barrel. A repeated confirmation and a fresh preview moved nothing.
 U06 · Compression|The 193-item workshop at 1417ffc78 passed the build, isolated inventory checks, strict checkMods and a restart on matching Hytale 0.8.3. The server checked all 152 Workbench outputs. An Iron Barrel linked 19 Copper Bars and nine bundles as 100 bars. A conflicting Compactor stayed in the player’s inventory. The loaded fitting could not be removed.
 One balance after restart|A crate, a bundle and a bar left nine bars. A preview added nothing. Inserting eight bundles brought the balance to 81 bars. The port offered no separate crate. After restart a request for 82 previewed 81 and took 81 once. A further request returned zero.
+Personal services and Field Reels|The 205-item workshop at 8f92b2501 passed the build, isolated checks and strict checkMods on matching Hytale 0.8.3. The server checked 164 Workbench outputs. Infinite API with Stowage and the full seven-mod family both passed through restart. The separate Lattice run at 66cc27991 still covers 192 items.
+B07 · Portable trades|The server checked cancellation, kit costs and explicit donor selection. The Anvil named a Copper Sword Foxglove for one Plant Fibre. The Smithy checked the recipe, spent the required materials and kept the name on the Iron Sword.
+U03 · Personal use|A protected serving stayed put. Apple pie applied regeneration and a food buff. A full pack blocked a bottle return. The server checked stamina, cooldowns, permission for harmful food, automatic Antidote and immunity. A claim change stopped automatic feeding. When access returned, one serving was spent.
+U10 · Experience|The solo run found no provider and created no XP. With Rootstock, a stale balance, rejected commit and withdrawn claim each blocked payment. After restart the carried capsule held 1,141 XP, the barrel capsule 28 and the player 27. Mending spent four of the original 1,200 points to repair seven durability.
+U08 · Private playback|The server checked sound packets for two simulated players. Only the listener received events from Rain on Canvas and Hearth Embers. Pause, resume, skip, shuffle, repeat, stop and walking away were exercised. Ejecting twice returned one reel. After restart only the ejected reel was available to automation. Real-client listening and partner media remain open.
 Still to test|Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, large networks and full partner trials remain open.`
 const drillTrial = 'A Gold Fern Pack started with 1,500 E in its Energy Cell. A [Circuitry Electric Drill](#item/Circuitry_Electric_Drill) in cargo slot 2 accepted exactly 512 E and switched to its low-charge model. The cell retained 988 E. The drill’s own limit kept this transfer below the standard cell limit of 1,024 E.'
 const portsTrial = 'Withdrawing permission blocked transfers through the existing liquid and energy ports. Lifting the pack closed both connections. Placing it again opened fresh ports. After restart, the Reservoir still held 1,750 mB of water and allowed access only from below. The cell still held 988 E and accepted input only.'
@@ -192,6 +197,46 @@ export const workshopTables = {
       ['Interval in ticks', '30 or 100', '10, 30 or 100'],
     ],
   },
+  'stowage-services': {
+    caption: 'Personal service recipes', className: 'stowageTiers',
+    headers: ['Fitting', 'Workbench materials', 'Samples'],
+    rows: [
+      ['Feeding', '1 Blank Fitting, 2 Light Leather, 4 Plant Fibre', '4'],
+      ['Advanced Feeding', '1 Feeding, 2 Gold Bars, 1 unit of Blue Crystal Shards', '9'],
+      ['Consumable', '1 Blank Fitting, 2 Copper Bars, 1 Empty Potion Bottle', '4'],
+      ['Advanced Consumable', '1 Consumable, 2 Gold Bars, 1 unit of Blue Crystal Shards', '9'],
+      ['Experience Pump', '1 Blank Fitting, 3 Copper Bars, 2 Blue Crystal Shards, 2 Gold Bars', '4'],
+    ],
+  },
+  'stowage-trades': {
+    caption: 'Portable trade recipes', className: 'stowageTiers',
+    headers: ['Pack fitting', 'Workbench materials', 'Use'],
+    rows: [
+      ['Portable Anvil', '1 Blank Fitting, 6 Iron Bars, 1 Light Leather', 'Repair, rename or combine'],
+      ['Portable Smithy', '1 Blank Fitting, 4 Iron Bars, 3 Gold Bars, 1 Light Leather', 'Upgrade metal gear'],
+    ],
+  },
+  'stowage-experience': {
+    caption: 'Experience Pump operations', className: 'stowageTiers',
+    headers: ['Mode', 'Above target', 'Below target'],
+    rows: [
+      ['Store surplus XP', 'Fill a capsule', 'Wait'],
+      ['Draw XP to target', 'Wait', 'Draw from a capsule'],
+      ['Mend with surplus XP', 'Repair eligible gear', 'Wait'],
+      ['Balance to level', 'Fill a capsule', 'Draw from a capsule'],
+    ],
+  },
+  'stowage-reels': {
+    caption: 'Reel Player and Field Reel recipes', className: 'stowageTiers',
+    headers: ['Item', 'Workbench materials', 'Capacity or title'],
+    rows: [
+      ['Reel Player', '1 Blank Fitting, 3 Copper Bars, 1 unit of Blue Crystal Shards', '1 reel'],
+      ['Advanced Reel Player', '1 Reel Player, 3 Gold Bars, 3 Blue Crystal Shards', '12 reels'],
+      ['Field Reel Rain', '2 Plant Fibre, 1 Copper Bar, 1 unit of Blue Crystal Shards', 'Rain on Canvas'],
+      ['Field Reel Hearth', '2 Plant Fibre, 1 Copper Bar, 2 Wood planks', 'Hearth Embers'],
+      ['Field Reel Shore', '2 Plant Fibre, 1 Copper Bar, 1 Iron Bar', 'Pebble Shore'],
+    ],
+  },
   'stowage-fittings': {
     caption: 'Filter choices', className: 'stowageTiers',
     headers: ['Fitting', 'Samples', 'Match modes'],
@@ -261,6 +306,7 @@ Expand your setup|Choose *Dyed packs* for [canvas colours](#guide/stowage-pack-t
 Prepare for travel|Choose *Camp and carriers* for [Bedrolls and creature carriers](#guide/stowage-field-kit) or *Stack fittings* for [eleven ways to change a stack limit](#guide/stowage-stacks).
 Share or move stock|Filter by *Shared storage* for [Link Keys and Echo Drawers](#guide/stowage-shared) or *Transfer fittings* for [Hoppers and Pumps](#guide/stowage-automation).
 Process incoming items|Choose *Disposal and compaction* for the [reviewed disposal rule, Compactors, Fibre Bales and Pressed Felt](#guide/stowage-intake). The same group includes [Compression for linked slots](#guide/stowage-compression).
+Choose a service|Filter by *Personal services* for [Feeding and Consumables](#guide/stowage-services) or the [Experience Pump](#guide/stowage-experience). Use *Portable trades* for the [Anvil and Smithy](#guide/stowage-trades) and *Field reels* for [players and reels](#guide/stowage-reels).
 !Looking in the launcher?|These items are outside pack 0.0.10 and its item and recipe counts. Return to [your first trip](#guide/stowage) or [check the controls](#guide/stowage-controls).`,
     { aliases: ['Stowage recipes', 'Stowage Workbench', ...tiers.slice(1).map(([tier]) => tier + ' Kit'), ...Object.values(materials).map(name => 'Stowage ' + name),
       ...(dyedPacks.length ? ['Dyed packs', ...dyedPacks.map(item => item.name)] : []),
@@ -455,6 +501,7 @@ Craft a fitting|At [Workbench → Tinkering](#guide/stowage-recipes), make a *Bl
 Fit a pack|Open the [pack](#guide/stowage-controls) and choose *Move*. Click a fitting in your inventory to install it or an occupied socket to take it back. Choose *Fittings* to edit. Give the pack a label of up to 32 characters and choose *Rename*. Save a blank label to restore its tier name.
 Fit a store|In a chest, ordinary or Limited Barrel or placed Travel Trunk, open *Fittings* above the inventory. Click a compatible fitting in your inventory to install it. Right-click a socket to remove it. Each half of a pair has its own sockets. From Field to Adamantite, a store has *1, 1, 2, 3, 4 or 5* sockets. [Drawers](#guide/stowage-drawers) use separate hardware.
 Move supplies on a timer|Use [Hoppers and Pumps](#guide/stowage-automation) to set one batch size and interval per fitting, then a direction for each connected face.
+Use a service|Preview [food and potions](#guide/stowage-services), [repair or upgrade gear](#guide/stowage-trades) or [move personal XP](#guide/stowage-experience). A [Reel Player](#guide/stowage-reels) has its own playback controls.
 Check the sockets|Try *Secondary* with an Input Filter on a nearby store or placed pack. A role fits once, even across grades. Select a socket, use the arrows to swap positions and choose *Pause* or *Enable*. A paused fitting keeps its settings and occupies its socket. Make room before removing a fitting. Its settings travel with it. [Disposal](#guide/stowage-intake) needs a fresh review after installation.
 Try a copper filter|Select the Input Filter and click a Copper Bar in your inventory or the open tray. This copies one sample and switches Default or In stock to *Exact stack*. Try *Allow* and deposit copper, then iron. Copper should go in and iron should stay with you. Choose *Deny* to reverse the rule.
 Pick a match|*Default* adds no extra rule. Default Pickup looks for the exact variant in the pack or its list. *Exact stack* ignores quantity but keeps item details. *Item type* follows the ID. *In stock* uses existing contents. Advanced modes can match a category, source mod or shared tag. *Item data* compares metadata for the same type. *Durability* checks current and maximum durability for that type.
@@ -523,12 +570,93 @@ Change the route|Open *Fittings*, select the fitting and choose *Transfer settin
 Limit one face|On an *Advanced Hopper*, select the top face and click a copper bar to copy its sample. Try four copper bars and two iron bars above it. All four copper bars should reach the bottom and both iron bars should stay at the top. *Common filters* still apply to every face.
 Move linked stock|A Hopper can insert bundles into a [Compression group](#guide/stowage-compression). It can only withdraw the base form from that group.
 Relay water|A Pump starts with all faces off. Fit one to a chest, barrel or placed Travel Trunk between two tanks. Set *Pull in* towards the source and *Push out* towards the receiver on a different face. The store passes liquid directly between the tanks. It holds no liquid itself.
+Move personal points|See the [Experience Pump](#guide/stowage-experience) for level targets, capsules and Mending.
 Test a partial fill|Put 1,000 mB of water in the first tank and leave 250 mB free in the second. Set a 500 mB batch. Only 250 mB should move, leaving 750 mB at the source. An *Advanced Pump* can take a filled container as a sample for the selected face.
 Fill a placed pack|Fit both a Reservoir and a Pump. Place the pack under a tank and allow input through the Reservoir’s top face. Set the Pump’s top face to *Pull in*. Two 250 mB pulses add 500 mB. To empty it, allow output on the intended face and choose *Push out*.
 Stop the line|*Close all sides* stops transfers and keeps the samples. *Clear face filter* removes just the selected face’s sample on an advanced fitting. Check the common rule if a matching supply still stays put.
 !No transfer?|Check [fitting filters](#guide/stowage-fittings), [liquid levels](#guide/stowage-liquids) and available space. Two views of [one shared tray](#guide/stowage-shared) cannot feed each other. Item drawers use [separate utilities](#guide/stowage-drawers).`,
     { aliases: ['Hopper fitting', 'Pump fitting', 'Hoppers and Pumps', 'Advanced Hopper', 'Advanced Pump', 'Transfer settings', 'Common filters',
       'Clear face filter', 'Close all sides', 'Pull in', 'Push out', 'Timed transfers', 'U06', 'U10'] },
+  )
+
+  guide(
+    'stowage-services',
+    'Stowage · Feeding and consumables',
+    'Unreleased. Use food, potions or antidote from your own pack or a local tray. Preview a dose and decide when the fitting may act for you.',
+    '',
+    `
+Fit a service|At *Workbench → Tinkering*, make a Blank Fitting from one Copper Bar and two Plant Fibre. Choose *Personal services* in the [illustrated recipes](#guide/stowage-recipes). Install from your inventory in an outer pack or in a store’s *Fittings* screen. You can also use *Secondary* on a compatible block.
+Choose a dose|Stand up in Adventure mode. Open *Fittings*, select the socket and set an allow or deny [filter](#guide/stowage-fittings). Click cargo, inventory or hotbar samples. Feeding and Consumable take four samples each, or nine with the advanced grade. Choose *Feeding* or *Consumables* beside *Back*. Cycle the condition with the top button.
+Preview before spending|Put food or potions in unprotected cargo. Click a slot or leave *First eligible slot* selected. *Preview* shows the input, result or returned container and any cost. Close to cancel. *Confirm* checks the stock, effects, costs and access again. If the offer changes, read the new preview before confirming again.
+Check the tray|Only the selected physical tray or outer pack pays. The service skips protected, reserved, remembered, sort-excluded and [linked Compression slots](#guide/stowage-compression). Both input and output filters apply. It cannot borrow from a joined half, controller, shared channel, nested pack, worn equipment or another player.
+Try Feeding|On Hytale 0.8.3 Feeding responds to missing health. There is no default hunger meter. Choose health below 50% or 75%. Advanced Feeding adds 95%. Bread and other simple foods give an instant heal. Corn and supported fruits such as apples add raw regeneration.
+Keep existing buffs|Grilled fish, cooked wildmeat, cooked vegetables, supported kebabs, salads and pies can also grant regeneration and a meat or fruit and vegetable buff. Existing food buffs stay in place. Modified servings, unsupported foods and decorative or scripted potions are skipped.
+Try Consumables|Choose health below 50%, stamina below 40% or *Poisoned*. Advanced Consumable adds 75% and 95% health and 70% stamina. A health potion heals and regenerates. A stamina potion restores stamina immediately. Antidote clears ordinary or stacked poison and grants immunity.
+Leave room for the bottle|Lesser and small potions return a small empty bottle. Other supported sizes and Antidote return an ordinary empty bottle. If the bottle cannot fit, the dose stays put. Try previewing a stack of two lesser potions with all other slots full.
+Wait for the cooldown|Fitted doses share a three-second delay per player. Health potions also have a 15-second cooldown and stamina potions 30 seconds. Starting a native drink reserves the same category for that time plus two seconds, even if interrupted. A fitted potion also blocks a native drink of that category during its cooldown.
+!Poison myself|This Advanced Feeding option requires ~stowage.services.harmful~. It needs an explicitly selected glowing mushroom, a warning and a second deliberate click. It applies two seconds of poison to your character. It cannot run automatically.
+Enable automatic use|For Feeding, Consumables or the [Experience Pump](#guide/stowage-experience), choose *Enable auto* then *Confirm auto*. Close the page to start. This saves the condition or mode and target level for you, this fitting and this host. Automatic use checks all matching cargo here, even if you selected one slot for a manual preview.
+Stay in range|Checks run once a second in Adventure mode. Carry the active pack or stay within three blocks of the authorised placement. An open custom page, blocked lid, denied claim, paused fitting or missing host stops work. A store needs its automation sides open.
+Withdraw consent|Each player can enable one host per service. Choose *Stop auto* or *Stop other host* before changing settings or switching hosts. Handing over the pack or moving the fitting cannot transfer consent. [Portable trades](#guide/stowage-trades) always need manual confirmation.`,
+    { aliases: ['U03', 'Feeding', 'Advanced Feeding', 'Consumable', 'Advanced Consumable', 'Consumables',
+      'Antidote', 'Stowage Antidote', 'Poison myself', 'Enable auto', 'Confirm auto', 'Stop auto', 'Stop other host',
+      'First eligible slot', 'Automatic feeding', 'Potion cooldown', 'stowage.services.harmful'] },
+  )
+
+  guide(
+    'stowage-trades',
+    'Stowage · Portable Anvil and Smithy',
+    'Unreleased. Repair, rename or combine equipment in a pack. Check which upgrades you can afford before you spend the original item.',
+    '',
+    `
+Prepare a pack|Choose *Portable trades* in the [illustrated recipes](#guide/stowage-recipes) and craft at *Workbench → Tinkering*. Install one or both fittings in an outer pack, carried or placed. An Iron Pack fits both. Put the gear and the materials in unprotected cargo in that pack.
+Check the offer|In *Fittings* select the socket, then *Anvil* or *Smithy* beside *Back*. Cycle the top button and click the target in cargo. *Preview* shows the result and costs. Close to cancel. *Confirm* checks the current offer before payment. A changed quote needs a fresh confirmation. Trades never run automatically.
+Repair|Cycle the repair kit on the Anvil. The maximum durability penalty rates are Iron 10%, Crude 20%, Rare 15% and Goblin 0%. The loss depends on the damage. For example, an Iron kit on an item with 50 of its original 100 durability restores it to 95. Check the new maximum before spending one kit. A repair with no gain costs nothing.
+Rename|Choose *Rename*, select the gear and enter 1–28 characters. One Plant Fibre pays for the new name. The description and other item data stay with the gear.
+Combine|Choose *Combine*, click the target, then right-click the plain matching donor you want to spend. Otherwise the preview picks the first eligible donor. Its remaining durability fills the target up to its current maximum. Any excess is lost.
+Upgrade to next metal|In *Smithy* select a standard tool, weapon or armour piece. Follow Copper → Iron → Thorium → Cobalt → Adamantite one step at a time where a recipe exists. The trade consumes the old item and the full crafting bill. Unused materials stay in cargo. The result keeps a custom name and the remaining durability fraction, rounded down.
+Check the smithy tier|Field, Copper and Iron packs offer tier 1. Gold gives tier 2. Cobalt and Adamantite give tier 3. The Smithy checks known recipes, Memories and access to the Workbench, Weapon Bench or Armour Bench recipe.
+!Why is the upgrade unavailable?|The Smithy needs an unambiguous single output with fixed item costs and no heat, fuel or special augment. A changed maximum durability, enchantments or other special item data can block the trade. Check the [Experience Pump](#guide/stowage-experience) for gear with Mending.`,
+    { aliases: ['B07', 'Portable Anvil', 'Portable Smithy', 'Repair kit', 'Repair · Crude', 'Repair · Goblin',
+      'Repair · Rare', 'Repair · Iron', 'Anvil donor', 'Pack repairs', 'Upgrade to next metal', 'Rename equipment',
+      'Combine gear', 'Smithy tier'] },
+  )
+
+  guide(
+    'stowage-experience',
+    'Stowage · Store experience and mend gear',
+    'Unreleased. Set a target level and move points between a personal reserve and a capsule. Check where every point went in a Rootstock example.',
+    '',
+    `
+Choose a provider|The Experience Pump needs exactly one compatible XP provider. Rootstock supplies the personal reserve, level thresholds, [Experience Capsules and Mending](#guide/rootstock-scrolls). With just Infinite API and Stowage, or with several providers, *No unique XP provider* means the pump cannot exchange points. The [ordinary Pump](#guide/stowage-automation) handles fluids separately.
+Fit the pump|At *Workbench → Tinkering*, combine 1 Blank Fitting, 3 Copper Bars, 2 Blue Crystal Shards and 2 Gold Bars. Install in an outer pack or store. Put a compatible capsule or Mending item in eligible cargo. In *Fittings*, select the socket, check the filter and choose *Experience* beside *Back*.
+Set a target|Cycle the operation with the top button. Enter a whole level from 0 to 999 or use the minus and plus buttons. Select a slot or use *First eligible slot*. Check the point totals in *Preview*, then *Confirm*. Each operation changes one vessel or piece of gear in its original slot. A full tray can work. A locked Limited Barrel must accept the changed vessel.
+Start with 1,200 XP|To repeat the Rootstock trial, start with no personal XP and a full capsule in a Field Pack. *Draw XP to target* at level 10 moves 160 XP to you and leaves 1,040 in the capsule.
+Mend and balance|Set *Mend with surplus XP* to level 0. Mending restores up to two durability per point, rounding the cost up. Seven missing durability costs four XP, leaving 156. *Balance to level* at level 5 leaves you with 55 and the capsule with 1,141.
+Try an automatic refill|Fit a second Experience Pump in an Iron Barrel with an empty capsule. *Store surplus XP* at level 0 moves the 55 points into it. Choose *Draw XP to target* at level 3, then *Enable auto* and *Confirm auto*. Close the page and stay within three blocks. The barrel retains 28 points and you regain 27.
+Check the total|After restart the two capsules held 1,141 and 28 points. The player held 27 and had spent four on Mending. Together they account for all 1,200 points.
+!If nothing moves|A stale balance, missing provider, unsupported or altered container, denied access or satisfied target spends nothing. Automatic use stays tied to the original provider. Follow the [personal consent rules](#guide/stowage-services) to stop it or change the target.`,
+    { aliases: ['Experience Pump', 'XP Pump', 'U10 experience', 'Store surplus XP', 'Draw XP to target', 'Mend with surplus XP',
+      'Balance to level', 'No unique XP provider', 'Stowage Mending', 'Stowage XP'] },
+  )
+
+  guide(
+    'stowage-reels',
+    'Stowage · Listen to a Field Reel',
+    'Unreleased. Load an original ambient reel in a pack or store, choose what plays next and take the reel back out. Playback is personal.',
+    '',
+    `
+Choose a player|Choose *Field reels* in the [illustrated recipes](#guide/stowage-recipes) and craft at *Workbench → Tinkering*. A Reel Player holds one physical reel. The Advanced Reel Player holds up to twelve and adds *Skip* and *Shuffle*. Both fit an outer pack or a store with a free socket.
+Choose a sound|The three original ambient reels play rain on canvas, a crackling hearth or waves on pebbles. Try *Field Reel Rain* and *Field Reel Hearth* in an Iron Barrel with the advanced player.
+Load from cargo|Put the reels in unprotected cargo. Open *Fittings* and select the installed player. Click each reel in cargo to load it. A loaded reel leaves the cargo count and stays inside the fitting. Click a loaded reel to choose where playback starts.
+Control playback|Press *Play*, then *Pause* and *Resume*. During playback *Restart* returns to the start of the track. *Stop* cancels upcoming effects. An effect already sent can finish, taking about 0.6 seconds.
+Set the order|Cycle *Repeat off*, *Repeat all* and *Repeat one*. On the advanced player try *Skip* to move from Rain on Canvas to Hearth Embers, then enable *Shuffle*. Reels, the starting slot, repeat and shuffle survive a server restart. Press *Play* again to listen.
+Stay near the player|Only the listener receives the effects. Moving more than ten blocks from the placed pack or store, losing access or disconnecting ends the session. Keep a carried pack active.
+Eject a reel|Right-click its loaded slot to return it to cargo. Check the input filter and leave room. A second right-click on the empty slot returns nothing. Empty the player before removing the fitting.
+!Listening checks|The [server trial](#guide/stowage-compatibility) checked packets for two simulated players. Sound quality, timing and the controls still need a graphical client. Mod authors can [register compatible reels](#guide/stowage-api).`,
+    { aliases: ['U08', 'Reel Player', 'Advanced Reel Player', 'Field Reel', 'Field Reel Rain', 'Rain on Canvas',
+      'Field Reel Hearth', 'Hearth Embers', 'Field Reel Shore', 'Pebble Shore', 'Shuffle on', 'Repeat one',
+      'Skip reel', 'Eject reel', 'Stowage playback', 'Stowage audio'] },
   )
 
   guide(
@@ -702,6 +830,13 @@ Check the price|For each form, multiply the ratios from the base up to that form
 Expose one balance|Use ~stockInputs(sample)~ for any eligible form. ~insertStock~ returns the number of those items accepted. Eight Copper Bundles add 72 bars. Use ~stockSources()~, ~visitStock~ and ~extractStock~ for the base form only. The other slots show alternative withdrawals for the player. Simulate first and charge only the amount returned. Never add the displayed forms together.
 Fitting ports|Use the same development builds when testing [Hoppers and Pumps](#guide/stowage-automation).
 Time a transfer|Pipeline stores the fitting’s face directions, interval, batch and advanced samples. MachineFeed checks the world tick, local port mode and permissions at both ends. A Hopper tries one push before one pull. A Pump makes one successful transfer per pulse through a store or a placed pack’s Reservoir.
+Personal services|See [personal consent](#guide/stowage-services), [portable trades](#guide/stowage-trades), [XP targets](#guide/stowage-experience) and [Field Reels](#guide/stowage-reels) for the controls.
+Check the local service|B07, U03 and U10 use ~ServiceHost~ for the current physical tray or outer pack. Recheck access, host revision, fitting identity, filters and eligible slots. ~ServicePanel~ rebuilds the ~ServiceJob~ quote on confirmation. A changed quote needs review. Anvil and Smithy trades require a selected slot. Resolve the actual repair kit or donor and check the live recipe bill before committing.
+Keep consent personal|~StowageServices~ stores a player’s ~Food~, ~Drink~ and ~Experience~ bindings. Each identifies the host, fitting and mode. Experience also records the target level and provider name. Check the player, Adventure mode, active pack or placement range, claim and current filters on each attempt. A selected preview slot does not restrict automatic use. Harmful food requires ~stowage.services.harmful~ and manual confirmation. Keep the dose and native potion cooldowns together.
+Register experience|On the development Infinite API, implement ~com.hytaleinfinite.api.entity.ExperienceProvider~. Keep a stable unique name and level curve. Save the ~Runnable~ returned by ~ExperienceProvider.register~ and run it on shutdown. ~ExperienceProvider.current()~ selects exactly one provider. With zero or several, suspend exchange. A negative ~points~ result means no usable account. Validate ~level~ and ~threshold~ for the target.
+Quote and exchange|Use ~inspect~ to check the exact vessel. Return a replacement from ~fill~ or a repair quote from ~mend~ without changing the input. Decline unsupported items. In ~exchange~, compare the expected balance and reserve the replacement on the player’s world thread. Call the inventory commit once, synchronously. On false or exception, restore the old balance and leave inventory unchanged. Rootstock’s ~PersonalExperience~ rejects recursive exchange. Mending must preserve maximum durability.
+Register a Field Reel|For U08, use the optional Stowage class ~com.hytaleinfinite.stowage.ReelMedia~. Call ~ReelMedia.register(itemId, recording)~ with a ~ReelMedia.Recording~ containing a non-blank title of up to 42 characters without control characters, 1–1,024 ordered installed sound event IDs and an interval of 100–1,000 ms. Item and event IDs accept 1–140 letters or digits from the ASCII set, underscores, colons and hyphens. Duplicate registrations fail.
+End a session safely|Use short effects you have permission to distribute. Stowage sends one sound event at a time to the listener. Each built-in reel uses eight events spaced 550 ms apart. Never resolve a URL or path from item data. Keep the returned registration and call ~close()~ on plug-in unload. A loaded item can still be ejected after its recording is unregistered. Migrate saved items before removing the item definition.
 Avoid item loops|Compare every source storageKey from stockSources() against the eligible stockInputs(sample). Refuse overlap. Simulate the receiver, then recheck the source and transfer the exact variant. Return rejected items to the source. If it refuses the remainder, the items drop there.
 Avoid fluid loops|Resolve FluidLookup.findAll at the connected faces. Reject the same fluid identity or storage key. Simulate extraction and insertion before committing the smaller amount. Offer any shortfall back to the source. A third-party refusal to take it back still needs testing.
 Preserve physical slots|C01 maps search results back to physical slots. Reserved or excluded slots stay put during sorting. Remembered samples can influence routing at zero stock. Recheck the route and selected tray. Each half of a pair has its own fittings.
@@ -751,6 +886,7 @@ ${latticeTrials}
 Reproduce the combined test|On the combined ~feature/stowage-lattice~ branch at 66cc27991, run ~./gradlew checkMods selfTest -PkineticTest=stowageLattice~ with matching 0.8.3 assets.
 !Still open|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals. See the [preview checklist](#guide/stowage-coverage) for each remaining test.
 !Proposed catalogue|The optional interface still needs agreement with Lattice. It would page through permitted variants and fluids by persistent member ID. Keep visible, extractable and reserved amounts separate from capacity. Recheck caller, face, claim and revision before committing. Reject stale or repeated transfers. Refresh changed pages and release watchers on disconnect. See the [open trials](#guide/stowage-compatibility).`,
-    { aliases: ['StowageCamp', 'StowageCampSleep', 'StowageWilds', 'StowagePlans', 'Carriers/*.bson', 'StackSpace', 'Compression records', 'Compression recipe ID', 'insertStock', 'extractStock', 'Disposal.admit', 'Compactor.after', 'Stowage:Fibre', 'StowageSeat', 'StowageChannel', 'ChannelPackPort', 'MachineFeed', 'stowageLattice', 'PackUnit', 'PackCanvas', 'Rechargeable.find', 'EnergyLookup', 'FluidStore.gated', 'stowage.network.recover', 'StowageFitting', 'visitStock', 'stockInputs', 'Compaction.register', 'Compaction.Recipe', 'bulkStock', 'FluidLookup.storageKey', 'StowageConvert', 'StowagePreferences', 'StowagePreset', 'StowageFinish', 'StowageFinishingTable', 'Stowage API', 'StowagePack', 'ProtectedHigh', 'ItemPort', 'storageKey', 'stockSources', 'ItemPort.stockSources()', 'StockView', 'PortableStorage', 'stock catalogue', 'FluidLookup.findAll', 'FluidLookup.identity', 'StowageLiquid', 'StowageStore'] },
+    { aliases: ['ExperienceProvider', 'ExperienceProvider.register', 'PersonalExperience', 'ReelMedia', 'ReelMedia.register', 'ReelMedia.Recording', 'StowageServices', 'ServiceHost', 'ServiceJob',
+      'StowageCamp', 'StowageCampSleep', 'StowageWilds', 'StowagePlans', 'Carriers/*.bson', 'StackSpace', 'Compression records', 'Compression recipe ID', 'insertStock', 'extractStock', 'Disposal.admit', 'Compactor.after', 'Stowage:Fibre', 'StowageSeat', 'StowageChannel', 'ChannelPackPort', 'MachineFeed', 'stowageLattice', 'PackUnit', 'PackCanvas', 'Rechargeable.find', 'EnergyLookup', 'FluidStore.gated', 'stowage.network.recover', 'StowageFitting', 'visitStock', 'stockInputs', 'Compaction.register', 'Compaction.Recipe', 'bulkStock', 'FluidLookup.storageKey', 'StowageConvert', 'StowagePreferences', 'StowagePreset', 'StowageFinish', 'StowageFinishingTable', 'Stowage API', 'StowagePack', 'ProtectedHigh', 'ItemPort', 'storageKey', 'stockSources', 'ItemPort.stockSources()', 'StockView', 'PortableStorage', 'stock catalogue', 'FluidLookup.findAll', 'FluidLookup.identity', 'StowageLiquid', 'StowageStore'] },
   )
 }

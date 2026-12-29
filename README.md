@@ -51,7 +51,7 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
-- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 193 unreleased items and 152 recipes by group, item or ingredient.
+- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 205 unreleased items and 164 recipes by group, item or ingredient.
 - [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.
 - [Pack canvas and equipment](http://127.0.0.1:4173/#guide/stowage-pack-tools) covers [shortcuts, dyes, tool swaps, reservoirs and cells](Stowage.md#open-and-equip-a-pack).
 - [Bedrolls and creature carriers](http://127.0.0.1:4173/#guide/stowage-field-kit) covers [camping](Stowage.md#camp-with-a-bedroll), [capture and release](Stowage.md#carry-a-creature), [templates, travel and recovery](Stowage.md#manage-lists-and-load).
@@ -59,6 +59,10 @@ After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unr
 - [Fittings and filters](http://127.0.0.1:4173/#guide/stowage-fittings) covers [filter rules](Stowage.md#fittings-and-filters), [nesting](Stowage.md#nest-a-pack) and Pickup order.
 - [Disposal and compaction](http://127.0.0.1:4173/#guide/stowage-intake) explains how to [review a disposal rule](Stowage.md#review-a-disposal-rule) or [make bales, bundles and felt](Stowage.md#compact-a-tray).
 - [Compression](http://127.0.0.1:4173/#guide/stowage-compression) shows how to [link consecutive slots](Stowage.md#link-slots-with-compression) and take bars, bundles or crates from one balance.
+- [Feeding and consumables](http://127.0.0.1:4173/#guide/stowage-services) explains [dose previews and personal consent](Stowage.md#feeding-and-consumables).
+- [Portable Anvil and Smithy](http://127.0.0.1:4173/#guide/stowage-trades) covers [repair kits, donors, renaming and metal upgrades](Stowage.md#portable-anvil-and-smithy).
+- [Store experience and mend gear](http://127.0.0.1:4173/#guide/stowage-experience) tracks [experience, capsules and Mending](Stowage.md#store-experience-and-mend-gear).
+- [Listen to a Field Reel](http://127.0.0.1:4173/#guide/stowage-reels) covers [loading, playback and ejection](Stowage.md#listen-to-a-field-reel).
 - [Hoppers and pumps](http://127.0.0.1:4173/#guide/stowage-automation) explains [batch sizes, filters and timed transfers](Stowage.md#move-supplies-on-a-timer).
 - [Chests, barrels, drawers and trunks](http://127.0.0.1:4173/#guide/stowage-stores) covers [conversion](Stowage.md#convert-a-small-chest), [joining, sorting, packing and port settings](Stowage.md#local-stores).
 - [Link a storage wall](http://127.0.0.1:4173/#guide/stowage-network) shows how to [mark drawers, bridge gaps and choose a port](Stowage.md#link-a-storage-wall).
@@ -92,7 +96,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The twenty Stowage pages bring the guide total to 158. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The twenty-four Stowage pages bring the guide total to 162. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 
