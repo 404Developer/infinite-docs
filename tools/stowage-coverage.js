@@ -15,10 +15,12 @@ const anchors = {
   fittings: 'fittings-and-filters', drawers: 'compacting-drawers-and-armoury',
   'pack-tools': 'open-and-equip-a-pack', network: 'link-a-storage-wall',
   shared: 'share-one-inventory', automation: 'move-supplies-on-a-timer',
+  intake: 'disposal-and-compaction',
 }
 const specific = {
   N06: 'your-first-trip-home', S06: 'convert-a-small-chest', C01: 'slots-and-pocket-moves',
   B03: 'nest-a-pack', F07: 'drawer-capacity-and-utilities', F08: 'drawer-capacity-and-utilities',
+  U04: 'review-a-disposal-rule', U05: 'compact-a-tray',
   B05: 'select-a-tool', B06: 'fit-a-reservoir-or-cell', N03: 'choose-a-wall-entrance', N04: 'choose-a-wall-entrance',
 }
 

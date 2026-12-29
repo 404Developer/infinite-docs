@@ -1,8 +1,8 @@
 // Pin the workshop and the preceding guide. Only reviewed examples count here.
-export const workshopRevision = '33feae103b3ea8eb2a6b980058b090682dc32ec7'
-export const guideRevision = '566299e2128f9e623246954fb6f4e82e1f97bfb0'
+export const workshopRevision = 'd5723129edc56b486b035236c954e0716b4e9934'
+export const guideRevision = '41120103a872f92d0bc2932f738825ab102dccf1'
 
-export const workshopEvidence = 'Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through restart. Its strict seven-mod run passed after reload. An Electric Drill took 512 E and left 988 E. The shortcuts were simulated. At 33feae103 the strict two-mod and seven-mod runs covered timed transfers and shared balances through restart. All seven JARs matched the playtest ZIP checksums. Earlier diagnostics used server 0.8.3 with 0.7.7 assets.'
+export const workshopEvidence = 'Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through restart. Its strict seven-mod run passed after reload. An Electric Drill took 512 E and left 988 E. The shortcuts were simulated. At 33feae103 the strict two-mod and seven-mod runs covered timed transfers and shared balances through restart. All seven JARs matched the playtest ZIP checksums. At d5723129e the build, isolated inventory checks, strict checkMods and seven-mod trials for Disposal and the Compactor passed with matching 0.8.3 assets, including a restart. Earlier diagnostics used server 0.8.3 with 0.7.7 assets.'
 export const latticeEvidence = 'Lattice 0.1.0 at 4b724e0d8 ran separately with the seven 0.9.0 JARs from 9b45ce5aa in combined build 3324b9b9c. The follow-up at e25eb0903 included the network changes from 6ce1b3863 and passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08, physical clients and full partner trials remain open.'
 
 function family(section, rows) {
@@ -54,8 +54,8 @@ export const gameplay = [
     ['U01', 'Fitting sockets', 'Try all hosts and conflicts and remove a fitting during work.', 'Install, pause and reorder fittings on packs and individual trays. Each role fits once.', 'fittings'],
     ['U02', 'Pickup, magnets and filters', 'Check ranged collection and placed behaviour separately.', 'Basic filters hold four samples, advanced filters nine. Input and output rules are separate.', 'fittings'],
     ['U03', 'Feeding and consumables', 'Test automatic use, effects, cooldowns and container returns.'],
-    ['U04', 'Filtered disposal', 'Check overflow and manual insertion rules. Keep Return Tag surplus safe.'],
-    ['U05', 'Automatic compaction', 'Try four and nine inputs and require explicit consent for irreversible recipes.'],
+    ['U04', 'Filtered disposal', 'Check third-party items, translated warnings, physical clients and packing-list interactions.', 'Review an allow list before enabling deletion for direct deposits or collectors. A manual deposit discarded one copper ore. A port stored the other six through restart.', 'intake'],
+    ['U05', 'Automatic compaction', 'Test add-on recipes, real clients and combined fittings. Check packing lists with automatic processing.', 'A Compactor packs four Fibre per bale. The advanced fitting also bundles nine bars at a time. The barrel turned 17 Fibre into four bales and one loose Fibre. Only an explicit choice enabled irreversible felt.', 'intake'],
     ['U06', 'Compression and hoppers', 'Try compression across slots, conflicts and full receivers.', 'An Advanced Hopper moved four copper ore between barrels and left two torches behind.', 'automation'],
     ['U07', 'Crafting and processing', 'Check crafting, stonecutting, smelting, smoking and blasting through a restart.'],
     ['U08', 'Audio player', 'Check slot limits, play, skip, shuffle and repeat with authorised test media.'],

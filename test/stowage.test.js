@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*16 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*17 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*154/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*155/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -47,6 +47,10 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Echo Drawer', 'stowage-shared'], ['Link Key', 'stowage-shared'], ['Channels.bson', 'stowage-shared'],
     ['F05', 'stowage-shared'], ['N05', 'stowage-shared'], ['U06', 'stowage-automation'], ['U10', 'stowage-automation'],
     ['Advanced Hopper', 'stowage-automation'], ['Transfer settings', 'stowage-automation'], ['Pump fitting', 'stowage-automation'],
+    ['U04', 'stowage-intake'], ['U05', 'stowage-intake'], ['Review rule', 'stowage-intake'], ['Confirm deletion', 'stowage-intake'],
+    ['Advanced Disposal', 'stowage-intake'], ['Compactor', 'stowage-intake'], ['Unpack one', 'stowage-intake'],
+    ['Fibre Bale', 'stowage-intake'], ['Pressed Felt', 'stowage-intake'], ['Compactor recipe', 'stowage-recipes'],
+    ['Disposal.admit', 'stowage-api'], ['Compactor.after', 'stowage-api'], ['Stowage:Fibre', 'stowage-api'],
     ['MachineFeed', 'stowage-api'], ['StowageSeat', 'stowage-api'], ['Lattice autocrafting', 'stowage-compatibility'],
     ['Rechargeable.find', 'stowage-api'], ['FluidStore.gated', 'stowage-api'], ['stowage.network.recover', 'stowage-api'],
     ['StowagePack', 'stowage-api'], ['ProtectedHigh', 'stowage-api'],
@@ -419,12 +423,12 @@ test('overlapping Lattice buses, crafting and compacting preserve one balance th
     assert.match(text, /feature\/stowage-lattice.*e25eb0903.*\.\/gradlew checkMods selfTest -PkineticTest=stowageLattice/s)
 })
 
-test('the workshop lists four new crafts and keeps the finish examples out of item totals', () => {
-  assert.deepEqual(stowageCounts, { items: 172, recipes: 131, stores: 57, liquids: 9, placeable: 109 })
+test('the workshop includes the conversion and finishing recipes and keeps the finish examples out of item totals', () => {
+  assert.deepEqual(stowageCounts, { items: 178, recipes: 137, stores: 57, liquids: 9, placeable: 109 })
   for (const text of [chapter, article(byGuide.get('stowage-recipes'))])
-    assert.match(text, /172 items and 131 Workbench recipes.*place 109 items.*Finishing Bench/s)
+    assert.match(text, /178 items and 137 Workbench recipes.*place 109 items.*Finishing Bench/s)
   const table = stowageBills(previewItems, '', 'StowageFinishingTable')
-  assert.match(table, /Showing 1 of 172.*Stowage_Finishing_Bench/s)
+  assert.match(table, /Showing 1 of 178.*Stowage_Finishing_Bench/s)
   for (const key of ['Field_Kit', 'Store_Card', 'Finishing_Bench', 'Finishing_Brush']) {
     const id = 'Stowage_' + key
     const row = previewItems.find(item => item.id === id)
@@ -457,7 +461,7 @@ test('tray rules and pocket moves apply to the selected physical tray', () => {
   }
 })
 
-test('the workshop keeps original art, distinct hardware groups and 58 hardware and material recipes', () => {
+test('the workshop keeps original art, distinct hardware groups and 64 hardware and material recipes', () => {
   const bench = article(byGuide.get('stowage-recipes'))
   const byId = new Map(previewItems.map(row => [row.id.slice('Stowage_'.length), row]))
   const checked = new Set()
@@ -514,13 +518,17 @@ test('the workshop keeps original art, distinct hardware groups and 58 hardware 
   recipe('Echo_Drawer', [['Stowage_Drawer', 1], bars('Gold', 2), bars('Copper', 6)])
   recipe('Hopper', [blank, bars('Iron', 4), bars('Copper', 1)])
   recipe('Pump', [blank, bars('Copper', 4), bars('Iron', 2)])
-  for (const part of ['Hopper', 'Pump'])
+  recipe('Disposal', [blank, bars('Iron', 3), bars('Copper', 2)])
+  recipe('Fibre_Bale', [['Ingredient_Fibre', 4]])
+  recipe('Pressed_Felt', [['Stowage_Fibre_Bale', 4]])
+  recipe('Compactor', [blank, ['Stowage_Pressed_Felt', 1], bars('Copper', 2)])
+  for (const part of ['Hopper', 'Pump', 'Disposal', 'Compactor'])
     recipe('Advanced_' + part, [['Stowage_' + part, 1], bars('Gold', 1), crystal])
-  assert.equal(checked.size, 58)
+  assert.equal(checked.size, 64)
   for (const [family, count] of [
     ['Pack and store fittings', 17], ['Drawer capacity', 6], ['Drawer utilities', 9], ['Compressed metals', 6],
     ['Pack tools, tanks and cells', 6], ['Wall links and ports', 8],
-    ['Shared storage', 2], ['Transfer fittings', 4],
+    ['Shared storage', 2], ['Transfer fittings', 4], ['Disposal and compaction', 6],
   ]) {
     const html = stowageBills(previewItems, '', 'family:' + family)
     assert.equal(html.match(/<li>/g).length, count, family)
@@ -530,6 +538,61 @@ test('the workshop keeps original art, distinct hardware groups and 58 hardware 
   assert.deepEqual(provisional.map(item => item.id), ['Stowage_Advanced_Magnet', 'Stowage_Magnet', 'Stowage_Protection'])
   for (const item of provisional) assert.match(stowageBills(previewItems, item.id), /Recipe only.*under development/)
   assert.doesNotMatch(bench, /Collect eligible nearby loose items|Protect a dropped or placed pack/i)
+})
+
+test('the illustrated disposal and compaction recipes match the six workshop items', () => {
+  const guide = article(byGuide.get('stowage-intake'))
+  for (const render of ['Disposal', 'Compactor']) {
+    assert.ok(guide.includes('./stowage/' + render + '.png'))
+    const art = readFileSync('data/stowage/' + render + '.png')
+    assert.equal(art.readUInt32BE(16), 320)
+    assert.equal(art.readUInt32BE(20), 320)
+  }
+  const intake = previewItems.filter(row => row.guide?.family === 'Disposal and compaction')
+  const { rows } = workshopTables['stowage-intake']
+  assert.equal(rows.length, 6)
+  assert.deepEqual(rows.map(row => row[0]).sort(), intake.map(item => item.name).sort())
+  for (const [name, cost, use] of rows) {
+    const { id, inputs } = intake.find(item => item.name === name)
+    const line = chapter.split('\n').find(line => line.includes(id + '.png'))
+    assert.ok(line.includes('**' + name + '** | ' + cost + ' | ' + use + ' |'), id)
+    assert.ok(guide.includes(cost), id)
+    for (const [part, n] of inputs) {
+      const label = materials[part] ?? previewItems.find(row => row.id === part)?.name ?? byItem.get(part)?.name
+      assert.ok(cost.includes(n + (part === 'Ingredient_Crystal_Blue' ? ' unit of ' : ' ') + label), part)
+    }
+  }
+})
+
+test('disposal needs a fresh review and compaction leaves real stacks and remainders', () => {
+  const section = chapter.split('### Disposal and compaction')[1].split('### Move supplies on a timer')[0]
+  for (const text of [section, article(byGuide.get('stowage-intake'))]) {
+    assert.match(text, /16 Plant Fibre.*first Compactor.*Field Barrel.*Fittings.*Move/s)
+    assert.match(text, /start disarmed.*Exact stack.*allow list.*Deny.*Default.*In stock.*filled buckets/s)
+    assert.match(text, /Deletion settings.*Manual.*Collector.*Pickup or Magnet.*Overflow only.*Discard all matches.*Existing stock stays put/s)
+    assert.match(text, /Review rule.*mode, sources, samples.*Cancel.*Confirm deletion.*cannot be recovered.*Disable both.*fresh review/s)
+    assert.match(text, /Discarded 1.*Stored 0.*other six.*Bulk commands, Return Tags, pipes and network ports bypass deletion/s)
+    assert.match(text, /Compaction settings.*On hand deposit.*On automation.*Manual only.*Compact now.*Common filters/s)
+    assert.match(text, /17 Plant Fibre.*four Fibre Bales.*Unpack one.*three bales and five Fibre.*Allow 4 bales to felt.*starts off/s)
+    assert.match(text, /Disable felt.*cannot be unpacked.*nine Copper, Iron or Gold Bars.*nine bundles.*19 Copper Bars.*two bundles.*one loose bar/s)
+    assert.match(text, /Custom item data.*protected pack slots.*reserved, fixed or remembered.*packing-list supplies separate/s)
+  }
+  for (const text of [chapter, article(byGuide.get('stowage-drawers'))])
+    assert.match(text, /two-front press.*Plant Fibre and Fibre Bales at four to one.*Compactor/s)
+})
+
+test('author notes and server evidence distinguish local intake from simulated or committed port transfers', () => {
+  for (const text of [notes, article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /U04 stores.*Manual.*Collector.*Whole.*Armed.*Bin.*socket and exact fitting data.*Mounting.*clears/s)
+    assert.match(text, /Disposal\.admit.*receipt.*free capacity.*ItemPort.*Bulk commands, Return Tags and network transfers/s)
+    assert.match(text, /U05 stores.*Hand.*Automatic.*Felt.*Press.*Compactor\.after.*on a copy.*inputs intact/s)
+    assert.match(text, /steps of four.*Compaction\.register.*steps of nine.*Stowage:Fibre.*one-way option.*packing-list behaviour is still under test/s)
+  }
+  for (const text of [chapter, notes, article(byGuide.get('stowage-compatibility')), article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /178-item workshop at d5723129e.*isolated inventory checks.*strict checkMods.*seven-mod run through restart.*0\.8\.3.*Lattice.*separate build/s)
+    assert.match(text, /U04 · Reviewed disposal.*cancelled.*one of seven.*other six.*three torches survived restart/s)
+    assert.match(text, /U05 · Compactor.*preview left the barrel empty.*17 Plant Fibre.*Pressed Felt.*19 Copper Bars.*both bundles.*survived restart/s)
+  }
 })
 
 test('pack and store fittings distinguish directional filters, samples and child safety', () => {

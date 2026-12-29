@@ -172,9 +172,15 @@ try {
   assert.equal(await stowageBench.locator('li').count(), 4)
   await workshopSearch.fill('Stowage_Pump')
   assert.match(await stowageBench.locator('li').innerText(), /Blank Fitting.*4× Copper Bar.*2× Iron Bar/s)
+  await workshopSearch.fill('')
+  await workshopGroup.selectOption({ label: 'Disposal and compaction' })
+  assert.equal(await stowageBench.locator('li').count(), 6)
+  await decodeImages(stowageBench.locator('img'))
+  await workshopSearch.fill('Stowage_Pressed_Felt')
+  assert.match(await stowageBench.locator('li').innerText(), /Pressed Felt.*4× Fibre Bale.*irreversible/s)
   for (const [id, caption, count] of [
     ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3], ['fittings', 'Filter choices', 2],
-    ['automation', 'Timed transfer settings', 5],
+    ['intake', 'Disposal and compaction recipes', 6], ['automation', 'Timed transfer settings', 5],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
   ]) {
@@ -186,6 +192,11 @@ try {
     await decodeImages(page.locator('.stowageSetup img'))
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
+    if (id === 'intake') {
+      const pageText = await page.locator('article').innerText()
+      assert.match(pageText, /Deletion settings.*Overflow only.*Review rule.*Cancel.*Confirm deletion.*Discarded 1.*Stored 0/s)
+      assert.match(pageText, /Compaction settings.*17 Plant Fibre.*Unpack one.*Allow 4 bales to felt.*Compact now.*19 Copper Bars/s)
+    }
     if (id === 'automation') assert.match(await page.locator('article').innerText(), /Transfer settings.*Advanced Hopper.*250 mB.*Clear face filter/s)
     if (id === 'shared') assert.match(await page.locator('article').innerText(), /Copy code.*64 drawers.*Reset channel.*Channels\.bson/s)
     if (id === 'fittings') assert.match(await page.locator('article').innerText(), /Exact stack.*Outer pack.*Pick up in child first/s)
@@ -251,7 +262,11 @@ try {
   await findCheck.fill('F05')
   assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*between worlds/s)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 33)
+  assert.equal(await checklist.locator('dt').count(), 35)
+  await findCheck.fill('U04')
+  assert.match(await checklist.locator('dd').innerText(), /allow list.*six through restart/s)
+  await findCheck.fill('U05')
+  assert.match(await checklist.locator('dd').innerText(), /17 Fibre.*irreversible felt.*packing lists/s)
   await findCheck.fill('B06')
   assert.match(await checklist.locator('dd').innerText(), /Reservoir.*512 E.*988 E.*1,750 mB/s)
   await findCheck.fill('N02')
@@ -531,6 +546,7 @@ try {
     'guide/stowage-stores',
     'guide/stowage-network',
     'guide/stowage-shared',
+    'guide/stowage-intake',
     'guide/stowage-automation',
     'guide/stowage-fittings',
     'guide/stowage-drawers',

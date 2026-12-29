@@ -26,6 +26,8 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | B05 | A [Tool Selector](Stowage.md#select-a-tool) checks the selected hand, cargo slot, tool condition and fitting filters. Manual swaps use the outer pack. |
 | B06 | A [Reservoir or Energy Cell](Stowage.md#fit-a-reservoir-or-cell) costs nine slots per fitting. Only a placed pack offers block ports. |
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to an eligible pack. Both the action and its direction must allow the variant. |
+| U04 | [Disposal](Stowage.md#review-a-disposal-rule) needs a reviewed allow list. Never include discarded items in available storage. |
+| U05 | A [Compactor](Stowage.md#compact-a-tray) produces separate, withdrawable stacks. The fitting can process hand deposits and automated input independently. |
 | U06, U10 | [Hoppers and Pumps](Stowage.md#move-supplies-on-a-timer) transfer timed batches. A Pump can relay between tanks or service a placed pack’s Reservoir. |
 | N01, N02, N03 | `Stowage_Store_Controller` owns no cargo. Its six adjacent faces are the starting point for [linked routes](Stowage.md#link-a-storage-wall). Include the accessible partner of a joined chest and count each store UUID once. Other controllers and placed packs stay separate. |
 | N04 | Ordinary inserts try a matching locked drawer or remembered slot, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
@@ -116,6 +118,16 @@ A changed or missing chain leaves the base units recoverable. A press with 82 ba
 
 **Back up shared data.** Stop the server and save `Channels.bson` from the Stowage plugin data folder together with every world and all player data. Replacing the channel file atomically does not also save the worlds. Restore the complete matching set after a failed save.
 
+### Disposal and compaction
+
+**Keep disposal local.** U04 stores `Manual`, `Collector`, `Whole` and `Armed` in the `Bin` record on `StowageFitting`. A pending review belongs to the open page, socket and exact fitting data. A changed filter or source invalidates it. Mounting a fitting clears its armed state. A paused rule has no effect.
+
+**Count actual storage.** `Disposal.admit` handles a direct deposit or a local collector. Its receipt separates discarded and stored amounts. Never advertise deletion as free capacity on an `ItemPort`. Bulk commands, Return Tags and network transfers use ordinary storage. Test both simulation and commit with a full destination.
+
+**Keep compacted stacks distinct.** U05 stores `Hand`, `Automatic` and `Felt` in `Press`. `Compactor.after` processes the incoming ingredient chain after a successful insert. `Compact now` checks eligible tray contents. Each step tries payment and output on a copy. If the output cannot fit, that step leaves its inputs intact. Re-read the actual stacks after commit.
+
+**Register a chain.** The Compactor uses reversible steps of four from `Compaction.register`. The advanced fitting also accepts steps of nine. `Stowage:Fibre` pairs Plant Fibre with Fibre Bales. Four bales to Pressed Felt is a separate one-way option outside the registered chain. Preserve custom variants, protected slots, reservations, sort exclusions and remembered samples. Combined packing-list behaviour is still under test.
+
 ### Transfer fittings
 
 **Time a transfer.** `Pipeline` stores the fitting’s face directions, interval, batch and advanced samples. `MachineFeed` checks the world tick, local port mode and permissions at both ends. A Hopper tries one push before one pull. A Pump makes one successful transfer per pulse through a store or a placed pack’s Reservoir.
@@ -146,7 +158,7 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 **Tool selection.** The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.
 
-**Workshop checks.** The 172-item workshop at 33feae103 passed isolated inventory checks covering channel ownership, conflicting edits, rollback and primary reset. Regeneration matched 1,153 resources and 183 previews byte for byte.
+**Earlier workshop checks.** The 172-item workshop at 33feae103 passed isolated inventory checks covering channel ownership, conflicting edits, rollback and primary reset. Regeneration matched 1,153 resources and 183 previews byte for byte.
 
 **Timed transfers.** On matching Hytale 0.8.3, the strict API and Stowage workshop passed through restart. An Advanced Hopper moved four copper ore and left two torches behind. A barrel relayed 250 mB and left 750 mB at the source. A placed pack received two 250 mB pulses.
 
@@ -155,6 +167,12 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 **I05 and I06 · Filtered delivery.** A Signals Hopper delivered one copper bar. A Circuitry Item Filter and Item Pipe sent two more to the same locked drawer and left two iron bars behind. The drawer went from 19 to 22 copper bars.
 
 **I08 · Competing Restock.** A programmed Glyph Terminal read copper through a Link Port at Store Access. A Return Tag bound at one entrance previewed five bars at the other. A Rover took one first. Both attempts to confirm the stale preview failed, leaving 21 bars and an empty pack. With the Rover off, a fresh preview moved five once and left 16.
+
+**Disposal and compaction tests.** The 178-item workshop at d5723129e passed the build, isolated inventory checks, strict checkMods and a seven-mod run through restart on matching Hytale 0.8.3 server files and assets. The Lattice results below come from a separate build.
+
+**U04 · Reviewed disposal.** A simulated player cancelled one review, then confirmed a new one. A direct deposit discarded one of seven copper ore. A port accepted the other six without deletion. Those six and three torches survived restart.
+
+**U05 · Compactor.** A port preview left the barrel empty. Inserting 17 Plant Fibre made four bales and left one Fibre. Unpacking one bale restored five loose Fibre. Enabling the irreversible recipe and pressing Compact now made one Pressed Felt. Inserting 19 Copper Bars made two bundles and left one loose bar. The felt, one Fibre, both bundles and the bar survived restart.
 
 **Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 

@@ -24,6 +24,10 @@ const layouts = {
     stores: [['Stowage_Link_Key', 'Pair two stores'], ['Echo_Drawer', 'One shared front'], ['Stowage_Linking_Tool', 'Copy a frequency']],
     caption: 'Use the Link Key for a matching pair. For Echo Drawers use the Linking Tool. Every view shows the same stock.',
   },
+  'stowage-intake': {
+    stores: [['Disposal', 'Starts disarmed'], ['Field_Barrel', 'One socket'], ['Compactor', 'Four Fibre per bale']],
+    caption: 'Try one fitting at a time in a fresh Field Barrel. A Compactor keeps the results in the tray. Disposal can destroy incoming items permanently.',
+  },
   'stowage-automation': {
     stores: [['Stowage_Hopper', 'Move items'], ['Field_Barrel', 'Fit the middle store'], ['Stowage_Pump', 'Move liquid']],
     caption: 'Use a Hopper between two item stores or a Pump between two tanks. Choose the world faces in Transfer settings.',
@@ -38,7 +42,7 @@ const layouts = {
   },
   'stowage-drawers': {
     stores: [['Compacting_Drawer_2', 'Bars and bundles'], ['Compacting_Drawer_3', 'Add crates'], ['Armoury', '4,096 individual pieces']],
-    caption: 'Choose a press for interchangeable forms of one metal. The Armoury keeps equipment separate.',
+    caption: 'Choose two fronts for Fibre and bales or three for bars, bundles and crates. The Armoury keeps equipment separate.',
   },
   'stowage-liquids': {
     stores: [['Field_Cistern', '8,000 mB'], ['Fluid_Drawer_2', '2 × 16,000 mB'], ['Fluid_Drawer_4', '4 × 8,000 mB']],

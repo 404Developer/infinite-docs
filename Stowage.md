@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Fittings](#fittings-and-filters) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -36,7 +36,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 
 ## Workbench recipes
 
-The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **172 items and 131 Workbench recipes**. You can place 109 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants and the Finishing Bench. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
+The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **178 items and 137 Workbench recipes**. You can place 109 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants and the Finishing Bench. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
 
 For your first trip, choose **Workbench → Tinkering**. Each of the nine recipes below makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**.
 
@@ -157,7 +157,7 @@ At **Workbench → Tinkering**, combine one Copper Bar and two Plant Fibre for a
 
 1. **Pack.** Install or remove fittings in **Move**, then choose **Fittings** to edit them. Type a label of up to 32 characters and press **Rename**. Save a blank label to restore the tier name.
 2. **Store.** Open **Fittings** above the inventory in a chest, ordinary or Limited Barrel or placed Travel Trunk. Click a compatible fitting in your inventory to install it. Right-click a socket to remove it. Each half of a chest pair has its own sockets. From Field to Adamantite, a store has **1, 1, 2, 3, 4 or 5** sockets. [Drawer hardware](#drawer-capacity-and-utilities) is separate.
-3. **Try a shortcut.** Hold an Input Filter and press **Secondary** on a nearby store or placed pack. Each role fits once, even across grades. Select a socket, use the arrows to swap positions and choose **Pause** or **Enable**. A paused fitting keeps its settings and occupies its socket. Leave space before removing a fitting. Its settings travel with it.
+3. **Try a shortcut.** Hold an Input Filter and press **Secondary** on a nearby store or placed pack. Each role fits once, even across grades. Select a socket, use the arrows to swap positions and choose **Pause** or **Enable**. A paused fitting keeps its settings and occupies its socket. Leave space before removing a fitting. Its settings travel with it. [Disposal](#review-a-disposal-rule) always needs a fresh review after installation.
 4. **Try a copper filter.** Select the Input Filter, then click a Copper Bar in your inventory or the open tray. This copies a sample and switches Default or In stock to **Exact stack**. With **Allow**, try depositing copper and iron. Copper should go in and iron should stay with you. Switch to **Deny** to reverse the rule.
 
 | Filter | Samples | Match modes |
@@ -178,6 +178,49 @@ Click a sample to clear it. In a sample mode, an empty Allow list blocks everyth
 3. Try Nesting and Pickup in an Iron Pack and Pickup in a Field Pack. Add the same copper sample to both Pickup filters and nest the Field Pack. Select Nesting in **Fittings** and switch between **Pick up in parent first** and **Pick up in child first**. Close the screen and collect more copper. The first eligible pack takes what fits and the next can take the rest.
 
 Check the outer Input Filter first. Each child needs its own enabled Pickup and must pass its own input rule. Children are tried in slot order, skipping protected child slots. Nesting allows one level. A child cannot carry Nesting or another pack. Self-storage, duplicate identities, unsafe bags and automatic nesting are refused. Remove every child before pausing or removing Nesting.
+
+### Disposal and compaction
+
+Filter the [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes) by **Disposal and compaction**. At **Workbench → Tinkering**, make four Fibre Bales from 16 Plant Fibre, then turn all four bales into one Pressed Felt. This gives you the felt for your first Compactor.
+
+| Workbench item | Materials | Result |
+| --- | --- | --- |
+| <img src="data/stowage/Stowage_Disposal.png" alt="" width="52"> **Disposal** | 1 Blank Fitting, 3 Iron Bars, 2 Copper Bars | 4 samples |
+| <img src="data/stowage/Stowage_Advanced_Disposal.png" alt="" width="52"> **Advanced Disposal** | 1 Disposal, 1 Gold Bar, 1 unit of Blue Crystal Shards | 9 samples |
+| <img src="data/stowage/Stowage_Fibre_Bale.png" alt="" width="52"> **Fibre Bale** | 4 Plant Fibre | Reversible |
+| <img src="data/stowage/Stowage_Pressed_Felt.png" alt="" width="52"> **Pressed Felt** | 4 Fibre Bales | Irreversible |
+| <img src="data/stowage/Stowage_Compactor.png" alt="" width="52"> **Compactor** | 1 Blank Fitting, 1 Pressed Felt, 2 Copper Bars | 4 samples |
+| <img src="data/stowage/Stowage_Advanced_Compactor.png" alt="" width="52"> **Advanced Compactor** | 1 Compactor, 1 Gold Bar, 1 unit of Blue Crystal Shards | 9 samples |
+
+Use a fresh Field Barrel for each example. Open **Fittings** above the inventory, click the fitting to install it and select its socket. On a [pack](#fittings-and-filters), install in **Move** and edit in **Fittings**. Basic fittings hold four samples and advanced fittings hold nine.
+
+#### Review a disposal rule
+
+**Start disarmed.** Both grades of Disposal start disarmed. Copy a copper ore sample on the filter page and leave **Allow** and **Exact stack** selected. A sample costs nothing. Check broader rules carefully. **Source mod** can match many more items than the sample.
+
+**Check the rule.** Use an allow list of ordinary stackable items. **Deny**, **Default**, **In stock** and an empty list cannot be armed. Tools, equipment, portable stores, filled buckets and unstackable items are ineligible.
+
+**Choose the source.** In **Deletion settings**, turn on **Manual** for direct deposits or **Collector** for the host’s own Pickup or Magnet. You can enable both. **Overflow only** keeps what fits and destroys the matching excess. **Discard all matches** destroys the entire matching offer even with space free. Existing stock stays put.
+
+**Review before enabling.** Choose **Review rule**. Check the match mode, sources, samples and what will be destroyed. Press **Cancel** in the same place to leave the new rule disarmed. Only the separate **Confirm deletion** button arms the reviewed rule. Discarded items cannot be recovered.
+
+**Stop deletion.** Choose **Disarm** to keep the settings or **Disable both** to switch off both sources. Changing the filter, source or disposal mode disarms the rule. Installing the fitting again requires a fresh review.
+
+**Check a receipt.** In the server trial a simulated player armed **Manual** and **Discard all matches** for copper ore. A right-click on a stack of seven offered one ore. The barrel reported **Discarded 1** and **Stored 0**. A port stored the other six. All six and three unrelated torches survived restart. Bulk commands, Return Tags, pipes and network ports bypass deletion.
+
+#### Compact a tray
+
+**Choose when to compact.** Open **Compaction settings**. **On hand deposit** and **On automation** both start enabled. Toggle either independently or choose **Manual only** to switch off both. **Compact now** works on matching stock already in the tray. Set ingredient samples under **Common filters**.
+
+**Try a reversible batch.** Fit an Advanced Compactor with its default settings. Insert 17 Plant Fibre. You get four Fibre Bales and one loose Fibre. **Unpack one** reverses the first eligible form by one step, leaving three bales and five Fibre. The basic Compactor can do this too.
+
+**Make felt deliberately.** Only the Advanced Compactor offers **Allow 4 bales to felt**. It starts off. With the three bales and five Fibre above, enable it and press **Compact now**. Four Fibre make the fourth bale, then four bales make one Pressed Felt. One Fibre remains. **Disable felt** stops future conversions. Felt cannot be unpacked.
+
+**Bundle metal.** The advanced fitting also turns nine Copper, Iron or Gold Bars into a matching bundle and nine bundles into a crate. Try 19 Copper Bars for two bundles and one loose bar. You can withdraw each stack separately. A [compacting drawer](#compacting-drawers-and-armoury) shows several forms of one balance.
+
+**If nothing changes.** Check the ingredient filter, the trigger and room for the result. A batch needs plain items and space for its entire output. Custom item data, protected pack slots and reserved, fixed or remembered tray slots are left alone.
+
+**Still under test.** Keep packing-list supplies separate from automatic processing for this playtest. Their interaction, combined fittings, third-party recipes and real client controls still need testing.
 
 ### Move supplies on a timer
 
@@ -262,6 +305,8 @@ Choose **Stow all**, **Stow matching**, **Take all** or **Take matching** to mov
 **Count one balance.** Nine Copper, Iron or Gold Bars make a matching Bundle. Nine bundles make one Crate. A two-front press accepts bars and bundles. Three fronts add crates. Deposit a supported form through any front. **Lock** applies to the whole press.
 
 Put 82 copper bars in a three-front press. The fronts show **82 bars**, **nine bundles** or **one crate**. Select the crate front and right-click for one. This spends 81 bars and leaves one bar. Click for a stack. Pipes and controllers see base units. A press starts at 32 native stacks of bars.
+
+**Try Fibre instead.** A two-front press can also show Plant Fibre and Fibre Bales at four to one. Choose an empty press for this chain. To keep separate stacks or make irreversible Pressed Felt, use a [Compactor](#compact-a-tray) in an ordinary tray.
 
 **Armoury.** Store up to 4,096 unstackable tools, weapons and armour pieces through the menu or external ports. Each keeps its condition and item data. Search for a piece and click it. Bulk pocket moves skip equipment. The Armoury takes no drawer fittings or tier kits.
 
@@ -515,7 +560,7 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Tool selection.** The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.
 
-**Workshop checks.** The 172-item workshop at 33feae103 passed isolated inventory checks covering channel ownership, conflicting edits, rollback and primary reset. Regeneration matched 1,153 resources and 183 previews byte for byte.
+**Earlier workshop checks.** The 172-item workshop at 33feae103 passed isolated inventory checks covering channel ownership, conflicting edits, rollback and primary reset. Regeneration matched 1,153 resources and 183 previews byte for byte.
 
 **Timed transfers.** On matching Hytale 0.8.3, the strict API and Stowage workshop passed through restart. An Advanced Hopper moved four copper ore and left two torches behind. A barrel relayed 250 mB and left 750 mB at the source. A placed pack received two 250 mB pulses.
 
@@ -524,6 +569,12 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 **I05 and I06 · Filtered delivery.** A Signals Hopper delivered one copper bar. A Circuitry Item Filter and Item Pipe sent two more to the same locked drawer and left two iron bars behind. The drawer went from 19 to 22 copper bars.
 
 **I08 · Competing Restock.** A programmed Glyph Terminal read copper through a Link Port at Store Access. A Return Tag bound at one entrance previewed five bars at the other. A Rover took one first. Both attempts to confirm the stale preview failed, leaving 21 bars and an empty pack. With the Rover off, a fresh preview moved five once and left 16.
+
+**Disposal and compaction tests.** The 178-item workshop at d5723129e passed the build, isolated inventory checks, strict checkMods and a seven-mod run through restart on matching Hytale 0.8.3 server files and assets. The Lattice results below come from a separate build.
+
+**U04 · Reviewed disposal.** A simulated player cancelled one review, then confirmed a new one. A direct deposit discarded one of seven copper ore. A port accepted the other six without deletion. Those six and three torches survived restart.
+
+**U05 · Compactor.** A port preview left the barrel empty. Inserting 17 Plant Fibre made four bales and left one Fibre. Unpacking one bale restored five loose Fibre. Enabling the irreversible recipe and pressing Compact now made one Pressed Felt. Inserting 19 Copper Bars made two bundles and left one loose bar. The felt, one Fibre, both bundles and the bar survived restart.
 
 **Open workshop checks.** These include physical client controls and labels, crafting and chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
 

@@ -42,6 +42,8 @@ for (const file of paths(dir, '.json')) {
 // Keep the illustrated first trip in reading order. Discover additional
 // definitions separately so new families need no entry in this list.
 const layout = ['Field_Chest', 'Drawer', 'Store_Controller']
+// The intake walkthrough also illustrates two non-placeable fittings at full size.
+const illustrated = new Set([...layout, 'Disposal', 'Compactor'])
 const grades = ['Field', 'Copper', 'Iron', 'Gold', 'Cobalt', 'Adamantite']
 // PackCanvas.SWATCHES defines these six changes of shell. Keep the translated
 // display name (e.g. Indigo) separate from the colour in the asset ID (Blue).
@@ -160,9 +162,9 @@ function readItem(id) {
         if (renders.has(file)) image(file, join(previews, file))
       }
     }
-    const file = key + '.png'
-    if (layout.includes(key) || renders.has(file)) image(file, join(previews, file))
   }
+  const render = key + '.png'
+  if (illustrated.has(key) || (block && renders.has(render))) image(render, join(previews, render))
   const primary = item.Interactions?.Primary?.Interactions?.[0]?.Type
   const secondary = item.Interactions?.Secondary?.Interactions?.[0]?.Type
   if (kind === 'Pack' || colour || types[0] === 'StowagePlacedPack' || secondary === 'StowageOpenPack') {

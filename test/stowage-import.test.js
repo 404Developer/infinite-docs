@@ -87,6 +87,30 @@ function workshop(t) {
   return { define, model, write, lang, run, output, render, cwd }
 }
 
+test('illustrated fittings retain both sizes without becoming placeable or importing unrelated previews', t => {
+  const { define, write, lang, run, output, render, cwd } = workshop(t)
+  const keys = ['Disposal', 'Compactor']
+  write(join(lang, 'intake.lang'), keys.map(key => key + ' = ' + key).join('\n'))
+  for (const key of keys) {
+    const label = 'intake.' + key
+    define(key, { overrides: { TranslationProperties: { Name: label, Description: label } } })
+  }
+  const previews = join(cwd, 'build/stowage/previews')
+  write(join(previews, 'Unrelated.png'), render)
+  assert.match(run().stderr, /Compactor\.png|Disposal\.png/)
+  for (const key of keys) write(join(previews, key + '.png'), render)
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  const rows = JSON.parse(output('stowage.json'))
+  assert.deepEqual(workshopCounts(rows), { items: 12, recipes: 11, stores: 3, liquids: 0, placeable: 5 })
+  for (const key of keys) {
+    assert.deepEqual(output('stowage/' + key + '.png'), render)
+    assert.deepEqual(output('stowage/Stowage_' + key + '.png'), readFileSync('data/stowage/Stowage_Drawer.png'))
+  }
+  assert.throws(() => output('stowage/Unrelated.png'), { code: 'ENOENT' })
+  assert.equal(run('--check').status, 0)
+})
+
 test('new families, language namespaces and multiple non-recipe entries round-trip without catalogue links', t => {
   const { define, write, lang, run, output, render, cwd } = workshop(t)
   write(join(lang, 'extra.lang'), '\uFEFFtitle = Test & Store\r\npack = Test Pack\r\n')

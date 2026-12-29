@@ -51,10 +51,11 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
-- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 172 unreleased items and 131 recipes by group, item or ingredient.
+- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 178 unreleased items and 137 recipes by group, item or ingredient.
 - [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.
 - [Pack canvas and equipment](http://127.0.0.1:4173/#guide/stowage-pack-tools) covers [shortcuts, dyes, tool swaps, reservoirs and cells](Stowage.md#open-and-equip-a-pack).
 - [Fittings and filters](http://127.0.0.1:4173/#guide/stowage-fittings) covers [filter rules](Stowage.md#fittings-and-filters), [nesting](Stowage.md#nest-a-pack) and Pickup order.
+- [Disposal and compaction](http://127.0.0.1:4173/#guide/stowage-intake) explains how to [review a disposal rule](Stowage.md#review-a-disposal-rule) or [make bales, bundles and felt](Stowage.md#compact-a-tray).
 - [Hoppers and pumps](http://127.0.0.1:4173/#guide/stowage-automation) explains [batch sizes, filters and timed transfers](Stowage.md#move-supplies-on-a-timer).
 - [Chests, barrels, drawers and trunks](http://127.0.0.1:4173/#guide/stowage-stores) covers [conversion](Stowage.md#convert-a-small-chest), [joining, sorting, packing and port settings](Stowage.md#local-stores).
 - [Link a storage wall](http://127.0.0.1:4173/#guide/stowage-network) shows how to [mark drawers, bridge gaps and choose a port](Stowage.md#link-a-storage-wall).
@@ -88,7 +89,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The sixteen Stowage pages bring the guide total to 154. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The seventeen Stowage pages bring the guide total to 155. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 
@@ -96,7 +97,7 @@ The catalog covers the Infinite mods. It does not reproduce the base game’s cr
 
 ## Refresh from the mod project
 
-For the unreleased Stowage pages, run `node tools/stowage.js ../infinite-mods --check` to compare the snapshot with the mod without writing files. Omit `--check` to refresh `data/stowage.json` and `data/stowage/`. The importer keeps the first trip in reading order, then adds new item definitions in ID order. It follows the translation keys across the mod’s `en-US` language files, copies inventory icons and picks up block renders from `build/stowage/previews`. The three renders used in the first trip are required.
+For the unreleased Stowage pages, run `node tools/stowage.js ../infinite-mods --check` to compare the snapshot with the mod without writing files. Omit `--check` to refresh `data/stowage.json` and `data/stowage/`. The importer keeps the first trip in reading order, then adds new item definitions in ID order. It follows the translation keys across the mod’s `en-US` language files, copies inventory icons and picks up selected renders from `build/stowage/previews`. Keep the three renders for the first trip and the full-size Disposal and Compactor renders alongside the inventory icons.
 
 The importer reads inline `Recipe` and `Recipes` entries and separate JSON files under `Server/Item/Recipes`. A separate file needs a primary output. Each path keeps its inputs, quantities, stations, categories, tier, time and secondary products. Several eligible stations for one recipe still count as one path. The combined bill skips items with alternatives until a station filter leaves one path. Unrecognised fields stop the import for review. Check Java-only processing, conditional yields and custom station costs against the mod before describing them.
 

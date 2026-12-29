@@ -2,17 +2,17 @@
 
 [Field Guide](Stowage.md) · [Search the checklist](http://127.0.0.1:4173/#guide/stowage-coverage) · [Compatibility](Stowage.md#compatibility) · [For mod authors](Stowage-API.md)
 
-**This guide covers playable examples from 33 of 45 gameplay groups. All 18 integration trials remain open.** Pack 0.0.10 includes neither Stowage nor Lattice.
+**This guide covers playable examples from 35 of 45 gameplay groups. All 18 integration trials remain open.** Pack 0.0.10 includes neither Stowage nor Lattice.
 
 Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. **Planned** means the full check still needs evidence here. The development branch may contain further work.
 
 [Stores](#stores) · [Controls](#controls) · [Drawers and cabinets](#drawers-and-cabinets) · [Packs](#packs) · [Upgrades](#upgrades) · [Controllers and links](#controllers-and-links) · [Partner trials](#partner-trials) · [Lattice](#lattice)
 
-**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through restart. Its strict seven-mod run passed after reload. An Electric Drill took 512 E and left 988 E. The shortcuts were simulated. At 33feae103 the strict two-mod and seven-mod runs covered timed transfers and shared balances through restart. All seven JARs matched the playtest ZIP checksums. Earlier diagnostics used server 0.8.3 with 0.7.7 assets.
+**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through restart. Its strict seven-mod run passed after reload. An Electric Drill took 512 E and left 988 E. The shortcuts were simulated. At 33feae103 the strict two-mod and seven-mod runs covered timed transfers and shared balances through restart. All seven JARs matched the playtest ZIP checksums. At d5723129e the build, isolated inventory checks, strict checkMods and seven-mod trials for Disposal and the Compactor passed with matching 0.8.3 assets, including a restart. Earlier diagnostics used server 0.8.3 with 0.7.7 assets.
 
 **Under test.** Lattice 0.1.0 at 4b724e0d8 ran separately with the seven 0.9.0 JARs from 9b45ce5aa in combined build 3324b9b9c. The follow-up at e25eb0903 included the network changes from 6ce1b3863 and passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08, physical clients and full partner trials remain open.
 
-Workshop source and previous guide · [mods 33feae103](https://github.com/404Developer/infinite-mods/blob/33feae103b3ea8eb2a6b980058b090682dc32ec7/docs/stowage/development.md) and [guide 566299e](https://github.com/404Developer/infinite-docs/tree/566299e2128f9e623246954fb6f4e82e1f97bfb0). See the [full plan](https://github.com/404Developer/infinite-mods/blob/33feae103b3ea8eb2a6b980058b090682dc32ec7/docs/stowage/coverage.md), [registered variants](https://github.com/404Developer/infinite-mods/blob/33feae103b3ea8eb2a6b980058b090682dc32ec7/docs/stowage/variants.md) and [partner tests](https://github.com/404Developer/infinite-mods/blob/33feae103b3ea8eb2a6b980058b090682dc32ec7/docs/stowage/compatibility.md).
+Workshop source and previous guide · [mods d5723129e](https://github.com/404Developer/infinite-mods/blob/d5723129edc56b486b035236c954e0716b4e9934/docs/stowage/development.md) and [guide 4112010](https://github.com/404Developer/infinite-docs/tree/41120103a872f92d0bc2932f738825ab102dccf1). See the [full plan](https://github.com/404Developer/infinite-mods/blob/d5723129edc56b486b035236c954e0716b4e9934/docs/stowage/coverage.md), [registered variants](https://github.com/404Developer/infinite-mods/blob/d5723129edc56b486b035236c954e0716b4e9934/docs/stowage/variants.md) and [partner tests](https://github.com/404Developer/infinite-mods/blob/d5723129edc56b486b035236c954e0716b4e9934/docs/stowage/compatibility.md).
 
 ## Stores
 
@@ -69,8 +69,8 @@ Workshop source and previous guide · [mods 33feae103](https://github.com/404Dev
 | U01 · [Fitting sockets](Stowage.md#fittings-and-filters) | Playable in part | Install, pause and reorder fittings on packs and individual trays. Each role fits once. | Try all hosts and conflicts and remove a fitting during work. |
 | U02 · [Pickup, magnets and filters](Stowage.md#fittings-and-filters) | Playable in part | Basic filters hold four samples, advanced filters nine. Input and output rules are separate. | Check ranged collection and placed behaviour separately. |
 | U03 · Feeding and consumables | Planned | — | Test automatic use, effects, cooldowns and container returns. |
-| U04 · Filtered disposal | Planned | — | Check overflow and manual insertion rules. Keep Return Tag surplus safe. |
-| U05 · Automatic compaction | Planned | — | Try four and nine inputs and require explicit consent for irreversible recipes. |
+| U04 · [Filtered disposal](Stowage.md#review-a-disposal-rule) | Playable in part | Review an allow list before enabling deletion for direct deposits or collectors. A manual deposit discarded one copper ore. A port stored the other six through restart. | Check third-party items, translated warnings, physical clients and packing-list interactions. |
+| U05 · [Automatic compaction](Stowage.md#compact-a-tray) | Playable in part | A Compactor packs four Fibre per bale. The advanced fitting also bundles nine bars at a time. The barrel turned 17 Fibre into four bales and one loose Fibre. Only an explicit choice enabled irreversible felt. | Test add-on recipes, real clients and combined fittings. Check packing lists with automatic processing. |
 | U06 · [Compression and hoppers](Stowage.md#move-supplies-on-a-timer) | Playable in part | An Advanced Hopper moved four copper ore between barrels and left two torches behind. | Try compression across slots, conflicts and full receivers. |
 | U07 · Crafting and processing | Planned | — | Check crafting, stonecutting, smelting, smoking and blasting through a restart. |
 | U08 · Audio player | Planned | — | Check slot limits, play, skip, shuffle and repeat with authorised test media. |
