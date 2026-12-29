@@ -89,7 +89,7 @@ function workshop(t) {
 
 test('illustrated fittings retain both sizes without becoming placeable or importing unrelated previews', t => {
   const { define, write, lang, run, output, render, cwd } = workshop(t)
-  const keys = ['Disposal', 'Compactor']
+  const keys = ['Disposal', 'Compactor', 'Compression', 'Copper_Bundle', 'Copper_Crate']
   write(join(lang, 'intake.lang'), keys.map(key => key + ' = ' + key).join('\n'))
   for (const key of keys) {
     const label = 'intake.' + key
@@ -102,7 +102,7 @@ test('illustrated fittings retain both sizes without becoming placeable or impor
   const imported = run()
   assert.equal(imported.status, 0, imported.stderr)
   const rows = JSON.parse(output('stowage.json'))
-  assert.deepEqual(workshopCounts(rows), { items: 12, recipes: 11, stores: 3, liquids: 0, placeable: 5 })
+  assert.deepEqual(workshopCounts(rows), { items: 15, recipes: 14, stores: 3, liquids: 0, placeable: 5 })
   for (const key of keys) {
     assert.deepEqual(output('stowage/' + key + '.png'), render)
     assert.deepEqual(output('stowage/Stowage_' + key + '.png'), readFileSync('data/stowage/Stowage_Drawer.png'))
@@ -182,6 +182,40 @@ test('new families, language namespaces and multiple non-recipe entries round-tr
   write(image, originalIcon)
   write(join(cwd, 'data/stowage/Unused.png'), render)
   assert.match(run('--check').stderr, /unused Stowage image Unused.png/)
+})
+
+test('a mixed batch keeps two grades distinct from their accessories even when names and IDs overlap', t => {
+  const { define, lang, write, run, output } = workshop(t)
+  const reviewed = {}
+  // Synthetic items only. Shared translation keys and ID prefixes must stay local to each family.
+  for (const [family, count] of [['Parts', 7], ['Devices', 2], ['Accessories', 3]]) {
+    const keys = []
+    for (let i = 1; i <= count; i++) {
+      const key = 'Test_' + (family === 'Parts' ? 'Part' : family === 'Devices' ? 'Device' : 'Device_1_Card') + '_' + i
+      const name = family === 'Devices' ? 'Sample device' : family + ' ' + i
+      keys.push('name' + i + ' = ' + name, 'detail' + i + ' = ' + family + ' version ' + i)
+      define(key, { folder: family, craft: family !== 'Accessories' || i === 1, overrides: {
+        TranslationProperties: { Name: family + '.name' + i, Description: family + '.detail' + i },
+      } })
+      reviewed['Stowage_' + key] = { family }
+    }
+    write(join(lang, family + '.lang'), keys.join('\n'))
+  }
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  const rows = withGuide(JSON.parse(output('stowage.json')), reviewed)
+  const added = rows.filter(item => item.guide)
+  assert.equal(added.length, 12)
+  assert.equal(added.flatMap(pathsFor).length, 10)
+  const exact = stowageBills(rows, 'stowage_test_device_1')
+  assert.match(exact, /Showing 1 of 22.*Sample device.*Devices version 1/s)
+  assert.doesNotMatch(exact, /Device_1_Card|Devices version 2/)
+  const cards = stowageBills(rows, '', 'family:Accessories')
+  assert.match(cards, /Showing 3 of 22.*Accessories 1.*No Workbench recipe.*Accessories 2.*Accessories 3/s)
+  assert.doesNotMatch(cards, /#item\/Stowage_|Admin only|Loot|Upgrade/)
+  assert.match(stowageBills(rows, '', 'family:Accessories', 'Workbench'), /Showing 1 of 22/)
+  assert.ok(added.every(({ id }) => !byItem.has(id)))
+  assert.equal(run('--check').status, 0)
 })
 
 test('a separate bench, tool and card can use their own language files and visual states', t => {

@@ -174,8 +174,10 @@ try {
   assert.match(await stowageBench.locator('li').innerText(), /Blank Fitting.*4× Copper Bar.*2× Iron Bar/s)
   await workshopSearch.fill('')
   await workshopGroup.selectOption({ label: 'Disposal and compaction' })
-  assert.equal(await stowageBench.locator('li').count(), 6)
+  assert.equal(await stowageBench.locator('li').count(), 7)
   await decodeImages(stowageBench.locator('img'))
+  await workshopSearch.fill('Stowage_Compression')
+  assert.match(await stowageBench.locator('li').innerText(), /Compression.*Blank Fitting.*2× Iron Bar.*2× Blue Crystal Shards.*Fibre Bale/s)
   await workshopSearch.fill('Stowage_Pressed_Felt')
   assert.match(await stowageBench.locator('li').innerText(), /Pressed Felt.*4× Fibre Bale.*irreversible/s)
   await workshopSearch.fill('')
@@ -190,7 +192,8 @@ try {
   for (const [id, caption, count] of [
     ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3],
     ['field-kit', 'Camp and carrier recipes', 3], ['stacks', 'Stack fitting recipes', 11], ['fittings', 'Filter choices', 2],
-    ['intake', 'Disposal and compaction recipes', 6], ['automation', 'Timed transfer settings', 5],
+    ['intake', 'Disposal and compaction recipes', 7], ['compression', 'Spend a balance of 100 Copper Bars', 4],
+    ['automation', 'Timed transfer settings', 5],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
   ]) {
@@ -212,6 +215,12 @@ try {
       const pageText = await page.locator('article').innerText()
       assert.match(pageText, /Deletion settings.*Overflow only.*Review rule.*Cancel.*Confirm deletion.*Discarded 1.*Stored 0/s)
       assert.match(pageText, /Compaction settings.*17 Plant Fibre.*Unpack one.*Allow 4 bales to felt.*Compact now.*19 Copper Bars/s)
+    }
+    if (id === 'compression') {
+      const table = page.getByRole('table', { name: caption })
+      assert.equal(await table.getByRole('columnheader').count(), 3)
+      assert.match(await table.innerText(), /Link 19 bars and 9 bundles\s+0\s+100.*Take 1 crate\s+81\s+19.*Take 1 bar\s+1\s+9/s)
+      assert.match(await page.locator('article').innerText(), /Iron Barrel.*Fittings.*11 bundles.*right-click.*nine bars.*2,147,483,647.*empty group/s)
     }
     if (id === 'automation') assert.match(await page.locator('article').innerText(), /Transfer settings.*Advanced Hopper.*250 mB.*Clear face filter/s)
     if (id === 'shared') assert.match(await page.locator('article').innerText(), /Copy code.*64 drawers.*Reset channel.*Channels\.bson/s)
@@ -251,6 +260,7 @@ try {
   await page.locator('.stowageChecks').first().waitFor()
   assert.equal(await page.locator('.stowageChecks tbody tr').count(), 18)
   assert.match(await page.locator('article').innerText(), /Signals Hopper.*Circuitry Item Filter.*Glyph Terminal.*Link Port.*21 bars.*fresh preview moved five once/s)
+  assert.match(await page.locator('article').innerText(), /1417ffc78.*152 Workbench outputs.*81 bars.*66cc27991.*9,001 copper ore.*797 more.*675 copper ore.*673.*Interface/s)
   const charging = page.locator('article section').filter({ has: page.getByRole('heading', { name: 'I05 · Drill charging' }) })
   assert.match(await charging.innerText(), /1,500 E.*512 E.*low-charge model.*988 E/s)
   assert.equal(await charging.getByRole('link', { name: 'Circuitry Electric Drill' }).getAttribute('href'), '#item/Circuitry_Electric_Drill')
@@ -263,6 +273,7 @@ try {
   await page.locator('.stowageChecks').first().waitFor()
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
+  assert.match(await page.locator('article').innerText(), /Stowage_Compression.*Ratios.*Balance.*restore the exact original chain.*stockInputs.*72 bars/is)
   await page.locator('article a[href="#guide/stowage-coverage"]').first().click()
   const checklist = page.locator('[data-stowage-checklist]')
   await checklist.waitFor()
@@ -287,6 +298,9 @@ try {
   assert.match(await checklist.locator('dd').innerText(), /allow list.*six through restart/s)
   await findCheck.fill('U05')
   assert.match(await checklist.locator('dd').innerText(), /17 Fibre.*irreversible.*nine loose bars/s)
+  await findCheck.fill('U06')
+  assert.match(await checklist.locator('dd').innerText(), /100 bars.*81 through restart.*Advanced Hopper/s)
+  assert.equal(await checklist.locator('a').first().getAttribute('href'), '#guide/stowage-compression')
   await findCheck.fill('B06')
   assert.match(await checklist.locator('dd').innerText(), /Reservoir.*512 E.*988 E.*1,750 mB/s)
   await findCheck.fill('N02')
@@ -296,6 +310,12 @@ try {
   await section.selectOption({ label: 'Lattice' })
   assert.equal(await checklist.locator('dt').count(), 7)
   assert.match(await checklist.locator('dd').first().innerText(), /displayed 18.*11 for both.*reload.*Four buses.*64 torches.*reconnection and restart.*Armoury/s)
+  await findCheck.fill('9,001')
+  assert.match(await checklist.locator('dd').innerText(), /Iron Pack.*9,001 copper ore once/s)
+  await findCheck.fill('A02')
+  assert.match(await checklist.locator('dd').innerText(), /equal priority.*797 more.*cell stayed empty/s)
+  await findCheck.fill('A03')
+  assert.match(await checklist.locator('dd').innerText(), /675.*673.*Interface.*11 of 12/s)
   await findCheck.fill('A04')
   assert.match(await checklist.locator('dd').innerText(), /Copper Bar.*Blank Fitting.*crafting CPU.*1 out to 0 out.*pack empty/s)
   await findCheck.fill('A05')
@@ -569,6 +589,7 @@ try {
     'guide/stowage-network',
     'guide/stowage-shared',
     'guide/stowage-intake',
+    'guide/stowage-compression',
     'guide/stowage-automation',
     'guide/stowage-fittings',
     'guide/stowage-drawers',

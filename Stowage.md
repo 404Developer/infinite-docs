@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Field kit](#open-the-field-kit) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Field kit](#open-the-field-kit) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Compression](#link-slots-with-compression) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -36,7 +36,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 
 ## Workbench recipes
 
-The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **192 items and 151 Workbench recipes**. You can place 110 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants, the Finishing Bench and the deployed Bedroll. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
+The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **193 items and 152 Workbench recipes**. You can place 110 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants, the Finishing Bench and the deployed Bedroll. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
 
 For your first trip, choose **Workbench → Tinkering**. Each of the nine recipes below makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**.
 
@@ -271,8 +271,9 @@ Filter the [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes) b
 | <img src="data/stowage/Stowage_Pressed_Felt.png" alt="" width="52"> **Pressed Felt** | 4 Fibre Bales | Irreversible |
 | <img src="data/stowage/Stowage_Compactor.png" alt="" width="52"> **Compactor** | 1 Blank Fitting, 1 Pressed Felt, 2 Copper Bars | 4 samples |
 | <img src="data/stowage/Stowage_Advanced_Compactor.png" alt="" width="52"> **Advanced Compactor** | 1 Compactor, 1 Gold Bar, 1 unit of Blue Crystal Shards | 9 samples |
+| <img src="data/stowage/Stowage_Compression.png" alt="" width="52"> **Compression** | 1 Blank Fitting, 2 Iron Bars, 2 Blue Crystal Shards, 1 Fibre Bale | 2 or 3 linked slots |
 
-Use a fresh Field Barrel for each example. Open **Fittings** above the inventory, click the fitting to install it and select its socket. On a [pack](#fittings-and-filters), install in **Move** and edit in **Fittings**. Basic fittings hold four samples and advanced fittings hold nine.
+Use a fresh Field Barrel for each Disposal or Compactor example. For [Compression](#link-slots-with-compression), use the Iron Barrel below. Open **Fittings** above the inventory, click the fitting to install it and select its socket. On a [pack](#fittings-and-filters), install in **Move** and edit in **Fittings**. Basic Disposal and Compactor fittings hold four samples and their advanced versions hold nine.
 
 #### Review a disposal rule
 
@@ -302,7 +303,40 @@ Use a fresh Field Barrel for each example. Open **Fittings** above the inventory
 
 **Restock with a Compactor.** In a Gold Pack fit Deposit, Restock and an Advanced Compactor. Set a target of nine Copper Bars. Open a barrel containing 19 bars and preview **Both**. Confirm once. The pack gets nine loose bars and the barrel keeps ten. A second confirmation moves nothing. Packing-list transfers bypass compaction and disposal. Other fitting combinations still need testing.
 
+### Link slots with Compression
+
+| <img src="data/stowage/Compression.png" alt="" width="100"> | <img src="data/stowage/Copper_Bundle.png" alt="" width="100"> | <img src="data/stowage/Copper_Crate.png" alt="" width="100"> |
+| --- | --- | --- |
+| **Compression** · one socket | **Copper Bundle** · 9 bars | **Copper Crate** · 81 bars |
+
+**Make the fitting.** At **Workbench → Tinkering**, combine 1 Blank Fitting, 2 Iron Bars, 2 Blue Crystal Shards and 1 Fibre Bale. Choose **Disposal and compaction** in the [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes). The [Compactor](#compact-a-tray) makes separate stacks. **Compression** lets you choose a form when you withdraw.
+
+**Prepare a tray.** Use a chest, ordinary barrel or placed Travel Trunk. Remove any Compactor first. Neither grade can share a tray with Compression. Packs, Limited Barrels and drawers cannot take this fitting. A [Compacting Drawer](#compacting-drawers-and-armoury) already has its own fronts.
+
+**Load an Iron Barrel.** Put 19 Copper Bars in the first slot, nine Copper Bundles in the second and leave the third empty. Each bundle is worth nine bars. Clear reservations, remembered samples, sort exclusions and displays from all three slots.
+
+**Link the slots.** Open **Fittings**, click **Compression** in your inventory and select its socket. Click the first cargo slot. You can now take up to 100 bars, 11 bundles or one crate from a single balance. Each withdrawal spends bars from that balance. For example, taking just one bar leaves 99 bars, still enough for 11 bundles or one crate. A sample with a tooltip means there is too little for one whole unit.
+
+**Take one of each.** Leave **Fittings**. Starting with all 100 bars, click the crate, then right-click the bundle and right-click the bar. That spends 91 bars. Save and reopen the world here to check for nine bars or one bundle. The [server trial](#compatibility) added eight more bundles before saving.
+
+| Action | Bars spent | Bars left |
+| --- | ---: | ---: |
+| Link 19 bars and 9 bundles | 0 | 100 |
+| Take 1 crate | 81 | 19 |
+| Take 1 bundle | 9 | 10 |
+| Take 1 bar | 1 | 9 |
+
+**Link another material.** Plant Fibre and Fibre Bales use two consecutive slots at four to one. Pressed Felt cannot be reversed, so it stays outside the group. Copper, Iron and Gold use three slots at nine bars per bundle and nine bundles per crate. Start with a plain item. Following slots must be empty or hold plain forms of that same material. A group can cross a page within the same tray. Use one group per recipe.
+
+**Check the limit.** Multiply each form’s slot limit by its value in base items and add the results. [Stack fittings](#change-the-stack-limit) change those limits. Each group holds at most 2,147,483,647 base items. Lowering the limit fails if the balance would no longer fit.
+
+**Use a pipe.** Automation can put in any matching form. It sees and takes only the base items, such as bars or Plant Fibre. Use the [Hopper controls](#move-supplies-on-a-timer) to set the direction.
+
+**Release an empty group.** Withdraw the entire balance. In **Fittings**, select **Compression** and click any linked slot to free the group. Release every group before pausing or removing the fitting. If an add-on recipe changes or disappears, restore the original recipe to unlock the saved stock.
+
 ### Move supplies on a timer
+
+A Hopper can insert bundles into a [Compression group](#link-slots-with-compression). It can only withdraw the base form from that group.
 
 | <img src="data/stowage/Stowage_Hopper.png" alt="Hopper fitting" width="84"> | <img src="data/stowage/Field_Barrel.png" alt="Field Barrel" width="114"> | <img src="data/stowage/Stowage_Pump.png" alt="Pump fitting" width="84"> |
 | --- | --- | --- |
@@ -670,6 +704,10 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Packing-list Restock.** A Gold Pack with an Advanced Compactor previewed nine Copper Bars from a barrel of 19. The preview changed neither inventory. Confirming Both left nine loose bars in the pack and ten in the barrel. A repeated confirmation and a fresh preview moved nothing.
 
+**U06 · Compression.** The 193-item workshop at 1417ffc78 passed the build, isolated inventory checks, strict checkMods and a restart on matching Hytale 0.8.3. The server checked all 152 Workbench outputs. An Iron Barrel linked 19 Copper Bars and nine bundles as 100 bars. A conflicting Compactor stayed in the player’s inventory. The loaded fitting could not be removed.
+
+**One balance after restart.** A crate, a bundle and a bar left nine bars. A preview added nothing. Inserting eight bundles brought the balance to 81 bars. The port offered no separate crate. After restart a request for 82 previewed 81 and took 81 once. A further request returned zero.
+
 **Still to test.** Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, large networks and full partner trials remain open.
 
 **Open workshop checks.** These include physical client controls and labels, crafting and chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
@@ -692,12 +730,15 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 - **Other inventories.** In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.
 - **Scripted automation.** A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 
-**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Lattice has yet to repeat the counted stack tests from the 192-item workshop.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The new Compression fitting still needs a Lattice trial.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
-- **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. The Armoury still needs testing.
+- **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. At 66cc27991 a direct Armoury bus counted and previewed one Iron Pickaxe with 23 durability. The Armoury still needs testing through overlapping routes.
+- **A01 · Counted stock.** At 66cc27991 a placed Iron Pack with Extreme Stack previewed a deposit of 9,001 copper ore and stayed empty. It accepted all 9,001 in one transfer. The ordinary stack view showed 25. The network counted and previewed all 9,001 without moving them. After restart one withdrawal took 9,001 and the next took zero.
 - **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
+- **A02 · Equal priority.** An empty locked drawer and an empty cell had equal priority. The drawer refused iron in preview. It took the first copper ore because of its lock, then took 797 more as an existing match. The cell stayed empty.
 - **A03 · Bus direction.** A filtered Import Bus took five copper ore from a placed pack and left three iron bars. An Export Bus delivered exactly five copper ore to a barrel. One-way buses refused transfers in the opposite direction.
+- **A03 · Full destination.** A Field Barrel held 675 copper ore. Three more waited in the cell. Removing 673 left two in the barrel. The Export Bus delivered the waiting three once, leaving five in the barrel and none in the cell. An Interface facing a Storage Bus on its own network exposed 11 ore. A request for 12 previewed only 11.
 - **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. With two-way access the CPU reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once.
 - **A04 · Competing Restock.** At e25eb0903 the Return Tag preview showed 1 out for the last Copper Bar. The Lattice crafting CPU reserved it through the controller for a new paid order. Confirming Restock refreshed the preview to 0 out. A second confirmation left the pack empty. After restart the order resumed and made one Blank Fitting.
 - **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload. Nine withdrawals of nine from a second balance of 82 also left exactly one bar after reload.

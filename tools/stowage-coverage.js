@@ -15,7 +15,7 @@ const anchors = {
   fittings: 'fittings-and-filters', drawers: 'compacting-drawers-and-armoury',
   'pack-tools': 'open-and-equip-a-pack', network: 'link-a-storage-wall',
   shared: 'share-one-inventory', automation: 'move-supplies-on-a-timer',
-  intake: 'disposal-and-compaction',
+  intake: 'disposal-and-compaction', compression: 'link-slots-with-compression',
   'field-kit': 'open-the-field-kit', stacks: 'change-the-stack-limit',
 }
 const specific = {

@@ -36,6 +36,10 @@ const layouts = {
     stores: [['Disposal', 'Starts disarmed'], ['Field_Barrel', 'One socket'], ['Compactor', 'Four Fibre per bale']],
     caption: 'Try one fitting at a time in a fresh Field Barrel. A Compactor keeps the results in the tray. Disposal can destroy incoming items permanently.',
   },
+  'stowage-compression': {
+    stores: [['Compression', 'One socket'], ['Copper_Bundle', '9 bars'], ['Copper_Crate', '81 bars']],
+    caption: 'Each bundle costs nine bars and each crate costs nine bundles. The three slots draw on the same stock.',
+  },
   'stowage-automation': {
     stores: [['Stowage_Hopper', 'Move items'], ['Field_Barrel', 'Fit the middle store'], ['Stowage_Pump', 'Move liquid']],
     caption: 'Use a Hopper between two item stores or a Pump between two tanks. Choose the world faces in Transfer settings.',

@@ -31,6 +31,7 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to an eligible pack. Both the action and its direction must allow the variant. |
 | U04 | [Disposal](Stowage.md#review-a-disposal-rule) needs a reviewed allow list. Never include discarded items in available storage. |
 | U05 | A [Compactor](Stowage.md#compact-a-tray) produces separate, withdrawable stacks. The fitting can process hand deposits and automated input independently. |
+| U06 | [Compression](Stowage.md#link-slots-with-compression) links consecutive physical slots. Offer one balance in the base form to automated readers. |
 | U09 | Eleven [stack fittings](Stowage.md#change-the-stack-limit) change storage limits. Ordinary extractions still return at most one native stack. |
 | U06, U10 | [Hoppers and Pumps](Stowage.md#move-supplies-on-a-timer) transfer timed batches. A Pump can relay between tanks or service a placed pack’s Reservoir. |
 | N01, N02, N03 | `Stowage_Store_Controller` owns no cargo. Its six adjacent faces are the starting point for [linked routes](Stowage.md#link-a-storage-wall). Include the accessible partner of a joined chest and count each store UUID once. Other controllers and placed packs stay separate. |
@@ -120,7 +121,7 @@ var registration = Compaction.register(new Compaction.Recipe(
     "example:metal", List.of("Example_Bar", "Example_Bundle", "Example_Crate"), List.of(9, 9)));
 ```
 
-A changed or missing chain leaves the base units recoverable. A press with 82 bars can display nine bundles or one crate. Count 82 once through the controller and direct port. A drawer utility can move the selected form. The representative stack is already included in the balance.
+In a Compacting Drawer, a changed or missing chain leaves the base units recoverable. A [Compression group](#linked-compression-slots) needs the original recipe restored. A press with 82 bars can display nine bundles or one crate. Count 82 once through the controller and direct port. A drawer utility can move the selected form. The representative stack is already included in the balance.
 
 **Return Tag on another mod’s inventory.** [Secondary previews one stack](Stowage.md#one-stack-at-another-inventory) at the hit face. The block and `storageBase` must both resolve to that position. A provider without a block entity needs a storage key that distinguishes successive placements. Deposit requires a simulated matching output as well as free input space. Restock reads `outputsOnly()`. The screen rechecks the exact offer, face permissions, rotation, identity, pack and tag before transfer. A preview reserves nothing.
 
@@ -147,6 +148,14 @@ A changed or missing chain leaves the base units recoverable. A press with 82 ba
 **Register a chain.** The Compactor uses reversible steps of four from `Compaction.register`. The advanced fitting also accepts steps of nine. `Stowage:Fibre` pairs Plant Fibre with Fibre Bales. Four bales to Pressed Felt is a separate one-way option outside the registered chain. Preserve custom variants, protected slots, reservations, sort exclusions and remembered samples.
 
 **Packing-list Restock.** For a packing-list return, `Pack.restock` checks input and skips protected slots, compaction and disposal. The nine-bar trial left nine loose bars on repeat. Test other combinations separately.
+
+### Linked Compression slots
+
+**Save linked slots.** U06 uses `Stowage_Compression` to link two or three consecutive physical slots in a single tray. The cabinet’s `Compression` records store `First`, `Recipe`, `Forms`, `Ratios` and `Balance`. Keep each recipe ID unique per tray and the groups disjoint. Linking converts the contents to base units and clears the physical stacks and reserves. Preserve the groups when sorting, resizing or packing.
+
+**Check the price.** For each form, multiply the ratios from the base up to that form. Sum each price times its slot limit using `long`, then cap the group at 2,147,483,647 base units. Accept only plain forms. Keep variants with extra data separate. If a registered chain disappears or its ID, ordered forms or ratios change, freeze the saved balance. Restore the exact original chain before using it. An isolated check changed a ratio from four to two. Withdrawals stopped until the provider restored the original ratio. One withdrawal then spent four of nine units.
+
+**Expose one balance.** Use `stockInputs(sample)` for any eligible form. `insertStock` returns the number of those items accepted. Eight Copper Bundles add 72 bars. Use `stockSources()`, `visitStock` and `extractStock` for the base form only. The other slots show alternative withdrawals for the player. Simulate first and charge only the amount returned. Never add the displayed forms together.
 
 ### Transfer fittings
 
@@ -208,6 +217,10 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 **Packing-list Restock.** A Gold Pack with an Advanced Compactor previewed nine Copper Bars from a barrel of 19. The preview changed neither inventory. Confirming Both left nine loose bars in the pack and ten in the barrel. A repeated confirmation and a fresh preview moved nothing.
 
+**U06 · Compression.** The 193-item workshop at 1417ffc78 passed the build, isolated inventory checks, strict checkMods and a restart on matching Hytale 0.8.3. The server checked all 152 Workbench outputs. An Iron Barrel linked 19 Copper Bars and nine bundles as 100 bars. A conflicting Compactor stayed in the player’s inventory. The loaded fitting could not be removed.
+
+**One balance after restart.** A crate, a bundle and a bar left nine bars. A preview added nothing. Inserting eight bundles brought the balance to 81 bars. The port offered no separate crate. After restart a request for 82 previewed 81 and took 81 once. A further request returned zero.
+
 **Still to test.** Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, large networks and full partner trials remain open.
 
 **Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
@@ -233,12 +246,15 @@ With all seven development mods, five real partner items went through the contro
 
 A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 
-**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Lattice has yet to repeat the counted stack tests from the 192-item workshop.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The new Compression fitting still needs a Lattice trial.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
-- **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. The Armoury still needs testing.
+- **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. At 66cc27991 a direct Armoury bus counted and previewed one Iron Pickaxe with 23 durability. The Armoury still needs testing through overlapping routes.
+- **A01 · Counted stock.** At 66cc27991 a placed Iron Pack with Extreme Stack previewed a deposit of 9,001 copper ore and stayed empty. It accepted all 9,001 in one transfer. The ordinary stack view showed 25. The network counted and previewed all 9,001 without moving them. After restart one withdrawal took 9,001 and the next took zero.
 - **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
+- **A02 · Equal priority.** An empty locked drawer and an empty cell had equal priority. The drawer refused iron in preview. It took the first copper ore because of its lock, then took 797 more as an existing match. The cell stayed empty.
 - **A03 · Bus direction.** A filtered Import Bus took five copper ore from a placed pack and left three iron bars. An Export Bus delivered exactly five copper ore to a barrel. One-way buses refused transfers in the opposite direction.
+- **A03 · Full destination.** A Field Barrel held 675 copper ore. Three more waited in the cell. Removing 673 left two in the barrel. The Export Bus delivered the waiting three once, leaving five in the barrel and none in the cell. An Interface facing a Storage Bus on its own network exposed 11 ore. A request for 12 previewed only 11.
 - **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. With two-way access the CPU reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once.
 - **A04 · Competing Restock.** At e25eb0903 the Return Tag preview showed 1 out for the last Copper Bar. The Lattice crafting CPU reserved it through the controller for a new paid order. Confirming Restock refreshed the preview to 0 out. A second confirmation left the pack empty. After restart the order resumed and made one Blank Fitting.
 - **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload. Nine withdrawals of nine from a second balance of 82 also left exactly one bar after reload.
@@ -246,7 +262,7 @@ A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe retu
 - **A07 · Lost access.** A denied claim hid the stock. Cutting power or removing a bus left 64 torches available locally. A replacement bus restored access while the old handle stayed invalid.
 - **A08 · Still open.** The Rover and the crafting CPU each competed with Restock in separate tests. The simultaneous four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores. Measure idle and busy tick times, catalogue updates and save size.
 
-**Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at b1528a205, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
+**Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at 66cc27991, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
 
 Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing.
 
