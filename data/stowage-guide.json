@@ -57,6 +57,14 @@
   "Stowage_Field_Reel_Rain": { "family": "Field reels" },
   "Stowage_Field_Reel_Hearth": { "family": "Field reels" },
   "Stowage_Field_Reel_Shore": { "family": "Field reels" },
+  "Stowage_Packing_Tape": { "family": "Tape and Column Cases" },
+  "Stowage_Reinforced_Tape": { "family": "Tape and Column Cases" },
+  "Stowage_Column_Case": {
+    "family": "Tape and Column Cases",
+    "route": "packing",
+    "detail": "Use Pack column or Pack drawer with one matching tape per block. Secondary on a solid support previews deployment.",
+    "evidence": "mods/stowage/COLUMNS.md#move-a-column-intact"
+  },
   "Stowage_Crafting_Grid": { "family": "Crafting and stonecutting" },
   "Stowage_Stonecutter": { "family": "Crafting and stonecutting" },
   "Stowage_Furnace": { "family": "Furnaces and smokers" },

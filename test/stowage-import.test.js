@@ -87,6 +87,35 @@ function workshop(t) {
   return { define, model, write, lang, run, output, render, cwd }
 }
 
+test('a Column Case requires its original art, single sealed group and Secondary deployment preview', t => {
+  const { define, write, lang, run, output, render, cwd } = workshop(t)
+  write(join(lang, 'cases.lang'), 'name = Column Case\ndetail = One sealed group')
+  write(join(cwd, 'data/stowage-guide.json'), JSON.stringify({
+    Stowage_Column_Case: { route: 'packing', detail: 'Pack column', evidence: 'fixture' },
+  }))
+  const deploy = { Interactions: [{ Type: 'StowageDeployColumn' }] }
+  function defineCase(overrides = {}, craft = false) {
+    define('Column_Case', { craft, overrides: {
+      TranslationProperties: { Name: 'cases.name', Description: 'cases.detail' },
+      Interactions: { Secondary: deploy }, ...overrides,
+    } })
+  }
+  defineCase()
+  assert.match(run().stderr, /Column_Case\.png/)
+  write(join(cwd, 'build/stowage/previews/Column_Case.png'), render)
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  assert.deepEqual(output('stowage/Column_Case.png'), render)
+  assert.deepEqual(workshopCounts(JSON.parse(output('stowage.json'))), { items: 11, recipes: 9, stores: 3, liquids: 0, placeable: 5 })
+  assert.equal(run('--check').status, 0)
+  defineCase({ MaxStack: 2 })
+  assert.match(run().stderr, /single sealed group/)
+  defineCase({ Interactions: { Primary: deploy } })
+  assert.match(run().stderr, /deployment preview/)
+  defineCase({}, true)
+  assert.match(run().stderr, /Review acquisition after recipe change/)
+})
+
 test('illustrated fittings retain both sizes without becoming placeable or importing unrelated previews', t => {
   const { define, write, lang, run, output, render, cwd } = workshop(t)
   const keys = ['Disposal', 'Compactor', 'Compression', 'Copper_Bundle', 'Copper_Crate']

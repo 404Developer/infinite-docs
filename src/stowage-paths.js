@@ -13,7 +13,7 @@ export function recipeSummary(rows) {
   return paths.length + (workbench ? ' Workbench recipes' : ' recipes')
 }
 
-export const routeLabels = { upgrade: 'Upgrade', loot: 'Loot', 'admin-only': 'Operator-issued' }
+export const routeLabels = { upgrade: 'Upgrade', loot: 'Loot', 'admin-only': 'Operator-issued', packing: 'Pack a liquid store' }
 
 // This small, reviewed file lives in the guide. Item names, missing recipes
 // and creative categories are insufficient evidence of how to obtain items.

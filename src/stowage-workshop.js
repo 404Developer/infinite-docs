@@ -118,6 +118,22 @@ const layouts = {
     stores: [['Compacting_Drawer_2', 'Bars and bundles'], ['Compacting_Drawer_3', 'Add crates'], ['Armoury', '4,096 individual pieces']],
     caption: 'Choose two fronts for Fibre and bales or three for bars, bundles and crates. The Armoury keeps equipment separate.',
   },
+  'stowage-columns': {
+    stores: [
+      ['Field_Cistern', 'Three sections'],
+      ['Packing_Tape', 'Three matching rolls'],
+      ['Column_Case', 'One sealed case'],
+    ],
+    caption: 'Three Field Cisterns hold 24,000 mB. Pack all three together. Each keeps its liquid and its place in the column.',
+  },
+  'stowage-glyph': {
+    stores: [
+      ['Drawer', '7 Copper Bars'],
+      ['Store_Controller', '11 available'],
+      ['Field_Chest', '4 Copper Bars'],
+    ],
+    caption: 'Place the drawer and chest against the controller. The figure shows the two stock sources. Connect the controller to a Link Port on a free side.',
+  },
   'stowage-liquids': {
     stores: [['Field_Cistern', '8,000 mB'], ['Fluid_Drawer_2', '2 × 16,000 mB'], ['Fluid_Drawer_4', '4 × 8,000 mB']],
     caption: 'Stack matching cisterns for one liquid. Choose a Fluid Drawer for independent reservoirs.',

@@ -67,7 +67,7 @@ import { glyphReader, glyphStand } from './glyph-reader.js'
 import { glyphWorkshop } from './glyph-workshop.js'
 import { glyphSharing } from './glyph-sharing.js'
 import { glyphPrograms } from './glyph-programs.js'
-import { stowageChecks, stowageCounts, workshopRecipes, workshopTables } from './stowage.js'
+import { stowageChecks, stowageCounts, stowageGlyphExamples, workshopRecipes, workshopTables } from './stowage.js'
 import { stowageChecklist } from './stowage-checklist.js'
 import { stowageBench, stowageFinishes, stowageLayout, stowagePreset } from './stowage-workshop.js'
 import {
@@ -794,6 +794,7 @@ export function article(g) {
       ${g.id === 'glyph-modules' ? referenceTable(glyphModules) : ''}
       ${g.id === 'glyph-lua' ? referenceTable(glyphLibrary) : ''}
       ${g.id === 'glyph-devices' ? referenceTable(glyphDevices) : ''}
+      ${g.id === 'stowage-glyph' ? glyphExamples(stowageGlyphExamples) : ''}
       ${glyphPrograms[g.id] ? glyphExamples(glyphPrograms[g.id]) : ''}
       ${g.id === 'glyph-runic' ? glyphRunicEntities() : ''}
       ${g.id === 'glyph-shell' || g.id === 'glyph-files' ? referenceTable(glyphFileShell) : ''}

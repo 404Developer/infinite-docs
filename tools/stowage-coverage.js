@@ -19,6 +19,7 @@ const anchors = {
   services: 'feeding-and-consumables', trades: 'portable-anvil-and-smithy',
   experience: 'store-experience-and-mend-gear', reels: 'listen-to-a-field-reel',
   processing: 'keep-a-recipe-and-pack-the-costs', supply: 'issue-a-private-supply',
+  columns: 'move-a-column-intact',
   'field-kit': 'open-the-field-kit', stacks: 'change-the-stack-limit',
 }
 const specific = {

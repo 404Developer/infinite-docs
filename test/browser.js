@@ -194,6 +194,7 @@ try {
     ['Personal services', 5, 'Stowage_Consumable', /2× Copper Bar.*Empty Potion Bottle/s],
     ['Crafting and stonecutting', 2, 'Stowage_Crafting_Grid', /Blank Fitting.*Workbench.*2× Light Leather/s],
     ['Furnaces and smokers', 6, 'Stowage_Blast_Furnace', /1× Furnace.*5× Iron Bar.*5× Thorium Bar.*5× Cobalt Bar/s],
+    ['Tape and Column Cases', 3, 'Stowage_Column_Case', /Pack a liquid store.*Pack column.*Pack drawer/s],
     ['Private supply', 2, 'Stowage_Infinite_Supply', /Operator-issued.*Adventure.*stowage\.supply\.survival/s],
     ['Field reels', 5, 'Stowage_Field_Reel_Shore', /Pebble Shore|2× Plant Fibre.*Copper Bar.*Iron Bar/s],
   ]) {
@@ -215,6 +216,7 @@ try {
     ['supply', 'Supply permissions', 2],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
+    ['columns', 'Move 19,555 mB in one Column Case', 3], ['glyph', 'Copper stock alarm', 3],
   ]) {
     await page.locator('article a[href="#guide/stowage-' + id + '"]').first().click()
     await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
@@ -222,6 +224,12 @@ try {
     assert.equal(await page.locator('.stowageTiers tbody tr').count(), count)
     assert.equal(await page.locator('.stowageSetup img').count(), images)
     await decodeImages(page.locator('.stowageSetup img'))
+    if (id === 'columns') assert.match(await page.locator('article').innerText(), /19,555 mB.*Pack column.*Confirm packing.*Pack drawer.*Refresh preview.*Deploy.*512 sections/s)
+    if (id === 'glyph') {
+      assert.equal(await page.getByRole('button', { name: /Copy Lua for/ }).count(), 2)
+      assert.match(await page.locator('.glyphProgram code').first().innerText(), /getStockCount.*OFFLINE.*LOW /s)
+      assert.match(await page.locator('.glyphProgram code').last().innerText(), /getStockPage.*row\.nbt/s)
+    }
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
     if (id === 'field-kit') {
@@ -291,6 +299,7 @@ try {
   assert.match(await page.locator('article').innerText(), /Signals Hopper.*Circuitry Item Filter.*Glyph Terminal.*Link Port.*21 bars.*fresh preview moved five once/s)
   assert.match(await page.locator('article').innerText(), /1417ffc78.*152 Workbench outputs.*81 bars.*66cc27991.*9,001 copper ore.*797 more.*675 copper ore.*673.*Interface/s)
   assert.match(await page.locator('article').innerText(), /340a7821c.*172 Workbench outputs.*25e6786d8.*205 Stowage items.*720 changes/s)
+  assert.match(await page.locator('article').innerText(), /396889fd1.*04b238a72.*LOW 9.*powered Rover.*delivered the bar once.*b4869ee39.*dough.*tankard.*675.*9f5583bba.*eight tested JARs.*A01–A08 remain open/s)
   const charging = page.locator('article section').filter({ has: page.getByRole('heading', { name: 'I05 · Drill charging' }) })
   assert.match(await charging.innerText(), /1,500 E.*512 E.*low-charge model.*988 E/s)
   assert.equal(await charging.getByRole('link', { name: 'Circuitry Electric Drill' }).getAttribute('href'), '#item/Circuitry_Electric_Drill')
@@ -304,6 +313,7 @@ try {
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
   assert.match(await page.locator('article').innerText(), /ItemPort\.stockStamp\(\).*dynamic\(\).*WorkOrder.*CraftRecipeEvent\.Pre.*SupplySeed/s)
+  assert.match(await page.locator('article').innerText(), /ColumnCase\.read.*Peripherals\.registerInventory.*stowageGlyphRestricted/s)
   assert.match(await page.locator('article').innerText(), /Stowage_Compression.*Ratios.*Balance.*restore the exact original chain.*stockInputs.*72 bars/is)
   await page.locator('article a[href="#guide/stowage-coverage"]').first().click()
   const checklist = page.locator('[data-stowage-checklist]')
@@ -316,11 +326,16 @@ try {
   assert.match(await checklist.locator('dt').innerText(), /Compacting drawers.*Playable in part/s)
   await findCheck.fill('F03')
   await progress.selectOption({ label: 'Playable in part' })
+  assert.match(await checklist.locator('dd').innerText(), /eleven timbers.*128 patterns.*graphical client/s)
+  await findCheck.fill('F02')
+  assert.match(await checklist.locator('dd').innerText(), /One tape.*8,589,934,588 mB/s)
+  assert.equal(await checklist.locator('a').first().getAttribute('href'), '#guide/stowage-columns')
+  await findCheck.fill('B04')
   assert.match(await checklist.getByRole('status').innerText(), /No matches/)
   await findCheck.fill('F05')
   assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*between worlds/s)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 43)
+  assert.equal(await checklist.locator('dt').count(), 44)
   await findCheck.fill('U07')
   assert.match(await checklist.locator('dd').innerText(), /Pin oak.*Stonecutter.*restart.*add-on recipes/s)
   await findCheck.fill('U11')
@@ -371,7 +386,7 @@ try {
   await findCheck.fill('priority')
   await checklist.getByRole('link', { name: 'Priority', exact: true }).click()
   await page.locator('.stowageChecks').first().waitFor()
-  console.log('Offline Stowage trip, recipes, artwork, pack equipment, storage walls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
+  console.log('Offline Stowage trip, recipes, artwork, Column Cases, Glyph alarms, pack equipment, storage walls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -644,6 +659,8 @@ try {
     'guide/stowage-settings',
     'guide/stowage-finishes',
     'guide/stowage-liquids',
+    'guide/stowage-columns',
+    'guide/stowage-glyph',
     'guide/stowage-coverage',
     'guide/stowage-compatibility',
     'guide/stowage-api',

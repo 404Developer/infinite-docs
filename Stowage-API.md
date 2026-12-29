@@ -16,10 +16,10 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | F04, F06 | [Presses](Stowage.md#compacting-drawers-and-armoury) expose a single base balance. The Armoury preserves up to 4,096 unstackable tools, weapons or armour pieces as individual stacks. |
 | F05, N05 | [Echo Drawers and Link Keys](Stowage.md#share-one-inventory) expose one shared tray through up to 64 Echo endpoints or two matching store or pack views. The shell retains its original settings and a reference to the balance. |
 | F07, F08 | [Drawer capacity and utilities](Stowage.md#drawer-capacity-and-utilities) have separate sockets. Use actual accepted quantities. An enabled Drawer Signal can report a single front. |
-| S05, F02 | Nine `StowageCistern` definitions provide [liquid storage](#liquid-ports). Columns share a view. Fluid Drawer channels remain independent. |
+| S05, F02 | Nine `StowageCistern` definitions provide [liquid storage](#liquid-ports). Columns share a view. Fluid Drawer channels remain independent. See [Column Case checks](#sealed-liquid-stores). |
 | S06 | [Converting a small chest](Stowage.md#convert-a-small-chest) replaces a native inventory. Upgrading an existing cabinet preserves its member identity. A joined chest needs two matching higher kits. Split the pair before packing. |
 | C02 | [Personal settings](Stowage.md#personal-settings-and-store-cards) live on the player. A Store Card copies the preset name and options. |
-| S07 | The [Finishing Bench](Stowage.md#finish-a-store) registers `StowageFinishingTable` and opens `StowageFinishing`. The bench has no `ItemPort`. Each finish belongs to the same physical cabinet. |
+| S07, F03 | The [Finishing Bench](Stowage.md#finish-a-store) registers `StowageFinishingTable` and opens `StowageFinishing`. The bench has no `ItemPort`. A finish preserves the physical store. See [paid finishes](#paid-finish-presets). |
 | B01, B10, U01 | All [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. |
 | B02 | `Stowage_Refill` tops up each existing hotbar stack on request from unprotected, exact matches in the pack. The limit per stack is its list target or, for an unlisted variant, its native stack limit. Restock supplies the pack from a store. |
 | B03 | [Nesting](Stowage.md#nest-a-pack) permits one level of manually inserted packs. Keep child inventories private and recheck the outer stack before a write. |
@@ -46,9 +46,13 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 
 ### Conversion, preferences and finishes
 
-**Replacing a chest.** All six kits use `StowageConvert` on Secondary. Only a closed, single-block `Furniture_*_Chest_Small` with 1–27 slots, block state information and the native item container qualifies. The Field Kit only converts. The five metal kits also upgrade lower tiers. Conversion rejects an active viewer, extra components, unopened loot, nested storage, changed stock and denied access or placement.
+**Replacing a chest.** All six kits use `StowageConvert` on Secondary. Accept `Furniture_*_Chest_Small` or one of the six additional IDs below. Require one closed block with 1–27 slots, block state information and the native item container. The Field Kit only converts. The five metal kits also upgrade lower tiers. Conversion rejects an active viewer, extra components, unopened loot, nested storage, changed stock and denied access or placement.
 
 On confirmation Stowage rechecks the watched inventory, hand, orientation and exact slots. It checks `MachinePermissions` for placement and raises `PlaceBlockEvent`. After payment Stowage rechecks break and placement permissions before replacing the chest. A late denial triggers slot restoration and a kit refund. Success consumes one kit and replaces the shell with a chest or barrel of the chosen grade. Facing, slot indices, gaps and exact variants survive. Discard handles to the old inventory and resolve the new Cabinet. Offering a third-party item port alone gives no conversion support. See [one-stack transfers](Stowage.md#one-stack-at-another-inventory).
+
+**Recognise the extra chests.** The six additional 0.8.3 IDs are `Furniture_Christmas_Chest_Small_Green`, `Furniture_Christmas_Chest_Small_Red`, `Furniture_Christmas_Chest_Small_RedDotted`, `Furniture_Christmas_Chest_Small_White`, `Furniture_Dungeon_Chest_Epic` and `Furniture_Goblin_ChestStolen_Small`. Each uses the same closed single-block check.
+
+**Keep inspection separate.** The six public display switches change readouts only. Keep underlying per-front preferences when hiding a category. `stowage.network.inspect` permits placement IDs and revisions. `stowage.network.recover` also permits those diagnostics. Verify loaded placements, claims and identities before clearing an orphan. Leave the recovered store isolated.
 
 **Player records.** `StowagePreferences` holds the player’s default and up to 64 records keyed by the root store UUID. Explicit overrides take precedence over passive history. If all 64 records hold overrides, **Use here** names the oldest preset. **Replace oldest** rechecks the oldest store ID before replacing it. **Back** cancels. Packing a cabinet saves its stock, locks and finish in `StowageStore`. Placing it again assigns a new ID. Resolve ports again and look up preferences with the new ID.
 
@@ -58,7 +62,15 @@ On confirmation Stowage rechecks the watched inventory, hand, orientation and ex
 
 **Physical slots.** C01 stores reservations, samples, sort exclusions and the display slot on the selected tray. A filtered grid maps back to physical indices. Reserved and excluded slots stay put when sorting. A remembered empty sample is a routing preference with zero stock. Recheck the route and the actual slot before applying a move.
 
-**Applying a finish.** `StowageUseBrush` reads `StowageFinish` from a saved brush. The version 1 design stores body and trim. A cosmetic block state shares the cabinet’s identity and stock. Keep the join or barrel profile when changing colours. The quote covers the whole selected route, including matching members. Stowage rechecks the brush, membership, revisions and permissions before charging for changed surfaces. Refresh stale views. A controller can target linked cabinets or just its own block.
+**Applying a finish.** `StowageUseBrush` reads `StowageFinish` from a saved brush. Supported designs include body and trim, timber frames and barrel inlays. A cosmetic block state shares the cabinet’s identity and stock. Keep the join or barrel profile when changing colours. The quote covers the whole selected route, including matching members. Stowage rechecks the brush, membership, revisions and permissions before charging for changed surfaces. Refresh stale views. A controller can target the accessible linked group, including liquid stores and network blocks, or just its own block.
+
+### Paid finish presets
+
+**Address existing finishes.** S07 and F03 share `com.hytaleinfinite.stowage.Finish`. Use a pair of shades, `Finish.frame(timber)` or `Finish.barrel(bits)`. The low seven bits select Blackwood instead of Lightwood in order from the staves to the badge. Values run from 0 to 127. Only ordinary tiered barrels accept regional designs.
+
+**Register a paid preset.** Call `FinishPresets.register(id, label, design, ingredient, hosts)` in `com.hytaleinfinite.stowage`. Use a unique namespaced ID outside `Stowage:`, a label of 1–32 characters without control characters, an existing non-original design and 1–128 exact block item IDs. Duplicate IDs fail. The ingredient must resolve to a suitable plain item.
+
+**Price and expire.** The brush saves the preset ID, ingredient and render state. Charge one plain item per changed surface. Recheck all linked members, including unchanged ones, and charge a physical section once per change. Close the registration on unload. Re-registering the same preset cannot revive a stale quote. Retain painted states and unresolved brush data.
 
 ### Pack and port behaviour
 
@@ -102,7 +114,7 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Check a single path.** At 6ce1b3863, `Routes.present` checks the cached path to an unpaired, unshared controller member. It still verifies block identities, claims, connector gaps and face restrictions. Resolve a fresh view if a check fails.
 
-**Route liquids.** `FluidLookup.findAll` on the controller or a linked entrance exposes permitted Fluid Drawer cells through `FluidStore.gated`. Preserve the direction and access checks of each view. Count the same fluid identity once across entrances. Cistern columns and placed pack tanks keep their own connections.
+**Route liquids.** `FluidLookup.findAll` on the controller or a linked entrance exposes permitted cistern columns and Fluid Drawer cells through `FluidStore.gated`. Preserve the direction and access checks of each view. Count the same fluid identity once across entrances. Resolve the current liquid body and deduplicate it across physical sections. Placed pack tanks keep their own connections.
 
 **Permissions and modes.** Automation supplies a null actor. A registered `MachinePermissions` check applies to the requested face, or every face for a whole-block query. Cabinet automation combines restrictions on the controller, the connected store and any partner connection. A null side combines the restrictions on all sides. Manual access still checks permissions and ignores automation modes.
 
@@ -217,6 +229,34 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 - Check the exact fluid ID and simulate the amount in mB. A locked empty reservoir reports no stock and can still refuse an incompatible liquid. Re-query after joins, splits or permission changes. A denied section can close the whole view.
 - The Probe shows levels. `SignalReadings` supplies item or fluid fullness. Fluid readings combine accessible volume and capacity. A lifted section carries only its own cells in `StowageLiquid` metadata.
 
+### Sealed liquid stores
+
+See [packing and deploying a column](Stowage.md#move-a-column-intact).
+
+**Read a sealed case.** Call `ColumnCase.read(item)` on a single `Stowage_Column_Case`. A valid version 1 `StowageColumn` stores `Turns` and `Sections` in order. Reject missing or extra data, repeated identities, outstanding links, mismatched tiers and incompatible liquids. A Fluid Drawer occupies the case alone. A failed read returns null.
+
+**Count in 64 bits.** Check `size()` and sum `volume(section)` using a long. A four-cell Max drawer held 2,147,483,647 mB per cell, totalling 8,589,934,588 mB. Section count is limited to 512 and the server metadata limit still applies. The case has no BlockType. Secondary invokes `StowageDeployColumn`.
+
+**Recheck the move.** Validate reach, all loaded sections and adjoining ends, revisions, identities, permissions and native vetoes. Check again after payment. A withdrawal followed by an identical deposit still expires the quote. Restore on failure or return sealed sections for displaced cells. Deployment creates fresh identities. Retire old handles. Crash recovery during an edit remains untested.
+
+**Combine face restrictions.** Apply each section’s restrictions to the column on the selected world face. A null face takes the intersection across all six faces. Never widen permissions through a controller, entrance or drawer utility. Recheck connected placements and permissions on every call.
+
+## Glyph inventory extension
+
+See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyph) for complete Lua examples.
+
+**Preserve inventory addresses.** On the development Glyph build call `Peripherals.registerInventory(lookup)` to extend a generic inventory. Explicit devices take priority. The primary type stays `inventory` and the address remains `inventory_…`. The extra type is `stowage`. Keep route enumeration out of discovery and close the returned registration on unload.
+
+**Respect operator restrictions.** Disabling either `inventory#list` or `inventory#getItemDetail` also withholds the inventory extension. The `stowageGlyphRestricted` run set `-Dinfinite.glyph.disabledGenericMethods=inventory#list` for both boots. Ordinary size and permitted detail remained available. Lua had no `list`, `getStockPage`, `getStockCount` or `stowage` type.
+
+**Page visible stock.** `getStockPage(page, size)` defaults to page 1 with 16 rows. Use positive integers with a size of 1–32. A page past the end is empty. The result has `page`, `variants` across all pages, `hasMore` and `rows`. Each row has `name`, `count` and `nbt`. Sort by item ID then variant. Rows may move between calls.
+
+**Count variants.** `getStockCount(name)` combines variants. Pass the unchanged `row.nbt` to `getStockCount(name, nbt)` to select one. `Peripherals.itemVariant(stack)` returns the same opaque token. An empty string selects a plain item. Read fresh `StockView` members and count each accessible backing store once. Omit samples, private supply seeds and extra forms of a Compression balance.
+
+**Transfer through the normal port.** The catalogue is read-only. `size()`, `list()` and `getItemDetail(1)` expose the ordinary one-slot view. Use `pushItems(target, 1, amount)` and `pullItems(source, 1, amount)` for actual transfers. Recheck faces, filters, permissions and overlap, even with a retained wrapper. Settle the returned amount. Read `tanks()` separately on a compatible fluid port.
+
+**Reproduce a companion trial.** With matching 0.8.3 assets use `./gradlew selfTest -PkineticTest=stowageGlyph`. For a restricted run use `stowageGlyphRestricted`. The other single-companion selections are `stowageKinetic`, `stowageCircuitry`, `stowageSignals` and `stowageRootstock`. Keep the same JARs for the second boot and compare the manifest.
+
 ## What the server trials established
 
 **Standard workshop.** Standard `checkMods` passed with the original launcher server and matching 0.8.3 assets. At `5c390b148` the solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.
@@ -281,6 +321,18 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 **U07 · Saved heat.** A placed pack stopped advancing when its section unloaded. A separate Automatic Furnace restarted with the original ore, three unspent sticks and time already on the clock. It finished once, leaving one Copper Bar and one charcoal. These server trials used simulated players. Physical clients, add-on recipes and live permission providers remain open.
 
+**216-item workshop.** At 396889fd1 the combined Column Case and Glyph build passed the build, strict checkMods and isolated checks on matching Hytale 0.8.3. The solo and seven-mod runs checked 172 Workbench outputs and passed through restart. All seven tested JARs matched the playtest ZIP. The earlier column trials also passed both ways before the Glyph integration.
+
+**S05 and F02 · Liquid moves.** Two simulated viewers tested competing offers, a native veto, withdrawn access after payment, unloaded sections and rollback. Sealed and redeployed stock survived restart. Four Max cells each held 2,147,483,647 mB. Their case total was 8,589,934,588 mB.
+
+**S06, S07 and F03 · Conversions and finishes.** Six additional chest types kept their own stock after conversion and restart. Tests covered timber on all six tiers and network blocks, paid group finishes, a withdrawn preset and orphan recovery. A two-surface preset spent two ingredients and kept 315 mB. Client appearance, mouse targeting and recovery from a crash during an edit remain open.
+
+**I08 · Glyph stock alarm.** The earlier strict 0.8.3 runs at 04b238a72 passed with API and Stowage alone and with all seven mods. Each of the five companions also ran separately through restart. The restricted Glyph run disabled listing across both boots. Single-companion item transfers leave the full partner trials open.
+
+**I08 · Variants and access.** A Terminal reached the controller over a Link Port. Seven Copper Bars plus four made eleven. With two differently worn Iron Pickaxes there were three variants. Pages of two returned two rows, one row and then none. A four-bar push and two-bar pull left nine at the wall and two in the barrel. The Display showed LOW 9. A tank read 1,750 mB. A claim change blocked a retained wrapper. Overlapping transfers moved zero.
+
+**I08 · Active Rover.** In the later Glyph test the powered Rover held one Copper Bar at shutdown. Eight remained at the wall and two in the barrel. On restart it delivered the bar once. The wall held nine, the barrel held two and the Rover was empty. All eleven bars were accounted for.
+
 **Still to test.** Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, sustained network load and full partner trials remain open.
 
 **Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
@@ -304,9 +356,9 @@ With all seven development mods, five real partner items went through the contro
 
 **Kinetic Stock Links.** In the 0.8.3 diagnostic world, one link read the controller and another read its drawer directly. They counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial.
 
-A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
+A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving in that earlier diagnostic run. The later active Rover test counted the item in transit.
 
-**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A08 have partial evidence. All eight remain open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The separate eight-mod build at 25e6786d8 paired 205 Stowage items from 87aece213 with Lattice based on 4b724e0d8. It passed through restart on 0.8.3. The corrected pipe faced the controller. These observations apply to that combined build.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A08 have partial evidence. All eight remain open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The separate eight-mod build at 25e6786d8 paired 205 Stowage items from 87aece213 with Lattice based on 4b724e0d8. It passed through restart on 0.8.3. The corrected pipe faced the controller. The timings below come from that 205-item run.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
 - **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. At 66cc27991 a direct Armoury bus counted and previewed one Iron Pickaxe with 23 durability. The Armoury still needs testing through overlapping routes.
@@ -325,6 +377,10 @@ A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe retu
 - **A08 · Competing requests.** At 25e6786d8 a Return Tag, a pipe, a Lua Rover and a crafting CPU competed for one last Copper Bar. The CPU took it at one store, the pack at 64 and the pipe at 256. With the pipe first, the receiving barrel got the bar at all three sizes. Repeated confirmation never paid twice. A waiting CPU held no Fibre. Cancelling a paid order refunded only its own inputs.
 - **A08 · Scale.** At 1, 64 and 256 stores the bus saw all 720 changes across both boots. Each wall had 120 idle tick intervals and 120 edits per boot. The controller and cabinets alone occupied 551, 16,679 and 65,831 BSON bytes respectively. The bus used a change stamp. Each idle trial made 32 member checks and none after reload with the pipe removed.
 - **A08 · Empty control.** At 256 stores the 95th percentile idle tick took 37.767 ms alongside 37.640 ms in a separate empty world on the same server. After restart those figures were 35.134 and 35.380 ms. This short test includes normal server activity. Longer trials on populated servers with claims and deep routes remain open.
+- **215-item Lattice trial.** The separate eight-mod build at b4869ee39 used Stowage 340a7821c and passed strict Hytale 0.8.3 testing through restart. It repeated the network checks and extended A04 and A05.
+- **A04 · Cooking returns.** After the suspended order settled, a Cookingbench pattern took one flour from a locked drawer and two eggs and a filled tankard from the cell. The drive received one dough and one empty tankard. Neither locked ingredient drawer accepted either output.
+- **A05 · Private supply and disposal.** Each supply fitting set one of two copper aside. Each bus took the remaining copper once. Revoking permission and restarting never exposed the seed. A barrel with a confirmed Disposal rule accepted 675 copper. Previewing and offering one more both returned zero. All 675 survived restart.
+- **216-item Lattice repeat.** Combined build 9f5583bba paired the 216-item workshop at 396889fd1 with Lattice based on 4b724e0d8. The network suite passed strict Hytale 0.8.3 checks through restart with the Column Case and Glyph catalogue installed. All eight tested JARs matched the separate playtest ZIP. A01–A08 remain open.
 
 **Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at 66cc27991, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
 

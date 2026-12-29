@@ -51,7 +51,7 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
-- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 215 unreleased items and 172 recipes by group, item or ingredient.
+- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 216 unreleased items and 172 recipes by group, item or ingredient.
 - [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.
 - [Pack canvas and equipment](http://127.0.0.1:4173/#guide/stowage-pack-tools) covers [shortcuts, dyes, tool swaps, reservoirs and cells](Stowage.md#open-and-equip-a-pack).
 - [Bedrolls and creature carriers](http://127.0.0.1:4173/#guide/stowage-field-kit) covers [camping](Stowage.md#camp-with-a-bedroll), [capture and release](Stowage.md#carry-a-creature), [templates, travel and recovery](Stowage.md#manage-lists-and-load).
@@ -74,6 +74,8 @@ After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unr
 - [Personal settings and Store Cards](http://127.0.0.1:4173/#guide/stowage-settings) explains [personal overrides and sharing a preset](Stowage.md#personal-settings-and-store-cards).
 - [Finishing Bench and Brush](http://127.0.0.1:4173/#guide/stowage-finishes) compares [three finish designs](Stowage.md#compare-body-and-trim) and their material costs.
 - [Cisterns and Fluid Drawers](http://127.0.0.1:4173/#guide/stowage-liquids) explains [column capacity, channel selection and pipe faces](Stowage.md#cisterns-and-fluid-drawers).
+- [Move a column intact](http://127.0.0.1:4173/#guide/stowage-columns) walks through [tape costs, deployment and recovery](Stowage.md#move-a-column-intact).
+- [Glyph stock alarm](http://127.0.0.1:4173/#guide/stowage-glyph) includes [two Lua programmes](Stowage.md#set-a-stock-alarm-with-glyph) for the development builds.
 - [Preview checklist](http://127.0.0.1:4173/#guide/stowage-coverage) lets you search [45 gameplay groups and 18 trials](Stowage-Coverage.md) by code, family or progress.
 - [Compatibility](http://127.0.0.1:4173/#guide/stowage-compatibility) tracks 18 open trials including Lattice stock counts, competing requests and section reloads.
 - [For mod authors](http://127.0.0.1:4173/#guide/stowage-api) covers item and fluid ports, [catalogue change notifications](Stowage-API.md#watch-a-catalogue), portable storage and [processing and supply](Stowage-API.md#processing-and-supply).
@@ -99,7 +101,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The twenty-seven Stowage pages bring the guide total to 165. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The twenty-nine Stowage pages bring the guide total to 167. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 
@@ -111,7 +113,7 @@ For the unreleased Stowage pages, run `node tools/stowage.js ../infinite-mods --
 
 The importer reads inline `Recipe` and `Recipes` entries and separate JSON files under `Server/Item/Recipes`. A separate file needs a primary output. Each path keeps its inputs, quantities, stations, categories, tier, time and secondary products. Several eligible stations for one recipe still count as one path. The combined bill skips items with alternatives until a station filter leaves one path. Unrecognised fields stop the import for review. Check Java-only processing, conditional yields and custom station costs against the mod before describing them.
 
-For an item without a recipe, record the exact ID in [stowage-guide.json](data/stowage-guide.json) with a reviewed `route` (`upgrade`, `loot` or `admin-only`), reader-facing `detail` and an `evidence` source. Unclassified items show “Acquisition unconfirmed”. A new recipe for a reviewed route needs reconciliation. An optional `family` sets a workshop filter independently of block type. Set `recipeOnly` to `true` for a confirmed recipe with unfinished behaviour. This hides provisional gameplay text in the workshop and search. Internal visual states belong under their parent item.
+For an item without a recipe, record the exact ID in [stowage-guide.json](data/stowage-guide.json) with a reviewed `route` (`upgrade`, `loot`, `packing` or `admin-only`), reader-facing `detail` and an `evidence` source. Unclassified items show “Acquisition unconfirmed”. A new recipe for a reviewed route needs reconciliation. An optional `family` sets a workshop filter independently of block type. Set `recipeOnly` to `true` for a confirmed recipe with unfinished behaviour. This hides provisional gameplay text in the workshop and search. Internal visual states belong under their parent item.
 
 When importing a later workshop, the six reviewed colours in `PackCanvas` share the natural pack’s model for their tier. The importer checks the worn and placed models and the colour textures, keeps translated names and groups the variants under **Dyed packs**. They use **Fittings → Canvas** on a carried pack. A new recipe or by-product for a dyed pack stops the import for review.
 

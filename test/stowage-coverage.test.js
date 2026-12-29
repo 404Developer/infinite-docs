@@ -21,7 +21,7 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
   assert.deepEqual([...markdown.matchAll(/^\| ([A-Z]\d\d) · /gm)].map(match => match[1]), codes)
   assert.deepEqual([...html.matchAll(/<dt>([A-Z]\d\d) · /g)].map(match => match[1]), codes)
   for (const page of [markdown, html]) {
-    assert.ok(page.includes('playable examples from 43 of 45 gameplay groups. All 18 integration trials remain open.'))
+    assert.ok(page.includes('playable examples from 44 of 45 gameplay groups. All 18 integration trials remain open.'))
     for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
     assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
     assert.match(page, /Standard checkMods.*solo workshop.*seven playtest JARs passed with matching 0\.8\.3 assets/)
@@ -33,6 +33,8 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
     assert.match(page, /8f92b2501.*solo and seven-mod workshops.*164 Workbench outputs.*packets for two simulated players.*Listening.*open/s)
     assert.match(page, /d5723129e.*strict checkMods.*seven-mod trials for Disposal and the Compactor.*matching 0\.8\.3.*restart/s)
     assert.doesNotMatch(page, /need a partner build|blocked until matching assets|A01–A08 need a Lattice build/i)
+    assert.match(page, /04b238a72.*powered Rover.*216-item workshop.*396889fd1.*seven tested JARs/s)
+    assert.match(page, /215-item build at b4869ee39.*cooking returns.*9f5583bba.*216-item workshop.*396889fd1.*eight tested JARs.*A01–A08.*partial/s)
     assert.match(page, /Record a trial[\s\S]*restart[\s\S]*log or screenshot/)
     assert.doesNotMatch(page, /#(?:item|recipe|mod)\/(?:Stowage|Lattice)|--ignore-broken-mods/i)
   }
@@ -54,8 +56,8 @@ test('examples and next steps agree for each code in Markdown, the full article 
 })
 
 test('partial groups link to current controls and planned groups lead to the checklist', () => {
-  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 43)
-  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 2)
+  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 44)
+  assert.deepEqual(gameplay.filter(row => row.status === 'Planned').map(row => row.id), ['B04'])
   for (const row of gameplay) {
     const result = search(row.id)
     assert.ok(result.some(entry => entry.href === checklist), row.id)
@@ -64,6 +66,10 @@ test('partial groups link to current controls and planned groups lead to the che
     if (!row.now) assert.equal(result[0].href, checklist, row.id)
   }
   assert.equal(search('Stowage checklist')[0].href, checklist)
+  assert.match(checklistResults('S05'), /stowage-columns.*19,555 mB.*three matching tapes.*solid support/s)
+  assert.match(checklistResults('F02'), /stowage-columns.*One tape.*type lock.*8,589,934,588 mB/s)
+  assert.match(checklistResults('F03', '', 'Playable in part'), /stowage-finishes.*eleven timbers.*128 patterns.*graphical client/s)
+  assert.match(checklistResults('C03'), /stowage-network.*Six label switches.*ID and revision.*orphan isolated/s)
   assert.match(checklistResults('U07', 'Upgrades'), /stowage-processing.*Pin oak.*seven missing items.*Stonecutter.*heat.*restart.*add-on recipes/s)
   assert.match(checklistResults('U11', 'Upgrades'), /stowage-supply.*operator-issued.*Adventure.*seed stayed private.*economy review/s)
   assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 9 of 63 checks/)
@@ -105,7 +111,7 @@ test('standard workshop, partner automation and eight Lattice scenarios leave fo
   assert.match(checklistResults('I06', 'Partner trials', 'Under test'), /Signals Hopper.*one copper bar/s)
   assert.match(checklistResults('I08', 'Partner trials', 'Under test'), /Store Access.*Link Port.*Restock/s)
   assert.match(checklistResults('', 'Partner trials', 'Server tested'), /I01 · .*API and Stowage/)
-  assert.match(checklistResults('Rover', 'Partner trials'), /switched off before saving/)
+  assert.match(checklistResults('Rover', 'Partner trials'), /switched off before saving.*04b238a72.*LOW 9.*powered Rover delivered one bar once.*Restricted listing/s)
   assert.match(checklistResults('', 'Lattice', 'Under test'), /Showing 8 of 63 checks.*A01 · .*18 and previewed 14.*11 for both/s)
   assert.match(checklistResults('A01', 'Lattice'), /Four buses.*two Store Access blocks.*64 torches.*Echo pair.*reconnection and restart.*Armoury/s)
   assert.match(checklistResults('9,001', 'Lattice'), /A01 · .*Armoury.*9,001 copper ore once.*25.*overlapping Armoury/s)
@@ -114,6 +120,8 @@ test('standard workshop, partner automation and eight Lattice scenarios leave fo
   assert.match(checklistResults('Compression', 'Lattice'), /A05 · .*Linked Compression slots.*82 bars.*81 left one.*64 independent torches.*private supply/s)
   assert.match(checklistResults('CPU', 'Lattice'), /A04 · .*crafting CPU.*last bar.*1 out to 0 out.*pack empty/s)
   assert.match(checklistResults('A05', 'Lattice'), /Withdrawing 81 left one.*Nine withdrawals of nine.*second balance of 82.*one after reload/s)
+  assert.match(checklistResults('A04', 'Lattice'), /dough and an empty tankard to the drive/)
+  assert.match(checklistResults('A05', 'Lattice'), /supply seeds stayed hidden.*Disposal barrel held 675.*preview and payment/s)
   assert.match(checklistResults('A07', 'Lattice'), /unload.*both bus directions.*19 copper/s)
   assert.match(checklistResults('A08', 'Lattice', 'Under test'), /25e6786d8.*pipe.*Rover.*Return Tag.*CPU.*1, 64 and 256 stores.*720 changes.*control world.*populated servers/s)
   assert.match(checklistResults('', 'Lattice', 'Planned'), /No matches/)

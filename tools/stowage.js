@@ -49,7 +49,7 @@ const illustrated = new Set([...layout, 'Disposal', 'Compactor', 'Bedroll', 'Cre
   'Portable_Anvil', 'Portable_Smithy', 'Reel_Player', 'Advanced_Reel_Player',
   'Field_Reel_Rain', 'Field_Reel_Hearth', 'Field_Reel_Shore', 'Creative_Supply', 'Infinite_Supply',
   'Crafting_Grid', 'Stonecutter', 'Furnace', 'Smoker', 'Blast_Furnace',
-  'Automatic_Furnace', 'Automatic_Smoker', 'Automatic_Blast_Furnace'])
+  'Automatic_Furnace', 'Automatic_Smoker', 'Automatic_Blast_Furnace', 'Packing_Tape', 'Column_Case'])
 const grades = ['Field', 'Copper', 'Iron', 'Gold', 'Cobalt', 'Adamantite']
 // PackCanvas.SWATCHES defines these six changes of shell. Keep the translated
 // display name (e.g. Indigo) separate from the colour in the asset ID (Blue).
@@ -201,6 +201,11 @@ function readItem(id) {
   if (definitions.has('Stowage_Field_Kit') && kind === 'Kit')
     assert.equal(secondary, 'StowageConvert', id + ' conversion interaction')
   if (key === 'Finishing_Brush') assert.equal(secondary, 'StowageUseBrush', id + ' brush interaction')
+  if (key === 'Column_Case') {
+    assert.equal(secondary, 'StowageDeployColumn', id + ' deployment preview')
+    assert.equal(item.MaxStack, 1, id + ' must hold a single sealed group')
+    assert.ok(!block, id + ' must deploy through the preview')
+  }
 
   const row = { id, name, description, maxStack: item.MaxStack }
   if (colour) row.canvas = { base: 'Stowage_' + basePack, colour }
