@@ -5,7 +5,7 @@ import { byGuide, byItem, guides, items, mods, recipes, search } from '../src/ca
 import { about, article, directory, home } from '../src/pages.js'
 import { materials, stowageChecks, stowageCounts, workshopTables } from '../src/stowage.js'
 import { stowageBench, stowageBills } from '../src/stowage-workshop.js'
-import { esc } from '../src/ui.js'
+import { esc, guideItemIds } from '../src/ui.js'
 import previewItems from '../data/stowage.json' with { type: 'json' }
 
 const chapter = readFileSync('Stowage.md', 'utf8')
@@ -45,6 +45,7 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Iron Limited Barrel 3', 'stowage-stores'], ['placed pack', 'stowage-controls'], ['Gold Kit', 'stowage-recipes'],
     ['Field Kit', 'stowage-stores'], ['Confirm conversion', 'stowage-stores'], ['native chest', 'stowage-stores'],
     ['Store Card', 'stowage-settings'], ['Use defaults', 'stowage-settings'], ['Remember search', 'stowage-settings'],
+    ['Replace oldest', 'stowage-settings'], ['@stowage #tools kit', 'stowage-stores'], ['Sort by Tag', 'stowage-stores'],
     ['Finishing Bench', 'stowage-finishes'], ['Finishing Brush', 'stowage-finishes'], ['Mix dyes', 'stowage-finishes'],
     ['C02', 'stowage-settings'], ['S07', 'stowage-finishes'], ['StowageFinish', 'stowage-api'],
     ['StowagePreset', 'stowage-api'], ['StowagePreferences', 'stowage-api'], ['StowageConvert', 'stowage-api'],
@@ -284,16 +285,29 @@ test('the workshop lists four new crafts and keeps the finish examples out of it
   }
 })
 
+test('tray selectors stay literal alongside catalogue item links', () => {
+  const example = '@stowage #tools kit'
+  assert.deepEqual(guideItemIds('~@source~ ~' + example + '~ @Infinite_Probe'), ['Infinite_Probe'])
+  const stores = article(byGuide.get('stowage-stores'))
+  assert.ok(stores.includes('<kbd>' + example + '</kbd>'))
+  for (const text of [chapter, stores]) {
+    assert.match(text, /Find.*@source.*#tag.*@stowage #tools kit.*Every term must match the same stack/s)
+    assert.match(text, /Sort by.*Name, Source, Count and Tag.*first tag key alphabetically.*category or subcategory/s)
+  }
+})
+
 test('conversion, personal settings and paid finishes agree across the walkthroughs', () => {
   for (const text of [chapter, article(byGuide.get('stowage-stores'))]) {
     assert.match(text, /Field Kit.*single-block Hytale furniture chest.*27 slots|single-block Hytale furniture chest.*27 slots.*Field Kit/s)
     assert.match(text, /slots 1 and 3.*Secondary.*Chest.*Barrel.*Confirm conversion.*one kit.*facing.*gap in slot 2.*exact variant/is)
-    assert.match(text, /Unopened loot.*extra components.*unsafe cargo.*denied access or placement.*reopen the preview/s)
+    assert.match(text, /open chest window.*unopened loot.*extra components.*unsafe cargo.*denied access or placement.*refunded kit.*reopen the preview/s)
   }
   for (const text of [chapter, article(byGuide.get('stowage-settings'))]) {
-    assert.match(text, /Settings.*1–24 characters.*Sort by.*Name.*Source.*Count.*entire tray for everyone/s)
+    assert.match(text, /Settings.*1–24 characters.*Sort by.*Name.*Source.*Count.*Tag.*entire tray for everyone/s)
     assert.match(text, /Take into.*Inventory first.*Hotbar first.*manual withdrawals.*Remember search.*Remember open tab.*Controls.*Transfers/s)
-    assert.match(text, /Use here.*override.*new ID.*Set my default.*64 store records.*Use defaults/s)
+    assert.match(text, /Use here.*override.*new ID.*Set my default/s)
+    assert.match(text, /Use defaults.*clear/i)
+    assert.match(text, /64 store records.*Use here.*name of the oldest preset.*Replace oldest.*Back.*cancel/s)
     assert.match(text, /Write card.*Replace preset.*Read card.*Use here.*Set my default.*history, inventory, store ID and permissions stay private/s)
   }
   for (const text of [chapter, article(byGuide.get('stowage-finishes'))]) {
@@ -306,6 +320,7 @@ test('conversion, personal settings and paid finishes agree across the walkthrou
   for (const text of [notes, article(byGuide.get('stowage-api'))]) {
     assert.match(text, /StowageConvert.*Furniture_\*_Chest_Small.*1–27 slots.*placement.*slot indices/s)
     assert.match(text, /StowagePreferences.*64 records.*root store UUID.*StowagePreset.*version 1.*Name.*Order.*Options/s)
+    assert.match(text, /Replace oldest.*oldest store ID.*Name, Source, Count or Tag/s)
     assert.match(text, /StowageFinishingTable.*no .*ItemPort.*StowageFinish.*identity.*stock/s)
   }
 })
@@ -343,6 +358,7 @@ test('the default build, diagnostic worlds and outstanding validation are distin
     assert.match(text, /separate disposable void worlds/)
     assert.match(text, /Infinite API and Stowage ran conversion, personal settings and finishing together through a restart.*earlier run with all seven development mods.*six kits and two viewers/s)
     assert.match(text, /All six kits converted loaded small chests.*exact variants survived.*Changed stock, a nested bag and denied placement/s)
+    assert.match(text, /active viewer refused conversion.*denied placement after payment.*kit returned to its hotbar slot.*exact item variant returned to its original chest slot/s)
     assert.match(text, /Two simulated players opened the same store.*previewed a shared Store Card.*search stayed private/s)
     assert.match(text, /both halves of a joined chest.*charged for the barrel and drawer.*saved brush.*moved drawer.*lock and nine items/s)
     assert.match(text, /Earlier runs checked the inventories and fluid cells.*after restart/s)

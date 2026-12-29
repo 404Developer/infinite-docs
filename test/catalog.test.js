@@ -29,6 +29,7 @@ import {
   bookmarks,
   batch,
 } from '../src/pages.js'
+import { guideItemIds } from '../src/ui.js'
 import coreVariants from '../data/variants.json' with { type: 'json' }
 import { technical } from '../src/rootstock-catalog.js'
 import materials from '../data/rootstock-materials.json' with { type: 'json' }
@@ -154,7 +155,7 @@ test('all guide references resolve', () => {
   for (const g of guides) {
     if (g.mod === 'general' || g.mod === 'stowage') assert.equal(g.items.length, 0, g.id)
     else assert.ok(g.items.length, g.id)
-    for (const [, id] of g.body.matchAll(/@(\w+)/g)) assert.ok(byItem.has(id), g.id + ' ' + id)
+    for (const id of guideItemIds(g.body)) assert.ok(byItem.has(id), g.id + ' ' + id)
     for (const line of g.body.split('\n')) {
       const fields = line.split('|')
       assert.equal(fields.length, 2, g.id + ' ' + line)

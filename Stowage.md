@@ -122,7 +122,8 @@ Press **Use** to open a store. Click an inventory or hotbar stack to deposit it,
 
 - **Join chests.** Put two unpaired chests of the same tier side by side, facing the same way. Leave both lids clear. Choose **Join chest**. Look for joining boards, straps and brass studs at the seam. Choose **Other half** to switch trays. Two Iron Chests give 108 slots. Manual moves affect the half on screen. Choose **Split pair** with both halves loaded and accessible. Each keeps its own stock.
 - **Turn an ordinary barrel.** It opens under a solid block. **Turn** cycles the top through up, north, east, south and west. Toggle **Oak** or **Cedar** for oiled oak or smoked cedar. **Inset** gives the head a brass bung. **Flat** covers it with boards.
-- **Find and sort.** Search a chest, ordinary barrel or placed trunk by name, source or item ID. **Clear search** restores the full tray. Cycle **Sort by** through Name, Source and Count, then press **Sort**. This sorts the entire tray, including items outside the search. Count puts larger stacks first. Enter a label and press **Name** to rename a store.
+- **Find a stack.** In a chest, ordinary barrel or placed trunk, open **Controls** and type in **Find**. Combine a name or item ID with `@source` for a mod or ID prefix and `#tag` for a tag or category. Try `@stowage #tools kit` to find Stowage kits. Every term must match the same stack. Case makes no difference. **Clear search** restores the full tray.
+- **Sort the tray.** Cycle **Sort by** through Name, Source, Count and Tag, then press **Sort**. This sorts the entire tray, including items outside the search. Count puts larger stacks first. Tag uses the first tag key alphabetically, then falls back to category or subcategory. Enter a label and press **Name** to rename a store.
 - **Pick a front.** Item Drawers hold 32, 16, 10 or 8 native stacks per front for one, two, three or four fronts respectively. Aim at the front of a Drawer or Limited Barrel and press **Use**. Multi-front stores open in Controls by default. Select a numbered **Front** or sample icon to change compartments.
 - **Keep a sample.** Deposit a stack or hold a sample for an empty front. Choose **Lock** to remember the variant at zero. **Unlock** releases it. Use **Hide icon** or **Show icon** and cycle the readout between count, fill, both and no figures. A smaller sample at zero holds no stock. Locking consumes nothing and grants no ownership.
 - **Put matches away.** **Stow like** moves eligible matches from ordinary storage to the selected half or front, leaving your hotbar and pack alone. On the Transfers screen, general stores offer **Store matching stacks**. Divided stores offer **Lock sample** or **Unlock sample**.
@@ -135,7 +136,7 @@ The **Field Kit** only converts a native chest. The five metal kits can also upg
 2. Hold the kit and press **Secondary** on the chest. Choose **Chest** or **Barrel**. The kit sets the tier. A Field Kit gives 27 slots and an Iron Kit gives 54.
 3. Review the contents and new capacity. **Confirm conversion** spends one kit and replaces the old shell in place. Check the facing, the gap in slot 2 and each item’s exact variant.
 
-Unopened loot, extra components, unsafe cargo and denied access or placement block conversion. If another player changes the contents, keep the kit and reopen the preview. To leave another compatible inventory in place, [transfer one stack with a Return Tag](#one-stack-at-another-inventory).
+An open chest window, unopened loot, extra components, unsafe cargo and denied access or placement block conversion. If a claim blocks placement after payment, check your hotbar for the refunded kit and the chest for items in their original slots. If another player changes the contents, keep the kit and reopen the preview. To leave another compatible inventory in place, [transfer one stack with a Return Tag](#one-stack-at-another-inventory).
 
 ### Upgrade or move a store
 
@@ -166,7 +167,7 @@ Hold the Return Tag and use **Secondary** on a permitted face of a compatible in
 Two players can use the same store with different searches, sort preferences and withdrawal destinations. To try this, hold a **Store Card**, open an item store or controller and choose **Settings** above your inventory.
 
 1. **Name your preset.** Use 1–24 characters. Try **Trail kit**.
-2. **Choose the order.** Set **Sort by** to **Name**, **Source** or **Count**. Saving this choice leaves the tray alone. Pressing **Sort** rearranges the entire tray for everyone.
+2. **Choose the order.** Set **Sort by** to **Name**, **Source**, **Count** or **Tag**. Saving this choice leaves the tray alone. Pressing **Sort** rearranges the entire tray for everyone.
 3. **Choose a destination.** Set **Take into** to **Inventory first** or **Hotbar first** for manual withdrawals. Try Hotbar first with space beside your tools.
 4. **Remember your place.** Enable **Remember search** to restore your query and **Remember open tab** to return to **Controls** or **Transfers**.
 5. **Save it.** Choose **Use here**. Search for torches in Controls and reopen the chest. Your search should return. Take the torches and check the hotbar.
@@ -177,7 +178,9 @@ Two players can use the same store with different searches, sort preferences and
 | **Set my default** | Applies to stores without an override. Existing overrides stay in place. |
 | **Use defaults** | Clears this store’s override and restores your default. |
 
-Each player has 64 store records. Older search and tab history makes room for explicit overrides first. If all 64 are overrides, clear one with **Use defaults** before saving another.
+Each player has 64 store records. Older search and tab history makes room for explicit overrides first.
+
+**If all 64 records hold overrides**, choose **Use here** at a new store. Check the name of the oldest preset. Click the same button again, now labelled **Replace oldest**, to reuse its slot. Choose **Back** to cancel and keep the old override.
 
 **Share a preset.** Hold the card in Settings and choose **Write card**. If it already holds a valid preset, choose **Replace preset** to confirm the overwrite. Pass it to a friend. **Read card** previews the name and options. Your friend can then choose **Use here** or **Set my default**. Search and tab history, inventory, store ID and permissions stay private.
 
@@ -276,7 +279,7 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. An earlier run with all seven development mods also covered the six kits and two viewers sharing a card.
 
-- **Small chest conversions.** All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion.
+- **Small chest conversions.** All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion. A native chest with an active viewer refused conversion. When a claim denied placement after payment, the kit returned to its hotbar slot and the exact item variant returned to its original chest slot.
 - **Personal settings.** Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private.
 - **Finishing and moving.** With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items.
 
