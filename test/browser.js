@@ -344,6 +344,11 @@ try {
   await bench.getByLabel('Machine').selectOption('Soulium_Spawner')
   await bench.getByLabel('Find a recipe').fill('hammerhead')
   assert.match(await bench.innerText(), /2× Hammerhead Shark.*32× Prismarine Essence/s)
+  // Let the last offline result finish loading before navigating to the local server.
+  await bench.locator('[data-bills] img').evaluateAll(images => Promise.all(images.map(img => {
+    img.loading = 'eager'
+    return img.decode()
+  })))
   const routes = [
     'mod/glyph',
     'items?mod=glyph',
