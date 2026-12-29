@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Stores](#local-stores) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Stores](#local-stores) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -277,13 +277,13 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Diagnostic worlds.** The server trials used Hytale 0.8.3 with installed 0.7.7 assets. Only the diagnostic runs allowed asset errors. Strict server validation still fails even without mods. It needs matching assets.
 
-The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. An earlier run with all seven development mods also covered the six kits and two viewers sharing a card.
+The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. All seven development mods also ran these trials together.
 
 - **Small chest conversions.** All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion. A native chest with an active viewer refused conversion. When a claim denied placement after payment, the kit returned to its hotbar slot and the exact item variant returned to its original chest slot.
-- **Personal settings.** Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private.
-- **Finishing and moving.** With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items.
+- **Personal settings.** Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private. The card survived restart. A combined source, category and name search found the right stack after sorting by tag.
+- **Finishing and moving.** With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items. A repacked chest joined a plain neighbour. The pair kept its separate finishes, stock and join through a Copper upgrade and restart.
 
-- **Stores.** Earlier runs checked the inventories and fluid cells of the placed packs and stores after restart. A joined pair upgraded to Cobalt and kept both trays. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.
+- **Stores.** Both setups placed and reopened all 63 blocks in the tested build, including the Finishing Bench. They checked the inventories and fluid cells after restart. A joined pair upgraded to Cobalt and kept both trays. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.
 - **Packs.** A simulated player upgraded a worn Copper Pack to Adamantite and used Refill to take a hotbar stack from 3 to 16 torches. Slots 65 and 120 stayed protected after restart. Lifting the placed pack closed its old pipe connection. The testers broke a Field Pack and placed it again. It still held seven torches after restart.
 - **Liquids.** Removing the middle of three Field Cisterns left 8,000 mB below and 3,000 mB above. Replacing it restored all 19,000 mB of water. Channel 3 of a Fluid Drawer accepted only 250 mB of an offered 1,000 mB. The column retained 18,750 mB after restart. The drained fourth channel kept its water lock and refused lava.
 - **Infinite API and Stowage.** The [first trip](#your-first-trip-home) used real game items. The drawer took 40 of 48 copper ore, the pack went from 3 to 16 torches and the protected pickaxe stayed put. A second press, a stale preview and a simulated claim denial moved nothing. After restart the quantities, tag binding and protected slot were intact. A separate empty drawer still remembered its locked sample.
@@ -295,7 +295,7 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 
 **Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice still need testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
 
-All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check.
+All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. A01–A08 are blocked until a Lattice build is available.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested versions | Status |
 | --- | --- | --- | --- | --- |
@@ -309,14 +309,14 @@ All **18 checks** are open. The pack column shows what is available today. The t
 | I08 | Glyph Terminal, Display and Rover | 0.9.0 | None | Planned |
 | I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | None | Planned |
 | I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | None | Planned |
-| A01 | Lattice storage bus and overlapping views | Outside the pack | None | Planned |
-| A02 | Drawer and cell priority | Outside the pack | None | Planned |
-| A03 | Filtered imports and exports | Outside the pack | None | Planned |
-| A04 | Crafting reservations and cancellation | Outside the pack | None | Planned |
-| A05 | Compacting and shared balances | Outside the pack | None | Planned |
-| A06 | Fluid drawers and cisterns | Outside the pack | None | Planned |
-| A07 | Loss of power or access | Outside the pack | None | Planned |
-| A08 | Simultaneous requests and large networks | Outside the pack | None | Planned |
+| A01 | Lattice storage bus and overlapping views | Outside the pack | None | Blocked |
+| A02 | Drawer and cell priority | Outside the pack | None | Blocked |
+| A03 | Filtered imports and exports | Outside the pack | None | Blocked |
+| A04 | Crafting reservations and cancellation | Outside the pack | None | Blocked |
+| A05 | Compacting and shared balances | Outside the pack | None | Blocked |
+| A06 | Fluid drawers and cisterns | Outside the pack | None | Blocked |
+| A07 | Loss of power or access | Outside the pack | None | Blocked |
+| A08 | Simultaneous requests and large networks | Outside the pack | None | Blocked |
 
 **Planned** means the test is open. **Test double only** covers a simulation. **Verified** requires a real pairing at the listed versions. **Limited** records a tested restriction. **Blocked** identifies an obstacle to testing.
 

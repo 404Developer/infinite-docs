@@ -1,0 +1,79 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { byGuide, search } from '../src/catalog.js'
+import { article } from '../src/pages.js'
+import { checklistResults } from '../src/stowage-checklist.js'
+import { coverageRows, gameplay, guideRevision, trials, workshopRevision } from '../src/stowage-coverage.js'
+import { esc } from '../src/ui.js'
+
+const checklist = '#guide/stowage-coverage'
+const markdown = readFileSync('Stowage-Coverage.md', 'utf8')
+const html = article(byGuide.get('stowage-coverage'))
+const codes = Object.entries({ S: 7, C: 3, F: 8, B: 10, U: 11, N: 6, I: 10, A: 8 })
+  .flatMap(([prefix, count]) => Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, '0')))
+
+test('both Stowage checklists cover every plan code once, in plan order, at the reviewed revisions', () => {
+  // CI can check the generated file without a second checkout or a network connection.
+  execFileSync(process.execPath, ['tools/stowage-coverage.js', '--check'])
+  assert.deepEqual(coverageRows.map(row => row.id), codes)
+  assert.deepEqual([...markdown.matchAll(/^\| ([A-Z]\d\d) · /gm)].map(match => match[1]), codes)
+  assert.deepEqual([...html.matchAll(/<dt>([A-Z]\d\d) · /g)].map(match => match[1]), codes)
+  for (const page of [markdown, html]) {
+    assert.ok(page.includes('20 of 45 gameplay groups have playable parts. All 18 integration trials remain open.'))
+    for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
+    assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
+    assert.match(page, /Strict validation.*matching assets/)
+    assert.match(page, /Record a trial[\s\S]*restart[\s\S]*log or screenshot/)
+    assert.doesNotMatch(page, /#(?:item|recipe|mod)\/(?:Stowage|Lattice)|--ignore-broken-mods/i)
+  }
+})
+
+test('examples and next steps agree for each code in Markdown, the full article and filtered results', () => {
+  for (const { id, name, next, now, status, guide } of coverageRows) {
+    assert.ok(markdown.includes(' | ' + status + ' | ' + (now ?? '—') + ' | ' + next + ' |'), id)
+    const result = checklistResults(id.toLowerCase())
+    assert.match(result, /Showing 1 of 63 checks/)
+    for (const page of [html, result]) {
+      for (const value of [name, next, status, now].filter(Boolean)) assert.ok(page.includes(esc(value)), id)
+      if (guide) {
+        assert.ok(byGuide.has(guide), id)
+        assert.ok(page.includes('href="#guide/' + guide + '"'), id)
+      }
+    }
+  }
+})
+
+test('partial groups link to current controls and planned groups lead to the checklist', () => {
+  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 20)
+  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 25)
+  for (const row of gameplay) {
+    const result = search(row.id)
+    assert.ok(result.some(entry => entry.href === checklist), row.id)
+    assert.equal(Boolean(row.now), row.status === 'Playable in part', row.id)
+    assert.equal(Boolean(row.guide), Boolean(row.now), row.id)
+    if (!row.now) assert.equal(result[0].href, checklist, row.id)
+  }
+  for (const term of ['Stowage checklist', 'Echo Drawer', 'Armoury Cabinet'])
+    assert.equal(search(term)[0].href, checklist, term)
+  assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 2 of 63 checks/)
+  assert.match(checklistResults('nesting', 'Packs', 'Planned'), /B03 · Nesting/)
+  assert.match(checklistResults('nesting', 'Packs', 'Playable in part'), /No matches/)
+})
+
+test('limited diagnostic observations and blocked Lattice tests keep all compatibility results open', () => {
+  for (const row of trials) {
+    const blocked = row.id.startsWith('A')
+    assert.equal(row.status, blocked ? 'Blocked' : 'Diagnostic only')
+    assert.equal(Boolean(row.now), !blocked)
+    assert.equal(row.result, blocked ? 'Blocked' : 'Planned')
+    assert.equal(row.versions, 'None')
+    assert.equal(search(row.id)[0].href, '#guide/stowage-compatibility')
+  }
+  assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 10 of 63 checks/)
+  assert.match(checklistResults('Rover', 'Partner trials'), /switched off before saving/)
+  assert.match(checklistResults('', 'Lattice', 'Blocked'), /Showing 8 of 63 checks/)
+  assert.match(checklistResults('Priority', 'Lattice', 'Blocked'), /A02 · .*Priority/)
+  assert.match(checklistResults('', 'Lattice', 'Diagnostic only'), /No matches/)
+})

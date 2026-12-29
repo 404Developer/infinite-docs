@@ -1,0 +1,27 @@
+{
+  "Stowage_Copper_Pack": {
+    "route": "upgrade",
+    "detail": "In Move, apply one Copper Kit to a lower tier pack.",
+    "evidence": "mods/stowage/README.md#expand-the-workshop"
+  },
+  "Stowage_Iron_Pack": {
+    "route": "upgrade",
+    "detail": "In Move, apply one Iron Kit to a lower tier pack.",
+    "evidence": "mods/stowage/README.md#expand-the-workshop"
+  },
+  "Stowage_Gold_Pack": {
+    "route": "upgrade",
+    "detail": "In Move, apply one Gold Kit to a lower tier pack.",
+    "evidence": "mods/stowage/README.md#expand-the-workshop"
+  },
+  "Stowage_Cobalt_Pack": {
+    "route": "upgrade",
+    "detail": "In Move, apply one Cobalt Kit to a lower tier pack.",
+    "evidence": "mods/stowage/README.md#expand-the-workshop"
+  },
+  "Stowage_Adamantite_Pack": {
+    "route": "upgrade",
+    "detail": "In Move, apply one Adamantite Kit to a lower tier pack.",
+    "evidence": "mods/stowage/README.md#expand-the-workshop"
+  }
+}

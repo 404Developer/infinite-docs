@@ -1,16 +1,23 @@
-import stowageItems from '../data/stowage.json' with { type: 'json' }
+import snapshot from '../data/stowage.json' with { type: 'json' }
+import reviewed from '../data/stowage-guide.json' with { type: 'json' }
+import { pathsFor, recipeSummary, withGuide } from './stowage-paths.js'
+import { bySection, gameplay, trials, coverageSummary } from './stowage-coverage.js'
+
+export const stowageItems = withGuide(snapshot, reviewed)
+export const workshopRecipes = recipeSummary(stowageItems)
 
 export function workshopGroup(item) {
+  if (item.guide?.family) return 'family:' + item.guide.family
   return item.component ?? (item.placeable ? 'blocks' : 'tools')
 }
 
 export function workshopCounts(rows) {
   return {
     items: rows.length,
-    recipes: rows.filter(item => item.inputs).length,
+    recipes: rows.flatMap(pathsFor).length,
     stores: rows.filter(item => item.component === 'StowageCabinet').length,
     liquids: rows.filter(item => item.component === 'StowageCistern').length,
-    placeable: rows.filter(item => workshopGroup(item) !== 'tools').length,
+    placeable: rows.filter(item => item.component || item.placeable).length,
   }
 }
 
@@ -18,10 +25,10 @@ export const stowageCounts = workshopCounts(stowageItems)
 
 // Keep previous diagnostic results separate from the current workshop catalogue.
 const conversionTrial = 'All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion. A native chest with an active viewer refused conversion. When a claim denied placement after payment, the kit returned to its hotbar slot and the exact item variant returned to its original chest slot.'
-const settingsTrial = 'Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private.'
-const finishTrial = 'With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items.'
-const diagnosticResults = 'The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. An earlier run with all seven development mods also covered the six kits and two viewers sharing a card.'
-const workshopTrial = 'Earlier runs checked the inventories and fluid cells of the placed packs and stores after restart. A joined pair upgraded to Cobalt and kept both trays. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.'
+const settingsTrial = 'Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private. The card survived restart. A combined source, category and name search found the right stack after sorting by tag.'
+const finishTrial = 'With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items. A repacked chest joined a plain neighbour. The pair kept its separate finishes, stock and join through a Copper upgrade and restart.'
+const diagnosticResults = 'The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. All seven development mods also ran these trials together.'
+const workshopTrial = 'Both setups placed and reopened all 63 blocks in the tested build, including the Finishing Bench. They checked the inventories and fluid cells after restart. A joined pair upgraded to Cobalt and kept both trays. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.'
 const packTrial = 'A simulated player upgraded a worn Copper Pack to Adamantite and used Refill to take a hotbar stack from 3 to 16 torches. Slots 65 and 120 stayed protected after restart. Lifting the placed pack closed its old pipe connection. The testers broke a Field Pack and placed it again. It still held seven torches after restart.'
 const liquidTrial = 'Removing the middle of three Field Cisterns left 8,000 mB below and 3,000 mB above. Replacing it restored all 19,000 mB of water. Channel 3 of a Fluid Drawer accepted only 250 mB of an offered 1,000 mB. The column retained 18,750 mB after restart. The drained fourth channel kept its water lock and refused lava.'
 const kineticTrial = 'In the 0.8.3 diagnostic world, one link read the Store Controller and another read its Drawer directly. The network counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial. Lattice remains unverified.'
@@ -68,40 +75,12 @@ export const workshopTables = {
   },
 }
 
-// Add the versions of both builds and the result to a row when evidence arrives.
-function checks(caption, rows) {
-  return {
-    caption,
-    className: 'stowageChecks',
-    headers: ['Check', 'What to test', 'Tested versions', 'Status'],
-    rows: rows.map(([name, target, versions = 'None', status = 'Planned']) => [name, target, versions, status]),
-  }
-}
-
-export const stowageChecks = [
-  checks('Pack and third-party mods', [
-    ['I01 · API and Stowage', 'With just these two mods enabled, make, fill, dye, upgrade, pack and reopen each type of store.'],
-    ['I02 · Hytale and other mods', 'Try a chest, a furnace and an independent mod’s ports. Rotate, close and replace the block. Old connections must stop working.'],
-    ['I03 · Custom content', 'Keep two variants of an item distinct, preserve a named fluid and check filters, recipes, finishes and fittings from add-ons.'],
-    ['I04 · Kinetic', 'Feed a drawer through a chute and funnel. Repeat the overlapping Stock Links order with matching assets. Test a vault and a moving build. Moving the store must preserve the goods or stop safely.'],
-    ['I05 · Circuitry', 'Route items and two liquids, charge a cell through the permitted face and compare the Probe with the Machine Reader.'],
-    ['I06 · Signals', 'Check a Hopper, a Comparator and each output face at three fill levels. Change one bundled channel in isolation.'],
-    ['I07 · Rootstock', 'Sort essence and return the requested seeds. Check the 117 pack crops and Glyph Paper and Ink recipes separately from the seven Lattice crops.'],
-    ['I08 · Glyph', 'Use a Link Port to read variants and fluids, show low stock on a Display and try a Rover transfer. Denied and self-transfers must move nothing.'],
-    ['I09 · Portable stores', 'Try both cases, a Travel Trunk, packs and other bags in both directions. Reject loops and keep carried contents private.'],
-    ['I10 · Server rules', 'Check claims, equipment and recipe viewers. Remove and restore an optional mod on a copied save without losing item data.'],
-  ]),
-  checks('Lattice · optional network', [
-    ['A01 · Shared views', 'Read 64 ore through a drawer, its controller and two access points. Count 64 once. Disconnect every bus and find all 64 in the drawer.'],
-    ['A02 · Priority', 'Offer 48 copper ore to a preferred drawer with 40 spaces and an empty cell. Take ten back. The cell should supply eight and the drawer two.'],
-    ['A03 · Bus direction', 'Mount without draining, then import and export through filtered faces. Refuse loops, forbidden directions and full destinations.'],
-    ['A04 · Autocrafting', 'Reserve ingredients across a drawer and a cell. Cancel or interrupt a job and restart. Account for inputs, output and by-products once.'],
-    ['A05 · Compacting', 'From 82 base units, withdraw one block worth 81 or nine pieces worth nine each. Both routes should leave one unit.'],
-    ['A06 · Fluids', 'Select water when lava comes first. With 250 mB free, move 250 of 1,000 mB. Leave 750 mB at source and count each tank once.'],
-    ['A07 · Lost access', 'Cut power, unlink, revoke permission, unload or replace a store. Reject stale transfers and check local access and balances after a restart.'],
-    ['A08 · Competing requests', 'Race a Return Tag, pipe, Glyph script and crafting job for the last stack. At most one can take it. Measure idle and busy walls of 1, 64 and 256 stores.'],
-  ]),
-]
+export const stowageChecks = [...bySection(trials)].map(([section, rows]) => ({
+  caption: section === 'Lattice' ? 'Lattice · optional network' : 'Pack and third-party mods',
+  className: 'stowageChecks',
+  headers: ['Check', 'What to test', 'Tested versions', 'Status'],
+  rows: rows.map(({ id, name, next, versions, result }) => [id + ' · ' + name, next, versions, result]),
+}))
 
 export default function stowage(guide) {
   guide(
@@ -110,7 +89,7 @@ export default function stowage(guide) {
     'Unreleased development build. A diagnostic world reproduced this Return Tag trip with real game items. Strict server validation and trials with real players remain open.',
     '',
     `
-Set up the workshop|[Pack 0.0.10](#guide/setup) contains neither Stowage nor Lattice. For the development example, use the [Workbench recipes](#guide/stowage-recipes). Put a *Drawer* and a *Field Chest* against different faces of a *Store Controller*. Each must touch it directly. Leave the other sides clear.
+Set up the workshop|[Pack 0.0.10](#guide/setup) contains neither Stowage nor Lattice. For the development example, use the [Workbench recipes](#guide/stowage-recipes). Put a *Drawer* and a *Field Chest* against different faces of a *Store Controller*. Each must touch it directly. Leave the other sides clear. The [preview checklist](#guide/stowage-coverage) shows which parts are playable.
 Leave room for 40 ore|Open the Drawer with *Use* (normally ~F~). Put in copper ore and choose *Lock sample*. Fill its 32 stacks, then take out 40 ore in total. Check the count with the @Infinite_Probe. At 25 per stack that leaves 760 of 800. Put 16 torches and no copper in the chest so only the drawer can take copper.
 Pack for the return|Select the *Field Pack* on the hotbar and use *Secondary*. In *Move*, click supplies to load 48 copper ore. The diagnostic trip used *25 + 23*. If your stack limit differs, split the 48 to fit. Add three matching torches and an iron pickaxe. Select *Protect* and click the pickaxe slot. Look for a gold bar.
 Set the reserve|Choose *Set list*, click the torches and select *16*. Leave copper off the list. Switch back to *Move* and click an *Iron Kit* in your inventory. If you fitted Pickup, click its socket to remove it. Fit *Deposit* and *Restock* in the Iron Pack’s two sockets. [See pack and store controls](#guide/stowage-controls).
@@ -123,18 +102,19 @@ Confirm once|Choose *Confirm transfer*. Expect eight copper ore, 16 torches and 
 
   guide(
     'stowage-recipes',
-    'Stowage Workbench recipes',
-    `Unreleased. The workshop covers ${stowageCounts.items} items and ${stowageCounts.recipes} Workbench recipes. You can place ${stowageCounts.placeable} items, including the Finishing Bench, six packs, ${stowageCounts.stores} item stores and controllers, and ${stowageCounts.liquids} liquid stores.`,
+    'Stowage workshop recipes',
+    `Unreleased. The workshop covers ${stowageCounts.items} items and ${workshopRecipes}. You can place ${stowageCounts.placeable} items, including the Finishing Bench, six packs, ${stowageCounts.stores} item stores and controllers, and ${stowageCounts.liquids} liquid stores.`,
     '',
     `
 In-place upgrade|Only the Field Pack has a recipe. Keep an Iron Kit in ordinary storage or on the hotbar. Hold the Field Pack, use *Secondary*, choose *Move* and click the kit once. This consumes the kit and upgrades the same pack. The five higher [pack tiers](#guide/stowage-controls) all use this method.
 Make a higher tier store|Use the Field recipe with one kit of the target metal to make a new chest, barrel, Limited Barrel, Travel Trunk or cistern. Each metal kit takes four bars and two Light Leather. To keep stock in an existing [item store](#guide/stowage-stores), use *Apply held kit*. [Cisterns](#guide/stowage-liquids) have their own screen.
 Convert a native chest|All six kits can [convert a small chest](#guide/stowage-stores). The *Field Kit* takes four wood planks and two Plant Fibre. It works only for conversion. The five metal kits also upgrade lower tiers in place.
-Outfit the workshop|Use a [Store Card](#guide/stowage-settings) to share personal preferences. Make a [Finishing Bench and Brush](#guide/stowage-finishes) to change the body and trim of a store. The bill below covers crafting. Check the cost of applying colours at the store.
+Outfit the workshop|Use a [Store Card](#guide/stowage-settings) to share personal preferences. Make a [Finishing Bench and Brush](#guide/stowage-finishes) to change the body and trim of a store. The workshop bill covers crafting. Check the cost of applying colours at the store.
 !Looking in the launcher?|These items are outside pack 0.0.10 and its item and recipe counts. Return to [your first trip](#guide/stowage) or [check the controls](#guide/stowage-controls).`,
     { aliases: ['Stowage recipes', 'Stowage Workbench', ...tiers.slice(1).map(([tier]) => tier + ' Kit'), ...Object.values(materials).map(name => 'Stowage ' + name),
-      ...stowageItems.flatMap(item => [item.id, item.name + ' recipe', 'Stowage ' + item.name + ' recipe', item.description,
-        ...(item.inputs ?? []).map(([id]) => id)])] },
+      ...stowageItems.flatMap(item => [item.id, 'Stowage ' + item.name, item.description, item.guide?.family, item.guide?.route,
+        ...pathsFor(item).flatMap(path => [item.name + ' recipe', 'Stowage ' + item.name + ' recipe', path.key,
+          ...path.inputs.map(([id]) => id), ...path.stations.map(station => station.id)])]).filter(Boolean)] },
   )
 
   guide(
@@ -250,6 +230,19 @@ Check the total|Read the @Infinite_Probe for the liquid, level and capacity. The
   )
 
   guide(
+    'stowage-coverage',
+    'Stowage preview checklist',
+    'Unreleased. ' + coverageSummary,
+    '',
+    `
+Read the evidence|*Playable in part* covers the example shown. *Planned* describes work still to do. *Diagnostic only* records limited evidence for an open trial. *Blocked* means the trial needs a dependency. Neither Stowage nor Lattice ships in pack 0.0.10.
+Record a trial|Include the check ID, item or recipe path, both build revisions, server and asset versions, client or simulation, permissions and steps. Compare expected and observed stock before and after restart. Attach a log or screenshot and list gaps.
+Check shared storage|Count each backing store once. Repeat a confirmation and change permissions during the preview. Compare idle and busy runs at 1, 64 and 256 stores. See [the compatibility table](#guide/stowage-compatibility) and [mod author notes](#guide/stowage-api).`,
+    { aliases: ['Stowage coverage', 'Stowage checklist', 'Stowage preview checklist', 'Stowage test plan',
+      ...gameplay.flatMap(({ id, name, now, next }) => [id + ' ' + name, now ?? '', next, ...(!now ? [id, name] : [])]).filter(Boolean)] },
+  )
+
+  guide(
     'stowage-compatibility',
     'Stowage compatibility',
     'Unreleased. All 18 integration checks are open. The network diagram shows proposed connections beyond the six adjacent sides.',
@@ -257,7 +250,7 @@ Check the total|Read the @Infinite_Probe for the liquid, level and capacity. The
     `
 Workshop build|The default build passed isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip upgrade kits. A store with missing saved contents stays unavailable.
 Six pack tiers|Checks covered every upgrade path and protection in slots 64, 65 and 120. See the [mod author notes](#guide/stowage-api) for the save format. Equipping and opening a worn pack still need a physical client trial.
-How were the worlds tested?|The diagnostic runs used a 0.8.3 server with installed 0.7.7 assets. Only those runs allowed asset errors. Strict server validation still fails even without mods. It needs matching assets.
+How were the worlds tested?|The diagnostic runs used a 0.8.3 server with installed 0.7.7 assets. Only those runs allowed asset errors. Strict server validation still fails even without mods. It needs matching assets. The [preview checklist](#guide/stowage-coverage) pairs each result with its next test. A01–A08 are blocked until a Lattice build is available.
 Diagnostic results|${diagnosticResults}
 Small chest conversions|${conversionTrial}
 Personal settings|${settingsTrial}
@@ -317,7 +310,7 @@ Liquid trials|${liquidTrial}
 Competing previews|Two simulated players used the menus. Pickup collected the matching copper from ordinary storage. Once the first player confirmed *Both*, the controller refused the second player’s stale *Restock* confirmation. A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it.
 Kinetic Stock Links|${kineticTrial}
 Partial transfers|${externalTransfers} Account for the quantity the port actually accepts.
-!Validation still open|Strict checkMods still fails even without mods. Repeat with matching assets. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals. Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice remain open.
+!Validation still open|Strict checkMods still fails even without mods. Repeat with matching assets. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals. Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice remain open. Use the [preview checklist](#guide/stowage-coverage) to record the next trial.
 !Proposed catalogue|The optional interface still needs agreement with Lattice. It would page through permitted variants and fluids by persistent member ID. Keep visible, extractable and reserved amounts separate from capacity. Recheck caller, face, claim and revision before committing. Reject stale or repeated transfers. Refresh changed pages and release watchers on disconnect. See the [open trials](#guide/stowage-compatibility).`,
     { aliases: ['StowageConvert', 'StowagePreferences', 'StowagePreset', 'StowageFinish', 'StowageFinishingTable', 'Stowage API', 'StowagePack', 'ProtectedHigh', 'ItemPort', 'storageKey', 'stockSources', 'ItemPort.stockSources()', 'StockView', 'PortableStorage', 'stock catalogue', 'FluidLookup.findAll', 'FluidLookup.identity', 'StowageLiquid', 'StowageStore'] },
   )

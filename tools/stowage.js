@@ -2,10 +2,12 @@
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, isAbsolute, join } from 'node:path'
+import { pathsFor, recipeSummary, withGuide } from '../src/stowage-paths.js'
+import { addRecipes } from './stowage-recipes.js'
 
 const repo = process.argv.slice(2).find(arg => arg !== '--check') ?? '../infinite-mods'
 const root = join(repo, 'mods/stowage/src/main/resources')
-const dir = join(root, 'Server/Item/Items/Infinite')
+const dir = join(root, 'Server/Item/Items')
 const english = join(root, 'Server/Languages/en-US')
 const previews = join(repo, 'build/stowage/previews')
 const renders = new Set(readdirSync(previews))
@@ -32,7 +34,7 @@ for (const file of paths(english, '.lang')) {
 const definitions = new Map()
 for (const file of paths(dir, '.json')) {
   const id = basename(file, '.json')
-  assert.match(id, /^Stowage_\w+$/, file)
+  assert.match(id, /^Stowage_[\w-]+$/, file)
   assert.ok(!definitions.has(id), 'Duplicate Stowage item ' + id + ' in ' + file)
   definitions.set(id, join(dir, file))
 }
@@ -40,12 +42,14 @@ for (const file of paths(dir, '.json')) {
 // Keep the illustrated first trip in reading order. Discover additional
 // definitions separately so new families need no entry in this list.
 const layout = ['Field_Chest', 'Drawer', 'Store_Controller']
+const grades = ['Field', 'Copper', 'Iron', 'Gold', 'Cobalt', 'Adamantite']
 const firstTrip = [...layout, 'Field_Pack', 'Iron_Kit', 'Return_Tag', 'Pickup', 'Deposit', 'Restock', 'Iron_Pack']
   .map(key => 'Stowage_' + key)
 for (const id of firstTrip) assert.ok(definitions.has(id), 'Missing first-trip item ' + id)
 const additional = [...definitions.keys()].filter(id => !firstTrip.includes(id)).sort()
 
 const files = new Map()
+const recipes = []
 function image(file, source) {
   const bytes = readFileSync(source)
   assert.equal(bytes.readUInt32BE(0), 0x89504e47, source)
@@ -83,6 +87,8 @@ function checkModel(block, key) {
 
 function readItem(id) {
   const key = id.slice('Stowage_'.length)
+  const grade = grades.find(tier => key.startsWith(tier + '_'))
+  const kind = grade && key.slice(grade.length + 1)
   const item = JSON.parse(readFileSync(definitions.get(id), 'utf8').replace(/^\uFEFF/, ''))
   const refs = item.TranslationProperties
   const name = labels.get(refs?.Name)
@@ -94,7 +100,7 @@ function readItem(id) {
     assert.ok(refs.Description.endsWith('.items.' + id + '.description'), id + ' unexpected description key')
   }
   assert.ok(Number.isSafeInteger(item.MaxStack) && item.MaxStack > 0, id + ' invalid stack limit')
-  assert.equal(item.Icon, 'Icons/ItemsGenerated/' + id + '.png')
+  checkAsset(item.Icon, '.png', id + ' icon')
   image(id + '.png', join(root, 'Common', item.Icon))
   if (item.Model !== undefined) checkAsset(item.Model, '.blockymodel', id)
   if (item.Texture !== undefined) checkAsset(item.Texture, '.png', id)
@@ -110,7 +116,7 @@ function readItem(id) {
   }
   // A workbench may have its own menu or component and no storage port. Keep
   // storage checks mandatory even if a store loses its component during generation.
-  const storage = layout.includes(key) || /_(Chest|Barrel|Limited_Barrel_\d+|Cistern|Travel_Trunk|Pack)$/.test(key)
+  const storage = layout.includes(key) || /^(Chest|Barrel|Limited_Barrel_\d+|Cistern|Travel_Trunk|Pack)$/.test(kind)
     || /^(Fluid_)?Drawer(_\d+)?$/.test(key) || page === 'StowageStore' || page === 'StowageCistern'
   if (types.length || storage) {
     assert.equal(types.length, 1, id + ' needs one recognised storage component')
@@ -122,7 +128,7 @@ function readItem(id) {
     assert.ok(item.Tags?.Infinite?.includes(tag), id + ' missing ' + tag)
     const states = key.endsWith('_Chest') ? ['JoinEast', 'JoinWest']
       : key.endsWith('_Barrel') ? ['Flat', 'Cedar', 'CedarFlat'] : []
-    if (states.length || type === 'StowagePlacedPack') checkModel(block, key)
+    if (states.length || kind === 'Pack') checkModel(block, key)
     for (const state of states) checkModel(block.State?.Definitions?.[state], key + '_' + state)
   }
   if (block) {
@@ -140,7 +146,7 @@ function readItem(id) {
   }
   const primary = item.Interactions?.Primary?.Interactions?.[0]?.Type
   const secondary = item.Interactions?.Secondary?.Interactions?.[0]?.Type
-  if (key.endsWith('_Pack') || secondary === 'StowageOpenPack') {
+  if (kind === 'Pack' || types[0] === 'StowagePlacedPack' || secondary === 'StowageOpenPack') {
     assert.equal(secondary, 'StowageOpenPack', id)
     assert.ok(item.Tags?.Infinite?.includes('PortableStorage'), id + ' missing PortableStorage')
     assert.equal(item.Armor?.ArmorSlot, 'Chest', id)
@@ -148,7 +154,7 @@ function readItem(id) {
     assert.equal(types[0], 'StowagePlacedPack', id)
     assert.equal(primary, 'PlaceBlock', id)
   }
-  if (key.endsWith('_Travel_Trunk')) {
+  if (kind === 'Travel_Trunk' || primary === 'StowageOpenTrunk') {
     assert.equal(types[0], 'StowageCabinet', id)
     assert.ok(item.Tags?.Infinite?.includes('PortableStorage'), id + ' missing PortableStorage')
     assert.equal(primary, 'StowageOpenTrunk', id)
@@ -157,7 +163,7 @@ function readItem(id) {
     assert.equal(primary, 'StowageOpenPack', id)
     assert.equal(secondary, 'StowageUseTag', id)
   }
-  if (definitions.has('Stowage_Field_Kit') && key.endsWith('_Kit'))
+  if (definitions.has('Stowage_Field_Kit') && kind === 'Kit')
     assert.equal(secondary, 'StowageConvert', id + ' conversion interaction')
   if (key === 'Finishing_Brush') assert.equal(secondary, 'StowageUseBrush', id + ' brush interaction')
 
@@ -166,30 +172,34 @@ function readItem(id) {
   else if (finishing) row.component = 'StowageFinishingTable'
   else if (block) row.placeable = true
   const recipe = item.Recipe
-  if (firstTrip.includes(id)) {
-    if (key === 'Iron_Pack') assert.equal(recipe, undefined, 'Review the in-place upgrade')
-    else assert.equal(recipe?.OutputQuantity, 1, id + ' first-trip recipe')
+  const inline = recipe === undefined ? [] : Array.isArray(recipe) ? [...recipe] : [recipe]
+  if (item.Recipes !== undefined) {
+    assert.ok(Array.isArray(item.Recipes) && item.Recipes.length, id + ' invalid Recipes')
+    inline.push(...item.Recipes)
   }
-  // Missing Recipe says nothing about how a player obtains the item.
-  if (recipe === undefined) return row
-  assert.deepEqual(recipe?.BenchRequirement,
-    [{ Type: 'Crafting', Id: 'Workbench', Categories: ['Workbench_Tinkering'] }], id + ' unsupported bench')
-  assert.ok(recipe.Output === undefined && recipe.PrimaryOutput === undefined, id + ' unsupported explicit outputs')
-  const { OutputQuantity = 1 } = recipe
-  assert.ok(Number.isSafeInteger(OutputQuantity) && OutputQuantity > 0, id + ' invalid output')
-  if (OutputQuantity !== 1) row.output = OutputQuantity
-  assert.ok(Array.isArray(recipe.Input) && recipe.Input.length, id + ' missing recipe inputs')
-  row.inputs = recipe.Input.map(({ ItemId, ResourceTypeId, Quantity = 1 }) => {
-    assert.ok((ItemId === undefined) !== (ResourceTypeId === undefined) && Number.isSafeInteger(Quantity) && Quantity > 0,
-      id + ' invalid ingredient')
-    assert.match(ItemId ?? ResourceTypeId, /^\w+$/, id)
-    if (ItemId?.startsWith('Stowage_')) assert.ok(definitions.has(ItemId), id + ' unknown ingredient ' + ItemId)
-    return [ItemId ?? 'Any_' + ResourceTypeId, Quantity]
-  })
+  if (Array.isArray(recipe)) assert.ok(recipe.length, id + ' empty Recipe')
+  if (firstTrip.includes(id) && key !== 'Iron_Pack') {
+    assert.equal(inline[0]?.OutputQuantity, 1, id + ' first-trip recipe')
+    assert.deepEqual(inline[0].BenchRequirement,
+      [{ Type: 'Crafting', Id: 'Workbench', Categories: ['Workbench_Tinkering'] }], id + ' first-trip bench')
+  }
+  inline.forEach((recipe, i) => recipes.push({ key: id + '#' + (i + 1), owner: id, recipe }))
   return row
 }
 
 const rows = [...firstTrip, ...additional].map(readItem)
+const recipeDir = join(root, 'Server/Item/Recipes')
+if (existsSync(recipeDir)) {
+  for (const file of paths(recipeDir, '.json')) {
+    const key = basename(file, '.json')
+    assert.match(key, /^[\w.-]+$/, file)
+    recipes.push({ key, recipe: JSON.parse(readFileSync(join(recipeDir, file), 'utf8').replace(/^\uFEFF/, '')) })
+  }
+}
+addRecipes(rows, recipes)
+assert.equal(pathsFor(rows.find(row => row.id === 'Stowage_Iron_Pack')).length, 0, 'Review the in-place upgrade')
+const guide = 'data/stowage-guide.json'
+if (existsSync(guide)) withGuide(rows, JSON.parse(readFileSync(guide, 'utf8')))
 files.set('data/stowage.json', Buffer.from('[\n' + rows.map(row => '  ' + JSON.stringify(row)).join(',\n') + '\n]\n'))
 
 if (!check) mkdirSync('data/stowage', { recursive: true })
@@ -201,5 +211,5 @@ if (check) {
   for (const file of paths('data/stowage', '.png'))
     assert.ok(files.has('data/stowage/' + file), 'Review unused Stowage image ' + file)
 }
-const crafts = rows.filter(row => row.inputs).length
-console.log(`${check ? 'Checked' : 'Imported'} ${rows.length} Stowage items, ${crafts} Workbench recipes, ${rows.length - crafts} without a recipe and ${files.size - 1} images.`)
+const other = rows.filter(row => !pathsFor(row).length)
+console.log(`${check ? 'Checked' : 'Imported'} ${rows.length} Stowage items, ${recipeSummary(rows)}, ${other.length} without a primary recipe and ${files.size - 1} images.`)

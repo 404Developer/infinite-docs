@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { site } from '../tools/serve.js'
 import { mods } from '../src/catalog.js'
 import stowageItems from '../data/stowage.json' with { type: 'json' }
+import { pathsFor } from '../src/stowage-paths.js'
 import { once } from 'node:events'
 
 const browser = await chromium.launch(
@@ -114,7 +115,7 @@ try {
   await page.locator('article a[href="#guide/stowage-recipes"]').first().click()
   const stowageBench = page.locator('.stowageBench')
   await stowageBench.waitFor()
-  const crafts = stowageItems.filter(item => item.inputs).length
+  const crafts = stowageItems.filter(item => pathsFor(item).length).length
   assert.equal(await stowageBench.locator('ul').first().locator('li').count(), crafts)
   assert.equal(await stowageBench.locator('ul').last().locator('li').count(), stowageItems.length - crafts)
   assert.equal(await stowageBench.locator('img').count(), stowageItems.length)
@@ -131,9 +132,11 @@ try {
   assert.equal(await stowageBench.locator('li').count(), 1)
   assert.match(await stowageBench.locator('li').innerText(), /Iron Cistern.*Iron Kit/s)
   await workshopGroup.selectOption({ label: 'Packs' })
+  assert.match(await stowageBench.innerText(), /No (?:Workbench|primary) recipe.*Iron Pack.*Upgrade.*Iron Kit/s)
+  await workshopSearch.fill('Fluid Drawer')
   assert.match(await stowageBench.getByRole('status').innerText(), /No matches/)
   await workshopSearch.fill('Adamantite')
-  assert.match(await stowageBench.innerText(), /No Workbench recipe.*Adamantite Pack/s)
+  assert.match(await stowageBench.innerText(), /No (?:Workbench|primary) recipe.*Adamantite Pack/s)
   for (const id of ['controls', 'stores', 'liquids']) {
     await page.locator('article a[href="#guide/stowage-' + id + '"]').first().click()
     await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
@@ -182,7 +185,26 @@ try {
   await page.locator('.stowageChecks').first().waitFor()
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
-  console.log('Offline Stowage trip, recipes, artwork, controls, Store Cards, finish comparisons, compatibility table and author page passed')
+  await page.locator('article a[href="#guide/stowage-coverage"]').first().click()
+  const checklist = page.locator('[data-stowage-checklist]')
+  await checklist.waitFor()
+  const findCheck = checklist.getByLabel('Find a check')
+  const progress = checklist.getByLabel('Progress')
+  const section = checklist.getByLabel('Family')
+  assert.equal(await checklist.locator('dt').count(), 63)
+  await findCheck.fill('F04')
+  assert.match(await checklist.locator('dt').innerText(), /Compacting drawers.*Planned/s)
+  await progress.selectOption({ label: 'Playable in part' })
+  assert.match(await checklist.getByRole('status').innerText(), /No matches/)
+  await findCheck.fill('')
+  assert.equal(await checklist.locator('dt').count(), 20)
+  await progress.selectOption({ label: 'Blocked' })
+  await section.selectOption({ label: 'Lattice' })
+  assert.equal(await checklist.locator('dt').count(), 8)
+  await findCheck.fill('priority')
+  await checklist.getByRole('link', { name: 'Priority', exact: true }).click()
+  await page.locator('.stowageChecks').first().waitFor()
+  console.log('Offline Stowage trip, recipes, artwork, controls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -438,6 +460,7 @@ try {
     'guide/stowage-settings',
     'guide/stowage-finishes',
     'guide/stowage-liquids',
+    'guide/stowage-coverage',
     'guide/stowage-compatibility',
     'guide/stowage-api',
 

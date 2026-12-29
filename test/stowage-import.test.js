@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { byItem } from '../src/catalog.js'
 import { workshopCounts } from '../src/stowage.js'
+import { pathsFor, recipeSummary, withGuide } from '../src/stowage-paths.js'
 import { stowageBench, stowageBills } from '../src/stowage-workshop.js'
 
 // Exercise the CLI in a private workspace. No mod checkout or generated art is
@@ -340,8 +341,118 @@ test('ambiguous or incomplete inputs fail before overwriting the snapshot', t =>
   recipe.Recipe.Input = [{ ItemId: 'Ingredient_Fibre' }]
   recipe.Recipe.Output = [{ ItemId: 'Stowage_Test_Pack', Quantity: 2 }]
   write(file, JSON.stringify(recipe))
-  assert.match(run().stderr, /unsupported explicit outputs/)
+  assert.match(run().stderr, /conflicting output quantities/)
   define('Test_Pack', { folder: 'duplicate' })
   assert.match(run().stderr, /Duplicate Stowage item Stowage_Test_Pack/)
   assert.deepEqual(output('stowage.json'), original)
+})
+
+test('alternative recipes, shared artwork and station requirements round-trip without double billing', t => {
+  const { define, write, output, lang, run, render, cwd } = workshop(t)
+  const root = join(cwd, 'mods/stowage/src/main/resources')
+  const recipes = join(root, 'Server/Item/Recipes/More')
+  write(join(lang, 'addons', 'forms.lang'), 'part = Sample fitting\nother = Offcut')
+  write(join(lang, 'tips.lang'), 'note = Test description')
+  write(join(root, 'Common/Icons/Samples/Handmade.png'), render)
+  const names = key => ({ Name: 'forms.' + key, Description: 'tips.note' })
+  const alternative = {
+    Input: [{ ItemId: 'Ingredient_Fibre', Quantity: 7 }],
+    OutputQuantity: 2,
+    BenchRequirement: [
+      { Type: 'Crafting', Id: 'Test_Lathe', Categories: ['Test_Lathe_Forms'], RequiredTierLevel: 2 },
+      { Type: 'Crafting', Id: 'Test_Table' },
+    ],
+  }
+  define('Test_Kit', { folder: 'forms', overrides: {
+    TranslationProperties: names('part'), Icon: 'Icons/Samples/Handmade.png', Recipes: [alternative],
+  } })
+  define('Test_Offcut', { craft: false, overrides: { TranslationProperties: names('other') } })
+  const process = {
+    Input: [{ ItemId: 'Ingredient_Bar_Copper', Quantity: 5 }],
+    PrimaryOutput: { ItemId: 'Stowage_Test_Kit', Quantity: 4 },
+    Output: [{ ItemId: 'Stowage_Test_Kit', Quantity: 4 }, { ItemId: 'Stowage_Test_Offcut' }],
+    BenchRequirement: [{ Type: 'Processing', Id: 'Test_Kiln' }], TimeSeconds: 1.5,
+  }
+  const recipe = join(recipes, 'nested', 'Bake_Fitting.json')
+  write(recipe, '\uFEFF' + JSON.stringify(process))
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(run('--check').status, 0)
+  const snapshot = output('stowage.json')
+  const rows = JSON.parse(snapshot)
+  const part = rows.find(item => item.id === 'Stowage_Test_Kit')
+  assert.deepEqual(output('stowage/Stowage_Test_Kit.png'), render)
+  assert.deepEqual(pathsFor(part).map(path => path.output), [1, 2, 4])
+  assert.deepEqual(pathsFor(part).map(path => path.stations.length), [1, 2, 1])
+  assert.equal(workshopCounts(rows).recipes, 12)
+  assert.equal(recipeSummary(rows), '12 recipes')
+  assert.match(stowageBench(rows), /Recipes by station.*data-station.*Test Kiln/s)
+  const all = stowageBills(rows, part.id)
+  assert.match(all, /Showing 1 of 12.*Option 1.*Workbench.*Option 2.*Test Lathe.*Forms.*Tier 2.*Test Table.*Option 3.*Test Kiln.*1.5 s.*Also produces.*Offcut/s)
+  assert.doesNotMatch(all, /Direct ingredients|#item\/Stowage_/)
+  assert.match(stowageBills(rows, 'Bake_Fitting'), /Showing 1 of 12/)
+  assert.match(stowageBills(rows, 'Stowage_Test_Offcut'), /No primary recipe.*By-product of Sample fitting/s)
+  assert.match(stowageBills(rows, part.id, '', 'Test_Kiln'), /Direct ingredients.*5× .*Copper Bar.*4× Sample fitting/s)
+  for (const station of ['Test_Table', 'Test_Lathe']) {
+    const single = stowageBills(rows, part.id, '', station)
+    assert.match(single, /Direct ingredients.*7× .*Plant Fibre.*2× Sample fitting/s)
+    assert.doesNotMatch(single, /Copper Bar|14×|Option 2/)
+  }
+  const duplicate = join(recipes, 'Bake_Fitting.json')
+  for (const [patch, message] of [
+    [{ PrimaryOutput: { ItemId: 'Stowage_Test_Offcut' } }, /mismatched primary output/],
+    [{ Output: [{ ItemId: 'Stowage_Unknown' }] }, /unknown output/],
+    [{ Output: [process.Output[0], { ...process.Output[1], Chance: 0.1 }] }, /unsupported recipe field Chance/],
+    [{ Input: [{ ...process.Input[0], Metadata: { Colour: 'red' } }] }, /unsupported recipe field Metadata/],
+    [{ Output: [], PrimaryOutput: undefined }, /missing recipe output/],
+    [{ BenchRequirement: [{ Type: 'Crafting', Id: '' }] }, /invalid station/],
+  ]) {
+    write(recipe, JSON.stringify({ ...process, ...patch }))
+    assert.match(run().stderr, message)
+    assert.deepEqual(output('stowage.json'), snapshot)
+  }
+  write(recipe, JSON.stringify(process))
+  write(duplicate, JSON.stringify(process))
+  assert.match(run('--check').stderr, /Duplicate Stowage recipe/)
+})
+
+test('only reviewed acquisition paths can label non-recipe items or create new workshop families', t => {
+  const { define, write, output, lang, run, cwd } = workshop(t)
+  const guide = {}
+  const routes = ['upgrade', 'loot', 'admin-only']
+  write(join(lang, 'example.lang'), 'name = Example\ndescription = Sample')
+  // A new item with a familiar suffix can still be an ordinary tool.
+  define('Example_Pack', { overrides: {
+    BlockType: undefined, Armor: undefined, Tags: undefined, Interactions: undefined,
+    TranslationProperties: { Name: 'example.name', Description: 'example.description' },
+  } })
+  for (const [i, route] of [...routes, null].entries()) {
+    const key = 'Example_' + i
+    define(key, { craft: false, overrides: { TranslationProperties: { Name: 'example.name', Description: 'example.description' } } })
+    if (route) guide['Stowage_' + key] = { route, family: 'Samples & tools', detail: 'Use <example>', evidence: 'fixture' }
+  }
+  const path = join(cwd, 'data/stowage-guide.json')
+  write(path, JSON.stringify(guide))
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  const snapshot = output('stowage.json')
+  const rows = withGuide(JSON.parse(snapshot), guide)
+  assert.match(stowageBills(rows, 'Stowage_Example_Pack', 'tools'), /Showing 1 of 15.*Direct ingredients/s)
+  const family = stowageBills(rows, '', 'family:Samples & tools')
+  assert.match(stowageBench(rows), /Samples &amp; tools/)
+  assert.match(family, /Showing 3 of 15.*Upgrade.*Loot.*Admin only.*Use &lt;example&gt;/s)
+  assert.doesNotMatch(family, /Direct ingredients|<example>|#item\/Stowage_/)
+  const unknown = stowageBills(rows, 'Stowage_Example_3')
+  assert.match(unknown, /Acquisition unconfirmed/)
+  assert.doesNotMatch(unknown, /Upgrade|Loot|Admin only/)
+  for (const [id, data, message] of [
+    ['Stowage_Unknown', guide.Stowage_Example_0, /Unknown Stowage guide item/],
+    ['Stowage_Example_3', { route: 'loot' }, /Invalid family or acquisition/],
+    ['Stowage_Example_3', { ...guide.Stowage_Example_0, route: 'guess' }, /Invalid family or acquisition/],
+    ['Stowage_Field_Pack', guide.Stowage_Example_0, /Review acquisition after recipe change/],
+  ]) {
+    write(path, JSON.stringify({ ...guide, [id]: data }))
+    assert.match(run().stderr, message)
+    assert.deepEqual(output('stowage.json'), snapshot)
+  }
 })

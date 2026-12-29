@@ -805,6 +805,40 @@ details[open] > summary .icon {
 .stowageExample p {
   margin: 6px 0 0;
 }
+.stowageChecklist dl > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 32%) 1fr;
+  gap: 6px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.stowageChecklist dt {
+  font-weight: 640;
+}
+.stowageChecklist dt a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stowageChecklist small {
+  color: var(--gold);
+}
+.stowageChecklist dd {
+  margin: 0;
+  color: var(--text);
+  text-align: left;
+}
+.stowageChecklist dd span {
+  display: block;
+}
+@media (max-width: 620px) {
+  .stowageChecklist dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+.stowageChecklist h2,
 .stowageBench h2 {
   margin-block: 28px 12px;
   font-size: 1.34rem;

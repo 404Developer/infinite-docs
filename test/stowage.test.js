@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { byGuide, byItem, guides, items, mods, recipes, search } from '../src/catalog.js'
 import { about, article, directory, home } from '../src/pages.js'
-import { materials, stowageChecks, stowageCounts, workshopTables } from '../src/stowage.js'
+import { materials, stowageChecks, stowageCounts, stowageItems as previewItems, workshopTables } from '../src/stowage.js'
+import { pathsFor, recipeSummary } from '../src/stowage-paths.js'
 import { stowageBench, stowageBills } from '../src/stowage-workshop.js'
 import { esc, guideItemIds } from '../src/ui.js'
-import previewItems from '../data/stowage.json' with { type: 'json' }
 
 const chapter = readFileSync('Stowage.md', 'utf8')
 const notes = readFileSync('Stowage-API.md', 'utf8')
@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*9 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*10 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*147/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*148/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -70,32 +70,38 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
   }
 })
 
-test('all preview items are searchable and grouped by their Workbench recipe status', () => {
+test('all preview items are searchable and the workshop bill counts unambiguous recipes once', () => {
   const bench = article(byGuide.get('stowage-recipes'))
-  const [crafts, other] = bench.split('<h2>No Workbench recipe</h2>')
-  const count = previewItems.filter(item => item.inputs).length
+  const [crafts, other] = bench.split(/<h2>No (?:Workbench|primary) recipe<\/h2>/)
+  const count = previewItems.flatMap(pathsFor).length
+  const summary = recipeSummary(previewItems)
   assert.equal(new Set(previewItems.map(item => item.id)).size, previewItems.length)
-  assert.ok(bench.includes(`${previewItems.length} items and ${count} Workbench recipes`))
-  assert.ok(chapter.includes(`${previewItems.length} items and ${count} Workbench recipes`))
+  assert.ok(bench.includes(`${previewItems.length} items and ${summary}`))
+  assert.ok(chapter.includes(`${previewItems.length} items and ${summary}`))
   assert.ok(readFileSync('README.md', 'utf8').includes(`${previewItems.length} unreleased items and ${count} recipes`))
   assert.ok(about().includes(previewItems.length + ' unreleased Stowage items'))
-  assert.ok(about().includes(count + ' Workbench recipes</a> are separate'))
+  assert.ok(about().includes(summary + '</a> are separate'))
   const totals = new Map()
-  for (const { id, name, inputs, output, description, maxStack } of previewItems) {
+  for (const item of previewItems) {
+    const { id, name, description, maxStack } = item
+    const paths = pathsFor(item)
     assert.equal(byItem.has(id), false, id)
     assert.equal(search(id)[0].href, '#guide/stowage-recipes')
-    const section = inputs ? crafts : other
+    const section = paths.length ? crafts : other
     assert.ok(section.includes(esc(name)) && section.includes(esc(description)), id)
     assert.ok(section.includes('./stowage/' + id + '.png'), id)
     assert.ok(Number.isSafeInteger(maxStack) && maxStack > 0, id)
     assert.equal(readFileSync('data/stowage/' + id + '.png').readUInt32BE(0), 0x89504e47, id)
-    if (inputs) assert.ok(inputs.length && (output ?? 1) > 0, id)
-    else assert.equal(output, undefined, id)
-    for (const [part, quantity] of inputs ?? []) {
-      assert.ok(Number.isSafeInteger(quantity) && quantity > 0, part)
-      assert.equal(bench.includes('href="#item/' + part + '"'), byItem.has(part), part)
-      totals.set(part, (totals.get(part) ?? 0) + quantity)
+    if (!paths.length) assert.equal(item.output, undefined, id)
+    for (const path of paths) {
+      assert.ok(path.inputs.length && path.stations.length && path.output > 0, id)
+      for (const [part, quantity] of [...path.inputs, ...(path.also ?? [])]) {
+        assert.ok(Number.isSafeInteger(quantity) && quantity > 0, part)
+        assert.equal(bench.includes('href="#item/' + part + '"'), byItem.has(part), part)
+      }
     }
+    if (paths.length === 1)
+      for (const [part, quantity] of paths[0].inputs) totals.set(part, (totals.get(part) ?? 0) + quantity)
   }
   const bill = crafts.split('<ul>')[0]
   assert.deepEqual([...bill.matchAll(/<span>(\d+)× /g)].map(match => Number(match[1])), [...totals.values()])
@@ -106,10 +112,12 @@ test('workshop filters recompute the bill, including finished kits and upgrade-o
   assert.match(iron, /Showing 1 of .*8× .*2× .*1× Iron Kit.*Stowage_Iron_Chest/s)
   assert.doesNotMatch(iron, /Light Leather|Iron Bar|#item\/Stowage_/)
   const packs = stowageBills(previewItems, '', 'StowagePlacedPack')
-  assert.match(packs, /Showing 6 of .*Stowage_Field_Pack.*No Workbench recipe/s)
+  assert.match(packs, /Showing 6 of .*Stowage_Field_Pack.*No (?:Workbench|primary) recipe/s)
+  assert.equal(packs.match(/Upgrade · In Move/g).length, 5)
+  assert.doesNotMatch(packs, /Acquisition unconfirmed/)
   assert.equal(packs.match(/<li>/g).length, 6)
   const skip = stowageBills(previewItems, 'Stowage_Adamantite_Pack')
-  assert.match(skip, /No Workbench recipe.*Stowage_Adamantite_Pack/s)
+  assert.match(skip, /No (?:Workbench|primary) recipe.*Stowage_Adamantite_Pack.*Upgrade.*Adamantite Kit/s)
   assert.doesNotMatch(skip, /Direct ingredients/)
   assert.match(stowageBills(previewItems, 'stowage_drawer'), /Showing 1 of .*Stowage_Drawer/s)
   assert.match(stowageBills(previewItems, 'Iron Kit', 'StowageCistern'), /Showing 1 of .*Stowage_Iron_Cistern/s)
@@ -327,6 +335,7 @@ test('conversion, personal settings and paid finishes agree across the walkthrou
 
 test('local Stowage chapter links, heading anchors and offline guide routes resolve', () => {
   const files = new Map([['Stowage.md', chapter], ['Stowage-API.md', notes], ['README.md', readFileSync('README.md', 'utf8')]])
+  files.set('Stowage-Coverage.md', readFileSync('Stowage-Coverage.md', 'utf8'))
   for (const [name, text] of files) {
     for (const [, url] of text.matchAll(/\]\(([^)]+)\)/g)) {
       if (name === 'README.md' && !/stowage/i.test(url)) continue
@@ -356,12 +365,14 @@ test('the default build, diagnostic worlds and outstanding validation are distin
     assert.match(text, /Automatic transfers skip upgrade kits.*missing saved contents.*stays unavailable/s)
     assert.match(text, /diagnostic.*0\.8\.3.*0\.7\.7 assets/is)
     assert.match(text, /separate disposable void worlds/)
-    assert.match(text, /Infinite API and Stowage ran conversion, personal settings and finishing together through a restart.*earlier run with all seven development mods.*six kits and two viewers/s)
+    assert.match(text, /Infinite API and Stowage ran conversion, personal settings and finishing together through a restart.*All seven development mods also ran these trials/s)
     assert.match(text, /All six kits converted loaded small chests.*exact variants survived.*Changed stock, a nested bag and denied placement/s)
     assert.match(text, /active viewer refused conversion.*denied placement after payment.*kit returned to its hotbar slot.*exact item variant returned to its original chest slot/s)
     assert.match(text, /Two simulated players opened the same store.*previewed a shared Store Card.*search stayed private/s)
     assert.match(text, /both halves of a joined chest.*charged for the barrel and drawer.*saved brush.*moved drawer.*lock and nine items/s)
-    assert.match(text, /Earlier runs checked the inventories and fluid cells.*after restart/s)
+    assert.match(text, /Both setups placed and reopened all 63 blocks in the tested build.*inventories and fluid cells after restart/s)
+    assert.match(text, /card survived restart.*combined source, category and name search.*sorting by tag/is)
+    assert.match(text, /plain neighbour.*separate finishes, stock and join.*Copper upgrade and restart/s)
     assert.match(text, /joined pair upgraded to Cobalt.*cedar barrel.*taped three-front barrel.*Travel Trunk/s)
     assert.match(text, /worn Copper Pack to Adamantite.*Refill.*3 to 16 torches.*65 and 120 stayed protected.*closed its old pipe.*Field Pack.*seven torches.*restart/s)
     assert.match(text, /8,000 mB below and 3,000 mB above.*19,000 mB.*Channel 3.*250 mB.*18,750 mB.*fourth channel.*refused lava/s)
@@ -428,10 +439,11 @@ test('all integration checks stay open until the full versioned trials', () => {
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)
-    assert.equal(status, 'Planned', name)
+    assert.equal(status, name.startsWith('A') ? 'Blocked' : 'Planned', name)
     assert.equal(search(name.slice(0, 3))[0].href, '#guide/stowage-compatibility')
   }
-  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 18)
+  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 10)
+  assert.equal(html.match(/<td>None<\/td><td>Blocked<\/td>/g).length, 8)
   assert.match(html, /Test double only.*Verified.*real pairing/s)
   const checks = [...chapter.matchAll(/^\| ([IA]\d\d) \|[^|]+\|[^|]+\| (.+?) \| (.+?) \|$/gm)]
   assert.deepEqual(checks.map(match => match.slice(1)), rows.map(([name, , versions, status]) => [name.slice(0, 3), versions, status]))

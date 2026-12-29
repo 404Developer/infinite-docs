@@ -1,6 +1,6 @@
-import items from '../data/stowage.json' with { type: 'json' }
 import { byItem, label, matches, norm } from './catalog.js'
-import { materials, workshopGroup } from './stowage.js'
+import { materials, stowageItems as items, workshopGroup } from './stowage.js'
+import { pathsFor, routeLabels, tinkering } from './stowage-paths.js'
 import { esc, link, list } from './ui.js'
 
 const layouts = {
@@ -89,52 +89,90 @@ const families = {
   tools: 'Tools and fittings',
 }
 
-export function stowageBills(rows, query = '', family = '') {
+function stationName({ id, categories, tier }) {
+  const tabs = categories.map(name => label(name.replace(id + '_', '')))
+  return [label(id), ...tabs].join(' → ') + (tier === undefined ? '' : ' · Tier ' + tier)
+}
+
+function acquisition(item, nameOf) {
+  if (item.byproductOf) return 'By-product of ' + item.byproductOf.map(nameOf).join(', ')
+  const info = item.guide
+  return info?.route ? routeLabels[info.route] + ' · ' + info.detail : 'Acquisition unconfirmed'
+}
+
+export function stowageBills(rows, query = '', family = '', station = '') {
   const names = new Map(rows.map(item => [item.id, item.name]))
   const nameOf = id => names.get(id) ?? materials[id] ?? byItem.get(id)?.name ?? label(id)
   const exactId = rows.find(row => row.id.toLowerCase() === query.trim().toLowerCase())?.id
-  const shown = rows.filter(item => {
-    if (family && workshopGroup(item) !== family) return false
-    const { id, name, inputs } = item
-    if (exactId) return id === exactId
-    const parts = inputs?.map(([part]) => nameOf(part)) ?? []
-    return matches(norm([id, name, ...parts].join(' ')), query)
-  })
+  const crafts = [], other = []
   const totals = new Map()
-  for (const { inputs } of shown)
-    for (const [id, count] of inputs ?? []) totals.set(id, (totals.get(id) ?? 0) + count)
+  let alternatives = false
+  for (const item of rows) {
+    if (family && workshopGroup(item) !== family) continue
+    const paths = pathsFor(item).filter(path => !station || path.stations.some(s => s.id === station))
+    if (station && !paths.length) continue
+    const route = paths.length ? '' : acquisition(item, nameOf)
+    const terms = paths.flatMap(path => [path.key, ...path.stations.map(stationName),
+      ...path.inputs.map(([id]) => nameOf(id)), ...(path.also ?? []).map(([id]) => nameOf(id))])
+    if (exactId ? item.id !== exactId : !matches(norm([item.id, item.name, item.guide?.family, route, ...terms].join(' ')), query)) continue
+    if (!paths.length) {
+      other.push({ item, route })
+      continue
+    }
+    crafts.push({ item, paths })
+    // A recipe with two allowed stations is still one batch. An item with
+    // alternative paths has no single bill until the selection narrows it down.
+    if (paths.length !== 1) alternatives = true
+    else for (const [id, count] of paths[0].inputs) totals.set(id, (totals.get(id) ?? 0) + count)
+  }
 
   function ingredients(entries) {
     return list(entries, ([id, count]) => {
-      // Only existing catalogue entries have item pages. Never create a reference
-      // item for a development dependency just to display its name.
-      const known = byItem.get(id)
       const name = esc(nameOf(id))
-      return `<span>${count}× ${known ? link('#item/' + id, name) : name}</span>`
+      return `<span>${count}× ${byItem.has(id) ? link('#item/' + id, name) : name}</span>`
     })
   }
-  function part({ id, name, description, inputs, output }) {
+
+  function part({ item, paths, route }) {
+    const { id, name, description } = item
+    const quantity = paths?.length === 1 && paths[0].output > 1 ? paths[0].output + '× ' : ''
     return `<li><img src="./stowage/${id}.png" width="54" height="54" alt=""><div>
-      <strong>${output ? output + '× ' : ''}${esc(name)}</strong><small>${esc(id)}</small>
-      ${inputs ? '<p class="stowageInputs">' + ingredients(inputs) + '</p>' : ''}
+      <strong>${quantity}${esc(name)}</strong><small>${esc(id)}</small>
+      ${route ? '<p>' + esc(route) + '</p>' : list(paths, (path, index) => {
+        const title = paths.length > 1 ? 'Option ' + (index + 1) + ' · ' + path.output + '× ' + esc(name) + ' · ' : ''
+        const where = path.stations.map(stationName).join(' or ')
+        const time = path.seconds === undefined ? '' : ' · ' + path.seconds + ' s'
+        return `${title || path.key ? '<p>' + title + esc(where) + time + '</p>' : ''}
+          <p class="stowageInputs">${ingredients(path.inputs)}</p>
+          ${path.also ? '<p class="stowageInputs">Also produces ' + ingredients(path.also) + '</p>' : ''}`
+      })}
       <p>${esc(description)}</p></div></li>`
   }
-  const crafts = shown.filter(item => item.inputs)
-  const other = shown.filter(item => !item.inputs)
-  return `<p role="status">${shown.length ? 'Showing ' + shown.length + ' of ' + rows.length + ' items.' : 'No matches. Try a different item, ingredient or group.'}</p>
-    ${crafts.length ? `<p>Direct ingredients for one batch of each recipe shown. Count kits as finished parts.</p>
-      <p class="stowageInputs">${ingredients([...totals])}</p>
-      <ul>${list(crafts, part)}</ul>` : ''}
-    ${other.length ? '<h2>No Workbench recipe</h2><ul>' + list(other, part) + '</ul>' : ''}`
+  const shown = crafts.length + other.length
+  const heading = rows.some(item => item.paths) ? 'No primary recipe' : 'No Workbench recipe'
+  return `<p role="status">${shown ? 'Showing ' + shown + ' of ' + rows.length + ' items.' : 'No matches. Try a different item, ingredient or group.'}</p>
+    ${alternatives ? '<p>Choose one option per item. Alternatives are excluded from the combined bill.</p>' : ''}
+    ${totals.size ? `<p>Direct ingredients for one batch of each item with a single recipe shown. Count kits as finished parts.</p>
+      <p class="stowageInputs">${ingredients([...totals])}</p>` : ''}
+    ${crafts.length ? '<ul>' + list(crafts, part) + '</ul>' : ''}
+    ${other.length ? '<h2>' + heading + '</h2><ul>' + list(other, part) + '</ul>' : ''}`
 }
 
 export function stowageBench(rows = items) {
-  const groups = new Set(rows.map(workshopGroup))
+  const groups = new Map(rows.map(item => {
+    const id = workshopGroup(item)
+    return [id, item.guide?.family ?? families[id] ?? label(id)]
+  }))
+  const stations = rows.flatMap(pathsFor).flatMap(path => path.stations)
+  const ids = [...new Set(stations.map(s => s.id))]
+  const standard = stations.every(s => s.id === tinkering.id && s.categories.join() === 'Workbench_Tinkering')
   return `<section class="stowageBench" data-stowage-bench>
-    <h2>Workbench → Tinkering</h2>
+    <h2>${standard ? 'Workbench → Tinkering' : 'Recipes by station'}</h2>
     <div class="benchInputs">
-      <label>Workshop group<select><option value="">All items</option>${list(Object.entries(families).filter(([id]) => groups.has(id)),
-        ([id, name]) => `<option value="${id}">${name}</option>`)}</select></label>
+      <label>Workshop group<select data-family><option value="">All items</option>${list([...groups],
+        ([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`)}</select></label>
+      ${ids.length > 1 ? `<label>Station<select data-station><option value="">All stations</option>
+        ${list(ids, id => `<option value="${esc(id)}">${esc(label(id))}</option>`)}</select></label>` : ''}
       <label>Find an item or ingredient<input type="search" placeholder="Try Cistern"></label>
     </div>
     <div data-bills>${stowageBills(rows)}</div>
@@ -142,5 +180,6 @@ export function stowageBench(rows = items) {
 }
 
 export function updateStowageBench(panel) {
-  panel.querySelector('[data-bills]').innerHTML = stowageBills(items, panel.querySelector('input').value, panel.querySelector('select').value)
+  panel.querySelector('[data-bills]').innerHTML = stowageBills(items, panel.querySelector('input').value,
+    panel.querySelector('[data-family]').value, panel.querySelector('[data-station]')?.value)
 }
