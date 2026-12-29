@@ -68,7 +68,7 @@ import { glyphWorkshop } from './glyph-workshop.js'
 import { glyphSharing } from './glyph-sharing.js'
 import { glyphPrograms } from './glyph-programs.js'
 import { stowageChecks, stowageCounts, workshopTables } from './stowage.js'
-import { stowageBench, stowageLayout } from './stowage-workshop.js'
+import { stowageBench, stowageFinishes, stowageLayout, stowagePreset } from './stowage-workshop.js'
 import {
   dawnRoute, glyphChatLines, glyphChatShell, glyphDevices, glyphDigShell, glyphDjShell, glyphEditShell, glyphEquipmentShell, glyphFileShell, glyphGameShell, glyphGpsShell, glyphLibrary, glyphRoverPractice,
   glyphEntitySelectors, glyphFamilies, glyphFocusedShell, glyphModules, glyphMotion, glyphNestedShell, glyphPromptLines, glyphRomShell, glyphRoverMaterials, glyphRoverShell, glyphRunicShell, glyphScreenShell, glyphShell, glyphSpeakerShell,
@@ -712,6 +712,8 @@ export function article(g) {
       <p class="lead">${g.id === 'rootstock' ? benchIcon : ''}${esc(g.summary)}</p>${tools('#guide/' + g.id)}
       ${g.id === 'stowage' || workshopTables[g.id] ? stowageLayout(g.id) : ''}
       ${g.id === 'stowage-recipes' ? stowageBench() : ''}
+      ${g.id === 'stowage-settings' ? stowagePreset() : ''}
+      ${g.id === 'stowage-finishes' ? stowageFinishes() : ''}
       ${workshopTables[g.id] ? referenceTable(workshopTables[g.id]) : ''}
       ${g.id === 'stowage-compatibility' ? `<figure class="stowageWall">
         <img src="./stowage.svg" alt="One drawer holds 64 copper ore. A Store Controller would let a Lattice storage bus and a Glyph Link Port see the same 64." width="600" height="340">

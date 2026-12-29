@@ -33,6 +33,53 @@ export function stowageLayout(id) {
   </figure>`
 }
 
+// These are the paired body and trim samples rendered by the mod's art generator.
+const designs = [
+  ['Green_Blackwood', 'Fern and Blackwood', 'one common blue flower, one common yellow flower and one Blackwood plank'],
+  ['Blue_Yellow', 'Indigo and Saffron', 'one common blue flower and one common yellow flower'],
+  ['Lightwood_Violet', 'Lightwood and Heather', 'one Lightwood plank, one common red flower and one common blue flower'],
+]
+const samples = [
+  ['Iron_Chest_JoinEast', 'Iron Chest', 'One joined half'],
+  ['Copper_Barrel_CedarFlat', 'Copper Barrel', 'Flat cedar head'],
+  ['Field_Limited_Barrel_3_Default', 'Field Limited Barrel', 'Three fronts'],
+]
+
+function comparison([key, colours, cost]) {
+  return `<figure class="stowageSetup">
+    <div>${list(samples, ([shape, name, detail]) => `<div>
+      <img src="./stowage/${shape}_${key}.png" alt="${name} in ${colours}" width="320" height="320">
+      <strong>${name}</strong><small>${detail}</small>
+    </div>`)}</div>
+    <figcaption>For <strong>${colours}</strong> on one fresh store, bring ${cost}. Double these amounts for a fresh pair.</figcaption>
+  </figure>`
+}
+
+export function stowageFinishes() {
+  return `<section data-stowage-finishes>
+    <div class="stowageExample">
+      <img src="./stowage/Finishing_Bench.png" alt="Finishing Bench with paint pots and a brush" width="112" height="112">
+      <label>Compare body and trim<select>${list(designs,
+        ([key, colours]) => `<option value="${key}">${colours}</option>`)}</select></label>
+    </div>
+    <div role="status">${comparison(designs[0])}</div>
+  </section>`
+}
+
+export function updateStowageFinishes(panel) {
+  const design = designs[panel.querySelector('select').selectedIndex]
+  panel.querySelector('[role="status"]').innerHTML = comparison(design)
+}
+
+export function stowagePreset() {
+  return `<aside class="stowageExample">
+    <img src="./stowage/Stowage_Store_Card.png" alt="Store Card" width="80" height="80">
+    <div><strong>Example preset · Trail kit</strong>
+      <p>Sort by Source, take into Hotbar first and remember both search and tab.
+      A friend can copy these choices without seeing your search for torches.</p></div>
+  </aside>`
+}
+
 const families = {
   StowageCabinet: 'Item stores',
   StowageCistern: 'Liquid stores',

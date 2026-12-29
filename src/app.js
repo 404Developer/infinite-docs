@@ -1,5 +1,5 @@
 import { updateGlyphBench } from './glyph-bench.js'
-import { updateStowageBench } from './stowage-workshop.js'
+import { updateStowageBench, updateStowageFinishes } from './stowage-workshop.js'
 import { updateGlyphFinish, updateGlyphMix } from './glyph-finishes.js'
 import { updateGlyphCargo, updateGlyphCraft } from './glyph-cargo.js'
 import { updateGlyphPress } from './glyph-press.js'
@@ -246,6 +246,8 @@ document.addEventListener('input', (e) => {
   if (glyph) updateGlyphBench(glyph)
   const stowage = e.target.closest('[data-stowage-bench]')
   if (stowage) updateStowageBench(stowage)
+  const samples = e.target.closest('[data-stowage-finishes]')
+  if (samples) updateStowageFinishes(samples)
   const finish = e.target.closest('[data-glyph-finish]')
   if (finish) updateGlyphFinish(finish)
   const mix = e.target.closest('[data-glyph-mix]')

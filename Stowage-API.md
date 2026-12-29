@@ -6,7 +6,7 @@
 
 ## What the development build exposes
 
-These entries cover part of each gameplay group. The default `gradlew build` in the mod repository passed 1,143 isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots.
+These entries cover part of each gameplay group. The default `gradlew build` in the mod repository passed isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots.
 
 Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing list target. A store with missing saved contents or a newer save format stays unavailable. Preserve the saved data when a store cannot be read.
 
@@ -14,13 +14,29 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | --- | --- |
 | S01, S02, S03, S04, F01, C01, C03 | The 47 `StowageCabinet` definitions cover [chests, ordinary and Limited Barrels, Travel Trunks, item drawers](Stowage.md#local-stores) and the controller. One front holds one exact variant. A lock at zero retains a sample without adding stock. |
 | S05, F02 | Nine `StowageCistern` definitions provide [liquid storage](#liquid-ports). Columns share a view. Fluid Drawer channels remain independent. |
-| S06 | An upgrade preserves the member identity. A joined chest needs two matching higher kits. Split the pair before packing. `StowageStore` metadata carries the detached cabinet and its contents. Resolve ports again after placement. |
+| S06 | [Converting a small chest](Stowage.md#convert-a-small-chest) replaces a native inventory. Upgrading an existing cabinet preserves its member identity. A joined chest needs two matching higher kits. Split the pair before packing. |
+| C02 | [Personal settings](Stowage.md#personal-settings-and-store-cards) live on the player. A Store Card copies the preset name and options. |
+| S07 | The [Finishing Bench](Stowage.md#finish-a-store) registers `StowageFinishingTable` and opens `StowageFinishing`. The bench has no `ItemPort`. Each finish belongs to the same physical cabinet. |
 | B01, U01 | All [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. |
 | B02 | `Stowage_Refill` tops up each existing hotbar stack on request from unprotected, exact matches in the pack. The limit per stack is its list target or, for an unlisted variant, its native stack limit. Restock supplies the pack from a store. |
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to a matching pack. |
 | N01, N03 | `Stowage_Store_Controller` owns no cargo. It checks six adjacent faces for accessible cabinets and includes the accessible partner of a joined chest. It counts each store UUID once and skips other controllers, placed packs and liquid stores. |
 | N04 | Ordinary inserts try a matching locked drawer, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
 | N06 | The tag records the bound controller UUID in `StowageHome`. A preview is single-use. Recheck reach, pack and tag, membership and revisions before committing. A stale confirmation moves nothing. [See the worked example](Stowage.md#your-first-trip-home). |
+
+### Conversion, preferences and finishes
+
+**Replacing a chest.** All six kits use `StowageConvert` on Secondary. Only a closed, single-block `Furniture_*_Chest_Small` with 1–27 slots, block state information and the native item container qualifies. The Field Kit only converts. The five metal kits also upgrade lower tiers. Conversion rejects extra components, unopened loot, nested storage, changed stock and denied access or placement.
+
+On confirmation Stowage rechecks the watched inventory, hand, orientation and exact slots. It checks `MachinePermissions` for placement and raises `PlaceBlockEvent`. Success consumes one kit and replaces the shell with a chest or barrel of the chosen grade. Facing, slot indices, gaps and exact variants survive. Discard handles to the old inventory and resolve the new Cabinet. Offering a third-party item port alone gives no conversion support. See [one-stack transfers](Stowage.md#one-stack-at-another-inventory).
+
+**Player records.** `StowagePreferences` holds the player’s default and up to 64 records keyed by the root store UUID. Explicit overrides take precedence over passive history. Packing a cabinet saves its stock, locks and finish in `StowageStore`. Placing it again assigns a new ID. Resolve ports again and look up preferences with the new ID.
+
+**Sharing a preset.** The `Stowage_Store_Card` carries `StowagePreset` version 1. The four fields are `Version`, `Name`, `Order` and `Options`. The order selects Name, Source or Count. The options cover Hotbar first, Remember search and Remember open tab. Search and tab history, stock, store IDs and permissions stay off the card. Reading only previews the preset. An unsupported preset cannot be read or overwritten.
+
+**Applying a finish.** `StowageUseBrush` reads `StowageFinish` from a saved brush. The version 1 design stores body and trim. A cosmetic block state shares the cabinet’s identity and stock. Keep the join or barrel profile when changing colours. The quote covers the whole selected route, including matching members. Stowage rechecks the brush, membership, revisions and permissions before charging for changed surfaces. Refresh stale views. A controller can target linked cabinets or just its own block.
+
+### Pack and port behaviour
 
 **Pack metadata.** The item ID determines capacity. One higher `Stowage_<tier>_Kit` can skip tiers while preserving the `StowagePack` UUID, cargo, fittings, nine packing list entries and slot protection. Automatic transfers skip every tier of kit.
 
@@ -54,7 +70,12 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 
-The tests ran in separate disposable void worlds. Infinite API and Stowage passed 711 checks before shutdown and 192 after restart. All seven mods together passed 764 checks before shutdown and 218 after restart. Both diagnostic setups placed all 62 block variants in that build and verified their inventories or fluid cells after restart.
+The tests ran in separate disposable void worlds. Infinite API and Stowage ran conversion, personal settings and finishing together through a restart. An earlier run with all seven development mods also covered the six kits and two viewers sharing a card.
+
+- **Small chest conversions.** All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion.
+- **Personal settings.** Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private.
+- **Finishing and moving.** With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items.
+- Earlier runs checked the inventories and fluid cells of the placed packs and stores after restart.
 
 - A joined pair upgraded to Cobalt and kept both trays. The stock view counted 216 slots once. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.
 - A simulated player upgraded a worn Copper Pack to Adamantite and used Refill to take a hotbar stack from 3 to 16 torches. Slots 65 and 120 stayed protected after restart. Lifting the placed pack closed its old pipe connection. The testers broke a Field Pack and placed it again. It still held seven torches after restart.

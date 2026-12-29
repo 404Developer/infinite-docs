@@ -121,6 +121,10 @@ try {
   await decodeImages(stowageBench.locator('img'))
   const workshopGroup = stowageBench.getByLabel('Workshop group')
   const workshopSearch = stowageBench.getByLabel('Find an item or ingredient')
+  await workshopGroup.selectOption({ label: 'Finishing benches' })
+  assert.equal(await stowageBench.locator('li').count(), 1)
+  assert.match(await stowageBench.locator('li').innerText(), /Finishing Bench.*Stowage_Finishing_Bench/s)
+  await decodeImages(stowageBench.locator('img'))
   await workshopGroup.selectOption({ label: 'Liquid stores' })
   assert.equal(await stowageBench.locator('li').count(), 9)
   await workshopSearch.fill('Iron Kit')
@@ -137,6 +141,33 @@ try {
     assert.equal(await page.locator('.stowageTiers tbody tr').count(), 6)
     assert.equal(await page.locator('.stowageSetup img').count(), 3)
     await decodeImages(page.locator('.stowageSetup img'))
+    if (id === 'stores') {
+      await page.locator('article a[href="#guide/stowage-settings"]').first().click()
+      await page.getByRole('heading', { name: 'Preview before applying' }).waitFor()
+      await decodeImages(page.locator('.stowageExample img'))
+      await page.locator('article a[href="#guide/stowage-finishes"]').first().click()
+      const panel = page.locator('[data-stowage-finishes]')
+      await panel.waitFor()
+      await decodeImages(panel.locator('img'))
+      for (const [colours, key, cost] of [
+        ['Fern and Blackwood', 'Green_Blackwood', /blue flower.*yellow flower.*Blackwood plank/],
+        ['Indigo and Saffron', 'Blue_Yellow', /blue flower.*yellow flower/],
+        ['Lightwood and Heather', 'Lightwood_Violet', /Lightwood plank.*red flower.*blue flower/],
+      ]) {
+        await panel.getByLabel('Compare body and trim').selectOption({ label: colours })
+        const images = panel.locator('figure img')
+        assert.equal(await images.count(), 3)
+        await decodeImages(images)
+        for (const image of await images.all()) {
+          assert.ok((await image.getAttribute('src')).endsWith('_' + key + '.png'))
+          assert.ok((await image.getAttribute('alt')).includes(colours))
+        }
+        assert.match(await panel.getByRole('status').innerText(), cost)
+      }
+      await page.locator('article a[href="#guide/stowage-stores"]').first().click()
+      await page.locator('.stowageSetup img').first().waitFor()
+      await decodeImages(page.locator('.stowageSetup img'))
+    }
   }
   await page.locator('article a[href="#guide/stowage-compatibility"]').first().click()
   await page.locator('.stowageWall img').evaluate(img => img.decode())
@@ -151,7 +182,7 @@ try {
   await page.locator('.stowageChecks').first().waitFor()
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
-  console.log('Offline Stowage trip, recipes, artwork, controls, compatibility table and author page passed')
+  console.log('Offline Stowage trip, recipes, artwork, controls, Store Cards, finish comparisons, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -404,6 +435,8 @@ try {
     'guide/stowage-recipes',
     'guide/stowage-controls',
     'guide/stowage-stores',
+    'guide/stowage-settings',
+    'guide/stowage-finishes',
     'guide/stowage-liquids',
     'guide/stowage-compatibility',
     'guide/stowage-api',
