@@ -18,6 +18,7 @@ const anchors = {
   intake: 'disposal-and-compaction', compression: 'link-slots-with-compression',
   services: 'feeding-and-consumables', trades: 'portable-anvil-and-smithy',
   experience: 'store-experience-and-mend-gear', reels: 'listen-to-a-field-reel',
+  processing: 'keep-a-recipe-and-pack-the-costs', supply: 'issue-a-private-supply',
   'field-kit': 'open-the-field-kit', stacks: 'change-the-stack-limit',
 }
 const specific = {

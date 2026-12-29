@@ -212,17 +212,17 @@ test('a mixed batch keeps two grades distinct from their accessories even when n
   assert.doesNotMatch(exact, /Device_1_Card|Devices version 2/)
   const cards = stowageBills(rows, '', 'family:Accessories')
   assert.match(cards, /Showing 3 of 22.*Accessories 1.*No Workbench recipe.*Accessories 2.*Accessories 3/s)
-  assert.doesNotMatch(cards, /#item\/Stowage_|Admin only|Loot|Upgrade/)
+  assert.doesNotMatch(cards, /#item\/Stowage_|Operator-issued|Loot|Upgrade/)
   assert.match(stowageBills(rows, '', 'family:Accessories', 'Workbench'), /Showing 1 of 22/)
   assert.ok(added.every(({ id }) => !byItem.has(id)))
 
   // A pair of operator-issued items must remain searchable without adding recipes or costs.
   const confirmed = { ...reviewed }
   for (const item of added.filter(item => !pathsFor(item).length))
-    confirmed[item.id] = { family: 'Test supplies', route: 'admin-only', detail: 'Operator-issued', evidence: 'fixture' }
+    confirmed[item.id] = { family: 'Test supplies', route: 'admin-only', detail: 'Requires a grant', evidence: 'fixture' }
   const checked = withGuide(JSON.parse(output('stowage.json')), confirmed)
   const supplies = stowageBills(checked, '', 'family:Test supplies')
-  assert.match(supplies, /Showing 2 of 22.*No Workbench recipe.*Admin only.*Operator-issued.*Admin only.*Operator-issued/s)
+  assert.match(supplies, /Showing 2 of 22.*No Workbench recipe.*Operator-issued.*Requires a grant.*Operator-issued.*Requires a grant/s)
   assert.doesNotMatch(supplies, /Direct ingredients|#item\/Stowage_/)
   assert.match(stowageBills(checked, '', 'family:Test supplies', 'Workbench'), /No matches/)
   assert.equal(workshopCounts(checked).recipes, workshopCounts(rows).recipes)
@@ -646,11 +646,11 @@ test('only reviewed acquisition paths can label non-recipe items or create new w
   assert.match(stowageBills(rows, 'Stowage_Example_Pack', 'tools'), /Showing 1 of 15.*Direct ingredients/s)
   const family = stowageBills(rows, '', 'family:Samples & tools')
   assert.match(stowageBench(rows), /Samples &amp; tools/)
-  assert.match(family, /Showing 3 of 15.*Upgrade.*Loot.*Admin only.*Use &lt;example&gt;/s)
+  assert.match(family, /Showing 3 of 15.*Upgrade.*Loot.*Operator-issued.*Use &lt;example&gt;/s)
   assert.doesNotMatch(family, /Direct ingredients|<example>|#item\/Stowage_/)
   const unknown = stowageBills(rows, 'Stowage_Example_3')
   assert.match(unknown, /Acquisition unconfirmed/)
-  assert.doesNotMatch(unknown, /Upgrade|Loot|Admin only/)
+  assert.doesNotMatch(unknown, /Upgrade|Loot|Operator-issued/)
   for (const [id, data, message] of [
     ['Stowage_Unknown', guide.Stowage_Example_0, /Unknown Stowage guide item/],
     ['Stowage_Example_3', { route: 'loot' }, /Invalid family or acquisition/],

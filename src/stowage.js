@@ -47,16 +47,19 @@ U09 · Placed pack|An Iron Pack at ×1.5 with its first slot protected accepted 
 Packing-list Restock|A Gold Pack with an Advanced Compactor previewed nine Copper Bars from a barrel of 19. The preview changed neither inventory. Confirming Both left nine loose bars in the pack and ten in the barrel. A repeated confirmation and a fresh preview moved nothing.
 U06 · Compression|The 193-item workshop at 1417ffc78 passed the build, isolated inventory checks, strict checkMods and a restart on matching Hytale 0.8.3. The server checked all 152 Workbench outputs. An Iron Barrel linked 19 Copper Bars and nine bundles as 100 bars. A conflicting Compactor stayed in the player’s inventory. The loaded fitting could not be removed.
 One balance after restart|A crate, a bundle and a bar left nine bars. A preview added nothing. Inserting eight bundles brought the balance to 81 bars. The port offered no separate crate. After restart a request for 82 previewed 81 and took 81 once. A further request returned zero.
-Personal services and Field Reels|The 205-item workshop at 8f92b2501 passed the build, isolated checks and strict checkMods on matching Hytale 0.8.3. The server checked 164 Workbench outputs. Infinite API with Stowage and the full seven-mod family both passed through restart. The separate Lattice run at 66cc27991 still covers 192 items.
+Personal services and Field Reels|The 205-item workshop at 8f92b2501 passed the build, isolated checks and strict checkMods on matching Hytale 0.8.3. The server checked 164 Workbench outputs. Infinite API with Stowage and the full seven-mod family both passed through restart. The earlier Lattice run at 66cc27991 covered 192 items.
 B07 · Portable trades|The server checked cancellation, kit costs and explicit donor selection. The Anvil named a Copper Sword Foxglove for one Plant Fibre. The Smithy checked the recipe, spent the required materials and kept the name on the Iron Sword.
 U03 · Personal use|A protected serving stayed put. Apple pie applied regeneration and a food buff. A full pack blocked a bottle return. The server checked stamina, cooldowns, permission for harmful food, automatic Antidote and immunity. A claim change stopped automatic feeding. When access returned, one serving was spent.
 U10 · Experience|The solo run found no provider and created no XP. With Rootstock, a stale balance, rejected commit and withdrawn claim each blocked payment. After restart the carried capsule held 1,141 XP, the barrel capsule 28 and the player 27. Mending spent four of the original 1,200 points to repair seven durability.
 U08 · Private playback|The server checked sound packets for two simulated players. Only the listener received events from Rain on Canvas and Hearth Embers. Pause, resume, skip, shuffle, repeat, stop and walking away were exercised. Ejecting twice returned one reel. After restart only the ejected reel was available to automation. Real-client listening and partner media remain open.
-Still to test|Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, large networks and full partner trials remain open.`
+U11 · Private supply|The 207-item build at 1ace148dc passed the solo and seven-mod workshops through restart. Of two copper ore, one became the seed and a controller could extract only the other. A grant allowed one copy and then a stack of 25. A second viewer, a revoked permission and a denied claim each blocked use. The server also checked Creative operator status and protected slots.
+U07 · Processing|The 215-item build at 340a7821c passed the build, isolated inventory checks and strict checkMods on matching Hytale 0.8.3. The solo and seven-mod workshops checked 172 Workbench outputs and passed through restart. The server checked the oak pin, a cancelled cut, two quotes for one brick and the silver ore recipe with other mods installed.
+U07 · Saved heat|A placed pack stopped advancing when its section unloaded. A separate Automatic Furnace restarted with the original ore, three unspent sticks and time already on the clock. It finished once, leaving one Copper Bar and one charcoal. These server trials used simulated players. Physical clients, add-on recipes and live permission providers remain open.
+Still to test|Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, sustained network load and full partner trials remain open.`
 const drillTrial = 'A Gold Fern Pack started with 1,500 E in its Energy Cell. A [Circuitry Electric Drill](#item/Circuitry_Electric_Drill) in cargo slot 2 accepted exactly 512 E and switched to its low-charge model. The cell retained 988 E. The drill’s own limit kept this transfer below the standard cell limit of 1,024 E.'
 const portsTrial = 'Withdrawing permission blocked transfers through the existing liquid and energy ports. Lifting the pack closed both connections. Placing it again opened fresh ports. After restart, the Reservoir still held 1,750 mB of water and allowed access only from below. The cell still held 988 E and accepted input only.'
 const selectorTrial = 'The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.'
-const latticeTrials = `Lattice server tests|The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The new Compression fitting still needs a Lattice trial.
+const latticeTrials = `Lattice server tests|The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A08 have partial evidence. All eight remain open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The separate eight-mod build at 25e6786d8 paired 205 Stowage items from 87aece213 with Lattice based on 4b724e0d8. It passed through restart on 0.8.3. The corrected pipe faced the controller. These observations apply to that combined build.
 A01 · Shared views|One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used stockSources() to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
 A01 · Overlapping buses|At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. At 66cc27991 a direct Armoury bus counted and previewed one Iron Pickaxe with 23 durability. The Armoury still needs testing through overlapping routes.
 A01 · Counted stock|At 66cc27991 a placed Iron Pack with Extreme Stack previewed a deposit of 9,001 copper ore and stayed empty. It accepted all 9,001 in one transfer. The ordinary stack view showed 25. The network counted and previewed all 9,001 without moving them. After restart one withdrawal took 9,001 and the next took zero.
@@ -69,7 +72,11 @@ A04 · Competing Restock|At e25eb0903 the Return Tag preview showed 1 out for th
 A05 · Compacting|One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload. Nine withdrawals of nine from a second balance of 82 also left exactly one bar after reload.
 A06 · Fluids|A powered Import Bus moved 250 mB of a 1,000 mB offer, filling the water reservoir from 7,750 to 8,000 mB. The cistern retained 750 mB. The other three cells kept 24,000 mB of lava. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
 A07 · Lost access|A denied claim hid the stock. Cutting power or removing a bus left 64 torches available locally. A replacement bus restored access while the old handle stayed invalid.
-A08 · Still open|The Rover and the crafting CPU each competed with Restock in separate tests. The simultaneous four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores. Measure idle and busy tick times, catalogue updates and save size.`
+A05 · Linked Compression|A mounted group held a Copper Crate and a bar. The catalogue quoted 82 bars. Previewing 81 left it unchanged. Payment left one bar and 64 unrelated torches. Bundles and crates added no extra stock.
+A07 · Section boundary|After restart a remote drawer held 19 copper across a section boundary. Unloading the section closed both bus directions. Queries left it asleep. Explicitly loading the section restored the 19 copper. The old handle stayed invalid.
+A08 · Competing requests|At 25e6786d8 a Return Tag, a pipe, a Lua Rover and a crafting CPU competed for one last Copper Bar. The CPU took it at one store, the pack at 64 and the pipe at 256. With the pipe first, the receiving barrel got the bar at all three sizes. Repeated confirmation never paid twice. A waiting CPU held no Fibre. Cancelling a paid order refunded only its own inputs.
+A08 · Scale|At 1, 64 and 256 stores the bus saw all 720 changes across both boots. Each wall had 120 idle tick intervals and 120 edits per boot. The controller and cabinets alone occupied 551, 16,679 and 65,831 BSON bytes respectively. The bus used a change stamp. Each idle trial made 32 member checks and none after reload with the pipe removed.
+A08 · Empty control|At 256 stores the 95th percentile idle tick took 37.767 ms alongside 37.640 ms in a separate empty world on the same server. After restart those figures were 35.134 and 35.380 ms. This short test includes normal server activity. Longer trials on populated servers with claims and deep routes remain open.`
 const conversionTrial = 'All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion. A native chest with an active viewer refused conversion. When a claim denied placement after payment, the kit returned to its hotbar slot and the exact item variant returned to its original chest slot.'
 const settingsTrial = 'Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private. The card survived restart. A combined source, category and name search found the right stack after sorting by tag.'
 const finishTrial = 'With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items. A repacked chest joined a plain neighbour. The pair kept its separate finishes, stock and join through a Copper upgrade and restart.'
@@ -81,6 +88,11 @@ const kineticTrial = 'In the 0.8.3 diagnostic world, one link read the Store Con
 const externalTransfers = 'In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.'
 
 export const materials = {
+  Bench_WorkBench: 'Workbench',
+  Bench_Builders: 'Builder’s Workbench',
+  Bench_Furnace: 'Furnace block',
+  Bench_Campfire: 'Campfire',
+  Ingredient_Bar_Thorium: 'Thorium Bar',
   Any_Wood_Planks: 'Wood planks',
   Ingredient_Fibre: 'Plant Fibre',
   Ingredient_Stick: 'Stick',
@@ -237,6 +249,34 @@ export const workshopTables = {
       ['Field Reel Shore', '2 Plant Fibre, 1 Copper Bar, 1 Iron Bar', 'Pebble Shore'],
     ],
   },
+  'stowage-processing': {
+    caption: 'Crafting and stonecutting recipes', className: 'stowageTiers',
+    headers: ['Fitting', 'Workbench materials', 'Recipes'],
+    rows: [
+      ['Crafting Grid', '1 Blank Fitting, 1 Workbench, 2 Light Leather', 'Fieldcraft or tier 1'],
+      ['Stonecutter', '1 Blank Fitting, 1 Builder’s Workbench, 3 Iron Bars', 'Stone products'],
+    ],
+  },
+  'stowage-heat': {
+    caption: 'Furnace and smoker recipes', className: 'stowageTiers',
+    headers: ['Fitting', 'Workbench materials', 'Bench'],
+    rows: [
+      ['Furnace', '1 Blank Fitting, 1 Furnace block, 2 Copper Bars', 'Tier 1'],
+      ['Smoker', '1 Blank Fitting, 1 Campfire, 2 Iron Bars', 'Campfire'],
+      ['Blast Furnace', '1 Furnace fitting, 5 Copper Bars, 5 Iron Bars, 5 Thorium Bars, 5 Cobalt Bars', 'Tier 2 ore'],
+      ['Automatic Furnace', '1 Furnace fitting, 2 Gold Bars, 1 unit of Blue Crystal Shards', 'Tier 1'],
+      ['Automatic Smoker', '1 Smoker fitting, 2 Gold Bars, 1 unit of Blue Crystal Shards', 'Campfire'],
+      ['Automatic Blast Furnace', '1 Blast Furnace fitting, 2 Gold Bars, 1 unit of Blue Crystal Shards', 'Tier 2 ore'],
+    ],
+  },
+  'stowage-supply': {
+    caption: 'Supply permissions', className: 'stowageTiers',
+    headers: ['Fitting', 'Mode', 'Access'],
+    rows: [
+      ['Creative Supply', 'Creative', 'Root and Creative grant'],
+      ['Infinite Supply', 'Adventure', 'Survival grant'],
+    ],
+  },
   'stowage-fittings': {
     caption: 'Filter choices', className: 'stowageTiers',
     headers: ['Fitting', 'Samples', 'Match modes'],
@@ -307,6 +347,8 @@ Prepare for travel|Choose *Camp and carriers* for [Bedrolls and creature carrier
 Share or move stock|Filter by *Shared storage* for [Link Keys and Echo Drawers](#guide/stowage-shared) or *Transfer fittings* for [Hoppers and Pumps](#guide/stowage-automation).
 Process incoming items|Choose *Disposal and compaction* for the [reviewed disposal rule, Compactors, Fibre Bales and Pressed Felt](#guide/stowage-intake). The same group includes [Compression for linked slots](#guide/stowage-compression).
 Choose a service|Filter by *Personal services* for [Feeding and Consumables](#guide/stowage-services) or the [Experience Pump](#guide/stowage-experience). Use *Portable trades* for the [Anvil and Smithy](#guide/stowage-trades) and *Field reels* for [players and reels](#guide/stowage-reels).
+Run a batch|Filter by *Crafting and stonecutting* to [keep a recipe and pack the costs](#guide/stowage-processing) or *Furnaces and smokers* for [fuel, returns and automatic work](#guide/stowage-heat).
+Check the source|*Private supply* lists two [operator-issued fittings](#guide/stowage-supply) without recipes. They add no materials to the Workbench bill.
 !Looking in the launcher?|These items are outside pack 0.0.10 and its item and recipe counts. Return to [your first trip](#guide/stowage) or [check the controls](#guide/stowage-controls).`,
     { aliases: ['Stowage recipes', 'Stowage Workbench', ...tiers.slice(1).map(([tier]) => tier + ' Kit'), ...Object.values(materials).map(name => 'Stowage ' + name),
       ...(dyedPacks.length ? ['Dyed packs', ...dyedPacks.map(item => item.name)] : []),
@@ -502,6 +544,7 @@ Fit a pack|Open the [pack](#guide/stowage-controls) and choose *Move*. Click a f
 Fit a store|In a chest, ordinary or Limited Barrel or placed Travel Trunk, open *Fittings* above the inventory. Click a compatible fitting in your inventory to install it. Right-click a socket to remove it. Each half of a pair has its own sockets. From Field to Adamantite, a store has *1, 1, 2, 3, 4 or 5* sockets. [Drawers](#guide/stowage-drawers) use separate hardware.
 Move supplies on a timer|Use [Hoppers and Pumps](#guide/stowage-automation) to set one batch size and interval per fitting, then a direction for each connected face.
 Use a service|Preview [food and potions](#guide/stowage-services), [repair or upgrade gear](#guide/stowage-trades) or [move personal XP](#guide/stowage-experience). A [Reel Player](#guide/stowage-reels) has its own playback controls.
+Fit a station|[Pin a recipe](#guide/stowage-processing), [smelt or cook](#guide/stowage-heat) or check the operator permissions for [private supply](#guide/stowage-supply).
 Check the sockets|Try *Secondary* with an Input Filter on a nearby store or placed pack. A role fits once, even across grades. Select a socket, use the arrows to swap positions and choose *Pause* or *Enable*. A paused fitting keeps its settings and occupies its socket. Make room before removing a fitting. Its settings travel with it. [Disposal](#guide/stowage-intake) needs a fresh review after installation.
 Try a copper filter|Select the Input Filter and click a Copper Bar in your inventory or the open tray. This copies one sample and switches Default or In stock to *Exact stack*. Try *Allow* and deposit copper, then iron. Copper should go in and iron should stay with you. Choose *Deny* to reverse the rule.
 Pick a match|*Default* adds no extra rule. Default Pickup looks for the exact variant in the pack or its list. *Exact stack* ignores quantity but keeps item details. *Item type* follows the ID. *In stock* uses existing contents. Advanced modes can match a category, source mod or shared tag. *Item data* compares metadata for the same type. *Durability* checks current and maximum durability for that type.
@@ -660,6 +703,68 @@ Eject a reel|Right-click its loaded slot to return it to cargo. Check the input 
   )
 
   guide(
+    'stowage-processing',
+    'Stowage · Keep a recipe and pack the costs',
+    'Unreleased. Pin the wood for a Builder’s Workbench, collect just the missing materials and confirm one batch. The same grid handles stone recipes and timed work.',
+    '',
+    `
+Fit a station|Choose *Crafting and stonecutting* in the [illustrated recipes](#guide/stowage-recipes). Craft at *Workbench → Tinkering*. In *Fittings*, click the item in your inventory or use *Secondary* on a compatible block. Select the socket and choose *Recipes*. The Crafting Grid offers Fieldcraft and ordinary tier-one Workbench recipes.
+Choose a tray|Use a chest, barrel, Limited Barrel, placed Travel Trunk or an outer pack. A joined chest uses only the selected half. Controllers, shared channels, drawers, the Armoury and nested packs cannot run jobs.
+Find a recipe|Start with two oak trunks in a Field Pack. In *Find*, type ~bench builders~. Use the arrows to change recipes. Spaces and underscores work alike. Clicking a plain sample in cargo, inventory or the hotbar finds recipes that use it.
+Pin the wood|The nine cells on the left show ingredients in recipe order. The right side shows products and returns. Click the trunk cell and then an oak trunk. Right-click the cell to clear its pin. An unpinned cost can use a mixture of matching materials from several slots.
+Keep grid|Press *Keep grid* to save the recipe and pins on the fitting. They travel with it when removed. *Clear grid* forgets the recipe and pins. In a [furnace or smoker](#guide/stowage-heat), the selected fuel and paid heat stay with the fitting.
+Pack missing|Put four more oak trunks and three rocks in ordinary inventory. Choose *Pack missing* and check the seven items before pressing *Confirm*. This brings in only the shortfall for one batch, including any fuel. The whole delivery must fit. Equipment and hotbar samples stay put.
+Add to list|On a pack *Add to list* sets [packing targets](#guide/stowage-controls) for one batch without moving items. Higher targets stay in place. Pin your preferred materials first. A list holds nine entries, each up to one native stack.
+Make once|Check the offer and choose *Confirm once*. Six oak trunks and three rocks become one Builder’s Workbench. If stock changes, review the new offer before paying.
+Try stonecutting|Fit the Stonecutter and find ~stone brick stairs~. Check the brick cost, then make one batch. Only Builders recipes for stone products with IDs starting ~Rock_~ qualify. Two players can preview the same last brick. Only one can spend it.
+!Missing a recipe?|Check recipe knowledge, Memories and the [processing limits](#guide/stowage-api). Use ordinary materials in unprotected slots. Leave room for all returns. No crafting XP is awarded on the tested data.`,
+    { aliases: ['U07', 'Processing', 'Crafting Grid', 'Stowage Crafting Grid', 'Stonecutter', 'Stowage Stonecutter',
+      'Keep grid', 'Clear grid', 'Pack missing', 'Add to list', 'Pin a material', 'Make once',
+      'Retained recipes', 'Stonecutting'] },
+  )
+
+  guide(
+    'stowage-heat',
+    'Stowage · Smelt ore and cook with fuel',
+    'Unreleased. Choose ore, dust or food by its ingredient. Read the time and fuel bill, keep spare heat and decide when a station may repeat.',
+    '',
+    `
+Choose the fitting|Filter the [illustrated recipes](#guide/stowage-recipes) by *Furnaces and smokers*. Craft at *Workbench → Tinkering*. Install one version of a role in a [local tray or pack](#guide/stowage-processing). Select it in *Fittings* and choose *Recipes*. The Smoker uses Campfire recipes. The Blast Furnace uses tier-two Furnace timing.
+Pick ore by input|With Circuitry and Kinetic installed, ~bar silver~ can find dust and crushed silver recipes with different costs. Click a silver ore sample or search ~ore silver~. Check the left cell for the ore and the Furnace time of four seconds. A Blast Furnace accepts only a single ore ingredient producing a bar.
+Choose a fuel|Right-click a valid sample to change the default charcoal. Put that fuel in local cargo or use *Pack missing*. The fitting’s filter tests ingredients separately from fuel. Check the time, costs and returns. Choose *Make once* then *Confirm once*.
+Furnace from cold|One copper ore takes ten seconds and three sticks. You get one Copper Bar and one charcoal, with two seconds of heat left.
+Blast Furnace from cold|The same ore takes seven seconds and two sticks. You get one Copper Bar and one charcoal, with one second of heat left.
+Smoker from cold|One stick cooks a raw fish in two seconds. The remaining two seconds of heat can cook a second fish.
+Count the returns|Two eligible sticks earn one charcoal. Unused heat and progress towards the next return carry across batches. Burning charcoal earns no charcoal. Leave room for both the product and any return.
+Stay nearby|For a single timed batch stay in the same world within eight blocks of a placed station. Closing the page is fine. For work in a carried pack, keep your outer pack active. A held pack takes priority over a worn one.
+Repeat while loaded|On an automatic fitting choose *Repeat* then *Confirm repeat*. Use an unrestricted recipe. A placed station can keep working without you while loaded. It needs the owner’s permission and machine access in both directions on every face. The job never pulls from linked stores.
+Pause or stop|*Pause* in *Fittings* preserves progress. *Stop* in *Recipes* cancels the unfinished batch without charging for it and keeps the recipe. Stop before changing the recipe or moving the fitting to another host.
+Leave and return|The clock starts at the next half-second step and advances only while loaded. Tier-two silver uses 2.8 seconds of heat and finishes after three loaded seconds. Unloading the section suspends the timer. After reload it resumes from saved progress. There is no offline catch-up.
+!Why has work stopped?|Costs stay in ordinary slots until delivery. Another player or pipe can take them. Replace missing stock, clear output space or restore access. A changed recipe or fuel price can require *Stop* and a fresh selection. See the [restart trial](#guide/stowage-compatibility).`,
+    { aliases: ['U07 fuel', 'Smelting', 'Stowage Furnace', 'Automatic Furnace', 'Stowage Smoker', 'Automatic Smoker',
+      'Stowage Blast Furnace', 'Automatic Blast Furnace', 'Fuel returns', 'Charcoal return', 'Ore silver', 'Silver dust',
+      'Paid heat', 'Confirm repeat', 'Unloaded station', 'Repeat recipe'] },
+  )
+
+  guide(
+    'stowage-supply',
+    'Stowage · Issue a private supply',
+    'Unreleased. Set aside a real item and give authorised players a manual source of copies. Both fittings are operator-issued.',
+    '',
+    `
+!Before issuing a fitting|Only issue these on a test server where unlimited copies are intentional. Neither has a Workbench recipe. An operator supplies ~Stowage_Creative_Supply~ or ~Stowage_Infinite_Supply~. The survival recipe stays disabled pending an economy review. Anyone who receives copies can share them as ordinary items. Removing a grant does not recall delivered items.
+Check authority|Creative Supply needs a Creative operator with root permission and ~stowage.supply.creative~. Infinite Supply needs an Adventure player with ~stowage.supply.survival~ and the issued fitting. Check both mode and grant before installation. A denied claim blocks use.
+Choose the host|Use an outer pack or a compatible [local store](#guide/stowage-stores). Open *Fittings* and select the supply. Both versions share one role. They cannot be combined or installed in a nested pack.
+Pay for one seed|Put two copper ore in unprotected cargo. Click the stack to set one real item aside. One stays in cargo. Only a plain stackable item can seed a supply. Equipment, containers, fittings and items with special data are excluded.
+Take a copy|*Take one* delivers one copy to your inventory. *Take stack* delivers up to the native limit or the room available. For copper ore that is up to 25. Neither spends the seed. Each request checks the current player and access again, even on an open page.
+Check with a pipe|A pipe can take the one loose ore. The seed and potential copies never count as available stock for a controller, pipe, Return Tag or network. A player must deposit any copies they wish to share.
+Return seed to cargo|Make room and check the input filter. Press *Return seed to cargo* to release the original once, even while paused. Return it before changing the seed or removing the fitting. Breaking a fitted store keeps the seed packed with the fitting.
+!If access changes|A second viewer cannot inherit a grant. Revoking permission blocks copying and seed return. Check the claim and restore authorised access before recovering the seed. See [server checks and remaining trials](#guide/stowage-compatibility).`,
+    { aliases: ['U11', 'Stowage supply', 'Private supply', 'Creative Supply', 'Infinite Supply', 'Operator-issued',
+      'stowage.supply.creative', 'stowage.supply.survival', 'Take stack', 'Return seed to cargo', 'Supply seed'] },
+  )
+
+  guide(
     'stowage-drawers',
     'Stowage compacting drawers and Armoury',
     'Unreleased. See the same metal as bars, bundles or crates, store tools with their own condition, or add capacity and a utility to a drawer.',
@@ -754,7 +859,7 @@ Check shared storage|Count each backing store once. Repeat a confirmation and ch
   guide(
     'stowage-compatibility',
     'Stowage compatibility',
-    'Unreleased. All 18 integration checks remain open. The seven-mod workshop tested shared storage and partner automation. A separate Lattice build has partial results for A01–A07.',
+    'Unreleased. All 18 integration checks remain open. The seven-mod workshop tested shared storage and partner automation. A separate Lattice build has partial results for A01–A08.',
     '',
     `
 Workshop build|The default build passed isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip upgrade kits. A store with missing saved contents stays unavailable.
@@ -787,7 +892,7 @@ What still needs a client?|Try the [pack shortcuts and dyes](#guide/stowage-pack
 Planned network test|Lattice is the Applied Energistics 2 (AE2) project for Hytale. The four-bus test used torches. For a separate Glyph low-stock alert, put 64 ore in the drawer. Connect the drawer and controller to a powered network. Use a Glyph Link Port and Terminal to warn on a [Display](#guide/glyph-display) below 80 ore. Check that both the Display and the network terminal show 64 before a crafting job reserves any ore.
 Check a missing stack|For missing stock, check local access, the sample, available space and loaded neighbours before investigating network power or crafting reservations.
 !How to read the results|*Planned* means the trial is open. *Under test* records partial evidence. *Test double only* means a simulation exercised the interface. *Verified* needs a real pairing at the listed versions. *Limited* records a tested restriction. *Blocked* means an obstacle prevents the trial. See the [author notes](#guide/stowage-api) for the current ports.`,
-    { aliases: ['Lattice', 'Lattice bus', 'Lattice two-bus test', 'Lattice four-bus test', 'Lattice crafting CPU', 'checkMods', 'storage bus', 'Lattice priority', 'Lattice counted stock', 'Lattice equal priority', 'Lattice Export Bus', 'Lattice Interface', 'Lattice autocrafting', 'Rover race', 'Lattice Import Bus', 'drawer wall', 'Stowage diagnostic results', 'Stowage Stock Links', ...stowageChecks.flatMap(table => table.rows.map(([name, target]) => name + ' ' + target))] },
+    { aliases: ['Lattice', 'Lattice bus', 'Lattice two-bus test', 'Lattice four-bus test', 'Lattice crafting CPU', 'checkMods', 'storage bus', 'Lattice priority', 'Lattice counted stock', 'Lattice equal priority', 'Lattice Export Bus', 'Lattice Interface', 'Lattice autocrafting', 'Rover race', 'Lattice Import Bus', 'Lattice scale', 'Lattice section boundary', 'Lattice Compression', 'Lattice race', 'drawer wall', 'Stowage diagnostic results', 'Stowage Stock Links', ...stowageChecks.flatMap(table => table.rows.map(([name, target]) => name + ' ' + target))] },
   )
 
   guide(
@@ -813,6 +918,9 @@ Preserve the finish|S07 uses StowageFinishingTable for the bench. It has no Item
 Respect the route|Automation uses a null actor. Check the controller face, store face and any partner connection. The most restrictive combination applies. A whole-block lookup combines restrictions from all sides. MachinePermissions can deny access. A player’s manual menu ignores automation modes and still checks permissions.
 Preview a transfer|Use outputsOnly() for a generic pull. Simulate first. Stowage checks canInsertAll in order on copies. Ordinary inserts prefer locked or remembered samples, then matches, then eligible free space. Pack Stow stops after matches. Check previewInsertFrom before withdrawing. It refuses overlapping Stowage groups. Recheck before committing and account for actual quantities.
 Compare views|Compare storageKey by equality in one world. Cabinet keys describe sets of store IDs. Two unequal groups can still overlap. A controller with one member uses that member’s storageBase. A larger route keeps the controller position. Parcel handlers use the channel UUID for shared trays and packs, the first tray for ordinary pairs and the root for larger groups.
+Observe one face|At 87aece213 the development API added ~ItemPort.stockStamp()~ as an optional hint for background catalogues. Call it on the owning world thread. It covers both items and fluids visible through the current face. A null result means poll as usual. Compare each ~ItemPort.StockStamp~ by equality with the previous value for that endpoint. A change calls for a fresh read.
+Implement a stamp|Use an immutable opaque ~token()~ without live inventories or worlds. A preview leaves it unchanged. A committed edit to a member, a replacement or a membership change must invalidate the old view. If a policy or route can change independently, set ~dynamic()~ to true. Active observers refresh at their normal interval even if this stamp compares equal. Idle observers can skip enumerating the wall.
+Recheck every request|A stamp neither reserves stock nor grants access. Resolve the face again and check permissions, filters and power before each transfer. Stowage uses dynamic stamps for independent permissions, shared channels and liquid routes. Use ~stockSources()~ for a fresh count.
 Live stock sources|The development API adds ItemPort.stockSources(). Use matching development builds of Infinite API, Kinetic and Circuitry. The default returns the port itself. A Stowage controller or joined chest returns one live withdrawal view per backing store that allows output. Preserve the original face, permissions, filters and lifetime checks on every view, including through a pass-through filter.
 Count each store once|Count only the returned views. Use storageKey to count each backing store once. Two endpoints can have different storageBase positions and still share one balance. Omit the parent total. Withdraw through the selected view and query again for the next operation.
 Handle counted transfers|Use matching development builds. Call ~visitStock~ on each distinct output view and sum repeated entries per exact variant as ~long~. Use ~stockInputs(sample)~ to find ordered destinations, including empty ones. Only exceed a native stack when the selected view opts in with ~bulkStock()~. Pass a one-item sample and a positive ~int~ count up to 2,147,483,647 to ~insertStock~ or ~extractStock~. Simulate first, recheck the route and use the amount actually returned.
@@ -830,6 +938,13 @@ Check the price|For each form, multiply the ratios from the base up to that form
 Expose one balance|Use ~stockInputs(sample)~ for any eligible form. ~insertStock~ returns the number of those items accepted. Eight Copper Bundles add 72 bars. Use ~stockSources()~, ~visitStock~ and ~extractStock~ for the base form only. The other slots show alternative withdrawals for the player. Simulate first and charge only the amount returned. Never add the displayed forms together.
 Fitting ports|Use the same development builds when testing [Hoppers and Pumps](#guide/stowage-automation).
 Time a transfer|Pipeline stores the fitting’s face directions, interval, batch and advanced samples. MachineFeed checks the world tick, local port mode and permissions at both ends. A Hopper tries one push before one pull. A Pump makes one successful transfer per pulse through a store or a placed pack’s Reservoir.
+Processing and supply|See [retained recipes](#guide/stowage-processing), [fuel and repeat jobs](#guide/stowage-heat) and [operator-issued fittings](#guide/stowage-supply) for controls.
+Keep local orders|U07 stores the saved recipe, pins, chosen fuel and paid heat on the fitting. A running ~WorkOrder~ also identifies the owner and original host. Resolve the local tray and exact socket. Recheck the recipe, bill, access and cargo at each step. Read ~Processing.elapsed(world, pos, socket)~ for loaded local progress in milliseconds. A missing or stopped order returns −1.
+Offer a compatible recipe|Allow up to nine ingredients and six deterministic products with the primary product first. The display has ten return slots. Exclude explicit fuel ingredients, special heat flags, required augments, input metadata, unsafe stock and oversized products. Check knowledge and Memories. Use positive fire times and a maximum of ten minutes per batch. The Smoker uses Campfire recipes. The Blast Furnace requires one ~Ore_~ ingredient and an ~Ingredient_Bar_~ result.
+Commit once|A quote leaves the costs available to other users and ports. Skip protected, reserved, excluded and compressed slots. Recheck filters and fit all inputs, fuel, products and returns in one local transaction. Save the fitting, remaining heat, fuel return progress and cargo together. Unloaded time earns no work.
+Handle crafting events|Manual completion fires cancellable ~CraftRecipeEvent.Pre~ before payment and one ~CraftRecipeEvent.Post~ on success. Repeat requires an unrestricted recipe and emits no player events. The tested data and Rootstock provider offer no crafting XP award. The Experience Pump remains separate.
+Guard private supply|U11 checks game mode, live permissions and host access on the world thread. Check the host identity, revision and exact fitting on each action. Store one plain, stackable item in ~SupplySeed~ outside the tray. Recheck the grant before committing a seed edit or delivering copies. A packed store must keep that item.
+Exclude virtual stock|Never expose a seed or potential copies through item ports, controllers, Return Tags or catalogue totals. Deliver only the amount that fits the requesting player’s inventory, up to one native stack. Restore a seed once through the host input filter. A revoked grant also blocks seed return.
 Personal services|See [personal consent](#guide/stowage-services), [portable trades](#guide/stowage-trades), [XP targets](#guide/stowage-experience) and [Field Reels](#guide/stowage-reels) for the controls.
 Check the local service|B07, U03 and U10 use ~ServiceHost~ for the current physical tray or outer pack. Recheck access, host revision, fitting identity, filters and eligible slots. ~ServicePanel~ rebuilds the ~ServiceJob~ quote on confirmation. A changed quote needs review. Anvil and Smithy trades require a selected slot. Resolve the actual repair kit or donor and check the live recipe bill before committing.
 Keep consent personal|~StowageServices~ stores a player’s ~Food~, ~Drink~ and ~Experience~ bindings. Each identifies the host, fitting and mode. Experience also records the target level and provider name. Check the player, Adventure mode, active pack or placement range, claim and current filters on each attempt. A selected preview slot does not restrict automatic use. Harmful food requires ~stowage.services.harmful~ and manual confirmation. Keep the dose and native potion cooldowns together.
@@ -884,9 +999,11 @@ Tool selection|${selectorTrial}
 ${currentTrials}
 ${latticeTrials}
 Reproduce the combined test|On the combined ~feature/stowage-lattice~ branch at 66cc27991, run ~./gradlew checkMods selfTest -PkineticTest=stowageLattice~ with matching 0.8.3 assets.
+Repeat the scale test|For the boundary and scale trials at 25e6786d8, use JDK 25 on the same combined branch with matching assets. Run ~./gradlew selfTest -PkineticTest=stowageLattice~ and compare ~stowageLattice.jars.sha256~ and the Freeze and Resume logs in ~build/selftest-server~.
 !Still open|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals. See the [preview checklist](#guide/stowage-coverage) for each remaining test.
 !Proposed catalogue|The optional interface still needs agreement with Lattice. It would page through permitted variants and fluids by persistent member ID. Keep visible, extractable and reserved amounts separate from capacity. Recheck caller, face, claim and revision before committing. Reject stale or repeated transfers. Refresh changed pages and release watchers on disconnect. See the [open trials](#guide/stowage-compatibility).`,
-    { aliases: ['ExperienceProvider', 'ExperienceProvider.register', 'PersonalExperience', 'ReelMedia', 'ReelMedia.register', 'ReelMedia.Recording', 'StowageServices', 'ServiceHost', 'ServiceJob',
+    { aliases: ['ItemPort.stockStamp()', 'stockStamp', 'StockStamp', 'WorkOrder', 'Processing.elapsed', 'SupplySeed', 'CraftRecipeEvent.Pre', 'CraftRecipeEvent.Post',
+      'ExperienceProvider', 'ExperienceProvider.register', 'PersonalExperience', 'ReelMedia', 'ReelMedia.register', 'ReelMedia.Recording', 'StowageServices', 'ServiceHost', 'ServiceJob',
       'StowageCamp', 'StowageCampSleep', 'StowageWilds', 'StowagePlans', 'Carriers/*.bson', 'StackSpace', 'Compression records', 'Compression recipe ID', 'insertStock', 'extractStock', 'Disposal.admit', 'Compactor.after', 'Stowage:Fibre', 'StowageSeat', 'StowageChannel', 'ChannelPackPort', 'MachineFeed', 'stowageLattice', 'PackUnit', 'PackCanvas', 'Rechargeable.find', 'EnergyLookup', 'FluidStore.gated', 'stowage.network.recover', 'StowageFitting', 'visitStock', 'stockInputs', 'Compaction.register', 'Compaction.Recipe', 'bulkStock', 'FluidLookup.storageKey', 'StowageConvert', 'StowagePreferences', 'StowagePreset', 'StowageFinish', 'StowageFinishingTable', 'Stowage API', 'StowagePack', 'ProtectedHigh', 'ItemPort', 'storageKey', 'stockSources', 'ItemPort.stockSources()', 'StockView', 'PortableStorage', 'stock catalogue', 'FluidLookup.findAll', 'FluidLookup.identity', 'StowageLiquid', 'StowageStore'] },
   )
 }

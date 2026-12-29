@@ -57,6 +57,26 @@
   "Stowage_Field_Reel_Rain": { "family": "Field reels" },
   "Stowage_Field_Reel_Hearth": { "family": "Field reels" },
   "Stowage_Field_Reel_Shore": { "family": "Field reels" },
+  "Stowage_Crafting_Grid": { "family": "Crafting and stonecutting" },
+  "Stowage_Stonecutter": { "family": "Crafting and stonecutting" },
+  "Stowage_Furnace": { "family": "Furnaces and smokers" },
+  "Stowage_Blast_Furnace": { "family": "Furnaces and smokers" },
+  "Stowage_Smoker": { "family": "Furnaces and smokers" },
+  "Stowage_Automatic_Furnace": { "family": "Furnaces and smokers" },
+  "Stowage_Automatic_Blast_Furnace": { "family": "Furnaces and smokers" },
+  "Stowage_Automatic_Smoker": { "family": "Furnaces and smokers" },
+  "Stowage_Creative_Supply": {
+    "family": "Private supply",
+    "route": "admin-only",
+    "detail": "Creative mode requires root permission and stowage.supply.creative.",
+    "evidence": "mods/stowage/README.md#issue-a-private-supply"
+  },
+  "Stowage_Infinite_Supply": {
+    "family": "Private supply",
+    "route": "admin-only",
+    "detail": "Adventure mode requires stowage.supply.survival. The survival recipe is disabled.",
+    "evidence": "mods/stowage/README.md#issue-a-private-supply"
+  },
   "Stowage_Hopper": { "family": "Transfer fittings" },
   "Stowage_Advanced_Hopper": { "family": "Transfer fittings" },
   "Stowage_Pump": { "family": "Transfer fittings" },

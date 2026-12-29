@@ -75,6 +75,33 @@ const layouts = {
     ],
     caption: 'The two players take the same reels. The name on the reel can differ from the title shown during playback.',
   },
+  'stowage-processing': {
+    stores: [
+      ['Crafting_Grid', 'Keep the oak sample'],
+      ['Field_Pack', 'Start with two trunks'],
+      ['Stonecutter', 'Cut stone instead'],
+    ],
+    caption: 'A Field Pack has one socket. Fit the Crafting Grid for the oak example. Swap it for the Stonecutter to try a stone recipe.',
+  },
+  'stowage-heat': {
+    stores: [
+      ['Furnace', 'Smelt once'],
+      ['Smoker', 'Cook once'],
+      ['Blast_Furnace', 'Smelt ore once'],
+      ['Automatic_Furnace', 'Repeat smelting'],
+      ['Automatic_Smoker', 'Repeat cooking'],
+      ['Automatic_Blast_Furnace', 'Repeat ore batches'],
+    ],
+    caption: 'Choose one version per role. Each automatic fitting also offers a single batch. The Furnace block is an ingredient in the basic Furnace fitting.',
+  },
+  'stowage-supply': {
+    stores: [
+      ['Creative_Supply', 'Creative operator'],
+      ['Field_Barrel', 'One physical seed'],
+      ['Infinite_Supply', 'Adventure grant'],
+    ],
+    caption: 'Fit one supply in the barrel. A second player needs their own permission, even with the same barrel open.',
+  },
   'stowage-automation': {
     stores: [['Stowage_Hopper', 'Move items'], ['Field_Barrel', 'Fit the middle store'], ['Stowage_Pump', 'Move liquid']],
     caption: 'Use a Hopper between two item stores or a Pump between two tanks. Choose the world faces in Transfer settings.',

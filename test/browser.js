@@ -192,6 +192,9 @@ try {
   for (const [family, n, id, materials] of [
     ['Portable trades', 2, 'Stowage_Portable_Smithy', /4× Iron Bar.*3× Gold Bar.*Light Leather/s],
     ['Personal services', 5, 'Stowage_Consumable', /2× Copper Bar.*Empty Potion Bottle/s],
+    ['Crafting and stonecutting', 2, 'Stowage_Crafting_Grid', /Blank Fitting.*Workbench.*2× Light Leather/s],
+    ['Furnaces and smokers', 6, 'Stowage_Blast_Furnace', /1× Furnace.*5× Iron Bar.*5× Thorium Bar.*5× Cobalt Bar/s],
+    ['Private supply', 2, 'Stowage_Infinite_Supply', /Operator-issued.*Adventure.*stowage\.supply\.survival/s],
     ['Field reels', 5, 'Stowage_Field_Reel_Shore', /Pebble Shore|2× Plant Fibre.*Copper Bar.*Iron Bar/s],
   ]) {
     await workshopSearch.fill('')
@@ -208,6 +211,8 @@ try {
     ['automation', 'Timed transfer settings', 5],
     ['services', 'Personal service recipes', 5, 4], ['trades', 'Portable trade recipes', 2],
     ['experience', 'Experience Pump operations', 4], ['reels', 'Reel Player and Field Reel recipes', 5, 5],
+    ['processing', 'Crafting and stonecutting recipes', 2], ['heat', 'Furnace and smoker recipes', 6, 6],
+    ['supply', 'Supply permissions', 2],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
   ]) {
@@ -240,6 +245,9 @@ try {
     if (id === 'services') assert.match(await page.locator('article').innerText(), /First eligible slot.*Poison myself.*Enable auto.*Confirm auto.*Stop other host/s)
     if (id === 'trades') assert.match(await page.locator('article').innerText(), /Iron 10%.*Goblin 0%.*right-click.*donor.*Thorium.*Memories/s)
     if (id === 'experience') assert.match(await page.locator('article').innerText(), /No unique XP provider.*0 to 999.*1,040.*1,141.*28.*27/s)
+    if (id === 'processing') assert.match(await page.locator('article').innerText(), /bench builders.*Keep grid.*Pack missing.*seven items.*Add to list.*Confirm once/s)
+    if (id === 'heat') assert.match(await page.locator('article').innerText(), /bar silver.*ore silver.*three sticks.*charcoal.*eight blocks.*Confirm repeat.*no offline catch-up/s)
+    if (id === 'supply') assert.match(await page.locator('article').innerText(), /stowage\.supply\.creative.*stowage\.supply\.survival.*Take stack.*25.*Return seed to cargo/s)
     if (id === 'reels') {
       assert.match(await page.locator('article').innerText(), /Rain on Canvas.*Hearth Embers.*Pebble Shore.*Play.*Pause.*Resume.*Restart.*Shuffle.*ten blocks.*two simulated players/s)
       assert.equal(await page.locator('audio, video, embed, iframe').count(), 0)
@@ -282,6 +290,7 @@ try {
   assert.equal(await page.locator('.stowageChecks tbody tr').count(), 18)
   assert.match(await page.locator('article').innerText(), /Signals Hopper.*Circuitry Item Filter.*Glyph Terminal.*Link Port.*21 bars.*fresh preview moved five once/s)
   assert.match(await page.locator('article').innerText(), /1417ffc78.*152 Workbench outputs.*81 bars.*66cc27991.*9,001 copper ore.*797 more.*675 copper ore.*673.*Interface/s)
+  assert.match(await page.locator('article').innerText(), /340a7821c.*172 Workbench outputs.*25e6786d8.*205 Stowage items.*720 changes/s)
   const charging = page.locator('article section').filter({ has: page.getByRole('heading', { name: 'I05 · Drill charging' }) })
   assert.match(await charging.innerText(), /1,500 E.*512 E.*low-charge model.*988 E/s)
   assert.equal(await charging.getByRole('link', { name: 'Circuitry Electric Drill' }).getAttribute('href'), '#item/Circuitry_Electric_Drill')
@@ -294,6 +303,7 @@ try {
   await page.locator('.stowageChecks').first().waitFor()
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
+  assert.match(await page.locator('article').innerText(), /ItemPort\.stockStamp\(\).*dynamic\(\).*WorkOrder.*CraftRecipeEvent\.Pre.*SupplySeed/s)
   assert.match(await page.locator('article').innerText(), /Stowage_Compression.*Ratios.*Balance.*restore the exact original chain.*stockInputs.*72 bars/is)
   await page.locator('article a[href="#guide/stowage-coverage"]').first().click()
   const checklist = page.locator('[data-stowage-checklist]')
@@ -310,7 +320,11 @@ try {
   await findCheck.fill('F05')
   assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*between worlds/s)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 41)
+  assert.equal(await checklist.locator('dt').count(), 43)
+  await findCheck.fill('U07')
+  assert.match(await checklist.locator('dd').innerText(), /Pin oak.*Stonecutter.*restart.*add-on recipes/s)
+  await findCheck.fill('U11')
+  assert.match(await checklist.locator('dd').innerText(), /Creative and Adventure.*seed stayed private.*economy/s)
   await findCheck.fill('U08')
   assert.match(await checklist.locator('dd').innerText(), /one or twelve reels.*two-player simulation.*real clients/s)
   await findCheck.fill('U10')
@@ -333,7 +347,7 @@ try {
   await findCheck.fill('')
   await progress.selectOption({ label: 'Under test' })
   await section.selectOption({ label: 'Lattice' })
-  assert.equal(await checklist.locator('dt').count(), 7)
+  assert.equal(await checklist.locator('dt').count(), 8)
   assert.match(await checklist.locator('dd').first().innerText(), /displayed 18.*11 for both.*reload.*Four buses.*64 torches.*reconnection and restart.*Armoury/s)
   await findCheck.fill('9,001')
   assert.match(await checklist.locator('dd').innerText(), /Iron Pack.*9,001 copper ore once/s)
@@ -347,8 +361,10 @@ try {
   assert.match(await checklist.locator('dd').innerText(), /Nine withdrawals of nine.*second balance of 82.*one after reload/s)
   await findCheck.fill('A06')
   assert.match(await checklist.locator('dd').innerText(), /250 of 1,000 mB.*9,000 mB stored and 7,000 mB free/s)
+  await findCheck.fill('A07')
+  assert.match(await checklist.locator('dd').innerText(), /both bus directions.*19 copper/s)
   await findCheck.fill('A08')
-  assert.match(await checklist.getByRole('status').innerText(), /No matches/)
+  assert.match(await checklist.locator('dd').innerText(), /25e6786d8.*1, 64 and 256 stores.*720 changes.*empty control/s)
   await findCheck.fill('')
   await progress.selectOption({ label: 'All stages' })
   assert.equal(await checklist.locator('dt').count(), 8)
@@ -620,6 +636,9 @@ try {
     'guide/stowage-trades',
     'guide/stowage-experience',
     'guide/stowage-reels',
+    'guide/stowage-processing',
+    'guide/stowage-heat',
+    'guide/stowage-supply',
     'guide/stowage-fittings',
     'guide/stowage-drawers',
     'guide/stowage-settings',
