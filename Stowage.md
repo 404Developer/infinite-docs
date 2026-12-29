@@ -125,7 +125,9 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 
 **Set up slot 1.** Switch **Cargo slot 1** from **Manual** to **Automatic**. Only the first slot is serviced. Protection there stops the exchange. Set **Flow** to **Input** to empty containers into the tank or **Output** to fill them. **Both** and **Off** leave automatic tank service idle.
 
-**Connect a pipe or cable.** Choose **All faces** or a world face and set **Flow**. Only a placed pack exposes these connections. To try an Energy Cell, select it and click a single compatible rechargeable tool in unprotected cargo. A real charging trial remains open.
+**Connect a pipe or cable.** Choose **All faces** or a world face and set **Flow**. Only a placed pack exposes these connections. To try an Energy Cell, select it and click a single compatible rechargeable tool in unprotected cargo.
+
+**Check a charge.** With 1,500 E in the cell, the Circuitry Electric Drill took 512 E and left 988 E. The drill switched to its low-charge model. See the [seven-mod trial](#compatibility) for port settings after reload.
 
 **Make the fittings.** Choose **Pack tools, tanks and cells** in the [workshop](http://127.0.0.1:4173/#guide/stowage-recipes). At **Workbench → Tinkering** each standard recipe starts with one [Blank Fitting](#fittings-and-filters). Each advanced recipe uses the corresponding standard fitting.
 
@@ -437,7 +439,13 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Storage wall test.** The standalone storage wall test on the matching 0.8.3 server and assets passed before and after restart. Blocking a connector gap cut off the branch. A protected region stayed unchanged. Two access points shared the same six stores. After reload the locked drawer held 19 copper bars and the linked Fluid Drawer held 560 mB of water. The input still refused extraction.
 
-**Workshop snapshot.** The workshop snapshot at [9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The server run preceded dedicated pack utility tests. Real charging, physical clients, multiplayer and full partner trials remain open.
+**Workshop snapshot.** The workshop snapshot at [9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients, multiplayer and full partner trials remain open.
+
+**I05 · Drill charging.** A Gold Fern Pack started with 1,500 E in its Energy Cell. A Circuitry Electric Drill in cargo slot 2 accepted exactly 512 E and switched to its low-charge model. The cell retained 988 E. The drill’s own limit kept this transfer below the standard cell limit of 1,024 E.
+
+**Pack ports on reload.** Withdrawing permission blocked transfers through the existing liquid and energy ports. Lifting the pack closed both connections. Placing it again opened fresh ports. After restart, the Reservoir still held 1,750 mB of water and allowed access only from below. The cell still held 988 E and accepted input only.
+
+**Tool selection.** The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.
 
 **Open workshop checks.** These include physical client controls and labels, crafting and chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
 
@@ -468,7 +476,7 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 
 **Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
 
-All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. A01, A02, A05 and A06 are under test with a real partner build. Each still needs the remaining cases.
+All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. I05 covers the drill test so far. A01, A02, A05 and A06 are under test with a separate Lattice build. Each still needs the remaining cases.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested versions | Status |
 | --- | --- | --- | --- | --- |
@@ -476,7 +484,7 @@ All **18 checks** are open. The pack column shows what is available today. The t
 | I02 | Native containers and third-party ports | Hytale 0.8.x, add-ons separate | None | Planned |
 | I03 | Custom variants, fluids and recipes | Separate add-ons | None | Planned |
 | I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | None | Planned |
-| I05 | Circuitry pipes, power and readings | 0.9.0 | None | Planned |
+| I05 | Circuitry pipes, power and readings | 0.9.0 | None | Under test |
 | I06 | Signals automation and fill levels | 0.9.0 | None | Planned |
 | I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | None | Planned |
 | I08 | Glyph Terminal, Display and Rover | 0.9.0 | None | Planned |

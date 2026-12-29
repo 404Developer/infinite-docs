@@ -25,7 +25,7 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
     for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
     assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
     assert.match(page, /Standard checkMods.*solo workshop.*seven playtest JARs passed with matching 0\.8\.3 assets/)
-    assert.match(page, /5c390b148.*standalone storage wall test at 9b45ce5aa.*restart.*real charging trial remains open/is)
+    assert.match(page, /5c390b148.*standalone storage wall test at 9b45ce5aa.*restart.*strict seven-mod run.*after reload.*Electric Drill.*512 E.*988 E.*simulated/is)
     assert.match(page, /Lattice 0\.1\.0 at 4b724e0d8.*362ac99d8.*A01, A02, A05 and A06 have partial evidence/s)
     assert.doesNotMatch(page, /need a partner build|blocked until matching assets|A01–A08 need a Lattice build/i)
     assert.match(page, /Record a trial[\s\S]*restart[\s\S]*log or screenshot/)
@@ -61,15 +61,15 @@ test('partial groups link to current controls and planned groups lead to the che
   for (const term of ['Stowage checklist', 'Echo Drawer', 'Bedroll'])
     assert.equal(search(term)[0].href, checklist, term)
   assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 6 of 63 checks/)
-  assert.match(checklistResults('B06', 'Packs', 'Playable in part'), /pack-tools.*Reservoir.*nine slots.*real charging/s)
+  assert.match(checklistResults('B06', 'Packs', 'Playable in part'), /pack-tools.*Reservoir.*nine slots.*512 E.*988 E.*1,750 mB.*restart/s)
   assert.match(checklistResults('N02', 'Controllers and links', 'Playable in part'), /stowage-network.*Marked drawers.*Linking Tool/s)
   assert.match(checklistResults('N05', 'Controllers and links', 'Planned'), /Shared stores/)
   assert.match(checklistResults('nesting', 'Packs', 'Playable in part'), /B03 · .*Nesting/)
   assert.match(checklistResults('nesting', 'Packs', 'Planned'), /No matches/)
 })
 
-test('standard workshop and four Lattice scenarios leave formal compatibility checks open', () => {
-  const partial = ['A01', 'A02', 'A05', 'A06']
+test('standard workshop, drill charging and four Lattice scenarios leave formal compatibility checks open', () => {
+  const partial = ['I05', 'A01', 'A02', 'A05', 'A06']
   for (const row of trials) {
     const status = row.id === 'I01' ? 'Server tested' : partial.includes(row.id) ? 'Under test'
       : row.id.startsWith('A') ? 'Planned' : 'Diagnostic only'
@@ -79,7 +79,8 @@ test('standard workshop and four Lattice scenarios leave formal compatibility ch
     assert.equal(row.versions, 'None')
     assert.equal(search(row.id)[0].href, '#guide/stowage-compatibility')
   }
-  assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 9 of 63 checks/)
+  assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 8 of 63 checks/)
+  assert.match(checklistResults('I05', 'Partner trials', 'Under test'), /Circuitry.*512 E.*1,500 E.*988 E.*filtered pipes/s)
   assert.match(checklistResults('', 'Partner trials', 'Server tested'), /I01 · .*API and Stowage/)
   assert.match(checklistResults('Rover', 'Partner trials'), /switched off before saving/)
   assert.match(checklistResults('', 'Lattice', 'Under test'), /Showing 4 of 63 checks.*A01 · .*18 and previewed 14.*11 for both/s)

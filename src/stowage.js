@@ -29,7 +29,10 @@ const packSummary = dyedPacks.length ? 'six pack tiers with ' + dyedPacks.length
 // Keep previous diagnostic results separate from the current workshop catalogue.
 const standardWorkshop = 'Standard checkMods passed with the original launcher server and matching 0.8.3 assets. At 5c390b148 the solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.'
 const networkTrial = 'The standalone storage wall test on the matching 0.8.3 server and assets passed before and after restart. Blocking a connector gap cut off the branch. A protected region stayed unchanged. Two access points shared the same six stores. After reload the locked drawer held 19 copper bars and the linked Fluid Drawer held 560 mB of water. The input still refused extraction.'
-const snapshotTrial = 'The workshop snapshot at 9b45ce5aa passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The server run preceded dedicated pack utility tests. Real charging, physical clients, multiplayer and full partner trials remain open.'
+const snapshotTrial = 'The workshop snapshot at 9b45ce5aa passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients, multiplayer and full partner trials remain open.'
+const drillTrial = 'A Gold Fern Pack started with 1,500 E in its Energy Cell. A [Circuitry Electric Drill](#item/Circuitry_Electric_Drill) in cargo slot 2 accepted exactly 512 E and switched to its low-charge model. The cell retained 988 E. The drill’s own limit kept this transfer below the standard cell limit of 1,024 E.'
+const portsTrial = 'Withdrawing permission blocked transfers through the existing liquid and energy ports. Lifting the pack closed both connections. Placing it again opened fresh ports. After restart, the Reservoir still held 1,750 mB of water and allowed access only from below. The cell still held 988 E and accepted input only.'
+const selectorTrial = 'The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.'
 const latticeTrial = 'The separate combined build 362ac99d8 paired Stowage 5c390b148 with Lattice 0.1.0 at 4b724e0d8. Strict server tests passed with matching 0.8.3 assets, including after reload. Four trials have partial evidence. A01 tested shared views. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used stockSources() to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.'
 const priorityTrial = 'With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.'
 const pressTrial = 'One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.'
@@ -207,12 +210,13 @@ Swap by hand|Press *P*, open *Fittings*, select the Tool Selector and right-clic
 Make room for a tank or cell|Empty the last nine cargo slots and remove their protection before fitting each unit in *Move*. Each takes one socket and nine slots. An Iron Pack with a *Reservoir* and an *Energy Cell* has 36 usable slots left. Empty a unit before pausing or removing it. Removing it restores the slots.
 Exchange liquid|Select the Reservoir in *Fittings*. Click a single compatible bucket or canister in an unprotected cargo slot. A full container pours into the tank and an empty one takes liquid out. Check the gauge. Only one liquid fits at a time and the container stays in its slot.
 Set up slot 1|Switch *Cargo slot 1* from *Manual* to *Automatic*. Only the first slot is serviced. Protection there stops the exchange. Set *Flow* to *Input* to empty containers into the tank or *Output* to fill them. *Both* and *Off* leave automatic tank service idle.
-Connect a pipe or cable|Choose *All faces* or a world face and set *Flow*. Only a placed pack exposes these connections. To try an Energy Cell, select it and click a single compatible rechargeable tool in unprotected cargo. A real charging trial remains open.
+Connect a pipe or cable|Choose *All faces* or a world face and set *Flow*. Only a placed pack exposes these connections. To try an Energy Cell, select it and click a single compatible rechargeable tool in unprotected cargo.
+Check a charge|With 1,500 E in the cell, the [Circuitry Electric Drill](#item/Circuitry_Electric_Drill) took 512 E and left 988 E. The drill switched to its low-charge model. See the [seven-mod trial](#guide/stowage-compatibility) for port settings after reload.
 Choose a fitting|See the [Workbench recipes](#guide/stowage-recipes) for all six fittings and the [filter choices](#guide/stowage-fittings) for advanced matching. Return to [pack controls](#guide/stowage-controls) for upgrades and protection.`,
     { aliases: ['Pack canvas', 'Canvas', 'Dye a pack', 'Wash a pack', 'Pack colours', 'Open Pack', 'Toggle fitting', 'Pack shortcuts',
       'Select Tool', 'Tool Selector', 'Advanced Tool Selector', 'Manual swap', 'Reservoir', 'Advanced Reservoir', 'Pack tank',
       'Stowage_Open_Pack', 'Stowage_Toggle_Fitting', 'Stowage_Select_Tool', 'Manual tool swap', 'Pack tooltip',
-      'Energy Cell', 'Advanced Energy Cell', 'Cargo slot 1', 'B05', 'B06', 'B10'] },
+      'Energy Cell', 'Advanced Energy Cell', 'Cargo slot 1', 'Charge a drill', 'Pack charging', 'B05', 'B06', 'B10'] },
   )
 
   guide(
@@ -386,7 +390,7 @@ Check shared storage|Count each backing store once. Repeat a confirmation and ch
   guide(
     'stowage-compatibility',
     'Stowage compatibility',
-    'Unreleased. All 18 integration checks are open. Four Lattice trials have partial server evidence. The diagram shows a separate planned trial.',
+    'Unreleased. All 18 integration checks are open. Circuitry drill charging and four separate Lattice trials have partial server evidence. The diagram shows a separate planned trial.',
     '',
     `
 Workshop build|The default build passed isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip upgrade kits. A store with missing saved contents stays unavailable.
@@ -394,6 +398,9 @@ Six pack tiers|Checks covered every upgrade path and protection in slots 64, 65 
 Standard workshop|${standardWorkshop}
 Storage wall test|${networkTrial}
 Workshop snapshot|${snapshotTrial}
+I05 · Drill charging|${drillTrial}
+Pack ports on reload|${portsTrial}
+Tool selection|${selectorTrial}
 Earlier diagnostic worlds|The diagnostic runs used a 0.8.3 server with installed 0.7.7 assets. Only those runs allowed asset errors. Keep the following earlier observations separate from the standard workshop. See the [preview checklist](#guide/stowage-coverage).
 Diagnostic results|${diagnosticResults}
 Small chest conversions|${conversionTrial}
@@ -451,7 +458,7 @@ Shells and shortcuts|PackCanvas resolves the tier and shade from the item ID. Ea
 Tool swaps|Recheck the selected pack and hand before swapping. Both tools must be single, usable items. The outgoing slot must be unprotected and pass the selector and output rules. Check the incoming tool against the input rule. An empty hand needs no return slot.
 Reservoirs and cells|PackUnit stores the balance and a fresh mounting UUID on the fitting. Subtract nine slots per unit from the tier capacity. Reject occupied or protected slots in the removed range. A non-empty unit blocks pausing and removal. Automatic service checks only cargo slot 1.
 Placed connections|Use FluidLookup for the Reservoir and EnergyLookup for the Energy Cell. Check the live placement, mounting UUID, flow, face and permissions on every transfer. Simulate first and re-resolve after changes. A tank shares one identity across faces. Each cell transfer is capped at 1,024 E or 4,096 E for Advanced.
-Charging contract|The development API adds Rechargeable.find for a single item. An input-enabled pack cell can expose a chargeable item without opening the cargo. When servicing a tool inside a pack, re-read the returned item and require unchanged capacity and an exact increase before debiting the cell. A real charging trial remains open.
+Charging contract|The development API adds Rechargeable.find for a single item. An input-enabled pack cell can expose a chargeable item without opening the cargo. When servicing a tool inside a pack, re-read the returned item and require unchanged capacity and an exact increase before debiting the cell. Allow charge bands to change item IDs. In the trial Circuitry_Electric_Drill became Circuitry_Electric_Drill_Low.
 Use a placed pack|PlacedPack exposes a separate ItemPort while placed and permitted. It shares the pack item with the menu. Inserts and pulls skip protected slots and ineligible cargo. A packing list does not reserve stock against a pipe. Re-resolve the port after lifting or replacement.
 Check fitting metadata|StowageFitting records the role’s settings on the fitting. Basic filters use the first four of nine sample slots. Advanced filters can use all nine. Validate the mode, one-item samples, pause state, Allow or Deny and child order. Reject duplicate roles. Pickup and Restock also check the Input Filter. Deposit and Refill check the Output Filter.
 Save a child edit|B03 allows one level of manual insertion with active [Stowage_Nesting](#guide/stowage-fittings). Assign new shells an identity. Reject repeated UUIDs, children with Nesting, grandchildren and a changed outer stack. Save by replacing the original outer stack. Check the parent input rule first for Pickup. Respect each child’s input and Pickup filters and skip protected child slots. Remove children before pausing or removing Nesting.
@@ -475,6 +482,9 @@ Partial transfers|${externalTransfers} Account for the quantity the port actuall
 Standard workshop|${standardWorkshop}
 Storage wall test|${networkTrial}
 Workshop snapshot|${snapshotTrial}
+I05 · Drill charging|${drillTrial}
+Pack ports on reload|${portsTrial}
+Tool selection|${selectorTrial}
 Lattice two-bus test|${latticeTrial}
 A02 · Priority|${priorityTrial}
 A05 · Compacting|${pressTrial}

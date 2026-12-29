@@ -39,6 +39,7 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Field Pack', 'stowage-controls'], ['Lock sample', 'stowage-controls'], ['Pickup', 'stowage-controls'],
     ['worn pack', 'stowage-controls'], ['Adamantite Pack', 'stowage-controls'], ['Refill', 'stowage-controls'],
     ['Pack canvas', 'stowage-pack-tools'], ['Stowage_Open_Pack', 'stowage-pack-tools'], ['Tool Selector', 'stowage-pack-tools'],
+    ['Charge a drill', 'stowage-pack-tools'], ['Pack charging', 'stowage-pack-tools'],
     ['Manual tool swap', 'stowage-pack-tools'], ['Advanced Reservoir', 'stowage-pack-tools'], ['Energy Cell', 'stowage-pack-tools'],
     ['Iron Fern Pack', 'stowage-recipes'], ['Dyed packs', 'stowage-recipes'], ['Energy Cell recipe', 'stowage-recipes'],
     ['Linking Tool', 'stowage-network'], ['Wall Link', 'stowage-network'], ['Store Access', 'stowage-network'],
@@ -294,13 +295,14 @@ test('pack walkthroughs explain shortcuts, dyes, tool swaps and the cost of both
     assert.match(text, /first three stacks.*Fittings → Canvas.*Dye.*Madder.*Saffron.*Indigo.*Amber.*Fern.*Heather.*Wash.*one Plant Fibre/s)
     assert.match(text, /Tool Selector.*Y.*gathering tool.*weapon.*right-click a tool.*Broken tools.*protected slots.*Output Filter.*Input Filter/s)
     assert.match(text, /last nine cargo slots.*protection.*36 usable slots.*before pausing or removing/s)
-    assert.match(text, /bucket or canister.*Cargo slot 1.*Automatic.*Input.*Output.*Only a placed pack.*real charging trial remains open/s)
+    assert.match(text, /bucket or canister.*Cargo slot 1.*Automatic.*Input.*Output.*Only a placed pack.*1,500 E.*Circuitry Electric Drill.*512 E.*988 E.*low-charge model/s)
     for (const value of ['8,000 mB', '32,000 mB', '100,000 E', '500,000 E', '1,024 E per transfer', '4,096 E per transfer'])
       assert.ok(text.includes(value), value)
   }
   for (const text of [notes, article(byGuide.get('stowage-api'))]) {
     assert.match(text, /PackCanvas.*Stowage_Open_Pack.*Stowage_Toggle_Fitting.*Stowage_Select_Tool/s)
     assert.match(text, /PackUnit.*mounting UUID.*nine slots.*FluidLookup.*EnergyLookup.*Rechargeable\.find.*unchanged capacity.*exact increase/s)
+    assert.match(text, /charge bands.*Circuitry_Electric_Drill.*Circuitry_Electric_Drill_Low/s)
   }
 })
 
@@ -576,7 +578,12 @@ test('the default build, standard workshop, two-bus trial and earlier diagnostic
     assert.match(text, /Standard .*checkMods.*passed.*matching 0\.8\.3 assets.*111 Workbench outputs.*after reload/s)
     assert.match(text, /seven JARs supplied for the playtest.*strict 0\.8\.3 workshop and reload.*pack and store fitting tests/s)
     assert.match(text, /standalone storage wall test.*matching 0\.8\.3.*after restart.*19 copper bars.*560 mB.*refused extraction/s)
-    assert.match(text, /9b45ce5aa.*isolated checks.*resources.*previews byte for byte.*preceded dedicated pack utility tests.*Real charging.*remain open/s)
+    assert.match(text, /9b45ce5aa.*isolated checks.*resources.*previews byte for byte.*full build and strict checkMods passed.*0\.8\.3/s)
+    assert.match(text, /seven JARs matched the playtest ZIP checksums.*seven-mod workshop passed before and after restart.*Physical clients.*remain open/s)
+    assert.match(text, /I05 · Drill charging.*Gold Fern Pack.*1,500 E.*Circuitry Electric Drill.*slot 2.*512 E.*low-charge model.*988 E.*1,024 E/s)
+    assert.match(text, /Withdrawing permission.*existing liquid and energy ports.*Lifting.*restart.*1,750 mB.*only from below.*988 E.*input only/s)
+    assert.match(text, /simulated the P, Y and O actions.*paused.*stone.*pickaxe.*right-click.*hatchet.*durability.*hotbar slot/s)
+    assert.doesNotMatch(text, /real charging trial remains open|preceded dedicated pack utility tests/i)
     assert.match(text, /combined build 362ac99d8.*Stowage 5c390b148.*Lattice 0\.1\.0 at 4b724e0d8.*Four trials have partial evidence/s)
     assert.match(text, /Lattice 0\.1\.0 at 4b724e0d8.*7 copper ore.*4 in a chest.*displayed 18.*extracting 14.*stockSources\(\).*both readings were 11 before and after reload.*A01 remains open/s)
     assert.match(text, /A02 · Priority.*760 copper ore.*40 of 48.*eight from the cell and two from the drawer.*798.*cell was empty/s)
@@ -604,6 +611,11 @@ test('the default build, standard workshop, two-bus trial and earlier diagnostic
   const pages = guides.filter(g => g.mod === 'stowage').map(article)
   for (const text of [...pages, chapter, notes, readFileSync('README.md', 'utf8')])
     assert.doesNotMatch(text, /--ignore-broken-mods/)
+})
+
+test('the pack trial links to the released drill while Stowage stays in the preview', () => {
+  for (const id of ['stowage-pack-tools', 'stowage-compatibility', 'stowage-api'])
+    assert.match(article(byGuide.get(id)), /href="#item\/Circuitry_Electric_Drill">Circuitry Electric Drill<\/a>/)
 })
 
 test('the diagnostic item transfers link to the five released items and cover retrieval after restart', () => {
@@ -645,11 +657,11 @@ test('all integration checks stay open until the full versioned trials', () => {
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)
-    assert.equal(status, ['I01', 'A01', 'A02', 'A05', 'A06'].includes(name.slice(0, 3)) ? 'Under test' : 'Planned', name)
+    assert.equal(status, ['I01', 'I05', 'A01', 'A02', 'A05', 'A06'].includes(name.slice(0, 3)) ? 'Under test' : 'Planned', name)
     assert.equal(search(name.slice(0, 3))[0].href, '#guide/stowage-compatibility')
   }
-  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 13)
-  assert.equal(html.match(/<td>None<\/td><td>Under test<\/td>/g).length, 5)
+  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 12)
+  assert.equal(html.match(/<td>None<\/td><td>Under test<\/td>/g).length, 6)
   assert.match(html, /Test double only.*Verified.*real pairing/s)
   const checks = [...chapter.matchAll(/^\| ([IA]\d\d) \|[^|]+\|[^|]+\| (.+?) \| (.+?) \|$/gm)]
   assert.deepEqual(checks.map(match => match.slice(1)), rows.map(([name, , versions, status]) => [name.slice(0, 3), versions, status]))
