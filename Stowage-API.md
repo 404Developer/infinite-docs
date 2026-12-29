@@ -77,6 +77,8 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Follow the route.** `Routes` caches physical paths. Recheck the endpoint, controller, intervening faces and members on every operation. Direct marks take precedence over incidental neighbours. Reject stale placements and overlapping feedback. The permission `stowage.network.recover` gates Prune missing links and Clear orphan. Recovery requires loaded positions and cannot clear a live binding.
 
+**Check a single path.** At 6ce1b3863, `Routes.present` checks the cached path to an unpaired, unshared controller member. It still verifies block identities, claims, connector gaps and face restrictions. Resolve a fresh view if a check fails.
+
 **Route liquids.** `FluidLookup.findAll` on the controller or a linked entrance exposes permitted Fluid Drawer cells through `FluidStore.gated`. Preserve the direction and access checks of each view. Count the same fluid identity once across entrances. Cistern columns and placed pack tanks keep their own connections.
 
 **Permissions and modes.** Automation supplies a null actor. A registered `MachinePermissions` check applies to the requested face, or every face for a whole-block query. Cabinet automation combines restrictions on the controller, the connected store and any partner connection. A null side combines the restrictions on all sides. Manual access still checks permissions and ignores automation modes.
@@ -148,7 +150,7 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 **Timed transfers.** On matching Hytale 0.8.3, the strict API and Stowage workshop passed through restart. An Advanced Hopper moved four copper ore and left two torches behind. A barrel relayed 250 mB and left 750 mB at the source. A placed pack received two 250 mB pulses.
 
-**Shared balances.** The strict seven-mod workshop also passed through restart. The server refused a loaded chest as a primary and blocked a second player using the owner’s copied code. A second chest showed one paid transfer. The surviving chest and its controller still showed 12 copper bars after reload. Moving an Echo Drawer to another world on the same server left one balance of ten. Taking one of 13 bars from a carried pack left 12 in both views.
+**Shared balances.** The strict seven-mod workshop at 33feae103 passed through restart. All seven JARs matched the playtest ZIP checksums. The server refused a loaded chest as a primary and blocked a second player using the owner’s copied code. A second chest showed one paid transfer. The surviving chest and its controller still showed 12 copper bars after reload. Moving an Echo Drawer to another world on the same server left one balance of ten. Taking one of 13 bars from a carried pack left 12 in both views.
 
 **I05 and I06 · Filtered delivery.** A Signals Hopper delivered one copper bar. A Circuitry Item Filter and Item Pipe sent two more to the same locked drawer and left two iron bars behind. The drawer went from 19 to 22 copper bars.
 
@@ -177,18 +179,20 @@ With all seven development mods, five real partner items went through the contro
 
 A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 
-**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. Strict Hytale 0.8.3 tests passed through restart with changes to how Lattice counts and withdraws stock. A01–A07 have partial evidence. A08 remains open. This run predates the 172-item workshop.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+- **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. The Armoury still needs testing.
 - **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
 - **A03 · Bus direction.** A filtered Import Bus took five copper ore from a placed pack and left three iron bars. An Export Bus delivered exactly five copper ore to a barrel. One-way buses refused transfers in the opposite direction.
-- **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. Two-way access reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once. A new paid order resumed after restart and made one Blank Fitting.
-- **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.
+- **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. With two-way access the CPU reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once.
+- **A04 · Competing Restock.** At e25eb0903 the Return Tag preview showed 1 out for the last Copper Bar. The Lattice crafting CPU reserved it through the controller for a new paid order. Confirming Restock refreshed the preview to 0 out. A second confirmation left the pack empty. After restart the order resumed and made one Blank Fitting.
+- **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload. Nine withdrawals of nine from a second balance of 82 also left exactly one bar after reload.
 - **A06 · Fluids.** A powered Import Bus moved 250 mB of a 1,000 mB offer, filling the water reservoir from 7,750 to 8,000 mB. The cistern retained 750 mB. The other three cells kept 24,000 mB of lava. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
 - **A07 · Lost access.** A denied claim hid the stock. Cutting power or removing a bus left 64 torches available locally. A replacement bus restored access while the old handle stayed invalid.
-- **A08 · Still open.** The Rover and Restock test covered two callers. The four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores.
+- **A08 · Still open.** The Rover and the crafting CPU each competed with Restock in separate tests. The simultaneous four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores. Measure idle and busy tick times, catalogue updates and save size.
 
-**Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at 3324b9b9c, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
+**Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at e25eb0903, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
 
 Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing.
 
@@ -212,4 +216,4 @@ The optional, versioned interface still needs agreement with Lattice, the Hytale
 3. **Transfer** on the world thread. Recheck the revision, owner, claim, face and filters. Reject stale requests and duplicate commits. Return the amount moved.
 4. **Refresh** changed pages on edits, access changes and unloads. Release watchers on disconnect. Avoid forced chunk loads.
 
-The full [A01 trial](Stowage.md#compatibility) still needs 64 ore seen through multiple paths including access points, followed by disconnection with all 64 left in the drawer. Record the paired builds and distinguish a simulated withdrawal from a committed one.
+For the next [A01 trial](Stowage.md#compatibility), mount the Armoury and check each permitted tool variant before and after disconnecting the bus. Record the paired builds and distinguish a simulated withdrawal from a committed one.

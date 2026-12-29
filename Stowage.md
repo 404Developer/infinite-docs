@@ -32,7 +32,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 
 **Press Confirm transfer once.** The screen shows the remaining supplies. With unchanged stock the new preview has nothing to move. A second press leaves the quantities unchanged.
 
-**If the preview goes stale**, look for **Stock changed. Preview again.** For example, another player might take torches after you preview the trip. Changing the pack, held tag or accessible stores can also invalidate it. Confirming a stale preview moves nothing. If you see **Things changed. No transfer made.**, choose **Both** again and review the new quantities. If you move out of reach or lose access, return and reopen the screen when permitted.
+**If the preview goes stale**, look for **Stock changed. Preview again.** For example, another player might take torches after you preview the trip. Changing the pack, held tag or accessible stores can also invalidate it. Confirming a stale preview moves nothing. Look for **Things changed. No transfer made. Review the refreshed preview.** Check the new quantities under **Both** before confirming again. If you move out of reach or lose access, return and reopen the screen when permitted.
 
 ## Workbench recipes
 
@@ -342,7 +342,7 @@ An item store can preview a pack transfer directly without a tag. A controller r
 
 **Choose an entrance.** Place the endpoint, then use **Secondary → Link** on it. Choose **Store Input** for deliveries, **Store Output** for collection or **Store IO** for both. These directions also apply to linked Fluid Drawers. Connect cistern columns directly. Each entrance shares the original stock and has no tray of its own.
 
-**Use Store Access.** Press **Use** on a linked **Store Access** with the controller’s bound Return Tag to preview a pack transfer. For loose supplies, open **Controls**. **Stow held** can use eligible free space. **Stow matches** takes only matching supplies from ordinary storage. A locked drawer takes priority over a chest with the same sample.
+**Use Store Access.** Hold the Return Tag and press **Use** on the controller or a linked **Store Access**. Choose **Bind held Return Tag here**. You can use the bound Return Tag at any of that controller’s access points. Preview and confirm within six blocks of the same entrance. For loose supplies, open **Controls**. **Stow held** can use eligible free space. **Stow matches** takes only matching supplies from ordinary storage. A locked drawer takes priority over a chest with the same sample.
 
 **Inspect or unlink.** Check the selected controller and target, then choose **Unlink** or press **Unlink region** twice. Unlinked stores stay isolated until you choose **Allow discovery** or link them again. A marked target must leave its old controller before joining another.
 
@@ -486,11 +486,11 @@ Check the Probe for liquid, level and capacity. The default fluid signal reading
 
 ## Future connections
 
-The unreleased workshop covers worn, carried and placed packs, chest pairs, barrels, Travel Trunks and liquid stores. Glyph’s Field Case and Circuitry’s Carry Case are separate items. [Store Access](#choose-a-wall-entrance) works on a local Stowage wall. Lattice remains unreleased. A real Lattice build has run a [two-bus test](#compatibility). The diagram shows a separate planned trial with 64 ore.
+The unreleased workshop covers worn, carried and placed packs, chest pairs, barrels, Travel Trunks and liquid stores. Glyph’s Field Case and Circuitry’s Carry Case are separate items. [Store Access](#choose-a-wall-entrance) works on a local Stowage wall. Lattice remains unreleased. The [Lattice server tests](#compatibility) counted 64 torches once through four buses. The diagram shows a separate planned trial with 64 ore and a Glyph low-stock alert.
 
 ![Proposed drawer wall. The Store Controller connects to a Lattice storage bus and a Glyph Link Port. Both read the same 64 copper ore.](src/stowage.svg)
 
-- **Lattice** is the Applied Energistics 2 (AE2) project for Hytale. In the full trial, use a storage bus to expose permitted stock to a network terminal and try a crafting job. Seeing the same drawer through another access point should still give a total of 64. Disconnecting the bus should leave all 64 in the drawer.
+- **Lattice** is the Applied Energistics 2 (AE2) project for Hytale. For the planned alert, connect the drawer and its controller to a powered network. Check that the terminal and the Glyph Display both show 64 before a crafting job reserves any ore.
 - **Glyph** could read the count through a Link Port. In this example a Terminal would show 64 copper ore on a Display and warn when the count falls below 80. The alert level is an example for a script.
 
 **Drawer priority.** A separate [network trial](#compatibility) started with the same 760 copper ore as the local trip. A Lattice cell took the eight ore left over after the drawer filled. In the local Return Tag example those eight stay in the pack.
@@ -519,7 +519,7 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Timed transfers.** On matching Hytale 0.8.3, the strict API and Stowage workshop passed through restart. An Advanced Hopper moved four copper ore and left two torches behind. A barrel relayed 250 mB and left 750 mB at the source. A placed pack received two 250 mB pulses.
 
-**Shared balances.** The strict seven-mod workshop also passed through restart. The server refused a loaded chest as a primary and blocked a second player using the owner’s copied code. A second chest showed one paid transfer. The surviving chest and its controller still showed 12 copper bars after reload. Moving an Echo Drawer to another world on the same server left one balance of ten. Taking one of 13 bars from a carried pack left 12 in both views.
+**Shared balances.** The strict seven-mod workshop at 33feae103 passed through restart. All seven JARs matched the playtest ZIP checksums. The server refused a loaded chest as a primary and blocked a second player using the owner’s copied code. A second chest showed one paid transfer. The surviving chest and its controller still showed 12 copper bars after reload. Moving an Echo Drawer to another world on the same server left one balance of ten. Taking one of 13 bars from a carried pack left 12 in both views.
 
 **I05 and I06 · Filtered delivery.** A Signals Hopper delivered one copper bar. A Circuitry Item Filter and Item Pipe sent two more to the same locked drawer and left two iron bars behind. The drawer went from 19 to 22 copper bars.
 
@@ -545,16 +545,18 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 - **Other inventories.** In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.
 - **Scripted automation.** A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 
-**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. Strict Hytale 0.8.3 tests passed through restart with changes to how Lattice counts and withdraws stock. A01–A07 have partial evidence. A08 remains open. This run predates the 172-item workshop.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A07 have partial evidence. A08 remains open.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+- **A01 · Overlapping buses.** At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. The Armoury still needs testing.
 - **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
 - **A03 · Bus direction.** A filtered Import Bus took five copper ore from a placed pack and left three iron bars. An Export Bus delivered exactly five copper ore to a barrel. One-way buses refused transfers in the opposite direction.
-- **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. Two-way access reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once. A new paid order resumed after restart and made one Blank Fitting.
-- **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.
+- **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. With two-way access the CPU reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once.
+- **A04 · Competing Restock.** At e25eb0903 the Return Tag preview showed 1 out for the last Copper Bar. The Lattice crafting CPU reserved it through the controller for a new paid order. Confirming Restock refreshed the preview to 0 out. A second confirmation left the pack empty. After restart the order resumed and made one Blank Fitting.
+- **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload. Nine withdrawals of nine from a second balance of 82 also left exactly one bar after reload.
 - **A06 · Fluids.** A powered Import Bus moved 250 mB of a 1,000 mB offer, filling the water reservoir from 7,750 to 8,000 mB. The cistern retained 750 mB. The other three cells kept 24,000 mB of lava. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
 - **A07 · Lost access.** A denied claim hid the stock. Cutting power or removing a bus left 64 torches available locally. A replacement bus restored access while the old handle stayed invalid.
-- **A08 · Still open.** The Rover and Restock test covered two callers. The four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores.
+- **A08 · Still open.** The Rover and the crafting CPU each competed with Restock in separate tests. The simultaneous four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores. Measure idle and busy tick times, catalogue updates and save size.
 
 **Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
 

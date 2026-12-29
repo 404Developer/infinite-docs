@@ -70,6 +70,7 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Compacting Drawer 3', 'stowage-drawers'], ['Armoury', 'stowage-drawers'], ['Drawer Provider', 'stowage-drawers'],
     ['StowageFitting', 'stowage-api'], ['Compaction.register', 'stowage-api'], ['stockInputs', 'stowage-api'],
     ['checkMods', 'stowage-compatibility'], ['Lattice two-bus test', 'stowage-compatibility'],
+    ['Lattice four-bus test', 'stowage-compatibility'], ['Lattice crafting CPU', 'stowage-compatibility'],
     ['Stowage Stock Links', 'stowage-compatibility'], ['ItemPort.stockSources()', 'stowage-api'],
     ['storageKey', 'stowage-api'], ['stock catalogue', 'stowage-api'],
   ]) {
@@ -224,7 +225,7 @@ test('the first trip uses direct neighbours, split stacks and a single confirmed
   for (const text of [trip, chapter]) {
     assert.match(text, /760 of 800.*48 copper ore.*25 \+ 23.*Protect.*Set list.*16.*Iron Kit.*Deposit.*Restock/s)
     assert.match(text, /Bind held Return Tag here.*Both.*40 in.*13 out.*Equipment or fitting/s)
-    assert.match(text, /Confirm transfer.*second press.*Stock changed\. Preview again\..*Things changed\. No transfer made\..*Both/s)
+    assert.match(text, /Confirm transfer.*second press.*Stock changed\. Preview again\..*Things changed\. No transfer made\. Review the refreshed preview\..*Both.*before confirming again/s)
     assert.match(text, /8 copper ore|eight copper ore|8 ore in the pack/)
   }
   const controls = article(byGuide.get('stowage-controls'))
@@ -318,12 +319,13 @@ test('linked walls keep the same stock behind directional entrances and recheck 
     assert.match(text, /Wall Link.*15 blocks.*Fluid Drawer.*Fit range.*eight-block.*32 blocks.*Recover range/s)
     assert.match(text, /First corner.*Link region.*press again.*4,096 loaded blocks.*256 direct links/s)
     assert.match(text, /Store Input.*deliveries.*Store Output.*collection.*Store IO.*both.*Fluid Drawers.*cistern columns directly/s)
-    assert.match(text, /Store Access.*bound Return Tag.*Stow held.*Stow matches.*Unlink region.*Allow discovery/s)
+    assert.match(text, /Store Access.*Bind held Return Tag here.*bound Return Tag.*within six blocks of the same entrance.*Stow held.*Stow matches.*Unlink region.*Allow discovery/s)
     assert.doesNotMatch(text, /Stowage access points and wider networks remain planned|Store Controller handles items/)
   }
   for (const text of [notes, article(byGuide.get('stowage-api'))]) {
     assert.match(text, /Wall\.open.*placement UUIDs.*StowageHome.*discovery through an entrance.*stowage\.network\.recover/s)
     assert.match(text, /FluidLookup\.findAll.*Fluid Drawer.*FluidStore\.gated.*same fluid identity once/s)
+    assert.match(text, /6ce1b3863.*Routes\.present.*cached path.*block identities, claims, connector gaps and face restrictions/s)
   }
 })
 
@@ -394,16 +396,27 @@ test('timed and shared workshop trials keep the separate Lattice run reproducibl
   for (const text of [chapter, notes, article(byGuide.get('stowage-compatibility')), article(byGuide.get('stowage-api'))]) {
     assert.match(text, /172-item workshop.*isolated inventory checks.*resources.*previews byte for byte/s)
     assert.match(text, /Advanced Hopper moved four copper ore.*two torches.*250 mB.*750 mB.*two 250 mB pulses/s)
-    assert.match(text, /strict seven-mod workshop.*loaded chest.*copied code.*12 copper bars.*Echo Drawer.*another world.*one balance of ten/s)
+    assert.match(text, /strict seven-mod workshop at 33feae103.*restart.*seven JARs matched the playtest ZIP checksums.*loaded chest.*copied code.*12 copper bars.*Echo Drawer.*another world.*one balance of ten/s)
     assert.match(text, /Signals Hopper.*one copper bar.*Circuitry Item Filter.*Item Pipe.*two iron bars.*19 to 22/s)
     assert.match(text, /Glyph Terminal.*Link Port.*Store Access.*Rover.*stale preview.*21 bars.*fresh preview moved five once.*16/s)
     assert.match(text, /A03 · Bus direction.*five copper ore.*three iron bars.*Export Bus.*opposite direction/s)
     assert.match(text, /A04 · Autocrafting.*unpaid order.*one Copper Bar.*two Plant Fibre.*competing order failed.*Cancellation.*once.*restart.*one Blank Fitting/s)
-    assert.match(text, /A07 · Lost access.*denied claim.*64 torches.*old handle stayed invalid.*A08 · Still open.*1, 64 and 256 stores/s)
+    assert.match(text, /A07 · Lost access.*denied claim.*64 torches.*old handle stayed invalid.*A08 · Still open.*separate tests.*simultaneous four-way race.*1, 64 and 256 stores/s)
     assert.doesNotMatch(text, /362ac99d8|Four trials have partial evidence|A08 (?:passed|verified)/i)
   }
+})
+
+test('overlapping Lattice buses, crafting and compacting preserve one balance through restart', () => {
+  for (const text of [chapter, notes, article(byGuide.get('stowage-compatibility')), article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /3324b9b9c.*follow-up at e25eb0903.*6ce1b3863.*strict Hytale 0\.8\.3.*restart.*A01–A07 have partial evidence/s)
+    assert.match(text, /A01 · Overlapping buses.*four buses.*drawer.*controller.*two linked Store Access.*powered terminal.*64 torches.*previewed 64.*96/s)
+    assert.match(text, /32 per half.*two Echo Drawers.*one balance.*Field Barrel.*placed Iron Pack.*Removing the buses.*stock in place.*64 after reconnection and restart.*Armoury still needs testing/s)
+    assert.match(text, /A04 · Competing Restock.*Return Tag.*1 out.*last Copper Bar.*crafting CPU.*through the controller.*paid order.*Restock.*0 out.*second confirmation left the pack empty.*restart.*one Blank Fitting/s)
+    assert.match(text, /A05 · Compacting.*81 bars left one.*Nine withdrawals of nine.*second balance of 82.*one bar after reload/s)
+    assert.doesNotMatch(text, /still needs 64 ore|Try nine withdrawals of nine/i)
+  }
   for (const text of [notes, article(byGuide.get('stowage-api'))])
-    assert.match(text, /feature\/stowage-lattice.*3324b9b9c.*\.\/gradlew checkMods selfTest -PkineticTest=stowageLattice/s)
+    assert.match(text, /feature\/stowage-lattice.*e25eb0903.*\.\/gradlew checkMods selfTest -PkineticTest=stowageLattice/s)
 })
 
 test('the workshop lists four new crafts and keeps the finish examples out of item totals', () => {
@@ -718,6 +731,7 @@ test('all integration checks stay open until the full versioned trials', () => {
   const html = article(byGuide.get('stowage-compatibility'))
   assert.match(html, /stowage\.svg.*Planned test with 64 ore.*Glyph_Field_Case.*Circuitry_Carry_Case/s)
   assert.match(html, /worn, carried and placed packs.*chest pairs.*liquid stores.*storage wall.*access points.*Planned network test/s)
+  assert.match(html, /Planned network test.*four-bus test used torches.*separate Glyph low-stock alert.*64 ore.*below 80/s)
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)
