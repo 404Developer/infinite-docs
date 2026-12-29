@@ -263,7 +263,8 @@ test('the default build, diagnostic worlds and outstanding validation are distin
     .map(match => match.slice(1))
   const trials = results(chapter)
   assert.deepEqual(trials.map(([name]) => name), ['Infinite API and Stowage', 'All seven mods together'])
-  const placeable = previewItems.filter(item => item.component).length
+  const verified = chapter.match(/placed all [1-9]\d* block variants in that build and verified their inventories or fluid cells after restart/)?.[0]
+  assert.ok(verified, 'the tested build has a separate placement result')
   for (const text of [chapter, compatibility, notes, author]) {
     assert.deepEqual(text.match(/\b\d[\d,]* isolated inventory checks\b/g), [count])
     assert.match(text, /default .*build.*isolated inventory checks.*0\.8\.3.*test items/is)
@@ -273,7 +274,7 @@ test('the default build, diagnostic worlds and outstanding validation are distin
     assert.match(text, /diagnostic.*0\.8\.3.*0\.7\.7 assets/is)
     assert.match(text, /separate disposable void worlds/)
     assert.deepEqual(results(text), trials)
-    assert.ok(text.includes('placed all ' + placeable + ' block variants and verified their inventories or fluid cells after restart'))
+    assert.ok(text.includes(verified))
     assert.match(text, /joined pair upgraded to Cobalt.*cedar barrel.*taped three-front barrel.*Travel Trunk/s)
     assert.match(text, /worn Copper Pack to Adamantite.*Refill.*3 to 16 torches.*65 and 120 stayed protected.*closed its old pipe.*Field Pack.*seven torches.*restart/s)
     assert.match(text, /8,000 mB below and 3,000 mB above.*19,000 mB.*Channel 3.*250 mB.*18,750 mB.*fourth channel.*refused lava/s)

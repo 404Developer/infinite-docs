@@ -1,6 +1,6 @@
 import items from '../data/stowage.json' with { type: 'json' }
 import { byItem, label, matches, norm } from './catalog.js'
-import { materials } from './stowage.js'
+import { materials, workshopGroup } from './stowage.js'
 import { esc, link, list } from './ui.js'
 
 const layouts = {
@@ -37,6 +37,8 @@ const families = {
   StowageCabinet: 'Item stores',
   StowageCistern: 'Liquid stores',
   StowagePlacedPack: 'Packs',
+  StowageFinishingTable: 'Finishing benches',
+  blocks: 'Other blocks',
   tools: 'Tools and fittings',
 }
 
@@ -44,8 +46,9 @@ export function stowageBills(rows, query = '', family = '') {
   const names = new Map(rows.map(item => [item.id, item.name]))
   const nameOf = id => names.get(id) ?? materials[id] ?? byItem.get(id)?.name ?? label(id)
   const exactId = rows.find(row => row.id.toLowerCase() === query.trim().toLowerCase())?.id
-  const shown = rows.filter(({ component, id, name, inputs }) => {
-    if (family && (component ?? 'tools') !== family) return false
+  const shown = rows.filter(item => {
+    if (family && workshopGroup(item) !== family) return false
+    const { id, name, inputs } = item
     if (exactId) return id === exactId
     const parts = inputs?.map(([part]) => nameOf(part)) ?? []
     return matches(norm([id, name, ...parts].join(' ')), query)
@@ -79,10 +82,11 @@ export function stowageBills(rows, query = '', family = '') {
 }
 
 export function stowageBench(rows = items) {
+  const groups = new Set(rows.map(workshopGroup))
   return `<section class="stowageBench" data-stowage-bench>
     <h2>Workbench → Tinkering</h2>
     <div class="benchInputs">
-      <label>Workshop group<select><option value="">All items</option>${list(Object.entries(families),
+      <label>Workshop group<select><option value="">All items</option>${list(Object.entries(families).filter(([id]) => groups.has(id)),
         ([id, name]) => `<option value="${id}">${name}</option>`)}</select></label>
       <label>Find an item or ingredient<input type="search" placeholder="Try Cistern"></label>
     </div>

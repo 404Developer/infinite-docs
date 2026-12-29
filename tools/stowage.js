@@ -1,13 +1,14 @@
 // Keep this unreleased snapshot separate from the item and recipe catalogues.
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { basename, isAbsolute, join } from 'node:path'
 
 const repo = process.argv.slice(2).find(arg => arg !== '--check') ?? '../infinite-mods'
 const root = join(repo, 'mods/stowage/src/main/resources')
 const dir = join(root, 'Server/Item/Items/Infinite')
 const english = join(root, 'Server/Languages/en-US')
 const previews = join(repo, 'build/stowage/previews')
+const renders = new Set(readdirSync(previews))
 const check = process.argv.includes('--check')
 
 function paths(folder, extension) {
@@ -53,14 +54,31 @@ function image(file, source) {
   files.set('data/stowage/' + file, bytes)
 }
 
-// Placed packs and store finishes use block models. The extra states share the
-// base item's icon and recipe and do not add entries to the workshop.
+// A state can share its model with the base block and override just the texture.
+// Verify every declared resource, without making states into items or recipes.
+const verifiedAssets = new Set()
+function checkAsset(path, extension, label) {
+  assert.ok(typeof path === 'string' && path.endsWith(extension) &&
+    !isAbsolute(path) && !path.split(/[\\/]/).includes('..'), label + ' invalid ' + extension + ' reference')
+  if (verifiedAssets.has(path)) return
+  assert.ok(existsSync(join(root, 'Common', path)), label + ' missing ' + path)
+  verifiedAssets.add(path)
+}
+
+function checkVisuals(block, label) {
+  if (block.CustomModel !== undefined) checkAsset(block.CustomModel, '.blockymodel', label)
+  if (block.CustomModelAnimation !== undefined) checkAsset(block.CustomModelAnimation, '.blockyanim', label)
+  if (block.CustomModelTexture !== undefined) {
+    assert.ok(Array.isArray(block.CustomModelTexture) && block.CustomModelTexture.length, label + ' missing textures')
+    for (const entry of block.CustomModelTexture) checkAsset(entry?.Texture, '.png', label)
+  }
+}
+
+// Existing packs and stores have required appearances as well as optional states.
 function checkModel(block, key) {
   const path = 'Blocks/Infinite/Stowage/' + key
   assert.equal(block?.CustomModel, path + '.blockymodel', key + ' block model')
   assert.equal(block.CustomModelTexture?.[0]?.Texture, path + '.png', key + ' block texture')
-  for (const extension of ['.blockymodel', '.png'])
-    assert.ok(existsSync(join(root, 'Common', path + extension)), 'Missing ' + key + extension)
 }
 
 function readItem(id) {
@@ -78,24 +96,48 @@ function readItem(id) {
   assert.ok(Number.isSafeInteger(item.MaxStack) && item.MaxStack > 0, id + ' invalid stack limit')
   assert.equal(item.Icon, 'Icons/ItemsGenerated/' + id + '.png')
   image(id + '.png', join(root, 'Common', item.Icon))
+  if (item.Model !== undefined) checkAsset(item.Model, '.blockymodel', id)
+  if (item.Texture !== undefined) checkAsset(item.Texture, '.png', id)
   const block = item.BlockType
   const components = block?.BlockEntity?.Components
   const types = ['StowageCabinet', 'StowageCistern', 'StowagePlacedPack'].filter(type => components?.[type])
-  if (block || layout.includes(key)) {
+  const page = block?.Interactions?.Use?.Interactions?.[0]?.Page?.Id
+  const finishing = components?.StowageFinishingTable
+  if (key === 'Finishing_Bench' || finishing || page === 'StowageFinishing') {
+    assert.ok(finishing && types.length === 0, id + ' needs a separate StowageFinishingTable component')
+    assert.equal(page, 'StowageFinishing', id + ' finishing menu')
+    checkModel(block, key)
+  }
+  // A workbench may have its own menu or component and no storage port. Keep
+  // storage checks mandatory even if a store loses its component during generation.
+  const storage = layout.includes(key) || /_(Chest|Barrel|Limited_Barrel_\d+|Cistern|Travel_Trunk|Pack)$/.test(key)
+    || /^(Fluid_)?Drawer(_\d+)?$/.test(key) || page === 'StowageStore' || page === 'StowageCistern'
+  if (types.length || storage) {
     assert.equal(types.length, 1, id + ' needs one recognised storage component')
     const type = types[0]
     assert.equal(components[type].Kind, id, id + ' mismatched block kind')
     const liquid = type === 'StowageCistern'
     const tag = liquid ? 'FluidPort' : 'ItemPort'
-    assert.equal(block.Interactions?.Use?.Interactions?.[0]?.Page?.Id, liquid ? 'StowageCistern' : 'StowageStore', id)
+    assert.equal(page, liquid ? 'StowageCistern' : 'StowageStore', id)
     assert.ok(item.Tags?.Infinite?.includes(tag), id + ' missing ' + tag)
     const states = key.endsWith('_Chest') ? ['JoinEast', 'JoinWest']
       : key.endsWith('_Barrel') ? ['Flat', 'Cedar', 'CedarFlat'] : []
     if (states.length || type === 'StowagePlacedPack') checkModel(block, key)
     for (const state of states) checkModel(block.State?.Definitions?.[state], key + '_' + state)
   }
-  const render = join(previews, key + '.png')
-  if (layout.includes(key) || (block && existsSync(render))) image(key + '.png', render)
+  if (block) {
+    checkVisuals(block, id)
+    for (const [state, visual] of Object.entries(block.State?.Definitions ?? {})) {
+      checkVisuals(visual, id + ' state ' + state)
+      // The art generator renders selected finishes as <item>_<shape>_<body>_<trim>.
+      if (state.includes('_Finish_')) {
+        const file = key + '_' + state.replace('_Finish_', '_') + '.png'
+        if (renders.has(file)) image(file, join(previews, file))
+      }
+    }
+    const file = key + '.png'
+    if (layout.includes(key) || renders.has(file)) image(file, join(previews, file))
+  }
   const primary = item.Interactions?.Primary?.Interactions?.[0]?.Type
   const secondary = item.Interactions?.Secondary?.Interactions?.[0]?.Type
   if (key.endsWith('_Pack') || secondary === 'StowageOpenPack') {
@@ -115,9 +157,14 @@ function readItem(id) {
     assert.equal(primary, 'StowageOpenPack', id)
     assert.equal(secondary, 'StowageUseTag', id)
   }
+  if (definitions.has('Stowage_Field_Kit') && key.endsWith('_Kit'))
+    assert.equal(secondary, 'StowageConvert', id + ' conversion interaction')
+  if (key === 'Finishing_Brush') assert.equal(secondary, 'StowageUseBrush', id + ' brush interaction')
 
   const row = { id, name, description, maxStack: item.MaxStack }
-  if (block) row.component = types[0]
+  if (types.length) row.component = types[0]
+  else if (finishing) row.component = 'StowageFinishingTable'
+  else if (block) row.placeable = true
   const recipe = item.Recipe
   if (firstTrip.includes(id)) {
     if (key === 'Iron_Pack') assert.equal(recipe, undefined, 'Review the in-place upgrade')
@@ -127,10 +174,12 @@ function readItem(id) {
   if (recipe === undefined) return row
   assert.deepEqual(recipe?.BenchRequirement,
     [{ Type: 'Crafting', Id: 'Workbench', Categories: ['Workbench_Tinkering'] }], id + ' unsupported bench')
-  assert.ok(Number.isSafeInteger(recipe.OutputQuantity) && recipe.OutputQuantity > 0, id + ' invalid output')
-  if (recipe.OutputQuantity !== 1) row.output = recipe.OutputQuantity
+  assert.ok(recipe.Output === undefined && recipe.PrimaryOutput === undefined, id + ' unsupported explicit outputs')
+  const { OutputQuantity = 1 } = recipe
+  assert.ok(Number.isSafeInteger(OutputQuantity) && OutputQuantity > 0, id + ' invalid output')
+  if (OutputQuantity !== 1) row.output = OutputQuantity
   assert.ok(Array.isArray(recipe.Input) && recipe.Input.length, id + ' missing recipe inputs')
-  row.inputs = recipe.Input.map(({ ItemId, ResourceTypeId, Quantity }) => {
+  row.inputs = recipe.Input.map(({ ItemId, ResourceTypeId, Quantity = 1 }) => {
     assert.ok((ItemId === undefined) !== (ResourceTypeId === undefined) && Number.isSafeInteger(Quantity) && Quantity > 0,
       id + ' invalid ingredient')
     assert.match(ItemId ?? ResourceTypeId, /^\w+$/, id)

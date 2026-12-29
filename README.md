@@ -89,7 +89,11 @@ The catalog covers the Infinite mods. It does not reproduce the base game’s cr
 
 For the unreleased Stowage pages, run `node tools/stowage.js ../infinite-mods --check` to compare the snapshot with the mod without writing files. Omit `--check` to refresh `data/stowage.json` and `data/stowage/`. The importer keeps the first trip in reading order, then adds new item definitions in ID order. It follows the translation keys across the mod’s `en-US` language files, copies inventory icons and picks up block renders from `build/stowage/previews`. The three renders used in the first trip are required.
 
-Only Workbench recipes in Tinkering contribute to the workshop bill. Items without a recipe appear separately. The importer checks component kinds, port tags, menu bindings, portable item controls and the models and textures for placed packs, paired chests and barrel finishes. Review the capacities and transfer examples against the Java sources, `Stowage.ui` and `Stowage_Cistern.ui` separately. The committed snapshot is enough to build and test the guide.
+Only single-result Workbench recipes in Tinkering contribute to the workshop bill. Items without a recipe appear separately. The importer counts each item with a `BlockType` once. It checks storage components, port tags, menu bindings and portable item controls, and handles workstations separately.
+
+The importer checks the local models, textures and animations referenced by each block and its inline states. It copies optional `<item>_<shape>_<body>_<trim>.png` renders for matching finish states. Shared textures and extra renders leave the item and recipe counts unchanged.
+
+An import checks references only. Review conversion rules, inventory preferences, capacities and transfer examples against the Java sources and UI files before updating the walkthroughs. Check the appearance in a client and keep diagnostic results tied to the build that ran them. The committed snapshot is enough to build and test the guide.
 
 Run `node tools/glyph.js ../infinite-mods` to refresh Glyph’s names, descriptions, icons, recipes, help topics and downloadable radio program. Append `--workshop` to include the completed renders from the mod project.
 

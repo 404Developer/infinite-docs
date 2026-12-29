@@ -1,16 +1,25 @@
 import stowageItems from '../data/stowage.json' with { type: 'json' }
 
-export const stowageCounts = {
-  items: stowageItems.length,
-  recipes: stowageItems.filter(item => item.inputs).length,
-  stores: stowageItems.filter(item => item.component === 'StowageCabinet').length,
-  liquids: stowageItems.filter(item => item.component === 'StowageCistern').length,
-  placeable: stowageItems.filter(item => item.component).length,
+export function workshopGroup(item) {
+  return item.component ?? (item.placeable ? 'blocks' : 'tools')
 }
 
+export function workshopCounts(rows) {
+  return {
+    items: rows.length,
+    recipes: rows.filter(item => item.inputs).length,
+    stores: rows.filter(item => item.component === 'StowageCabinet').length,
+    liquids: rows.filter(item => item.component === 'StowageCistern').length,
+    placeable: rows.filter(item => workshopGroup(item) !== 'tools').length,
+  }
+}
+
+export const stowageCounts = workshopCounts(stowageItems)
+
+// These results describe the tested build. A new import cannot extend its coverage.
 const inventoryChecks = '1,143'
 const diagnosticResults = 'The tests ran in separate disposable void worlds. Infinite API and Stowage passed 711 checks before shutdown and 192 after restart. All seven mods together passed 764 checks before shutdown and 218 after restart.'
-const workshopTrial = `Both diagnostic setups placed all ${stowageCounts.placeable} block variants and verified their inventories or fluid cells after restart. A joined pair upgraded to Cobalt and kept both trays. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.`
+const workshopTrial = 'Both diagnostic setups placed all 62 block variants in that build and verified their inventories or fluid cells after restart. A joined pair upgraded to Cobalt and kept both trays. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.'
 const packTrial = 'A simulated player upgraded a worn Copper Pack to Adamantite and used Refill to take a hotbar stack from 3 to 16 torches. Slots 65 and 120 stayed protected after restart. Lifting the placed pack closed its old pipe connection. The testers broke a Field Pack and placed it again. It still held seven torches after restart.'
 const liquidTrial = 'Removing the middle of three Field Cisterns left 8,000 mB below and 3,000 mB above. Replacing it restored all 19,000 mB of water. Channel 3 of a Fluid Drawer accepted only 250 mB of an offered 1,000 mB. The column retained 18,750 mB after restart. The drained fourth channel kept its water lock and refused lava.'
 const kineticTrial = 'In the 0.8.3 diagnostic world, one link read the Store Controller and another read its Drawer directly. The network counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial. Lattice remains unverified.'

@@ -4,7 +4,8 @@ import { spawnSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { byItem } from '../src/catalog.js'
-import { stowageBench } from '../src/stowage-workshop.js'
+import { workshopCounts } from '../src/stowage.js'
+import { stowageBench, stowageBills } from '../src/stowage-workshop.js'
 
 // Exercise the CLI in a private workspace. No mod checkout or generated art is
 // needed, and synthetic definitions never enter the guide's snapshot.
@@ -82,7 +83,7 @@ function workshop(t) {
   for (const key of keys) define(key, { store: stores.includes(key), craft: key !== 'Iron_Pack' })
   write(join(lang, 'stowage.lang'), keys.map(key =>
     `items.Stowage_${key}.name = ${key}\nitems.Stowage_${key}.description = Example`).join('\n'))
-  return { define, write, lang, run, output, render, cwd }
+  return { define, model, write, lang, run, output, render, cwd }
 }
 
 test('new families, language namespaces and multiple non-recipe entries round-trip without catalogue links', t => {
@@ -135,18 +136,138 @@ test('new families, language namespaces and multiple non-recipe entries round-tr
   assert.match(run('--check').stderr, /unused Stowage image Unused.png/)
 })
 
-test('joined chest, barrel finish and placed pack models are required without adding recipes', t => {
+test('a separate bench, tool and card can use their own language files and visual states', t => {
+  const { define, model, write, lang, run, output, render, cwd } = workshop(t)
+  write(join(lang, 'workshop', 'titles.lang'), 'bench = Test Bench\nbrush = Test Brush\ncard = Test Card')
+  write(join(lang, 'workshop', 'tips.lang'), 'bench = A & B\nbrush = Use <sample>\ncard = Example')
+  const names = key => ({ Name: 'titles.' + key, Description: 'tips.' + key })
+  const paint = model('swatches/Test')
+  const block = {
+    ...model('Test_Bench'),
+    BlockEntity: { Components: { TestStation: {} } },
+    Interactions: { Use: { Interactions: [{ Page: { Id: 'TestMenu' } }] } },
+    State: { Definitions: {
+      Working: { Light: { Color: '#375' } },
+      Painted: { CustomModelTexture: paint.CustomModelTexture },
+      Open: model('Test_Bench_Open'),
+    } },
+  }
+  const bench = define('Test_Bench', { folder: 'finish', overrides: {
+    TranslationProperties: names('bench'), BlockType: block,
+  } })
+  write(join(cwd, 'build/stowage/previews/Test_Bench.png'), render)
+  const brush = model('Test_Brush')
+  define('Test_Brush', { folder: 'finish', overrides: {
+    TranslationProperties: names('brush'), Model: brush.CustomModel, Texture: brush.CustomModelTexture[0].Texture,
+  } })
+  define('Test_Card', { overrides: {
+    TranslationProperties: names('card'),
+    Recipe: {
+      Input: [{ ItemId: 'Stowage_Test_Brush' }, { ResourceTypeId: 'Wood_Planks', Quantity: 2 }],
+      BenchRequirement: [{ Type: 'Crafting', Id: 'Workbench', Categories: ['Workbench_Tinkering'] }],
+    },
+  } })
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  assert.equal(run('--check').status, 0)
+  const snapshot = output('stowage.json')
+  const rows = JSON.parse(snapshot)
+  assert.deepEqual(workshopCounts(rows), { items: 13, recipes: 12, stores: 3, liquids: 0, placeable: 6 })
+  assert.deepEqual(output('stowage/Test_Bench.png'), render)
+  assert.match(stowageBench(rows), /<option value="blocks">Other blocks<\/option>/)
+  assert.match(stowageBills(rows, '', 'blocks'), /Showing 1 of 13.*Test Bench.*A &amp; B/s)
+  const tools = stowageBills(rows, 'Test Brush', 'tools')
+  assert.match(tools, /Showing 2 of 13.*Use &lt;sample&gt;.*Test Card.*1× Test Brush/s)
+  assert.doesNotMatch(tools, /#item\/Stowage_|Test Bench/)
+
+  const item = JSON.parse(readFileSync(bench, 'utf8'))
+  item.BlockType.State.Definitions.Painted.CustomModelTexture.push({ Texture: 'Blocks/missing.png' })
+  write(bench, JSON.stringify(item))
+  assert.match(run().stderr, /Test_Bench state Painted missing Blocks\/missing.png/)
+  assert.deepEqual(output('stowage.json'), snapshot)
+  delete item.BlockType.BlockEntity
+  delete item.BlockType.State.Definitions.Painted
+  write(bench, JSON.stringify(item))
+  assert.equal(run('--check').status, 0, 'a stateless menu needs no inventory component')
+})
+
+test('the finishing bench has a menu of its own and the brush stays with the tools', t => {
+  const { define, model, write, lang, run, output } = workshop(t)
+  write(join(lang, 'finish.lang'), 'bench = Test station\nbrush = Test brush\nhint = Example')
+  const block = {
+    ...model('Finishing_Bench'),
+    BlockEntity: { Components: { StowageFinishingTable: {} } },
+    Interactions: { Use: { Interactions: [{ Page: { Id: 'StowageFinishing' } }] } },
+  }
+  const bench = define('Finishing_Bench', { overrides: {
+    TranslationProperties: { Name: 'finish.bench', Description: 'finish.hint' }, BlockType: block,
+  } })
+  const brush = define('Finishing_Brush', { overrides: {
+    TranslationProperties: { Name: 'finish.brush', Description: 'finish.hint' },
+    Interactions: { Secondary: { Interactions: [{ Type: 'StowageUseBrush' }] } },
+  } })
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  const rows = JSON.parse(output('stowage.json'))
+  assert.deepEqual(workshopCounts(rows), { items: 12, recipes: 11, stores: 3, liquids: 0, placeable: 6 })
+  assert.match(stowageBench(rows), /<option value="StowageFinishingTable">Finishing benches<\/option>/)
+  assert.match(stowageBills(rows, '', 'StowageFinishingTable'), /Showing 1 of 12.*Test station/s)
+  assert.match(stowageBills(rows, 'Test brush', 'tools'), /Showing 1 of 12.*Test brush/s)
+  for (const [file, property, expected] of [
+    [bench, 'BlockEntity', /needs a separate StowageFinishingTable component/],
+    [bench, 'Interactions', /finishing menu/],
+    [brush, 'Interactions', /brush interaction/],
+  ]) {
+    const original = readFileSync(file)
+    const item = JSON.parse(original)
+    delete (item.BlockType ?? item)[property]
+    write(file, JSON.stringify(item))
+    assert.match(run('--check').stderr, expected)
+    write(file, original)
+  }
+})
+
+test('conversion kits keep separate recipes and require matching secondary interactions', t => {
   const { define, write, lang, run, output } = workshop(t)
+  write(join(lang, 'kits.lang'), 'name = Test Kit\ndescription = Example')
+  const Interactions = { Secondary: { Interactions: [{ Type: 'StowageConvert' }] } }
+  define('Field_Kit', { overrides: {
+    TranslationProperties: { Name: 'kits.name', Description: 'kits.description' }, Interactions,
+  } })
+  assert.match(run().stderr, /Stowage_Iron_Kit conversion interaction/)
+  define('Iron_Kit', { overrides: { Interactions } })
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  const kits = JSON.parse(output('stowage.json')).filter(row => row.id.endsWith('_Kit'))
+  assert.deepEqual(kits.map(row => row.id), ['Stowage_Iron_Kit', 'Stowage_Field_Kit'])
+  assert.ok(kits.every(row => row.inputs && !row.component && !row.placeable))
+})
+
+test('joined chest, barrel finish and placed pack models are required without adding recipes', t => {
+  const { define, model, write, lang, run, output, render, cwd } = workshop(t)
   write(join(lang, 'extra.lang'), 'name = Test Barrel\ndescription = Example')
   const barrel = define('Test_Barrel', { store: true, overrides: {
     TranslationProperties: { Name: 'extra.name', Description: 'extra.description' },
   } })
   const chest = define('Field_Chest', { store: true })
+  const item = JSON.parse(readFileSync(chest))
+  const states = item.BlockType.State.Definitions
+  const swatch = model('swatches/Red_Blue')
+  states.Default_Finish_Red_Blue = { CustomModelTexture: swatch.CustomModelTexture }
+  states.JoinEast_Finish_Red_Blue = { ...states.JoinEast, ...states.Default_Finish_Red_Blue }
+  write(chest, JSON.stringify(item))
+  const previews = join(cwd, 'build/stowage/previews')
+  write(join(previews, 'Field_Chest_JoinEast_Red_Blue.png'), render)
+  write(join(previews, 'Field_Chest_JoinWest_Red_Blue.png'), render)
   const pack = define('Field_Pack')
   const result = run()
   assert.equal(result.status, 0, result.stderr)
   const rows = JSON.parse(output('stowage.json'))
+  assert.deepEqual(workshopCounts(rows), { items: 11, recipes: 10, stores: 4, liquids: 0, placeable: 6 })
   assert.equal(rows.filter(row => row.id.startsWith('Stowage_Test_Barrel')).length, 1)
+  assert.deepEqual(output('stowage/Field_Chest_JoinEast_Red_Blue.png'), render)
+  assert.throws(() => output('stowage/Field_Chest_JoinWest_Red_Blue.png'), { code: 'ENOENT' })
+  assert.equal(run('--check').status, 0)
   for (const [path, state, expected] of [
     [chest, 'JoinWest', /Field_Chest_JoinWest block model/],
     [barrel, 'CedarFlat', /Test_Barrel_CedarFlat block model/],
@@ -160,6 +281,9 @@ test('joined chest, barrel finish and placed pack models are required without ad
     assert.match(run('--check').stderr, expected)
     write(path, original)
   }
+  states.JoinEast_Finish_Red_Blue.CustomModel = 'Blocks/missing.blockymodel'
+  write(chest, JSON.stringify(item))
+  assert.match(run('--check').stderr, /Field_Chest state JoinEast_Finish_Red_Blue missing Blocks\/missing.blockymodel/)
 })
 
 test('liquid stores require their own component, port tag and menu', t => {
@@ -180,6 +304,10 @@ test('liquid stores require their own component, port tag and menu', t => {
   item.BlockType.BlockEntity.Components.StowageCistern.Kind = 'Stowage_Other'
   write(path, JSON.stringify(item))
   assert.match(run().stderr, /mismatched block kind/)
+  delete item.BlockType.BlockEntity
+  item.BlockType.Interactions.Use.Interactions[0].Page.Id = 'StowageCistern'
+  write(path, JSON.stringify(item))
+  assert.match(run().stderr, /needs one recognised storage component/)
 })
 
 test('ambiguous or incomplete inputs fail before overwriting the snapshot', t => {
@@ -209,6 +337,10 @@ test('ambiguous or incomplete inputs fail before overwriting the snapshot', t =>
   recipe.Recipe.Input = [{ ItemId: 'Ingredient_Fibre', Quantity: 0 }]
   write(file, JSON.stringify(recipe))
   assert.match(run().stderr, /invalid ingredient/)
+  recipe.Recipe.Input = [{ ItemId: 'Ingredient_Fibre' }]
+  recipe.Recipe.Output = [{ ItemId: 'Stowage_Test_Pack', Quantity: 2 }]
+  write(file, JSON.stringify(recipe))
+  assert.match(run().stderr, /unsupported explicit outputs/)
   define('Test_Pack', { folder: 'duplicate' })
   assert.match(run().stderr, /Duplicate Stowage item Stowage_Test_Pack/)
   assert.deepEqual(output('stowage.json'), original)
