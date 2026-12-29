@@ -1,63 +1,121 @@
 // Keep this unreleased snapshot separate from the item and recipe catalogues.
 import assert from 'node:assert/strict'
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { basename, join } from 'node:path'
 
 const repo = process.argv.slice(2).find(arg => arg !== '--check') ?? '../infinite-mods'
 const root = join(repo, 'mods/stowage/src/main/resources')
 const dir = join(root, 'Server/Item/Items/Infinite')
-const lang = readFileSync(join(root, 'Server/Languages/en-US/stowage.lang'), 'utf8')
-const labels = new Map([...lang.matchAll(/^(items\.\w+\.\w+) = (.+)$/gm)].map(([, key, value]) => [key, value]))
-const blocks = ['Field_Chest', 'Drawer', 'Store_Controller']
-const packs = ['Field_Pack', 'Iron_Pack']
-const names = [...blocks, 'Field_Pack', 'Iron_Kit', 'Return_Tag', 'Pickup', 'Deposit', 'Restock', 'Iron_Pack']
-assert.deepEqual(readdirSync(dir).filter(file => file.endsWith('.json')).sort(),
-  names.map(name => 'Stowage_' + name + '.json').sort(), 'Review the Stowage item list before refreshing')
+const english = join(root, 'Server/Languages/en-US')
+const previews = join(repo, 'build/stowage/previews')
+const check = process.argv.includes('--check')
+
+function paths(folder, extension) {
+  return readdirSync(folder, { recursive: true }).filter(file => file.endsWith(extension)).sort()
+}
+
+// Hytale prefixes keys with the language filename. A name and its description
+// can come from different files, even when two files share the same short keys.
+const labels = new Map()
+for (const file of paths(english, '.lang')) {
+  const namespace = basename(file, '.lang')
+  for (const line of readFileSync(join(english, file), 'utf8').split(/\r?\n/)) {
+    const entry = /^([\w.-]+)\s*=\s*(.*)$/.exec(line.trim())
+    if (!entry) continue
+    const key = namespace + '.' + entry[1]
+    assert.ok(!labels.has(key), 'Duplicate English translation ' + key + ' in ' + file)
+    labels.set(key, entry[2])
+  }
+}
+
+const definitions = new Map()
+for (const file of paths(dir, '.json')) {
+  const id = basename(file, '.json')
+  assert.match(id, /^Stowage_\w+$/, file)
+  assert.ok(!definitions.has(id), 'Duplicate Stowage item ' + id + ' in ' + file)
+  definitions.set(id, join(dir, file))
+}
+
+// Keep the illustrated first trip in reading order. Discover additional
+// definitions separately so new families need no entry in this list.
+const layout = ['Field_Chest', 'Drawer', 'Store_Controller']
+const firstTrip = [...layout, 'Field_Pack', 'Iron_Kit', 'Return_Tag', 'Pickup', 'Deposit', 'Restock', 'Iron_Pack']
+  .map(key => 'Stowage_' + key)
+for (const id of firstTrip) assert.ok(definitions.has(id), 'Missing first-trip item ' + id)
+const additional = [...definitions.keys()].filter(id => !firstTrip.includes(id)).sort()
 
 const files = new Map()
 function image(file, source) {
   const bytes = readFileSync(source)
   assert.equal(bytes.readUInt32BE(0), 0x89504e47, source)
   assert.equal(bytes.subarray(-8, -4).toString('ascii'), 'IEND', source)
+  assert.ok(!files.has('data/stowage/' + file), 'Duplicate Stowage image ' + file)
   files.set('data/stowage/' + file, bytes)
 }
-const rows = names.map(key => {
-  const id = 'Stowage_' + key
-  const item = JSON.parse(readFileSync(join(dir, id + '.json'), 'utf8'))
-  const name = labels.get('items.' + id + '.name')
-  const description = labels.get('items.' + id + '.description')
-  assert.ok(name && description, id)
-  assert.deepEqual(item.TranslationProperties, { Name: 'stowage.items.' + id + '.name', Description: 'stowage.items.' + id + '.description' })
+
+function readItem(id) {
+  const key = id.slice('Stowage_'.length)
+  const item = JSON.parse(readFileSync(definitions.get(id), 'utf8').replace(/^\uFEFF/, ''))
+  const refs = item.TranslationProperties
+  const name = labels.get(refs?.Name)
+  const description = labels.get(refs?.Description)
+  assert.ok(name, id + ' missing English name ' + refs?.Name)
+  assert.ok(description, id + ' missing English description ' + refs?.Description)
+  if (firstTrip.includes(id)) {
+    assert.ok(refs.Name.endsWith('.items.' + id + '.name'), id + ' unexpected name key')
+    assert.ok(refs.Description.endsWith('.items.' + id + '.description'), id + ' unexpected description key')
+  }
+  assert.ok(Number.isSafeInteger(item.MaxStack) && item.MaxStack > 0, id + ' invalid stack limit')
   assert.equal(item.Icon, 'Icons/ItemsGenerated/' + id + '.png')
   image(id + '.png', join(root, 'Common', item.Icon))
-  if (blocks.includes(key)) {
-    assert.equal(item.BlockType.Interactions.Use.Interactions[0].Page.Id, 'StowageStore')
-    assert.ok(item.Tags.Infinite.includes('ItemPort'))
-    image(key + '.png', join(repo, 'build/stowage/previews', key + '.png'))
+  const block = item.BlockType
+  if (layout.includes(key) || block?.BlockEntity?.Components?.StowageCabinet) {
+    assert.equal(block?.Interactions?.Use?.Interactions?.[0]?.Page?.Id, 'StowageStore', id)
+    assert.ok(item.Tags?.Infinite?.includes('ItemPort'), id + ' missing ItemPort')
   }
-  if (packs.includes(key)) {
-    assert.equal(item.Interactions.Secondary.Interactions[0].Type, 'StowageOpenPack')
-    assert.ok(item.Tags.Infinite.includes('PortableStorage'))
+  const render = join(previews, key + '.png')
+  if (layout.includes(key) || (block && existsSync(render))) image(key + '.png', render)
+  const secondary = item.Interactions?.Secondary?.Interactions?.[0]?.Type
+  if (key.endsWith('_Pack') || secondary === 'StowageOpenPack') {
+    assert.equal(secondary, 'StowageOpenPack', id)
+    assert.ok(item.Tags?.Infinite?.includes('PortableStorage'), id + ' missing PortableStorage')
   }
-  if (key === 'Return_Tag') assert.equal(item.Interactions.Secondary.Interactions[0].Type, 'StowageUseTag')
+  if (key === 'Return_Tag') assert.equal(secondary, 'StowageUseTag', id)
+
+  const row = { id, name, description, maxStack: item.MaxStack }
   const recipe = item.Recipe
-  if (key === 'Iron_Pack') assert.equal(recipe, undefined, 'Review the in-place upgrade')
-  else {
-    assert.deepEqual(recipe.BenchRequirement, [{ Type: 'Crafting', Id: 'Workbench', Categories: ['Workbench_Tinkering'] }], id)
-    assert.equal(recipe.OutputQuantity, 1, id)
+  if (firstTrip.includes(id)) {
+    if (key === 'Iron_Pack') assert.equal(recipe, undefined, 'Review the in-place upgrade')
+    else assert.equal(recipe?.OutputQuantity, 1, id + ' first-trip recipe')
   }
-  const inputs = recipe?.Input.map(({ ItemId, ResourceTypeId, Quantity }) => {
-    assert.ok((ItemId || ResourceTypeId) && Number.isInteger(Quantity) && Quantity > 0, id)
+  // Missing Recipe says nothing about how a player obtains the item.
+  if (recipe === undefined) return row
+  assert.deepEqual(recipe?.BenchRequirement,
+    [{ Type: 'Crafting', Id: 'Workbench', Categories: ['Workbench_Tinkering'] }], id + ' unsupported bench')
+  assert.ok(Number.isSafeInteger(recipe.OutputQuantity) && recipe.OutputQuantity > 0, id + ' invalid output')
+  if (recipe.OutputQuantity !== 1) row.output = recipe.OutputQuantity
+  assert.ok(Array.isArray(recipe.Input) && recipe.Input.length, id + ' missing recipe inputs')
+  row.inputs = recipe.Input.map(({ ItemId, ResourceTypeId, Quantity }) => {
+    assert.ok((ItemId === undefined) !== (ResourceTypeId === undefined) && Number.isSafeInteger(Quantity) && Quantity > 0,
+      id + ' invalid ingredient')
+    assert.match(ItemId ?? ResourceTypeId, /^\w+$/, id)
+    if (ItemId?.startsWith('Stowage_')) assert.ok(definitions.has(ItemId), id + ' unknown ingredient ' + ItemId)
     return [ItemId ?? 'Any_' + ResourceTypeId, Quantity]
   })
-  return '  ' + JSON.stringify({ id, name, description, maxStack: item.MaxStack, inputs })
-})
-files.set('data/stowage.json', Buffer.from('[\n' + rows.join(',\n') + '\n]\n'))
+  return row
+}
 
-const check = process.argv.includes('--check')
+const rows = [...firstTrip, ...additional].map(readItem)
+files.set('data/stowage.json', Buffer.from('[\n' + rows.map(row => '  ' + JSON.stringify(row)).join(',\n') + '\n]\n'))
+
 if (!check) mkdirSync('data/stowage', { recursive: true })
 for (const [file, bytes] of files) {
-  if (check) assert.ok(readFileSync(file).equals(bytes), 'Stowage snapshot has changed at ' + file)
+  if (check) assert.ok(existsSync(file) && readFileSync(file).equals(bytes), 'Stowage snapshot has changed at ' + file)
   else writeFileSync(file, bytes)
 }
-console.log((check ? 'Checked' : 'Imported') + ' Stowage definitions, Workbench recipes, icons and block renders.')
+if (check) {
+  for (const file of paths('data/stowage', '.png'))
+    assert.ok(files.has('data/stowage/' + file), 'Review unused Stowage image ' + file)
+}
+const crafts = rows.filter(row => row.inputs).length
+console.log(`${check ? 'Checked' : 'Imported'} ${rows.length} Stowage items, ${crafts} Workbench recipes, ${rows.length - crafts} without a recipe and ${files.size - 1} images.`)

@@ -34,7 +34,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 
 ## Workbench recipes
 
-Choose **Workbench → Tinkering**. Each of these nine recipes makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**. [Open the illustrated list and item IDs in the running guide](http://127.0.0.1:4173/#guide/stowage-recipes).
+For your first trip, choose **Workbench → Tinkering**. Each of the nine recipes below makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**. [Open the illustrated list and item IDs in the running guide](http://127.0.0.1:4173/#guide/stowage-recipes).
 
 | Item | Materials |
 | --- | --- |
@@ -48,7 +48,7 @@ Choose **Workbench → Tinkering**. Each of these nine recipes makes one item. F
 | <img src="data/stowage/Stowage_Deposit.png" alt="" width="36"> Deposit | 1 Copper Bar + 1 Light Leather |
 | <img src="data/stowage/Stowage_Restock.png" alt="" width="36"> Restock | 1 Iron Bar + 1 Light Leather |
 
-<img src="data/stowage/Stowage_Iron_Pack.png" alt="" width="42"> **Iron Pack** is the tenth item. It has no Workbench recipe. Applying one Iron Kit to an open Field Pack consumes the kit. An Iron Pack cannot take a second kit.
+<img src="data/stowage/Stowage_Iron_Pack.png" alt="" width="42"> **Iron Pack** has no Workbench recipe. Applying one Iron Kit to an open Field Pack consumes the kit. An Iron Pack cannot take a second kit.
 
 ## Pack and store controls
 

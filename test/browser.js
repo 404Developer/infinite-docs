@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { site } from '../tools/serve.js'
 import { mods } from '../src/catalog.js'
+import stowageItems from '../data/stowage.json' with { type: 'json' }
 import { once } from 'node:events'
 
 const browser = await chromium.launch(
@@ -103,8 +104,10 @@ try {
   await page.locator('article a[href="#guide/stowage-recipes"]').first().click()
   const stowageBench = page.locator('.stowageBench')
   await stowageBench.waitFor()
-  assert.equal(await stowageBench.locator('ul').first().locator('li').count(), 9)
-  assert.equal(await stowageBench.locator('img').count(), 10)
+  const crafts = stowageItems.filter(item => item.inputs).length
+  assert.equal(await stowageBench.locator('ul').first().locator('li').count(), crafts)
+  assert.equal(await stowageBench.locator('ul').last().locator('li').count(), stowageItems.length - crafts)
+  assert.equal(await stowageBench.locator('img').count(), stowageItems.length)
   await stowageBench.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
   await page.locator('article a[href="#guide/stowage-controls"]').first().click()
   await page.locator('article a[href="#guide/stowage-compatibility"]').first().click()

@@ -1,5 +1,10 @@
 import stowageItems from '../data/stowage.json' with { type: 'json' }
 
+export const stowageCounts = {
+  items: stowageItems.length,
+  recipes: stowageItems.filter(item => item.inputs).length,
+}
+
 const inventoryChecks = 67
 const kineticTrial = 'In the 0.8.3 diagnostic world, one link read the Store Controller and another read its Drawer directly. The network counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial. Lattice remains unverified.'
 const externalTransfers = 'In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.'
@@ -54,7 +59,7 @@ export default function stowage(guide) {
     'Unreleased development build. A diagnostic world reproduced this Return Tag trip with real game items. Strict server validation and trials with real players remain open.',
     '',
     `
-Set up the workshop|[Pack 0.0.10](#guide/setup) contains neither Stowage nor Lattice. For the development example, use the [nine Workbench recipes](#guide/stowage-recipes). Put a *Drawer* and a *Field Chest* against different faces of a *Store Controller*. Each must touch it directly. Leave the other sides clear.
+Set up the workshop|[Pack 0.0.10](#guide/setup) contains neither Stowage nor Lattice. For the development example, use the [Workbench recipes](#guide/stowage-recipes). Put a *Drawer* and a *Field Chest* against different faces of a *Store Controller*. Each must touch it directly. Leave the other sides clear.
 Leave room for 40 ore|Open the Drawer with *Use* (normally ~F~). Put in copper ore and choose *Lock sample*. Fill its 32 stacks, then take out 40 ore in total. Check the count with the @Infinite_Probe. At 25 per stack that leaves 760 of 800. Put 16 torches and no copper in the chest so only the drawer can take copper.
 Pack for the return|Select the *Field Pack* on the hotbar and use *Secondary*. In *Move*, click supplies to load 48 copper ore. The diagnostic trip used *25 + 23*. If your stack limit differs, split the 48 to fit. Add three matching torches and an iron pickaxe. Select *Protect* and click the pickaxe slot. Look for a gold bar.
 Set the reserve|Choose *Set list*, click the torches and select *16*. Leave copper off the list. Switch back to *Move* and click an *Iron Kit* in your inventory. If you fitted Pickup, click its socket to remove it. Fit *Deposit* and *Restock* in the Iron Pack’s two sockets. [See pack and store controls](#guide/stowage-controls).
@@ -68,11 +73,11 @@ Confirm once|Choose *Confirm transfer*. Expect eight copper ore, 16 torches and 
   guide(
     'stowage-recipes',
     'Stowage Workbench recipes',
-    'Unreleased. Nine Workbench crafts make one item each. The tenth item, the Iron Pack, comes from upgrading a Field Pack in place.',
+    `Unreleased. The workshop lists ${stowageCounts.items} items and ${stowageCounts.recipes} Workbench recipes. Upgrade a Field Pack in place to make an Iron Pack.`,
     '',
     `
-Upgrade without unpacking|Keep the Iron Kit in ordinary storage or on the hotbar. Hold a Field Pack, use *Secondary*, choose *Move* and click the kit once. This consumes the kit and upgrades the same pack. Its cargo, protection, packing list and fitting carry over. An Iron Pack cannot take another kit.
-!Looking in the launcher?|These ten items are outside pack 0.0.10 and its item and recipe counts. Return to [your first trip](#guide/stowage) or [check the controls](#guide/stowage-controls).`,
+In-place upgrade|Keep the Iron Kit in ordinary storage or on the hotbar. Hold a Field Pack, use *Secondary*, choose *Move* and click the kit once. This consumes the kit and upgrades the same pack. Its cargo, protection, packing list and fitting carry over. An Iron Pack cannot take another kit.
+!Looking in the launcher?|These items are outside pack 0.0.10 and its item and recipe counts. Return to [your first trip](#guide/stowage) or [check the controls](#guide/stowage-controls).`,
     { aliases: ['Stowage recipes', 'Stowage Workbench', 'Iron Kit', 'Iron Pack', ...Object.values(materials).map(name => 'Stowage ' + name),
       ...stowageItems.flatMap(item => [item.id, item.name + ' recipe', 'Stowage ' + item.name + ' recipe', item.description,
         ...(item.inputs ?? []).map(([id]) => id)])] },

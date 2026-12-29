@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 import { byGuide, byItem, guides, items, mods, recipes, search } from '../src/catalog.js'
 import { about, article, directory, home } from '../src/pages.js'
 import { materials, stowageChecks } from '../src/stowage.js'
+import { stowageBench } from '../src/stowage-workshop.js'
+import { esc } from '../src/ui.js'
 import previewItems from '../data/stowage.json' with { type: 'json' }
 
 const chapter = readFileSync('Stowage.md', 'utf8')
@@ -53,22 +55,51 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
   }
 })
 
-test('the ten development items have nine Tinkering recipes and a single in-place upgrade', () => {
+test('all preview items are searchable and grouped by their Workbench recipe status', () => {
   const bench = article(byGuide.get('stowage-recipes'))
-  assert.equal(new Set(previewItems.map(item => item.id)).size, 10)
-  assert.equal(previewItems.filter(item => item.inputs).length, 9)
-  assert.deepEqual(previewItems.filter(item => !item.inputs).map(item => item.id), ['Stowage_Iron_Pack'])
-  const totals = {}
-  for (const { id, name, inputs, description, maxStack } of previewItems) {
+  const [crafts, other] = bench.split('<h2>No Workbench recipe</h2>')
+  const count = previewItems.filter(item => item.inputs).length
+  assert.equal(new Set(previewItems.map(item => item.id)).size, previewItems.length)
+  assert.ok(bench.includes(`${previewItems.length} items and ${count} Workbench recipes`))
+  assert.ok(about().includes(previewItems.length + ' unreleased Stowage items'))
+  assert.ok(about().includes(count + ' Workbench recipes</a> are separate'))
+  const totals = new Map()
+  for (const { id, name, inputs, output, description, maxStack } of previewItems) {
     assert.equal(byItem.has(id), false, id)
     assert.equal(search(id)[0].href, '#guide/stowage-recipes')
-    assert.ok(bench.includes(name) && bench.includes(description) && bench.includes('./stowage/' + id + '.png'), id)
-    assert.equal(maxStack, ['Stowage_Field_Chest', 'Stowage_Drawer', 'Stowage_Store_Controller'].includes(id) ? 64 : 1)
+    const section = inputs ? crafts : other
+    assert.ok(section.includes(esc(name)) && section.includes(esc(description)), id)
+    assert.ok(section.includes('./stowage/' + id + '.png'), id)
+    assert.ok(Number.isSafeInteger(maxStack) && maxStack > 0, id)
+    assert.equal(readFileSync('data/stowage/' + id + '.png').readUInt32BE(0), 0x89504e47, id)
+    if (inputs) assert.ok(inputs.length && (output ?? 1) > 0, id)
+    else assert.equal(output, undefined, id)
+    for (const [part, quantity] of inputs ?? []) {
+      assert.ok(Number.isSafeInteger(quantity) && quantity > 0, part)
+      assert.equal(bench.includes('href="#item/' + part + '"'), byItem.has(part), part)
+      totals.set(part, (totals.get(part) ?? 0) + quantity)
+    }
+  }
+  const bill = crafts.split('<ul>')[0]
+  assert.deepEqual([...bill.matchAll(/<span>(\d+)× /g)].map(match => Number(match[1])), [...totals.values()])
+})
+
+test('the illustrated first trip keeps its original materials and Iron Pack upgrade as more items arrive', () => {
+  const blocks = ['Field_Chest', 'Drawer', 'Store_Controller']
+  const keys = [...blocks, 'Field_Pack', 'Iron_Kit', 'Return_Tag', 'Pickup', 'Deposit', 'Restock', 'Iron_Pack']
+  const firstTrip = keys.map(key => previewItems.find(item => item.id === 'Stowage_' + key))
+  assert.ok(firstTrip.every(Boolean))
+  assert.deepEqual(firstTrip.filter(item => !item.inputs).map(item => item.id), ['Stowage_Iron_Pack'])
+  const totals = {}
+  for (const { id, inputs, maxStack, output } of firstTrip) {
+    // The workshop consumes one kit regardless of the source item's stack limit.
+    if (!id.endsWith('_Kit')) assert.equal(maxStack, blocks.some(key => id === 'Stowage_' + key) ? 64 : 1, id)
+    assert.equal(output ?? 1, 1)
     assert.ok(chapter.includes('data/stowage/' + id + '.png'))
     if (!inputs) continue
     const row = chapter.split('\n').find(line => line.includes(id + '.png'))
     for (const [part, count] of inputs) {
-      assert.ok(byItem.has(part) && materials[part] && bench.includes('href="#item/' + part + '"'), part)
+      assert.ok(byItem.has(part) && materials[part], part)
       assert.ok(row.toLowerCase().includes(count + ' ' + materials[part].toLowerCase()), id + ' ' + part)
       totals[part] = (totals[part] ?? 0) + count
     }
@@ -76,9 +107,10 @@ test('the ten development items have nine Tinkering recipes and a single in-plac
   assert.deepEqual(totals, {
     Any_Wood_Planks: 18, Ingredient_Fibre: 11, Ingredient_Leather_Light: 8, Ingredient_Bar_Copper: 6, Ingredient_Bar_Iron: 9,
   })
-  assert.match(bench, /Workbench → Tinkering.*18× .*11× .*6× .*9× .*8× .*In-place upgrade.*Stowage_Iron_Pack.*consumes the kit/s)
+  assert.match(stowageBench(firstTrip), /Workbench → Tinkering.*18× .*11× .*6× .*9× .*8× .*No Workbench recipe.*Stowage_Iron_Pack/s)
+  assert.match(article(byGuide.get('stowage-recipes')), /In-place upgrade.*consumes the kit/s)
   const images = [...chapter.matchAll(/src="(data\/stowage\/\w+\.png)"/g)].map(match => match[1])
-  assert.equal(new Set(images).size, 13)
+  for (const key of blocks) assert.ok(images.includes('data/stowage/' + key + '.png'))
   for (const file of images) assert.equal(readFileSync(file).readUInt32BE(0), 0x89504e47, file)
 })
 
