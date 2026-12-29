@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { bySection, coverageRows, coverageSummary, gameplay, trials, guideRevision, workshopRevision } from '../src/stowage-coverage.js'
+import { bySection, coverageRows, coverageSummary, gameplay, trials, guideRevision, workshopRevision, workshopEvidence, latticeEvidence } from '../src/stowage-coverage.js'
 
 const args = process.argv.slice(2)
 const repo = args.find(arg => arg !== '--check')
@@ -14,6 +14,7 @@ const anchors = {
   liquids: 'cisterns-and-fluid-drawers', controls: 'pack-and-store-controls', compatibility: 'compatibility',
   fittings: 'fittings-and-filters', drawers: 'compacting-drawers-and-armoury',
   'pack-tools': 'open-and-equip-a-pack', network: 'link-a-storage-wall',
+  shared: 'share-one-inventory', automation: 'move-supplies-on-a-timer',
 }
 const specific = {
   N06: 'your-first-trip-home', S06: 'convert-a-small-chest', C01: 'slots-and-pocket-moves',
@@ -45,9 +46,9 @@ const output = [
   '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',
-  '**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through a restart. The strict seven-mod run also passed after reload. A Circuitry Electric Drill took 512 E and left 988 E in the pack. P, Y and O were simulated. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.',
+  '**Server tested.** ' + workshopEvidence,
   '',
-  '**Under test.** Lattice 0.1.0 at 4b724e0d8 ran separately in build 362ac99d8. A01, A02, A05 and A06 have partial evidence. The two-bus count and withdrawal preview are separate from the priority and compacting transfers.',
+  '**Under test.** ' + latticeEvidence,
   '',
   'Workshop source and previous guide · [mods ' + workshopRevision.slice(0, 9) + '](' + source + 'development.md) and [guide ' + guideRevision.slice(0, 7) + '](' + docs + '). See the [full plan](' + source + 'coverage.md), [registered variants](' + source + 'variants.md) and [partner tests](' + source + 'compatibility.md).',
 ]

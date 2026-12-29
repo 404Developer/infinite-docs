@@ -20,6 +20,14 @@ const layouts = {
     stores: [['Store_Controller', 'Select controller'], ['Store_Connector', 'Bridge a gap'], ['Wall_Link', 'Link a separate group']],
     caption: 'Use a connector to cross one empty block in a straight line. Mark a Wall Link with the Linking Tool to start a separate group.',
   },
+  'stowage-shared': {
+    stores: [['Stowage_Link_Key', 'Pair two stores'], ['Echo_Drawer', 'One shared front'], ['Stowage_Linking_Tool', 'Copy a frequency']],
+    caption: 'Use the Link Key for a matching pair. For Echo Drawers use the Linking Tool. Every view shows the same stock.',
+  },
+  'stowage-automation': {
+    stores: [['Stowage_Hopper', 'Move items'], ['Field_Barrel', 'Fit the middle store'], ['Stowage_Pump', 'Move liquid']],
+    caption: 'Use a Hopper between two item stores or a Pump between two tanks. Choose the world faces in Transfer settings.',
+  },
   'stowage-stores': {
     stores: [['Iron_Chest', 'Join a pair'], ['Iron_Limited_Barrel_3', '20 stacks per front'], ['Iron_Travel_Trunk', 'Carry 54 slots']],
     caption: 'Three Iron stores. Join two chests for 108 slots, separate three supplies in a barrel or take a trunk with you.',

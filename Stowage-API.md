@@ -12,8 +12,9 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 
 | Group | Behaviour to allow for |
 | --- | --- |
-| S01, S02, S03, S04, F01, C01, C03 | The 56 `StowageCabinet` definitions cover [chests, ordinary and Limited Barrels, Travel Trunks, item drawers](Stowage.md#local-stores), two compacting drawers, the Armoury, the controller and six network blocks. An ordinary drawer front holds one exact variant. A lock at zero retains a sample without adding stock. |
+| S01, S02, S03, S04, F01, C01, C03 | The 57 `StowageCabinet` definitions cover [chests, ordinary and Limited Barrels, Travel Trunks, item drawers](Stowage.md#local-stores), two compacting drawers, the Armoury, the Echo Drawer, the controller and six network blocks. An ordinary drawer front holds one exact variant. A lock at zero retains a sample without adding stock. |
 | F04, F06 | [Presses](Stowage.md#compacting-drawers-and-armoury) expose a single base balance. The Armoury preserves up to 4,096 unstackable tools, weapons or armour pieces as individual stacks. |
+| F05, N05 | [Echo Drawers and Link Keys](Stowage.md#share-one-inventory) expose one shared tray through up to 64 Echo endpoints or two matching store or pack views. The shell retains its original settings and a reference to the balance. |
 | F07, F08 | [Drawer capacity and utilities](Stowage.md#drawer-capacity-and-utilities) have separate sockets. Use actual accepted quantities. An enabled Drawer Signal can report a single front. |
 | S05, F02 | Nine `StowageCistern` definitions provide [liquid storage](#liquid-ports). Columns share a view. Fluid Drawer channels remain independent. |
 | S06 | [Converting a small chest](Stowage.md#convert-a-small-chest) replaces a native inventory. Upgrading an existing cabinet preserves its member identity. A joined chest needs two matching higher kits. Split the pair before packing. |
@@ -25,6 +26,7 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | B05 | A [Tool Selector](Stowage.md#select-a-tool) checks the selected hand, cargo slot, tool condition and fitting filters. Manual swaps use the outer pack. |
 | B06 | A [Reservoir or Energy Cell](Stowage.md#fit-a-reservoir-or-cell) costs nine slots per fitting. Only a placed pack offers block ports. |
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to an eligible pack. Both the action and its direction must allow the variant. |
+| U06, U10 | [Hoppers and Pumps](Stowage.md#move-supplies-on-a-timer) transfer timed batches. A Pump can relay between tanks or service a placed pack’s Reservoir. |
 | N01, N02, N03 | `Stowage_Store_Controller` owns no cargo. Its six adjacent faces are the starting point for [linked routes](Stowage.md#link-a-storage-wall). Include the accessible partner of a joined chest and count each store UUID once. Other controllers and placed packs stay separate. |
 | N04 | Ordinary inserts try a matching locked drawer or remembered slot, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
 | N06 | The tag records the bound controller UUID in `StowageHome`. A preview is single-use. Recheck reach, pack and tag, membership and revisions before committing. A stale confirmation moves nothing. [See the worked example](Stowage.md#your-first-trip-home). |
@@ -81,11 +83,11 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Stock readings.** On the world thread, `com.hytaleinfinite.stowage.StockView.read(world, pos, face, actor)` takes a packed block position and returns a read-only snapshot of output-enabled Cabinet members or `null`. It excludes placed packs and fluids. Each member reports its ID, revision, slots and balances by exact item variant. A balance carries a one-item example and a `long` quantity. Combine views in the same world by member ID. Re-read before use. Snapshots confer no transfer or reservation rights.
 
-**Overlapping routes.** Compare `storageKey` by equality. Two different member sets can share a drawer. With a single member, the controller’s `storageBase` points to that member. With several it stays at the controller. The parcel callback uses the first physical member for a single store or joined pair and the root for larger groups.
+**Overlapping routes.** Compare `storageKey` by equality. Two different member sets can share a drawer. With a single member, the controller’s `storageBase` points to that member. With several it stays at the controller. Parcel handlers use the channel UUID for shared trays and packs, the first tray for ordinary pairs and the root for larger groups.
 
 **Live stock sources.** The development API adds `ItemPort.stockSources()`. Use matching development builds of Infinite API, Kinetic and Circuitry. The default returns the port itself. A Stowage controller or joined chest returns one live withdrawal view per backing store that allows output. Preserve the original face, permissions, filters and lifetime checks on every view, including through a pass-through filter.
 
-Count only the returned views. Use each view’s `storageBase` to count a physical store once within the world. Omit the parent total. Withdraw through the selected view and query again for the next operation.
+Count only the returned views. Use `storageKey` to count each backing store once. Two endpoints can have different `storageBase` positions and still share one balance. Omit the parent total. Withdraw through the selected view and query again for the next operation.
 
 **Counted transfers in development.** Use `visitStock` on each distinct output view. Sum repeated entries for each exact variant within a view. Use `stockInputs(sample)` separately for ordered destinations. A designated destination can be empty. Only use quantities above the native stack size when `bulkStock()` opts in. Pass the sample and count separately to `insertStock` or `extractStock`. Simulate first, recheck the route and use the amount actually returned. These methods require matching development builds.
 
@@ -102,6 +104,24 @@ A changed or missing chain leaves the base units recoverable. A press with 82 ba
 
 **Portable storage.** Packs and Travel Trunks include the `PortableStorage` tag under `Infinite`. Use this item tag for a bag with a custom save format. The development version of `Containers.holdsItems(stack)` recognises tagged bags even when empty and checks `StowageStore` metadata on packed item stores. The tag grants no access to the contents. Released API 0.9.0 checks native container capacity only.
 
+### Shared stock and backups
+
+**Keep the identities separate.** A Link Key or Linking Tool stores a copied code in `StowageChannel`. A linked pack’s `StowageSeat` identifies both the channel and its own seat. Verify the matching model, seat and pack UUID. The primary is the first seat. A copied code grants no ownership or claim access.
+
+**Resolve a shared view.** Resolve the current shared tray behind the authorised endpoint. Its balance has one UUID across the group. A linked pack exposes `ChannelPackPort` only while placed and permitted. Both pack views share a parcel identity. Never unpack its shell as another ordinary cargo inventory.
+
+**Commit once.** `Channels.commit` checks the current tray before publishing a change. A rejected inventory payment can roll back the saved update. Reject stale views and self-transfers. If the ledger is unreadable or an endpoint retired, keep stock unavailable and preserve the original data.
+
+**Back up shared data.** Stop the server and save `Channels.bson` from the Stowage plugin data folder together with every world and all player data. Replacing the channel file atomically does not also save the worlds. Restore the complete matching set after a failed save.
+
+### Transfer fittings
+
+**Time a transfer.** `Pipeline` stores the fitting’s face directions, interval, batch and advanced samples. `MachineFeed` checks the world tick, local port mode and permissions at both ends. A Hopper tries one push before one pull. A Pump makes one successful transfer per pulse through a store or a placed pack’s Reservoir.
+
+**Avoid item loops.** Compare every source `storageKey` from `stockSources()` against the eligible `stockInputs(sample)`. Refuse overlap. Simulate the receiver, then recheck the source and transfer the exact variant. Return rejected items to the source. If it refuses the remainder, the items drop there.
+
+**Avoid fluid loops.** Resolve `FluidLookup.findAll` at the connected faces. Reject the same fluid identity or storage key. Simulate extraction and insertion before committing the smaller amount. Offer any shortfall back to the source. A third-party refusal to take it back still needs testing.
+
 ## Liquid ports
 
 Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) directly on the world thread. `FluidLookup.find` returns one channel. South, up, down or a null face starts at 1, east at 2, north at 3 and west at 4, wrapping for fewer channels. These are world faces. `FluidLookup.findAll` returns all permitted channels starting at that preference, then wraps in channel order.
@@ -116,13 +136,23 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 **Storage wall test.** The standalone storage wall test on the matching 0.8.3 server and assets passed before and after restart. Blocking a connector gap cut off the branch. A protected region stayed unchanged. Two access points shared the same six stores. After reload the locked drawer held 19 copper bars and the linked Fluid Drawer held 560 mB of water. The input still refused extraction.
 
-**Workshop snapshot.** The workshop snapshot at [9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients, multiplayer and full partner trials remain open.
+**Earlier pack workshop.** The earlier 166-item workshop at [9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) passed isolated checks with test items. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients, multiplayer and full partner trials remain open.
 
 **I05 · Drill charging.** A Gold Fern Pack started with 1,500 E in its Energy Cell. A Circuitry Electric Drill in cargo slot 2 accepted exactly 512 E and switched to its low-charge model. The cell retained 988 E. The drill’s own limit kept this transfer below the standard cell limit of 1,024 E.
 
 **Pack ports on reload.** Withdrawing permission blocked transfers through the existing liquid and energy ports. Lifting the pack closed both connections. Placing it again opened fresh ports. After restart, the Reservoir still held 1,750 mB of water and allowed access only from below. The cell still held 988 E and accepted input only.
 
 **Tool selection.** The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.
+
+**Workshop checks.** The 172-item workshop at 33feae103 passed isolated inventory checks covering channel ownership, conflicting edits, rollback and primary reset. Regeneration matched 1,153 resources and 183 previews byte for byte.
+
+**Timed transfers.** On matching Hytale 0.8.3, the strict API and Stowage workshop passed through restart. An Advanced Hopper moved four copper ore and left two torches behind. A barrel relayed 250 mB and left 750 mB at the source. A placed pack received two 250 mB pulses.
+
+**Shared balances.** The strict seven-mod workshop also passed through restart. The server refused a loaded chest as a primary and blocked a second player using the owner’s copied code. A second chest showed one paid transfer. The surviving chest and its controller still showed 12 copper bars after reload. Moving an Echo Drawer to another world on the same server left one balance of ten. Taking one of 13 bars from a carried pack left 12 in both views.
+
+**I05 and I06 · Filtered delivery.** A Signals Hopper delivered one copper bar. A Circuitry Item Filter and Item Pipe sent two more to the same locked drawer and left two iron bars behind. The drawer went from 19 to 22 copper bars.
+
+**I08 · Competing Restock.** A programmed Glyph Terminal read copper through a Link Port at Store Access. A Return Tag bound at one entrance previewed five bars at the other. A Rover took one first. Both attempts to confirm the stale preview failed, leaving 21 bars and an empty pack. With the Rover off, a fresh preview moved five once and left 16.
 
 **Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 
@@ -147,12 +177,18 @@ With all seven development mods, five real partner items went through the contro
 
 A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 
-**Lattice server tests.** The separate combined build 362ac99d8 paired Stowage 5c390b148 with Lattice 0.1.0 at 4b724e0d8. Strict server tests passed with matching 0.8.3 assets, including after reload. Four trials have partial evidence.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. Strict Hytale 0.8.3 tests passed through restart with changes to how Lattice counts and withdraws stock. A01–A07 have partial evidence. A08 remains open. This run predates the 172-item workshop.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
 - **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
+- **A03 · Bus direction.** A filtered Import Bus took five copper ore from a placed pack and left three iron bars. An Export Bus delivered exactly five copper ore to a barrel. One-way buses refused transfers in the opposite direction.
+- **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. Two-way access reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once. A new paid order resumed after restart and made one Blank Fitting.
 - **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.
-- **A06 · Fluids.** The water reservoir accepted 250 mB of a 1,000 mB offer, rising from 7,750 to 8,000 mB. Lava in the first channel stayed separate. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
+- **A06 · Fluids.** A powered Import Bus moved 250 mB of a 1,000 mB offer, filling the water reservoir from 7,750 to 8,000 mB. The cistern retained 750 mB. The other three cells kept 24,000 mB of lava. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
+- **A07 · Lost access.** A denied claim hid the stock. Cutting power or removing a bus left 64 torches available locally. A replacement bus restored access while the old handle stayed invalid.
+- **A08 · Still open.** The Rover and Restock test covered two callers. The four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores.
+
+**Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at 3324b9b9c, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
 
 Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing.
 

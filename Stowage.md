@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Fittings](#fittings-and-filters) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Fittings](#fittings-and-filters) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -36,7 +36,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 
 ## Workbench recipes
 
-The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **166 items and 125 Workbench recipes**. You can place 108 items, including 56 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants and the Finishing Bench. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
+The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **172 items and 131 Workbench recipes**. You can place 109 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants and the Finishing Bench. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
 
 For your first trip, choose **Workbench → Tinkering**. Each of the nine recipes below makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**.
 
@@ -179,6 +179,38 @@ Click a sample to clear it. In a sample mode, an empty Allow list blocks everyth
 
 Check the outer Input Filter first. Each child needs its own enabled Pickup and must pass its own input rule. Children are tried in slot order, skipping protected child slots. Nesting allows one level. A child cannot carry Nesting or another pack. Self-storage, duplicate identities, unsafe bags and automatic nesting are refused. Remove every child before pausing or removing Nesting.
 
+### Move supplies on a timer
+
+| <img src="data/stowage/Stowage_Hopper.png" alt="Hopper fitting" width="84"> | <img src="data/stowage/Field_Barrel.png" alt="Field Barrel" width="114"> | <img src="data/stowage/Stowage_Pump.png" alt="Pump fitting" width="84"> |
+| --- | --- | --- |
+| **Hopper** · items | **Barrel** · fit the middle store | **Pump** · liquid |
+
+**Make a fitting.** At **Workbench → Tinkering**, add four Iron Bars and one Copper Bar to a Blank Fitting for a **Hopper**. For a **Pump**, use four Copper Bars and two Iron Bars instead. Upgrade either with the basic fitting, one Gold Bar and one unit of Blue Crystal Shards.
+
+**Start with three barrels.** Stack three ordinary barrels and fit the Hopper in the middle one. Put four copper bars in the top barrel. By default it pulls one item from above and pushes one down every 30 ticks. Each pulse tries one outgoing batch before one incoming batch. Allow time for the last bar to leave the middle barrel.
+
+**Change the route.** Open **Fittings**, select the fitting and choose **Transfer settings**. Cycle the world face, then select **Off**, **Pull in** or **Push out**. Choose the batch size and interval. Both apply to the whole fitting. Check the store’s port mode and permissions on both sides.
+
+| Setting | Basic | Advanced |
+| --- | --- | --- |
+| Hopper faces | Up and down | All six |
+| Items per batch | 1 or 4 | 1, 4, 16 or 64 |
+| Pump faces | All six | All six |
+| mB per pulse | 250 or 500 | 250, 500, 1,000 or 4,000 |
+| Interval in ticks | 30 or 100 | 10, 30 or 100 |
+
+**Limit one face.** On an **Advanced Hopper**, select the top face and click a copper bar to copy its sample. Try four copper bars and two iron bars above it. All four copper bars should reach the bottom and both iron bars should stay at the top. **Common filters** still apply to every face.
+
+**Relay water.** A Pump starts with all faces off. Fit one to a chest, barrel or placed Travel Trunk between two tanks. Set **Pull in** towards the source and **Push out** towards the receiver on a different face. The store passes liquid directly between the tanks. It holds no liquid itself.
+
+**Test a partial fill.** Put 1,000 mB of water in the first tank and leave 250 mB free in the second. Set a 500 mB batch. Only 250 mB should move, leaving 750 mB at the source. An **Advanced Pump** can take a filled container as a sample for the selected face.
+
+**Fill a placed pack.** Fit both a Reservoir and a Pump. Place the pack under a tank and allow input through the Reservoir’s top face. Set the Pump’s top face to **Pull in**. Two 250 mB pulses add 500 mB. To empty it, allow output on the intended face and choose **Push out**.
+
+**Stop the line.** **Close all sides** stops transfers and keeps the samples. **Clear face filter** removes just the selected face’s sample on an advanced fitting. Check the common rule if a matching supply still stays put.
+
+See [common filter rules](#fittings-and-filters) and [pack Reservoirs](#fit-a-reservoir-or-cell). Item drawers use [separate utilities](#drawer-capacity-and-utilities). For the four recipes choose **Transfer fittings** in the [workshop](http://127.0.0.1:4173/#guide/stowage-recipes).
+
 ### Local stores
 
 | <img src="data/stowage/Iron_Chest.png" alt="Iron Chest" width="140"> | <img src="data/stowage/Iron_Limited_Barrel_3.png" alt="Iron Limited Barrel 3" width="140"> | <img src="data/stowage/Iron_Travel_Trunk.png" alt="Iron Travel Trunk" width="140"> |
@@ -312,9 +344,45 @@ An item store can preview a pack transfer directly without a tag. A controller r
 
 **Use Store Access.** Press **Use** on a linked **Store Access** with the controller’s bound Return Tag to preview a pack transfer. For loose supplies, open **Controls**. **Stow held** can use eligible free space. **Stow matches** takes only matching supplies from ordinary storage. A locked drawer takes priority over a chest with the same sample.
 
-**Inspect or unlink.** The tool reveals hidden labels. Check the selected controller and target, then choose **Unlink** or press **Unlink region** twice. Unlinked stores stay isolated until you choose **Allow discovery** or link them again. A marked target must leave its old controller before joining another.
+**Inspect or unlink.** Check the selected controller and target, then choose **Unlink** or press **Unlink region** twice. Unlinked stores stay isolated until you choose **Allow discovery** or link them again. A marked target must leave its old controller before joining another.
+
+**Check hidden labels.** Use **Secondary** with the Linking Tool to hide or show counts, samples, locks, tiers, upgrades and fill indicators. Hidden labels still appear in the tool. They change neither inventory access nor the stock a permitted machine reads. Check the chosen face and **Port** before testing a pipe.
 
 Filter the [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) by **Wall links and ports** for the eight parts. If a route stops working, check the gap, loaded blocks, permissions and [port settings](#connect-a-controller) before changing the links.
+
+### Share one inventory
+
+| <img src="data/stowage/Stowage_Link_Key.png" alt="Link Key" width="84"> | <img src="data/stowage/Echo_Drawer.png" alt="Echo Drawer" width="114"> | <img src="data/stowage/Stowage_Linking_Tool.png" alt="Linking Tool" width="84"> |
+| --- | --- | --- |
+| **Link Key** · pair two stores | **Echo Drawer** · one shared front | **Linking Tool** · copy a frequency |
+
+| Store | Tool | Views per balance |
+| --- | --- | --- |
+| Matching empty stores | Link Key | 2 |
+| Matching placed packs | Link Key | 2 |
+| Echo Drawers | Linking Tool | Up to 64 |
+
+**Choose a tool.** Use a **Link Key** for two matching stores. Make it at **Workbench → Tinkering** from one wood plank, one Iron Bar and two Gold Bars. For a larger group, make each **Echo Drawer** from one Drawer, two Gold Bars and six Copper Bars. Use a **Linking Tool** for its frequency.
+
+**Prepare two stores.** Start with matching empty chests, barrels, item drawers or Limited Barrels. Split any joined chest. Remove fittings, sample locks and slot plans. Two placed packs must match in tier and colour. Empty both packs, clear their packing lists and protected slots, and remove their fittings.
+
+**Pair with a Link Key.** Hold the key and use **Secondary** on the first store. Choose **New primary**, then **Copy code**. Use **Secondary** with the same key on the second store and choose **Join**. Each end shows the same inventory. Joining adds no capacity.
+
+**Set an Echo frequency.** Hold a Linking Tool and press **Use** on an empty Echo Drawer. Choose **New primary** and **Copy code**. Use the next Echo Drawer with that tool and press **Join**. An unbound drawer cannot accept stock. Up to 64 drawers can share one frequency across worlds on the same server. The tool keeps its controller selection separately.
+
+**Try the shared balance.** Add 13 copper bars through one end. At the other, right-click to take one. Both should show 12. Click for a stack. For divided stores use **Next front**. An Echo group shares a single front with room for 32 native stacks of one variant.
+
+**Carry a shared pack.** Choose **Lift pack** and open the held pack with **Secondary**. Only the placed end exposes a port. Detach before fitting, nesting, dyeing, using Pickup or making a Return Tag trip. You cannot upgrade just one end of a shared tray.
+
+### Move and back up shared stores
+
+**Keep the primary safe.** Only the owner can copy a code, add a view or change membership. Local permissions still control access. Breaking a linked store returns its shell with its settings and a reference to the shared stock. Placing it again reconnects to that balance. Keep the primary shell for managing the group.
+
+**Detach or retire.** **Clear tool** erases the saved code. To unlink stores, empty the group and confirm **Detach** on secondary views before the primary. To retire the whole empty group, confirm **Reset channel** at the primary. Choose **Clear retired** on the remaining shells. If a store says **Offline or retired**, check the server data before clearing anything.
+
+**Back up the channel.** Stop the server. Back up **Channels.bson** from the Stowage plugin data folder together with all worlds and player data. After a failed save, restore the matching set together. A world backup alone can miss the shared stock.
+
+A [storage wall](#link-a-storage-wall) can reach several different trays. Two views of the same shared tray count once. Choose **Shared storage** in the [workshop](http://127.0.0.1:4173/#guide/stowage-recipes) for the Link Key and Echo Drawer recipes. For [liquids](#cisterns-and-fluid-drawers), use separate tanks and fluid connections.
 
 ### One stack at another inventory
 
@@ -439,13 +507,23 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Storage wall test.** The standalone storage wall test on the matching 0.8.3 server and assets passed before and after restart. Blocking a connector gap cut off the branch. A protected region stayed unchanged. Two access points shared the same six stores. After reload the locked drawer held 19 copper bars and the linked Fluid Drawer held 560 mB of water. The input still refused extraction.
 
-**Workshop snapshot.** The workshop snapshot at [9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) passed 4,123 isolated checks with test items. A repeat build reproduced all 1,126 resources and 177 previews byte for byte. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients, multiplayer and full partner trials remain open.
+**Earlier pack workshop.** The earlier 166-item workshop at [9b45ce5aa](https://github.com/404Developer/infinite-mods/blob/9b45ce5aab81681d961befb7324b4c2a6e8a53d5/docs/stowage/development.md) passed isolated checks with test items. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients, multiplayer and full partner trials remain open.
 
 **I05 · Drill charging.** A Gold Fern Pack started with 1,500 E in its Energy Cell. A Circuitry Electric Drill in cargo slot 2 accepted exactly 512 E and switched to its low-charge model. The cell retained 988 E. The drill’s own limit kept this transfer below the standard cell limit of 1,024 E.
 
 **Pack ports on reload.** Withdrawing permission blocked transfers through the existing liquid and energy ports. Lifting the pack closed both connections. Placing it again opened fresh ports. After restart, the Reservoir still held 1,750 mB of water and allowed access only from below. The cell still held 988 E and accepted input only.
 
 **Tool selection.** The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.
+
+**Workshop checks.** The 172-item workshop at 33feae103 passed isolated inventory checks covering channel ownership, conflicting edits, rollback and primary reset. Regeneration matched 1,153 resources and 183 previews byte for byte.
+
+**Timed transfers.** On matching Hytale 0.8.3, the strict API and Stowage workshop passed through restart. An Advanced Hopper moved four copper ore and left two torches behind. A barrel relayed 250 mB and left 750 mB at the source. A placed pack received two 250 mB pulses.
+
+**Shared balances.** The strict seven-mod workshop also passed through restart. The server refused a loaded chest as a primary and blocked a second player using the owner’s copied code. A second chest showed one paid transfer. The surviving chest and its controller still showed 12 copper bars after reload. Moving an Echo Drawer to another world on the same server left one balance of ten. Taking one of 13 bars from a carried pack left 12 in both views.
+
+**I05 and I06 · Filtered delivery.** A Signals Hopper delivered one copper bar. A Circuitry Item Filter and Item Pipe sent two more to the same locked drawer and left two iron bars behind. The drawer went from 19 to 22 copper bars.
+
+**I08 · Competing Restock.** A programmed Glyph Terminal read copper through a Link Port at Store Access. A Return Tag bound at one entrance previewed five bars at the other. A Rover took one first. Both attempts to confirm the stale preview failed, leaving 21 bars and an empty pack. With the Rover off, a fresh preview moved five once and left 16.
 
 **Open workshop checks.** These include physical client controls and labels, crafting and chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
 
@@ -467,16 +545,20 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 - **Other inventories.** In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.
 - **Scripted automation.** A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 
-**Lattice server tests.** The separate combined build 362ac99d8 paired Stowage 5c390b148 with Lattice 0.1.0 at 4b724e0d8. Strict server tests passed with matching 0.8.3 assets, including after reload. Four trials have partial evidence.
+**Lattice server tests.** The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. Strict Hytale 0.8.3 tests passed through restart with changes to how Lattice counts and withdraws stock. A01–A07 have partial evidence. A08 remains open. This run predates the 172-item workshop.
 
 - **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
 - **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
+- **A03 · Bus direction.** A filtered Import Bus took five copper ore from a placed pack and left three iron bars. An Export Bus delivered exactly five copper ore to a barrel. One-way buses refused transfers in the opposite direction.
+- **A04 · Autocrafting.** An insertion-only bus left an unpaid order waiting. Two-way access reserved one Copper Bar from a drawer and two Plant Fibre from a cell. A competing order failed. Cancellation returned the inputs once. A new paid order resumed after restart and made one Blank Fitting.
 - **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.
-- **A06 · Fluids.** The water reservoir accepted 250 mB of a 1,000 mB offer, rising from 7,750 to 8,000 mB. Lava in the first channel stayed separate. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
+- **A06 · Fluids.** A powered Import Bus moved 250 mB of a 1,000 mB offer, filling the water reservoir from 7,750 to 8,000 mB. The cistern retained 750 mB. The other three cells kept 24,000 mB of lava. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
+- **A07 · Lost access.** A denied claim hid the stock. Cutting power or removing a bus left 64 torches available locally. A replacement bus restored access while the old handle stayed invalid.
+- **A08 · Still open.** The Rover and Restock test covered two callers. The four-way race with a pipe, Glyph script, crafting job and Return Tag still needs trials at 1, 64 and 256 stores.
 
 **Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
 
-All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. I05 covers the drill test so far. A01, A02, A05 and A06 are under test with a separate Lattice build. Each still needs the remaining cases.
+All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. I05, I06 and I08 have partial automation results. A01–A07 are under test with the separate Lattice build. A08 still needs the full race and scale tests.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested versions | Status |
 | --- | --- | --- | --- | --- |
@@ -485,18 +567,18 @@ All **18 checks** are open. The pack column shows what is available today. The t
 | I03 | Custom variants, fluids and recipes | Separate add-ons | None | Planned |
 | I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | None | Planned |
 | I05 | Circuitry pipes, power and readings | 0.9.0 | None | Under test |
-| I06 | Signals automation and fill levels | 0.9.0 | None | Planned |
+| I06 | Signals automation and fill levels | 0.9.0 | None | Under test |
 | I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | None | Planned |
-| I08 | Glyph Terminal, Display and Rover | 0.9.0 | None | Planned |
+| I08 | Glyph Terminal, Display and Rover | 0.9.0 | None | Under test |
 | I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | None | Planned |
 | I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | None | Planned |
 | A01 | Lattice storage bus and overlapping views | Outside the pack | None | Under test |
 | A02 | Drawer and cell priority | Outside the pack | None | Under test |
-| A03 | Filtered imports and exports | Outside the pack | None | Planned |
-| A04 | Crafting reservations and cancellation | Outside the pack | None | Planned |
+| A03 | Filtered imports and exports | Outside the pack | None | Under test |
+| A04 | Crafting reservations and cancellation | Outside the pack | None | Under test |
 | A05 | Compacting and shared balances | Outside the pack | None | Under test |
 | A06 | Fluid drawers and cisterns | Outside the pack | None | Under test |
-| A07 | Loss of power or access | Outside the pack | None | Planned |
+| A07 | Loss of power or access | Outside the pack | None | Under test |
 | A08 | Simultaneous requests and large networks | Outside the pack | None | Planned |
 
 **Planned** means the test is open. **Under test** records partial evidence. **Test double only** covers a simulation. **Verified** requires a real pairing at the listed versions. **Limited** records a tested restriction. **Blocked** identifies an obstacle to testing.

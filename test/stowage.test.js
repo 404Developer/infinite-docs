@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*14 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*16 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*152/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*154/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -44,6 +44,10 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Iron Fern Pack', 'stowage-recipes'], ['Dyed packs', 'stowage-recipes'], ['Energy Cell recipe', 'stowage-recipes'],
     ['Linking Tool', 'stowage-network'], ['Wall Link', 'stowage-network'], ['Store Access', 'stowage-network'],
     ['Link region', 'stowage-network'], ['Store IO', 'stowage-network'], ['Stow matches', 'stowage-network'],
+    ['Echo Drawer', 'stowage-shared'], ['Link Key', 'stowage-shared'], ['Channels.bson', 'stowage-shared'],
+    ['F05', 'stowage-shared'], ['N05', 'stowage-shared'], ['U06', 'stowage-automation'], ['U10', 'stowage-automation'],
+    ['Advanced Hopper', 'stowage-automation'], ['Transfer settings', 'stowage-automation'], ['Pump fitting', 'stowage-automation'],
+    ['MachineFeed', 'stowage-api'], ['StowageSeat', 'stowage-api'], ['Lattice autocrafting', 'stowage-compatibility'],
     ['Rechargeable.find', 'stowage-api'], ['FluidStore.gated', 'stowage-api'], ['stowage.network.recover', 'stowage-api'],
     ['StowagePack', 'stowage-api'], ['ProtectedHigh', 'stowage-api'],
     ['Transfer one stack', 'stowage-controls'],
@@ -152,7 +156,7 @@ test('each illustrated tier and compartment matches the imported capacity and re
   const liquids = workshopTables['stowage-liquids'].rows
   const packs = workshopTables['stowage-controls'].rows
   const blocks = previewItems.filter(item => ['StowageCabinet', 'StowageCistern'].includes(item.component))
-  assert.equal(blocks.length, 65)
+  assert.equal(blocks.length, 66)
   assert.equal(blocks.filter(item => item.component === 'StowageCistern').length, 9)
   for (const [i, [tier, slots, limits]] of stores.entries()) {
     const fronts = limits.split(' / ')
@@ -349,12 +353,65 @@ test('store, fluid and author walkthroughs describe the same controls and port b
   }
 })
 
+test('shared trays distinguish Link Keys, Echo frequencies, permissions and backups', () => {
+  const shared = article(byGuide.get('stowage-shared'))
+  for (const text of [chapter.split('### Share one inventory')[1].split('### One stack')[0], shared]) {
+    assert.match(text, /Stowage_Link_Key\.png.*Echo_Drawer\.png.*Stowage_Linking_Tool\.png/s)
+    assert.match(text, /empty chests.*sample locks.*slot plans.*tier and colour.*protected slots/s)
+    assert.match(text, /Link Key.*Secondary.*New primary.*Copy code.*Join.*no capacity/s)
+    assert.match(text, /Linking Tool.*Use.*Echo Drawer.*64 drawers.*across worlds.*same server.*controller selection separately/s)
+    assert.match(text, /13 copper bars.*right-click.*12.*Next front.*32 native stacks.*Lift pack.*Secondary.*Detach before fitting/s)
+    assert.match(text, /Only the owner.*Local permissions.*shell.*reference.*Clear tool.*Detach.*Reset channel.*Clear retired/s)
+    assert.match(text, /Stop the server.*Channels\.bson.*all worlds and player data.*restore the matching set/s)
+  }
+  for (const text of [chapter, article(byGuide.get('stowage-network'))])
+    assert.match(text, /hidden labels.*counts, samples, locks, tiers, upgrades and fill.*inventory access.*permitted machine/is)
+  for (const text of [notes, article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /StowageChannel.*StowageSeat.*pack UUID.*ChannelPackPort.*parcel identity/s)
+    assert.match(text, /Channels\.commit.*rejected inventory payment.*roll back.*unreadable.*Stop the server.*Channels\.bson.*player data/s)
+    assert.match(text, /storageKey.*different .*storageBase.*share one balance/s)
+  }
+})
+
+test('timed transfers distinguish fitting directions, face filters, partial fills and loop checks', () => {
+  const automation = article(byGuide.get('stowage-automation'))
+  for (const text of [chapter.split('### Move supplies on a timer')[1].split('### Local stores')[0], automation]) {
+    assert.match(text, /Stowage_Hopper\.png.*Field_Barrel\.png.*Stowage_Pump\.png/s)
+    assert.match(text, /one item from above.*one down every 30 ticks.*outgoing batch before one incoming batch/s)
+    assert.match(text, /Transfer settings.*Off.*Pull in.*Push out.*Advanced Hopper.*copper bar.*Common filters/s)
+    assert.match(text, /Pump starts with all faces off.*different face.*1,000 mB.*250 mB.*500 mB.*750 mB.*filled container/s)
+    assert.match(text, /Reservoir and a Pump.*Two 250 mB pulses.*Close all sides.*keeps the samples.*Clear face filter/s)
+    for (const row of workshopTables['stowage-automation'].rows)
+      for (const cell of row) assert.ok(text.includes(cell), cell)
+  }
+  for (const text of [notes, article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /Pipeline.*MachineFeed.*permissions.*stockSources\(\).*stockInputs\(sample\).*Refuse overlap/s)
+    assert.match(text, /fluid loops.*FluidLookup\.findAll.*identity or storage key.*smaller amount.*shortfall/s)
+  }
+})
+
+test('timed and shared workshop trials keep the separate Lattice run reproducible and partial', () => {
+  for (const text of [chapter, notes, article(byGuide.get('stowage-compatibility')), article(byGuide.get('stowage-api'))]) {
+    assert.match(text, /172-item workshop.*isolated inventory checks.*resources.*previews byte for byte/s)
+    assert.match(text, /Advanced Hopper moved four copper ore.*two torches.*250 mB.*750 mB.*two 250 mB pulses/s)
+    assert.match(text, /strict seven-mod workshop.*loaded chest.*copied code.*12 copper bars.*Echo Drawer.*another world.*one balance of ten/s)
+    assert.match(text, /Signals Hopper.*one copper bar.*Circuitry Item Filter.*Item Pipe.*two iron bars.*19 to 22/s)
+    assert.match(text, /Glyph Terminal.*Link Port.*Store Access.*Rover.*stale preview.*21 bars.*fresh preview moved five once.*16/s)
+    assert.match(text, /A03 · Bus direction.*five copper ore.*three iron bars.*Export Bus.*opposite direction/s)
+    assert.match(text, /A04 · Autocrafting.*unpaid order.*one Copper Bar.*two Plant Fibre.*competing order failed.*Cancellation.*once.*restart.*one Blank Fitting/s)
+    assert.match(text, /A07 · Lost access.*denied claim.*64 torches.*old handle stayed invalid.*A08 · Still open.*1, 64 and 256 stores/s)
+    assert.doesNotMatch(text, /362ac99d8|Four trials have partial evidence|A08 (?:passed|verified)/i)
+  }
+  for (const text of [notes, article(byGuide.get('stowage-api'))])
+    assert.match(text, /feature\/stowage-lattice.*3324b9b9c.*\.\/gradlew checkMods selfTest -PkineticTest=stowageLattice/s)
+})
+
 test('the workshop lists four new crafts and keeps the finish examples out of item totals', () => {
-  assert.deepEqual(stowageCounts, { items: 166, recipes: 125, stores: 56, liquids: 9, placeable: 108 })
+  assert.deepEqual(stowageCounts, { items: 172, recipes: 131, stores: 57, liquids: 9, placeable: 109 })
   for (const text of [chapter, article(byGuide.get('stowage-recipes'))])
-    assert.match(text, /166 items and 125 Workbench recipes.*place 108 items.*Finishing Bench/s)
+    assert.match(text, /172 items and 131 Workbench recipes.*place 109 items.*Finishing Bench/s)
   const table = stowageBills(previewItems, '', 'StowageFinishingTable')
-  assert.match(table, /Showing 1 of 166.*Stowage_Finishing_Bench/s)
+  assert.match(table, /Showing 1 of 172.*Stowage_Finishing_Bench/s)
   for (const key of ['Field_Kit', 'Store_Card', 'Finishing_Bench', 'Finishing_Brush']) {
     const id = 'Stowage_' + key
     const row = previewItems.find(item => item.id === id)
@@ -387,7 +444,7 @@ test('tray rules and pocket moves apply to the selected physical tray', () => {
   }
 })
 
-test('the workshop keeps original art, distinct hardware groups and 52 hardware and material recipes', () => {
+test('the workshop keeps original art, distinct hardware groups and 58 hardware and material recipes', () => {
   const bench = article(byGuide.get('stowage-recipes'))
   const byId = new Map(previewItems.map(row => [row.id.slice('Stowage_'.length), row]))
   const checked = new Set()
@@ -440,10 +497,17 @@ test('the workshop keeps original art, distinct hardware groups and 52 hardware 
     ['Store_Output', 6, 2, 2], ['Store_IO', 7, 3, 3], ['Store_Access', 8, 4, 3],
   ]) recipe(part, [planks(wood), bars('Copper', copper), bars('Iron', iron)])
   recipe('Range_Fitting', [bars('Copper', 4), bars('Iron', 2), bars('Gold', 1)])
-  assert.equal(checked.size, 52)
+  recipe('Link_Key', [planks(1), bars('Iron', 1), bars('Gold', 2)])
+  recipe('Echo_Drawer', [['Stowage_Drawer', 1], bars('Gold', 2), bars('Copper', 6)])
+  recipe('Hopper', [blank, bars('Iron', 4), bars('Copper', 1)])
+  recipe('Pump', [blank, bars('Copper', 4), bars('Iron', 2)])
+  for (const part of ['Hopper', 'Pump'])
+    recipe('Advanced_' + part, [['Stowage_' + part, 1], bars('Gold', 1), crystal])
+  assert.equal(checked.size, 58)
   for (const [family, count] of [
     ['Pack and store fittings', 17], ['Drawer capacity', 6], ['Drawer utilities', 9], ['Compressed metals', 6],
     ['Pack tools, tanks and cells', 6], ['Wall links and ports', 8],
+    ['Shared storage', 2], ['Transfer fittings', 4],
   ]) {
     const html = stowageBills(previewItems, '', 'family:' + family)
     assert.equal(html.match(/<li>/g).length, count, family)
@@ -578,17 +642,17 @@ test('the default build, standard workshop, two-bus trial and earlier diagnostic
     assert.match(text, /Standard .*checkMods.*passed.*matching 0\.8\.3 assets.*111 Workbench outputs.*after reload/s)
     assert.match(text, /seven JARs supplied for the playtest.*strict 0\.8\.3 workshop and reload.*pack and store fitting tests/s)
     assert.match(text, /standalone storage wall test.*matching 0\.8\.3.*after restart.*19 copper bars.*560 mB.*refused extraction/s)
-    assert.match(text, /9b45ce5aa.*isolated checks.*resources.*previews byte for byte.*full build and strict checkMods passed.*0\.8\.3/s)
+    assert.match(text, /9b45ce5aa.*isolated checks.*full build and strict checkMods passed.*0\.8\.3/s)
     assert.match(text, /seven JARs matched the playtest ZIP checksums.*seven-mod workshop passed before and after restart.*Physical clients.*remain open/s)
     assert.match(text, /I05 · Drill charging.*Gold Fern Pack.*1,500 E.*Circuitry Electric Drill.*slot 2.*512 E.*low-charge model.*988 E.*1,024 E/s)
     assert.match(text, /Withdrawing permission.*existing liquid and energy ports.*Lifting.*restart.*1,750 mB.*only from below.*988 E.*input only/s)
     assert.match(text, /simulated the P, Y and O actions.*paused.*stone.*pickaxe.*right-click.*hatchet.*durability.*hotbar slot/s)
     assert.doesNotMatch(text, /real charging trial remains open|preceded dedicated pack utility tests/i)
-    assert.match(text, /combined build 362ac99d8.*Stowage 5c390b148.*Lattice 0\.1\.0 at 4b724e0d8.*Four trials have partial evidence/s)
+    assert.match(text, /combined build 3324b9b9c.*Lattice 0\.1\.0 at 4b724e0d8.*seven 0\.9\.0 JARs from 9b45ce5aa.*0\.8\.3.*A01–A07 have partial evidence.*A08 remains open/s)
     assert.match(text, /Lattice 0\.1\.0 at 4b724e0d8.*7 copper ore.*4 in a chest.*displayed 18.*extracting 14.*stockSources\(\).*both readings were 11 before and after reload.*A01 remains open/s)
     assert.match(text, /A02 · Priority.*760 copper ore.*40 of 48.*eight from the cell and two from the drawer.*798.*cell was empty/s)
     assert.match(text, /A05 · Compacting.*82 bars.*no extra bundles or crates.*81 bars left one after reload/s)
-    assert.match(text, /A06 · Fluids.*250 mB of a 1,000 mB offer.*7,750 to 8,000 mB.*Lava.*9,000 mB stored and 7,000 mB free/s)
+    assert.match(text, /A06 · Fluids.*250 mB of a 1,000 mB offer.*7,750 to 8,000 mB.*750 mB.*24,000 mB of lava.*9,000 mB stored and 7,000 mB free/s)
     assert.doesNotMatch(text, /still fails even without mods|blocked until a Lattice build|Lattice storage bus remain proposals/i)
     assert.match(text, /simulated inserts refused.*Glyph Field Case.*Circuitry Carry Case.*Kinetic Toolbox/is)
     assert.match(text, /simulated players used the menus.*Pickup collected.*ordinary storage.*confirmed .*Both.*refused.*stale .*Restock.*confirmation/s)
@@ -657,11 +721,11 @@ test('all integration checks stay open until the full versioned trials', () => {
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)
-    assert.equal(status, ['I01', 'I05', 'A01', 'A02', 'A05', 'A06'].includes(name.slice(0, 3)) ? 'Under test' : 'Planned', name)
+    assert.equal(status, ['I01', 'I05', 'I06', 'I08', 'A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07'].includes(name.slice(0, 3)) ? 'Under test' : 'Planned', name)
     assert.equal(search(name.slice(0, 3))[0].href, '#guide/stowage-compatibility')
   }
-  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 12)
-  assert.equal(html.match(/<td>None<\/td><td>Under test<\/td>/g).length, 6)
+  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 7)
+  assert.equal(html.match(/<td>None<\/td><td>Under test<\/td>/g).length, 11)
   assert.match(html, /Test double only.*Verified.*real pairing/s)
   const checks = [...chapter.matchAll(/^\| ([IA]\d\d) \|[^|]+\|[^|]+\| (.+?) \| (.+?) \|$/gm)]
   assert.deepEqual(checks.map(match => match.slice(1)), rows.map(([name, , versions, status]) => [name.slice(0, 3), versions, status]))

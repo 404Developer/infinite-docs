@@ -164,10 +164,19 @@ try {
   assert.equal(await stowageBench.locator('li').count(), 8)
   await workshopSearch.fill('Store Access')
   assert.match(await stowageBench.locator('li').innerText(), /Stowage_Store_Access.*8× Wood planks/s)
+  await workshopSearch.fill('')
+  await workshopGroup.selectOption({ label: 'Shared storage' })
+  assert.equal(await stowageBench.locator('li').count(), 2)
+  assert.match(await stowageBench.innerText(), /Echo Drawer.*Link Key|Link Key.*Echo Drawer/s)
+  await workshopGroup.selectOption({ label: 'Transfer fittings' })
+  assert.equal(await stowageBench.locator('li').count(), 4)
+  await workshopSearch.fill('Stowage_Pump')
+  assert.match(await stowageBench.locator('li').innerText(), /Blank Fitting.*4× Copper Bar.*2× Iron Bar/s)
   for (const [id, caption, count] of [
     ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3], ['fittings', 'Filter choices', 2],
+    ['automation', 'Timed transfer settings', 5],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
-    ['network', 'Storage wall entrances', 4], ['liquids', 'Cistern capacity', 6],
+    ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
   ]) {
     await page.locator('article a[href="#guide/stowage-' + id + '"]').first().click()
     await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
@@ -177,6 +186,8 @@ try {
     await decodeImages(page.locator('.stowageSetup img'))
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
+    if (id === 'automation') assert.match(await page.locator('article').innerText(), /Transfer settings.*Advanced Hopper.*250 mB.*Clear face filter/s)
+    if (id === 'shared') assert.match(await page.locator('article').innerText(), /Copy code.*64 drawers.*Reset channel.*Channels\.bson/s)
     if (id === 'fittings') assert.match(await page.locator('article').innerText(), /Exact stack.*Outer pack.*Pick up in child first/s)
     if (id === 'drawers') assert.match(await page.locator('article').innerText(), /82 bars.*81 bars.*Confirm discard/s)
     if (id === 'stores') {
@@ -212,6 +223,7 @@ try {
   await page.locator('.stowageWall img').evaluate(img => img.decode())
   await page.locator('.stowageChecks').first().waitFor()
   assert.equal(await page.locator('.stowageChecks tbody tr').count(), 18)
+  assert.match(await page.locator('article').innerText(), /Signals Hopper.*Circuitry Item Filter.*Glyph Terminal.*Link Port.*21 bars.*fresh preview moved five once/s)
   const charging = page.locator('article section').filter({ has: page.getByRole('heading', { name: 'I05 · Drill charging' }) })
   assert.match(await charging.innerText(), /1,500 E.*512 E.*low-charge model.*988 E/s)
   assert.equal(await charging.getByRole('link', { name: 'Circuitry Electric Drill' }).getAttribute('href'), '#item/Circuitry_Electric_Drill')
@@ -233,11 +245,13 @@ try {
   assert.equal(await checklist.locator('dt').count(), 63)
   await findCheck.fill('F04')
   assert.match(await checklist.locator('dt').innerText(), /Compacting drawers.*Playable in part/s)
-  await findCheck.fill('F05')
+  await findCheck.fill('F03')
   await progress.selectOption({ label: 'Playable in part' })
   assert.match(await checklist.getByRole('status').innerText(), /No matches/)
+  await findCheck.fill('F05')
+  assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*between worlds/s)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 29)
+  assert.equal(await checklist.locator('dt').count(), 33)
   await findCheck.fill('B06')
   assert.match(await checklist.locator('dd').innerText(), /Reservoir.*512 E.*988 E.*1,750 mB/s)
   await findCheck.fill('N02')
@@ -245,10 +259,14 @@ try {
   await findCheck.fill('')
   await progress.selectOption({ label: 'Under test' })
   await section.selectOption({ label: 'Lattice' })
-  assert.equal(await checklist.locator('dt').count(), 4)
+  assert.equal(await checklist.locator('dt').count(), 7)
   assert.match(await checklist.locator('dd').first().innerText(), /displayed 18.*11 for both.*reload/s)
+  await findCheck.fill('A04')
+  assert.match(await checklist.locator('dd').innerText(), /Copper Bar.*Blank Fitting/s)
   await findCheck.fill('A06')
   assert.match(await checklist.locator('dd').innerText(), /250 of 1,000 mB.*9,000 mB stored and 7,000 mB free/s)
+  await findCheck.fill('A08')
+  assert.match(await checklist.getByRole('status').innerText(), /No matches/)
   await findCheck.fill('')
   await progress.selectOption({ label: 'All stages' })
   assert.equal(await checklist.locator('dt').count(), 8)
@@ -510,6 +528,8 @@ try {
     'guide/stowage-pack-tools',
     'guide/stowage-stores',
     'guide/stowage-network',
+    'guide/stowage-shared',
+    'guide/stowage-automation',
     'guide/stowage-fittings',
     'guide/stowage-drawers',
     'guide/stowage-settings',

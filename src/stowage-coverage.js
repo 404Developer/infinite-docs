@@ -1,6 +1,9 @@
 // Pin the workshop and the preceding guide. Only reviewed examples count here.
-export const workshopRevision = '9b45ce5aab81681d961befb7324b4c2a6e8a53d5'
-export const guideRevision = '28e3419aca628435acbfc3c26de42f99e8c69d93'
+export const workshopRevision = '33feae103b3ea8eb2a6b980058b090682dc32ec7'
+export const guideRevision = '4530f67329e191ca4984403fc90b7994de6fd2f4'
+
+export const workshopEvidence = 'Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets at 5c390b148. The standalone storage wall test at 9b45ce5aa passed through restart. Its strict seven-mod run passed after reload. An Electric Drill took 512 E and left 988 E. The shortcuts were simulated. At 33feae103 the two-mod and seven-mod runs covered timed transfers and shared balances through restart. Earlier diagnostics used server 0.8.3 with 0.7.7 assets.'
+export const latticeEvidence = 'Lattice 0.1.0 at 4b724e0d8 ran separately with the seven 0.9.0 JARs from 9b45ce5aa in combined build 3324b9b9c. A01–A07 have partial evidence. A08, physical clients and full partner trials remain open.'
 
 function family(section, rows) {
   return rows.map(([id, name, next, now, page]) => ({
@@ -30,7 +33,7 @@ export const gameplay = [
     ['F02', 'Fluid drawers', 'Test more canisters, pipe providers and reloads during flow.', 'Select one, two or four cells. A drained lock refuses another fluid.', 'liquids'],
     ['F03', 'Framed variants', 'Match wood and trim on drawers, controllers and access points in every orientation.'],
     ['F04', 'Compacting drawers', 'Change a registered chain and recover the base units. Test competing requests.', 'Two or three fronts share one balance. One crate from 82 bars leaves one bar.', 'drawers'],
-    ['F05', 'Echo Drawer', 'Pair two endpoints, guard channel changes and reconnect across worlds.'],
+    ['F05', 'Echo Drawer', 'Test all 64 views, concurrent edits and recovery from a failed save.', 'A Linking Tool copies a private frequency. A drawer moved between worlds shared one balance of ten after restart.', 'shared'],
     ['F06', 'Armoury', 'Try outside equipment, named variants and simultaneous pulls.', 'Store up to 4,096 individual unstackable tools, weapons or armour pieces.', 'drawers'],
     ['F07', 'Capacity fittings', 'Try every combination with full compartments and repeat across reload.', 'Multiply drawer capacity, install Max or limit each cell with Single. Excess stock blocks removal.', 'drawers'],
     ['F08', 'Utility fittings', 'Test rates, full destinations and permissions with partner ports across reload.', 'Use a separate utility socket for transfers, signals, collection, generation or manual disposal and Creative supply.', 'drawers'],
@@ -53,11 +56,11 @@ export const gameplay = [
     ['U03', 'Feeding and consumables', 'Test automatic use, effects, cooldowns and container returns.'],
     ['U04', 'Filtered disposal', 'Check overflow and manual insertion rules. Keep Return Tag surplus safe.'],
     ['U05', 'Automatic compaction', 'Try four and nine inputs and require explicit consent for irreversible recipes.'],
-    ['U06', 'Compression and hoppers', 'Try a shared balance across slots, reject conflicts and check directional hopper filters.'],
+    ['U06', 'Compression and hoppers', 'Try compression across slots, conflicts and full receivers.', 'An Advanced Hopper moved four copper ore between barrels and left two torches behind.', 'automation'],
     ['U07', 'Crafting and processing', 'Check crafting, stonecutting, smelting, smoking and blasting through a restart.'],
     ['U08', 'Audio player', 'Check slot limits, play, skip, shuffle and repeat with authorised test media.'],
     ['U09', 'Stack size', 'Check store and pack multipliers, reductions, rounding and normal withdrawals.'],
-    ['U10', 'Pumps and experience', 'Test both flow directions, level targets, filters and repairs where supported.'],
+    ['U10', 'Pumps and experience', 'Check continuous pumping, experience levels and repairs separately.', 'A Pump relayed 250 mB through a barrel. A placed pack received 500 mB in two pulses.', 'automation'],
     ['U11', 'Infinite supply', 'Check operator permissions. Survival supply awaits an approved economy.'],
   ]),
   ...family('Controllers and links', [
@@ -65,7 +68,7 @@ export const gameplay = [
     ['N02', 'Marked drawers', 'Test the maximum radius and stale regions with concurrent edits.', 'Mark one drawer or confirm a region with the Linking Tool. Range fittings add eight blocks each. Another controller must wait for unlinking.', 'network'],
     ['N03', 'Ports and access points', 'Test filtered pipes, buses and disconnection while running.', 'Store Input and Store Output enforce direction. Store IO allows both ways and Store Access opens a local panel.', 'network'],
     ['N04', 'Routing', 'Check reservations and tie-breaking across wider routes.', 'Stow held can use free space. Stow matches leaves unfamiliar supplies in your pockets. A locked drawer takes priority.', 'network'],
-    ['N05', 'Shared stores', 'Pair empty stores, reset a link and remove one view without losing shared stock.'],
+    ['N05', 'Shared stores', 'Repeat resets and test recovery with consistent world and player backups.', 'A Link Key pairs two matching stores. A carried pack and its placed partner both showed 12 after reload.', 'shared'],
     ['N06', 'Return Tag', 'Race a craft reservation and a Rover for the same stock.', 'Preview Stow, Restock or Both. Repeated and stale confirmations move nothing.', 'controls'],
   ]),
 ]
@@ -76,19 +79,19 @@ export const trials = [
   ['I02', 'Hytale and other mods', 'Try a chest, a furnace and an independent mod’s ports. Rotate, close and replace the block. Old connections must stop working.', 'A native chest restocked torches. A test provider accepted three of eight copper.'],
   ['I03', 'Custom content', 'Keep two variants of an item distinct, preserve a named fluid and check filters, recipes, finishes and fittings from add-ons.', 'Five companion items kept their data through a restart.'],
   ['I04', 'Kinetic', 'Feed a drawer through a chute and funnel. Repeat the overlapping Stock Links order with matching assets. Test a vault and a moving build. Moving the store must preserve the goods or stop safely.', 'Two overlapping Stock Links counted eleven copper once and refused an order for twelve.'],
-  ['I05', 'Circuitry', 'Try filtered pipes with items and two liquids. Charge a cell through a permitted face, compare Probe and Machine Reader readings, then test the Utility Pack and Carry Case.', 'At 9b45ce5aa a Circuitry Electric Drill took 512 E from 1,500 E and changed charge bands. The pack retained 988 E after reload. An earlier diagnostic Item Pipe returned the copper taken by the Rover.', 'Under test'],
-  ['I06', 'Signals', 'Check a Hopper, a Comparator and each output face at three fill levels. Change one bundled channel in isolation.', 'A Signals Lever went in through the controller and came out once.'],
+  ['I05', 'Circuitry', 'Try two liquids through filtered ducts. Charge a cell through a permitted face, compare Probe and Machine Reader readings, then test the Utility Pack and Carry Case.', 'At 9b45ce5aa a Circuitry Electric Drill took 512 E from 1,500 E. The pack retained 988 E after reload. At 33feae103 an Item Filter and Item Pipe sent two copper bars and left two iron bars.', 'Under test'],
+  ['I06', 'Signals', 'Check the Comparator and each output face at three fill levels. Change one bundled channel in isolation.', 'A Signals Hopper delivered one copper bar to the locked drawer alongside the Circuitry pipe.', 'Under test'],
   ['I07', 'Rootstock', 'Sort essence and return the requested seeds. Check the 117 pack crops and Glyph Paper and Ink recipes separately from the seven Lattice crops.', 'An Imperium Ingot survived restart and came out once.'],
-  ['I08', 'Glyph', 'Use a Link Port to read variants and fluids, show low stock on a Display and try a Rover transfer. Denied and self-transfers must move nothing.', 'A Rover took one copper. It was switched off before saving. Reload with it active remains open.'],
+  ['I08', 'Glyph', 'Read fluids, show a low-stock alert, test denied and self-transfers and reload with an active Rover.', 'A Terminal read Store Access through a Link Port. A Rover took one bar and invalidated a Restock preview. A new preview moved five once. The Rover was switched off before saving.', 'Under test'],
   ['I09', 'Portable stores', 'Try both cases, a Travel Trunk, packs and other bags in both directions. Reject loops and keep carried contents private.', 'Simulated inserts refused the Field Case, Carry Case and Toolbox.'],
   ['I10', 'Server rules', 'Check claims, equipment and recipe viewers. Remove and restore an optional mod on a copied save without losing item data.', 'A simulated claim denied access. A late placement veto refunded the kit.'],
   ['A01', 'Shared views', 'Read 64 ore through a drawer, its controller and two access points. Count 64 once. Disconnect every bus and find all 64 in the drawer.', 'Two buses initially displayed 18 and previewed 14 for 7 + 4 ore. The Lattice fix gave 11 for both before and after reload.', 'Under test'],
   ['A02', 'Priority', 'Tie two priorities. Check existing stock and remembered samples before empty space.', 'Of 48 copper ore, the drawer took 40 and the cell eight. Withdrawing ten emptied the cell and left 798 in the drawer.', 'Under test'],
-  ['A03', 'Bus direction', 'Mount without draining, then import and export through filtered faces. Refuse loops, forbidden directions and full destinations.'],
-  ['A04', 'Autocrafting', 'Reserve ingredients across a drawer and a cell. Cancel or interrupt a job and restart. Account for inputs, output and by-products once.'],
+  ['A03', 'Bus direction', 'Try full receivers, empty locked drawers and self-feeding interfaces.', 'A filtered Import Bus moved five copper ore and left three iron bars. An Export Bus delivered five. One-way buses refused the reverse direction.', 'Under test'],
+  ['A04', 'Autocrafting', 'Interrupt more recipes and account for by-products and output routes.', 'An unpaid order waited. A paid order reserved one Copper Bar and two Plant Fibre. A competing order failed. Cancellation returned inputs once. A new order made one Blank Fitting across restart.', 'Under test'],
   ['A05', 'Compacting', 'Try nine withdrawals of nine. Exclude creative supply, disposal and duplicate views.', 'The network counted a crate and a bar as 82 bars. Withdrawing 81 left one after reload.', 'Under test'],
-  ['A06', 'Fluids', 'Check the source retains 750 mB. Repeat through different faces and during disconnection.', 'Water accepted 250 of 1,000 mB with lava separate. Two buses saw one column with 9,000 mB stored and 7,000 mB free.', 'Under test'],
-  ['A07', 'Lost access', 'Cut power, unlink, revoke permission, unload or replace a store. Reject stale transfers and check local access and balances after a restart.'],
+  ['A06', 'Fluids', 'Repeat through different faces and during disconnection.', 'Water accepted 250 of 1,000 mB. The source retained 750 mB and 24,000 mB of lava stayed separate. Two buses saw one column with 9,000 mB stored and 7,000 mB free.', 'Under test'],
+  ['A07', 'Lost access', 'Unlink a member, unload a chunk and check all balances and permissions after restart.', 'A claim hid stock. Power loss or bus removal left 64 torches locally. A replacement restored access and the old handle stayed invalid.', 'Under test'],
   ['A08', 'Competing requests', 'Race a Return Tag, pipe, Glyph script and crafting job for the last stack. At most one can take it. Measure idle and busy walls of 1, 64 and 256 stores.'],
 ].map(([id, name, next, now, stage]) => {
   const lattice = id.startsWith('A')

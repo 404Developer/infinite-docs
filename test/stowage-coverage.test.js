@@ -21,12 +21,12 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
   assert.deepEqual([...markdown.matchAll(/^\| ([A-Z]\d\d) · /gm)].map(match => match[1]), codes)
   assert.deepEqual([...html.matchAll(/<dt>([A-Z]\d\d) · /g)].map(match => match[1]), codes)
   for (const page of [markdown, html]) {
-    assert.ok(page.includes('playable examples from 29 of 45 gameplay groups. All 18 integration trials remain open.'))
+    assert.ok(page.includes('playable examples from 33 of 45 gameplay groups. All 18 integration trials remain open.'))
     for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
     assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
     assert.match(page, /Standard checkMods.*solo workshop.*seven playtest JARs passed with matching 0\.8\.3 assets/)
     assert.match(page, /5c390b148.*standalone storage wall test at 9b45ce5aa.*restart.*strict seven-mod run.*after reload.*Electric Drill.*512 E.*988 E.*simulated/is)
-    assert.match(page, /Lattice 0\.1\.0 at 4b724e0d8.*362ac99d8.*A01, A02, A05 and A06 have partial evidence/s)
+    assert.match(page, /33feae103.*timed transfers and shared balances.*Lattice 0\.1\.0 at 4b724e0d8.*9b45ce5aa.*3324b9b9c.*A01–A07 have partial evidence.*A08/s)
     assert.doesNotMatch(page, /need a partner build|blocked until matching assets|A01–A08 need a Lattice build/i)
     assert.match(page, /Record a trial[\s\S]*restart[\s\S]*log or screenshot/)
     assert.doesNotMatch(page, /#(?:item|recipe|mod)\/(?:Stowage|Lattice)|--ignore-broken-mods/i)
@@ -49,8 +49,8 @@ test('examples and next steps agree for each code in Markdown, the full article 
 })
 
 test('partial groups link to current controls and planned groups lead to the checklist', () => {
-  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 29)
-  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 16)
+  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 33)
+  assert.equal(gameplay.filter(row => row.status === 'Planned').length, 12)
   for (const row of gameplay) {
     const result = search(row.id)
     assert.ok(result.some(entry => entry.href === checklist), row.id)
@@ -58,18 +58,21 @@ test('partial groups link to current controls and planned groups lead to the che
     assert.equal(Boolean(row.guide), Boolean(row.now), row.id)
     if (!row.now) assert.equal(result[0].href, checklist, row.id)
   }
-  for (const term of ['Stowage checklist', 'Echo Drawer', 'Bedroll'])
+  for (const term of ['Stowage checklist', 'Bedroll'])
     assert.equal(search(term)[0].href, checklist, term)
   assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 6 of 63 checks/)
   assert.match(checklistResults('B06', 'Packs', 'Playable in part'), /pack-tools.*Reservoir.*nine slots.*512 E.*988 E.*1,750 mB.*restart/s)
   assert.match(checklistResults('N02', 'Controllers and links', 'Playable in part'), /stowage-network.*Marked drawers.*Linking Tool/s)
-  assert.match(checklistResults('N05', 'Controllers and links', 'Planned'), /Shared stores/)
+  assert.match(checklistResults('N05', 'Controllers and links', 'Playable in part'), /stowage-shared.*Shared stores.*Link Key/s)
+  assert.match(checklistResults('F05', 'Drawers and cabinets', 'Playable in part'), /Echo Drawer.*between worlds/s)
+  assert.match(checklistResults('U06', 'Upgrades', 'Playable in part'), /stowage-automation.*Advanced Hopper/s)
+  assert.match(checklistResults('U10', 'Upgrades', 'Playable in part'), /stowage-automation.*250 mB/s)
   assert.match(checklistResults('nesting', 'Packs', 'Playable in part'), /B03 · .*Nesting/)
   assert.match(checklistResults('nesting', 'Packs', 'Planned'), /No matches/)
 })
 
-test('standard workshop, drill charging and four Lattice scenarios leave formal compatibility checks open', () => {
-  const partial = ['I05', 'A01', 'A02', 'A05', 'A06']
+test('standard workshop, partner automation and seven Lattice scenarios leave formal compatibility checks open', () => {
+  const partial = ['I05', 'I06', 'I08', 'A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']
   for (const row of trials) {
     const status = row.id === 'I01' ? 'Server tested' : partial.includes(row.id) ? 'Under test'
       : row.id.startsWith('A') ? 'Planned' : 'Diagnostic only'
@@ -79,12 +82,14 @@ test('standard workshop, drill charging and four Lattice scenarios leave formal 
     assert.equal(row.versions, 'None')
     assert.equal(search(row.id)[0].href, '#guide/stowage-compatibility')
   }
-  assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 8 of 63 checks/)
-  assert.match(checklistResults('I05', 'Partner trials', 'Under test'), /Circuitry.*512 E.*1,500 E.*988 E.*filtered pipes/s)
+  assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 6 of 63 checks/)
+  assert.match(checklistResults('I05', 'Partner trials', 'Under test'), /Circuitry.*512 E.*1,500 E.*988 E.*Item Filter.*two iron bars/s)
+  assert.match(checklistResults('I06', 'Partner trials', 'Under test'), /Signals Hopper.*one copper bar/s)
+  assert.match(checklistResults('I08', 'Partner trials', 'Under test'), /Store Access.*Link Port.*Restock/s)
   assert.match(checklistResults('', 'Partner trials', 'Server tested'), /I01 · .*API and Stowage/)
   assert.match(checklistResults('Rover', 'Partner trials'), /switched off before saving/)
-  assert.match(checklistResults('', 'Lattice', 'Under test'), /Showing 4 of 63 checks.*A01 · .*18 and previewed 14.*11 for both/s)
-  assert.match(checklistResults('', 'Lattice', 'Planned'), /Showing 4 of 63 checks/)
+  assert.match(checklistResults('', 'Lattice', 'Under test'), /Showing 7 of 63 checks.*A01 · .*18 and previewed 14.*11 for both/s)
+  assert.match(checklistResults('', 'Lattice', 'Planned'), /Showing 1 of 63 checks.*A08/s)
   assert.match(checklistResults('Priority', 'Lattice', 'Under test'), /A02 · .*Priority/)
   assert.match(checklistResults('', 'Lattice', 'Diagnostic only'), /No matches/)
 })
