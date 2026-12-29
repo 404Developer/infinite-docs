@@ -24,8 +24,11 @@ export function workshopCounts(rows) {
 export const stowageCounts = workshopCounts(stowageItems)
 
 // Keep previous diagnostic results separate from the current workshop catalogue.
-const standardWorkshop = 'Standard checkMods passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players.'
-const latticeTrial = 'Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used stockSources() to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.'
+const standardWorkshop = 'Standard checkMods passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.'
+const latticeTrial = 'The separate combined build 362ac99d8 paired Stowage 5c390b148 with Lattice 0.1.0 at 4b724e0d8. Strict server tests passed with matching 0.8.3 assets, including after reload. Four trials have partial evidence. A01 tested shared views. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used stockSources() to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.'
+const priorityTrial = 'With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.'
+const pressTrial = 'One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.'
+const fluidTrial = 'The water reservoir accepted 250 mB of a 1,000 mB offer, rising from 7,750 to 8,000 mB. Lava in the first channel stayed separate. Two buses on one column saw 9,000 mB stored and 7,000 mB free.'
 const conversionTrial = 'All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion. A native chest with an active viewer refused conversion. When a claim denied placement after payment, the kit returned to its hotbar slot and the exact item variant returned to its original chest slot.'
 const settingsTrial = 'Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private. The card survived restart. A combined source, category and name search found the right stack after sorting by tag.'
 const finishTrial = 'With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items. A repacked chest joined a plain neighbour. The pair kept its separate finishes, stock and join through a Copper upgrade and restart.'
@@ -312,7 +315,7 @@ Check shared storage|Count each backing store once. Repeat a confirmation and ch
   guide(
     'stowage-compatibility',
     'Stowage compatibility',
-    'Unreleased. All 18 integration checks are open. The two-bus test covers a specific overlapping route. The diagram shows a separate planned trial.',
+    'Unreleased. All 18 integration checks are open. Four Lattice trials have partial server evidence. The diagram shows a separate planned trial.',
     '',
     `
 Workshop build|The default build passed isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip upgrade kits. A store with missing saved contents stays unavailable.
@@ -333,11 +336,14 @@ Kinetic Stock Links|${kineticTrial}
 Other inventories|${externalTransfers}
 Scripted automation|A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 Lattice two-bus test|${latticeTrial}
+A02 · Priority|${priorityTrial}
+A05 · Compacting|${pressTrial}
+A06 · Fluids|${fluidTrial}
 What still needs testing?|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
 What is in the pack?|[Pack 0.0.10](#guide/setup) ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](#mod/glyph) at 0.9.0. Neither Stowage nor Lattice is included. The unreleased workshop covers [worn, carried and placed packs](#guide/stowage-controls), [chest pairs, barrels and trunks](#guide/stowage-stores), [Store Cards](#guide/stowage-settings), [finishes](#guide/stowage-finishes) and [liquid stores](#guide/stowage-liquids). Glyph’s @Glyph_Field_Case and Circuitry’s @Circuitry_Carry_Case are separate items.
 What is still planned?|Stowage access points and wider networks are still planned. Open workshop checks include client controls and labels, crafting, chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
 Planned network test|Lattice is the Applied Energistics 2 (AE2) project for Hytale. Try a storage bus with 64 ore, its access points and a crafting job. An independent Glyph Link Port could let a Terminal warn on a [Display](#guide/glyph-display) below 80 ore. Reading the same drawer twice should still show 64. Disconnect each bus and check all 64 remain in the drawer.
-Proposed priority|In trial A02 a network cell would accept the eight ore that remain in your pack in the local example. Lattice would give the drawer wall priority, then send the surplus to the cell. Stowage would choose the matching drawer. For missing stock, check local access, the sample, available space and loaded neighbours before investigating network power or crafting reservations.
+Check a missing stack|For missing stock, check local access, the sample, available space and loaded neighbours before investigating network power or crafting reservations.
 !How to read the results|*Planned* means the trial is open. *Under test* records partial evidence. *Test double only* means a simulation exercised the interface. *Verified* needs a real pairing at the listed versions. *Limited* records a tested restriction. *Blocked* means an obstacle prevents the trial. See the [author notes](#guide/stowage-api) for the current ports.`,
     { aliases: ['Lattice', 'Lattice bus', 'Lattice two-bus test', 'checkMods', 'storage bus', 'Lattice priority', 'drawer wall', 'Stowage diagnostic results', 'Stowage Stock Links', ...stowageChecks.flatMap(table => table.rows.map(([name, target]) => name + ' ' + target))] },
   )
@@ -387,6 +393,9 @@ Kinetic Stock Links|${kineticTrial}
 Partial transfers|${externalTransfers} Account for the quantity the port actually accepts.
 Standard workshop|${standardWorkshop}
 Lattice two-bus test|${latticeTrial}
+A02 · Priority|${priorityTrial}
+A05 · Compacting|${pressTrial}
+A06 · Fluids|${fluidTrial}
 !Still open|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals. See the [preview checklist](#guide/stowage-coverage) for each remaining test.
 !Proposed catalogue|The optional interface still needs agreement with Lattice. It would page through permitted variants and fluids by persistent member ID. Keep visible, extractable and reserved amounts separate from capacity. Recheck caller, face, claim and revision before committing. Reject stale or repeated transfers. Refresh changed pages and release watchers on disconnect. See the [open trials](#guide/stowage-compatibility).`,
     { aliases: ['StowageFitting', 'visitStock', 'stockInputs', 'Compaction.register', 'Compaction.Recipe', 'bulkStock', 'FluidLookup.storageKey', 'StowageConvert', 'StowagePreferences', 'StowagePreset', 'StowageFinish', 'StowageFinishingTable', 'Stowage API', 'StowagePack', 'ProtectedHigh', 'ItemPort', 'storageKey', 'stockSources', 'ItemPort.stockSources()', 'StockView', 'PortableStorage', 'stock catalogue', 'FluidLookup.findAll', 'FluidLookup.identity', 'StowageLiquid', 'StowageStore'] },

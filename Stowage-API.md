@@ -90,7 +90,7 @@ Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) dire
 
 ## What the server trials established
 
-**Standard workshop.** Standard `checkMods` passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players.
+**Standard workshop.** Standard `checkMods` passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.
 
 **Earlier evidence.** The [diagnostic worlds](Stowage.md#compatibility) used a 0.8.3 server with 0.7.7 assets. With Infinite API and Stowage, a competing pull invalidated the preview. A simulated claim denial hid the drawer from `StockView` and blocked the old port. Replacing a chest also invalidated its old port. A simulated bus counted overlapping views once by member ID.
 
@@ -115,7 +115,12 @@ With all seven development mods, five real partner items went through the contro
 
 A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. A reload with the Rover active remains unverified. Include items in transit when checking the totals.
 
-**Lattice two-bus test.** Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+**Lattice server tests.** The separate combined build 362ac99d8 paired Stowage 5c390b148 with Lattice 0.1.0 at 4b724e0d8. Strict server tests passed with matching 0.8.3 assets, including after reload. Four trials have partial evidence.
+
+- **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+- **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
+- **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.
+- **A06 · Fluids.** The water reservoir accepted 250 mB of a 1,000 mB offer, rising from 7,750 to 8,000 mB. Lava in the first channel stayed separate. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
 
 Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing.
 
@@ -132,7 +137,7 @@ On the owning world thread, pass the physical face to [`ItemLookup.find(world, x
 
 ## Proposed catalogue extension
 
-The optional, versioned interface still needs agreement with Lattice, the Hytale AE2 project. Stowage would route goods locally. Lattice would manage bus priority, power and crafting.
+The optional, versioned interface still needs agreement with Lattice, the Hytale AE2 project. The current trials use the development ports. A shared catalogue would still need to handle reservations, revisions and access changes.
 
 1. **Discover** a loaded face for the caller. Identify each store and compartment persistently. Count a drawer seen directly and through a controller once, preserving the permissions of each route. Keep carried packs private.
 2. **List** exact item variants and fluid IDs in pages. Separate visible, extractable and reserved amounts from free space. A remembered empty sample supplies zero.

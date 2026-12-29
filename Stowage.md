@@ -346,7 +346,7 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 - **Lattice** is the Applied Energistics 2 (AE2) project for Hytale. In the full trial, use a storage bus to expose permitted stock to a network terminal and try a crafting job. Seeing the same drawer through another access point should still give a total of 64. Disconnecting the bus should leave all 64 in the drawer.
 - **Glyph** could read the count through a Link Port. In this example a Terminal would show 64 copper ore on a Display and warn when the count falls below 80. The alert level is an example for a script.
 
-**How priority would work.** In a separate network trial, a copper drawer has priority over an empty cell. Of 48 ore offered, 40 fit in the drawer and the remaining eight go to the cell. A request for ten should take eight from the cell and two from the drawer. Lattice would choose the storage destination. Stowage would choose the matching drawer.
+**Drawer priority.** A separate [network trial](#compatibility) started with the same 760 copper ore as the local trip. A Lattice cell took the eight ore left over after the drawer filled. In the local Return Tag example those eight stay in the pack.
 
 **If stock looks missing during a trial**, check the drawer in person. A locked sample can still show copper when the count is zero. Check that the store is loaded and linked, the face and filter allow the transfer, and the caller has access. For a network request, check power and any stock reserved for crafting. Refresh the count after reconnecting.
 
@@ -356,7 +356,7 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 **Six pack tiers.** Checks covered every upgrade path and protection in slots 64, 65 and 120. See the [mod author notes](Stowage-API.md#what-the-development-build-exposes) for the save format.
 
-**Standard workshop.** Standard checkMods passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players.
+**Standard workshop.** Standard checkMods passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.
 
 **Open workshop checks.** These include physical client controls and labels, crafting and chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and moving a whole column.
 
@@ -378,11 +378,16 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 - **Other inventories.** In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.
 - **Scripted automation.** A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 
-**Lattice two-bus test.** Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+**Lattice server tests.** The separate combined build 362ac99d8 paired Stowage 5c390b148 with Lattice 0.1.0 at 4b724e0d8. Strict server tests passed with matching 0.8.3 assets, including after reload. Four trials have partial evidence.
+
+- **A01 · Shared views.** One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used `stockSources()` to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+- **A02 · Priority.** With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
+- **A05 · Compacting.** One Copper Crate and one bar appeared as 82 bars. The network listed no extra bundles or crates. Withdrawing 81 bars left one after reload.
+- **A06 · Fluids.** The water reservoir accepted 250 mB of a 1,000 mB offer, rising from 7,750 to 8,000 mB. Lava in the first channel stayed separate. Two buses on one column saw 9,000 mB stored and 7,000 mB free.
 
 **Still open.** Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. A reload with the Rover active remains unverified. That trial needs to count items in transit.
 
-All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. A01 is under test with a real partner build. The wider Lattice trials need separate evidence.
+All **18 checks** are open. The pack column shows what is available today. The tested versions column is for completed trials with matching assets and the listed builds. The [full table in the running guide](http://127.0.0.1:4173/#guide/stowage-compatibility) gives an expected result for each check. The [preview checklist](Stowage-Coverage.md) covers all 45 gameplay groups and the evidence for each trial. A01, A02, A05 and A06 are under test with a real partner build. Each still needs the remaining cases.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested versions | Status |
 | --- | --- | --- | --- | --- |
@@ -397,11 +402,11 @@ All **18 checks** are open. The pack column shows what is available today. The t
 | I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | None | Planned |
 | I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | None | Planned |
 | A01 | Lattice storage bus and overlapping views | Outside the pack | None | Under test |
-| A02 | Drawer and cell priority | Outside the pack | None | Planned |
+| A02 | Drawer and cell priority | Outside the pack | None | Under test |
 | A03 | Filtered imports and exports | Outside the pack | None | Planned |
 | A04 | Crafting reservations and cancellation | Outside the pack | None | Planned |
-| A05 | Compacting and shared balances | Outside the pack | None | Planned |
-| A06 | Fluid drawers and cisterns | Outside the pack | None | Planned |
+| A05 | Compacting and shared balances | Outside the pack | None | Under test |
+| A06 | Fluid drawers and cisterns | Outside the pack | None | Under test |
 | A07 | Loss of power or access | Outside the pack | None | Planned |
 | A08 | Simultaneous requests and large networks | Outside the pack | None | Planned |
 

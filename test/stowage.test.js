@@ -492,7 +492,12 @@ test('the default build, standard workshop, two-bus trial and earlier diagnostic
     assert.match(text, /worn Copper Pack to Adamantite.*Refill.*3 to 16 torches.*65 and 120 stayed protected.*closed its old pipe.*Field Pack.*seven torches.*restart/s)
     assert.match(text, /8,000 mB below and 3,000 mB above.*19,000 mB.*Channel 3.*250 mB.*18,750 mB.*fourth channel.*refused lava/s)
     assert.match(text, /Standard .*checkMods.*passed.*matching 0\.8\.3 assets.*111 Workbench outputs.*after reload/s)
+    assert.match(text, /seven JARs supplied for the playtest.*strict 0\.8\.3 workshop and reload.*pack and store fitting tests/s)
+    assert.match(text, /combined build 362ac99d8.*Stowage 5c390b148.*Lattice 0\.1\.0 at 4b724e0d8.*Four trials have partial evidence/s)
     assert.match(text, /Lattice 0\.1\.0 at 4b724e0d8.*7 copper ore.*4 in a chest.*displayed 18.*extracting 14.*stockSources\(\).*both readings were 11 before and after reload.*A01 remains open/s)
+    assert.match(text, /A02 · Priority.*760 copper ore.*40 of 48.*eight from the cell and two from the drawer.*798.*cell was empty/s)
+    assert.match(text, /A05 · Compacting.*82 bars.*no extra bundles or crates.*81 bars left one after reload/s)
+    assert.match(text, /A06 · Fluids.*250 mB of a 1,000 mB offer.*7,750 to 8,000 mB.*Lava.*9,000 mB stored and 7,000 mB free/s)
     assert.doesNotMatch(text, /still fails even without mods|blocked until a Lattice build|Lattice storage bus remain proposals/i)
     assert.match(text, /simulated inserts refused.*Glyph Field Case.*Circuitry Carry Case.*Kinetic Toolbox/is)
     assert.match(text, /simulated players used the menus.*Pickup collected.*ordinary storage.*confirmed .*Both.*refused.*stale .*Restock.*confirmation/s)
@@ -556,11 +561,11 @@ test('all integration checks stay open until the full versioned trials', () => {
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)
-    assert.equal(status, ['I01', 'A01'].includes(name.slice(0, 3)) ? 'Under test' : 'Planned', name)
+    assert.equal(status, ['I01', 'A01', 'A02', 'A05', 'A06'].includes(name.slice(0, 3)) ? 'Under test' : 'Planned', name)
     assert.equal(search(name.slice(0, 3))[0].href, '#guide/stowage-compatibility')
   }
-  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 16)
-  assert.equal(html.match(/<td>None<\/td><td>Under test<\/td>/g).length, 2)
+  assert.equal(html.match(/<td>None<\/td><td>Planned<\/td>/g).length, 13)
+  assert.equal(html.match(/<td>None<\/td><td>Under test<\/td>/g).length, 5)
   assert.match(html, /Test double only.*Verified.*real pairing/s)
   const checks = [...chapter.matchAll(/^\| ([IA]\d\d) \|[^|]+\|[^|]+\| (.+?) \| (.+?) \|$/gm)]
   assert.deepEqual(checks.map(match => match.slice(1)), rows.map(([name, , versions, status]) => [name.slice(0, 3), versions, status]))

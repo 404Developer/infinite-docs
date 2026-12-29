@@ -8,9 +8,9 @@ Choose a section or find a code such as **F04**. A link opens the closest walkth
 
 [Stores](#stores) · [Controls](#controls) · [Drawers and cabinets](#drawers-and-cabinets) · [Packs](#packs) · [Upgrades](#upgrades) · [Controllers and links](#controllers-and-links) · [Partner trials](#partner-trials) · [Lattice](#lattice)
 
-**Server tested.** Standard checkMods and the solo workshop passed with matching 0.8.3 assets. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.
+**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.
 
-**Under test.** Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. The two-bus result covers a count and simulated withdrawal. The wider checks remain open.
+**Under test.** Lattice 0.1.0 at 4b724e0d8 ran separately in build 362ac99d8. A01, A02, A05 and A06 have partial evidence. The two-bus count and withdrawal preview are separate from the priority and compacting transfers.
 
 Workshop source and previous guide · [mods 5c390b148](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/development.md) and [guide b30433b](https://github.com/404Developer/infinite-docs/tree/b30433bd0d2c4a2bd8716afb303a4ce65b1b9b80). See the [full plan](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/coverage.md), [registered variants](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/variants.md) and [partner tests](https://github.com/404Developer/infinite-mods/blob/5c390b148b70e4d43672627d97aec7033ac9b9b5/docs/stowage/compatibility.md).
 
@@ -109,11 +109,11 @@ Workshop source and previous guide · [mods 5c390b148](https://github.com/404Dev
 | Check | Status | Current example or evidence | Still to build or test |
 | --- | --- | --- | --- |
 | A01 · [Shared views](Stowage.md#compatibility) | Under test | Two buses initially displayed 18 and previewed 14 for 7 + 4 ore. The Lattice fix gave 11 for both before and after reload. | Read 64 ore through a drawer, its controller and two access points. Count 64 once. Disconnect every bus and find all 64 in the drawer. |
-| A02 · [Priority](Stowage.md#compatibility) | Planned | — | Offer 48 copper ore to a preferred drawer with 40 spaces and an empty cell. Take ten back. The cell should supply eight and the drawer two. |
+| A02 · [Priority](Stowage.md#compatibility) | Under test | Of 48 copper ore, the drawer took 40 and the cell eight. Withdrawing ten emptied the cell and left 798 in the drawer. | Tie two priorities. Check existing stock and remembered samples before empty space. |
 | A03 · [Bus direction](Stowage.md#compatibility) | Planned | — | Mount without draining, then import and export through filtered faces. Refuse loops, forbidden directions and full destinations. |
 | A04 · [Autocrafting](Stowage.md#compatibility) | Planned | — | Reserve ingredients across a drawer and a cell. Cancel or interrupt a job and restart. Account for inputs, output and by-products once. |
-| A05 · [Compacting](Stowage.md#compatibility) | Planned | — | From 82 base units, withdraw one block worth 81 or nine pieces worth nine each. Both routes should leave one unit. |
-| A06 · [Fluids](Stowage.md#compatibility) | Planned | — | Select water when lava comes first. With 250 mB free, move 250 of 1,000 mB. Leave 750 mB at source and count each tank once. |
+| A05 · [Compacting](Stowage.md#compatibility) | Under test | The network counted a crate and a bar as 82 bars. Withdrawing 81 left one after reload. | Try nine withdrawals of nine. Exclude creative supply, disposal and duplicate views. |
+| A06 · [Fluids](Stowage.md#compatibility) | Under test | Water accepted 250 of 1,000 mB with lava separate. Two buses saw one column with 9,000 mB stored and 7,000 mB free. | Check the source retains 750 mB. Repeat through different faces and during disconnection. |
 | A07 · [Lost access](Stowage.md#compatibility) | Planned | — | Cut power, unlink, revoke permission, unload or replace a store. Reject stale transfers and check local access and balances after a restart. |
 | A08 · [Competing requests](Stowage.md#compatibility) | Planned | — | Race a Return Tag, pipe, Glyph script and crafting job for the last stack. At most one can take it. Measure idle and busy walls of 1, 64 and 256 stores. |
 

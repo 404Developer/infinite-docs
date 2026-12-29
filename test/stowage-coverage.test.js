@@ -24,8 +24,8 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
     assert.ok(page.includes('playable examples from 25 of 45 gameplay groups. All 18 integration trials remain open.'))
     for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
     assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
-    assert.match(page, /Standard checkMods.*solo workshop passed with matching 0\.8\.3 assets/)
-    assert.match(page, /Lattice 0\.1\.0 at 4b724e0d8/)
+    assert.match(page, /Standard checkMods.*solo workshop.*seven playtest JARs passed with matching 0\.8\.3 assets/)
+    assert.match(page, /Lattice 0\.1\.0 at 4b724e0d8.*362ac99d8.*A01, A02, A05 and A06 have partial evidence/s)
     assert.doesNotMatch(page, /need a partner build|blocked until matching assets|A01–A08 need a Lattice build/i)
     assert.match(page, /Record a trial[\s\S]*restart[\s\S]*log or screenshot/)
     assert.doesNotMatch(page, /#(?:item|recipe|mod)\/(?:Stowage|Lattice)|--ignore-broken-mods/i)
@@ -64,20 +64,22 @@ test('partial groups link to current controls and planned groups lead to the che
   assert.match(checklistResults('nesting', 'Packs', 'Planned'), /No matches/)
 })
 
-test('the standard solo workshop and partial two-bus trial leave formal compatibility checks open', () => {
+test('standard workshop and four Lattice scenarios leave formal compatibility checks open', () => {
+  const partial = ['A01', 'A02', 'A05', 'A06']
   for (const row of trials) {
-    const status = { I01: 'Server tested', A01: 'Under test' }[row.id] ?? (row.id.startsWith('A') ? 'Planned' : 'Diagnostic only')
+    const status = row.id === 'I01' ? 'Server tested' : partial.includes(row.id) ? 'Under test'
+      : row.id.startsWith('A') ? 'Planned' : 'Diagnostic only'
     assert.equal(row.status, status, row.id)
     assert.equal(Boolean(row.now), status !== 'Planned')
-    assert.equal(row.result, ['I01', 'A01'].includes(row.id) ? 'Under test' : 'Planned')
+    assert.equal(row.result, ['I01', ...partial].includes(row.id) ? 'Under test' : 'Planned')
     assert.equal(row.versions, 'None')
     assert.equal(search(row.id)[0].href, '#guide/stowage-compatibility')
   }
   assert.match(checklistResults('', 'Partner trials', 'Diagnostic only'), /Showing 9 of 63 checks/)
   assert.match(checklistResults('', 'Partner trials', 'Server tested'), /I01 · .*API and Stowage/)
   assert.match(checklistResults('Rover', 'Partner trials'), /switched off before saving/)
-  assert.match(checklistResults('', 'Lattice', 'Under test'), /Showing 1 of 63 checks.*A01 · .*18 and previewed 14.*11 for both/s)
-  assert.match(checklistResults('', 'Lattice', 'Planned'), /Showing 7 of 63 checks/)
-  assert.match(checklistResults('Priority', 'Lattice', 'Planned'), /A02 · .*Priority/)
+  assert.match(checklistResults('', 'Lattice', 'Under test'), /Showing 4 of 63 checks.*A01 · .*18 and previewed 14.*11 for both/s)
+  assert.match(checklistResults('', 'Lattice', 'Planned'), /Showing 4 of 63 checks/)
+  assert.match(checklistResults('Priority', 'Lattice', 'Under test'), /A02 · .*Priority/)
   assert.match(checklistResults('', 'Lattice', 'Diagnostic only'), /No matches/)
 })

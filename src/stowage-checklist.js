@@ -22,8 +22,8 @@ export function checklistResults(query = '', section = '', status = '') {
 export function stowageChecklist() {
   return `<section class="stowageChecklist" data-stowage-checklist>
     <p>Filter by family or enter a code, item or test. Linked names open walkthroughs.
-    Standard checkMods and the solo workshop passed with matching 0.8.3 assets.
-    Earlier diagnostic runs used server 0.8.3 with 0.7.7 assets. Lattice 0.1.0 at 4b724e0d8 was tested separately. Real clients and full trials remain open.</p>
+    Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets.
+    Earlier diagnostics used server 0.8.3 with 0.7.7 assets. Lattice 0.1.0 at 4b724e0d8 ran separately in build 362ac99d8. A01, A02, A05 and A06 have partial evidence. Real clients and full trials remain open.</p>
     <div class="benchInputs">
       <label>Find a check<input type="search" placeholder="Try F04 or Rover"></label>
       <label>Family<select data-family><option value="">All families</option>${choices('section')}</select></label>

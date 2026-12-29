@@ -43,9 +43,9 @@ const output = [
   '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',
-  '**Server tested.** Standard checkMods and the solo workshop passed with matching 0.8.3 assets. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.',
+  '**Server tested.** Standard checkMods, the solo workshop and the seven playtest JARs passed with matching 0.8.3 assets. Earlier diagnostic runs with simulated players used server 0.8.3 with 0.7.7 assets. Physical clients, multiplayer and full partner trials remain open.',
   '',
-  '**Under test.** Lattice 0.1.0 at 4b724e0d8 ran in a separate combined build. The two-bus result covers a count and simulated withdrawal. The wider checks remain open.',
+  '**Under test.** Lattice 0.1.0 at 4b724e0d8 ran separately in build 362ac99d8. A01, A02, A05 and A06 have partial evidence. The two-bus count and withdrawal preview are separate from the priority and compacting transfers.',
   '',
   'Workshop source and previous guide · [mods ' + workshopRevision.slice(0, 9) + '](' + source + 'development.md) and [guide ' + guideRevision.slice(0, 7) + '](' + docs + '). See the [full plan](' + source + 'coverage.md), [registered variants](' + source + 'variants.md) and [partner tests](' + source + 'compatibility.md).',
 ]
