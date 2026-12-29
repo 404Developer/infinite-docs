@@ -21,6 +21,14 @@ await once(server, 'listening')
 const base = 'http://127.0.0.1:' + server.address().port + '/'
 let checks = 0
 let audits = 0
+// Finish pending icon requests before switching between the local server and offline files.
+async function decodeImages(images) {
+  await images.evaluateAll(nodes => Promise.all(nodes.map(img => {
+    img.loading = 'eager'
+    return img.decode()
+  })))
+}
+
 async function layout(route, width, axe = false) {
   await page.setViewportSize({ width, height: 860 })
   await page.goto(base + '#' + route)
@@ -94,13 +102,15 @@ try {
   await page.locator('main a[href="#item/Circuitry_Grinder"]').first().click()
   await page.locator('.layout a').first().click()
   await page.waitForURL('**#item/Circuitry_Machine_Frame')
+  await page.getByRole('heading', { level: 1, name: 'Machine Frame', exact: true }).waitFor()
+  await decodeImages(page.locator('main img'))
   console.log('Search, keyboard, saved pages, filters, scaling, history, pagination and assembly links passed')
   page.setDefaultTimeout(12000)
   await page.goto(pathToFileURL('dist/index.html').href + '#guides?mod=stowage')
   await page.locator('main a[href="#guide/stowage"]').click()
   await page.locator('.stowageSetup img').first().waitFor()
   assert.equal(await page.locator('.stowageSetup img').count(), 3)
-  await page.locator('.stowageSetup img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
+  await decodeImages(page.locator('.stowageSetup img'))
   await page.locator('article a[href="#guide/stowage-recipes"]').first().click()
   const stowageBench = page.locator('.stowageBench')
   await stowageBench.waitFor()
@@ -108,8 +118,26 @@ try {
   assert.equal(await stowageBench.locator('ul').first().locator('li').count(), crafts)
   assert.equal(await stowageBench.locator('ul').last().locator('li').count(), stowageItems.length - crafts)
   assert.equal(await stowageBench.locator('img').count(), stowageItems.length)
-  await stowageBench.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())))
-  await page.locator('article a[href="#guide/stowage-controls"]').first().click()
+  await decodeImages(stowageBench.locator('img'))
+  const workshopGroup = stowageBench.getByLabel('Workshop group')
+  const workshopSearch = stowageBench.getByLabel('Find an item or ingredient')
+  await workshopGroup.selectOption({ label: 'Liquid stores' })
+  assert.equal(await stowageBench.locator('li').count(), 9)
+  await workshopSearch.fill('Iron Kit')
+  assert.equal(await stowageBench.locator('li').count(), 1)
+  assert.match(await stowageBench.locator('li').innerText(), /Iron Cistern.*Iron Kit/s)
+  await workshopGroup.selectOption({ label: 'Packs' })
+  assert.match(await stowageBench.getByRole('status').innerText(), /No matches/)
+  await workshopSearch.fill('Adamantite')
+  assert.match(await stowageBench.innerText(), /No Workbench recipe.*Adamantite Pack/s)
+  for (const id of ['controls', 'stores', 'liquids']) {
+    await page.locator('article a[href="#guide/stowage-' + id + '"]').first().click()
+    await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
+    await page.locator('.stowageTiers').waitFor()
+    assert.equal(await page.locator('.stowageTiers tbody tr').count(), 6)
+    assert.equal(await page.locator('.stowageSetup img').count(), 3)
+    await decodeImages(page.locator('.stowageSetup img'))
+  }
   await page.locator('article a[href="#guide/stowage-compatibility"]').first().click()
   await page.locator('.stowageWall img').evaluate(img => img.decode())
   await page.locator('.stowageChecks').first().waitFor()
@@ -344,11 +372,7 @@ try {
   await bench.getByLabel('Machine').selectOption('Soulium_Spawner')
   await bench.getByLabel('Find a recipe').fill('hammerhead')
   assert.match(await bench.innerText(), /2× Hammerhead Shark.*32× Prismarine Essence/s)
-  // Let the last offline result finish loading before navigating to the local server.
-  await bench.locator('[data-bills] img').evaluateAll(images => Promise.all(images.map(img => {
-    img.loading = 'eager'
-    return img.decode()
-  })))
+  await decodeImages(bench.locator('[data-bills] img'))
   const routes = [
     'mod/glyph',
     'items?mod=glyph',
@@ -379,6 +403,8 @@ try {
     'guide/stowage',
     'guide/stowage-recipes',
     'guide/stowage-controls',
+    'guide/stowage-stores',
+    'guide/stowage-liquids',
     'guide/stowage-compatibility',
     'guide/stowage-api',
 

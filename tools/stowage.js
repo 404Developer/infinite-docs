@@ -69,20 +69,41 @@ function readItem(id) {
   assert.equal(item.Icon, 'Icons/ItemsGenerated/' + id + '.png')
   image(id + '.png', join(root, 'Common', item.Icon))
   const block = item.BlockType
-  if (layout.includes(key) || block?.BlockEntity?.Components?.StowageCabinet) {
-    assert.equal(block?.Interactions?.Use?.Interactions?.[0]?.Page?.Id, 'StowageStore', id)
-    assert.ok(item.Tags?.Infinite?.includes('ItemPort'), id + ' missing ItemPort')
+  const components = block?.BlockEntity?.Components
+  const types = ['StowageCabinet', 'StowageCistern', 'StowagePlacedPack'].filter(type => components?.[type])
+  if (block || layout.includes(key)) {
+    assert.equal(types.length, 1, id + ' needs one recognised storage component')
+    const type = types[0]
+    assert.equal(components[type].Kind, id, id + ' mismatched block kind')
+    const liquid = type === 'StowageCistern'
+    const tag = liquid ? 'FluidPort' : 'ItemPort'
+    assert.equal(block.Interactions?.Use?.Interactions?.[0]?.Page?.Id, liquid ? 'StowageCistern' : 'StowageStore', id)
+    assert.ok(item.Tags?.Infinite?.includes(tag), id + ' missing ' + tag)
   }
   const render = join(previews, key + '.png')
   if (layout.includes(key) || (block && existsSync(render))) image(key + '.png', render)
+  const primary = item.Interactions?.Primary?.Interactions?.[0]?.Type
   const secondary = item.Interactions?.Secondary?.Interactions?.[0]?.Type
   if (key.endsWith('_Pack') || secondary === 'StowageOpenPack') {
     assert.equal(secondary, 'StowageOpenPack', id)
     assert.ok(item.Tags?.Infinite?.includes('PortableStorage'), id + ' missing PortableStorage')
+    assert.equal(item.Armor?.ArmorSlot, 'Chest', id)
+    assert.equal(item.Armor.BaseDamageResistance, 0, id)
+    assert.equal(types[0], 'StowagePlacedPack', id)
+    assert.equal(primary, 'PlaceBlock', id)
   }
-  if (key === 'Return_Tag') assert.equal(secondary, 'StowageUseTag', id)
+  if (key.endsWith('_Travel_Trunk')) {
+    assert.equal(types[0], 'StowageCabinet', id)
+    assert.ok(item.Tags?.Infinite?.includes('PortableStorage'), id + ' missing PortableStorage')
+    assert.equal(primary, 'StowageOpenTrunk', id)
+  }
+  if (key === 'Return_Tag') {
+    assert.equal(primary, 'StowageOpenPack', id)
+    assert.equal(secondary, 'StowageUseTag', id)
+  }
 
   const row = { id, name, description, maxStack: item.MaxStack }
+  if (block) row.component = types[0]
   const recipe = item.Recipe
   if (firstTrip.includes(id)) {
     if (key === 'Iron_Pack') assert.equal(recipe, undefined, 'Review the in-place upgrade')

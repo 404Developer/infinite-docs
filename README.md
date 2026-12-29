@@ -51,10 +51,12 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
-- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lists ingredients and explains the in-place Iron Pack upgrade.
+- [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 74 unreleased items and 69 recipes by group, item or ingredient.
 - [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.
+- [Chests, barrels, drawers and trunks](http://127.0.0.1:4173/#guide/stowage-stores) covers [joining, sorting, packing and port settings](Stowage.md#local-stores).
+- [Cisterns and Fluid Drawers](http://127.0.0.1:4173/#guide/stowage-liquids) explains [column capacity, channel selection and pipe faces](Stowage.md#cisterns-and-fluid-drawers).
 - [Compatibility](http://127.0.0.1:4173/#guide/stowage-compatibility) tracks 18 open trials including the proposed Lattice storage bus.
-- [For mod authors](http://127.0.0.1:4173/#guide/stowage-api) covers item ports and the read-only Stowage stock view.
+- [For mod authors](http://127.0.0.1:4173/#guide/stowage-api) covers item and fluid ports, portable storage and the read-only Stowage stock view.
 
 ## Find your way
 
@@ -77,7 +79,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The five Stowage pages bring the guide total to 143. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The seven Stowage pages bring the guide total to 145. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 
@@ -87,7 +89,7 @@ The catalog covers the Infinite mods. It does not reproduce the base game’s cr
 
 For the unreleased Stowage pages, run `node tools/stowage.js ../infinite-mods --check` to compare the snapshot with the mod without writing files. Omit `--check` to refresh `data/stowage.json` and `data/stowage/`. The importer keeps the first trip in reading order, then adds new item definitions in ID order. It follows the translation keys across the mod’s `en-US` language files, copies inventory icons and picks up block renders from `build/stowage/previews`. The three renders used in the first trip are required.
 
-Only Workbench recipes in Tinkering contribute to the workshop bill. Items without a recipe appear separately. Check how players obtain each one against the mod source before adding upgrade instructions. Review the controls and transfer example against the Java sources and `Stowage.ui` separately. The committed snapshot is enough to build and test the guide.
+Only Workbench recipes in Tinkering contribute to the workshop bill. Items without a recipe appear separately. The importer checks component kinds, port tags, menu bindings and portable item controls. Review the capacities and transfer examples against the Java sources, `Stowage.ui` and `Stowage_Cistern.ui` separately. The committed snapshot is enough to build and test the guide.
 
 Run `node tools/glyph.js ../infinite-mods` to refresh Glyph’s names, descriptions, icons, recipes, help topics and downloadable radio program. Append `--workshop` to include the completed renders from the mod project.
 

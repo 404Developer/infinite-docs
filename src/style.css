@@ -756,7 +756,8 @@ details[open] > summary .icon {
 }
 .stowageSetup > div {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow-wrap: anywhere;
   background: #172030;
   text-align: center;
   border: 1px solid var(--line);
@@ -802,7 +803,7 @@ details[open] > summary .icon {
   margin-block: 6px;
   font-size: 0.93rem;
 }
-.stowageBench > .stowageInputs {
+.stowageBench [data-bills] > .stowageInputs {
   padding: 12px 16px;
   border-radius: 10px;
   background: var(--card);
@@ -851,6 +852,10 @@ article:has(.tag.stowage) .steps {
 }
 .stowageTiers :is(th, td) {
   padding-block: 6px;
+}
+.stowageTiers {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .stowageChecks tbody th {
   width: 23%;

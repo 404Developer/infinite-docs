@@ -27,25 +27,32 @@ function workshop(t) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, data)
   }
-  function define(key, { folder = '', store = false, craft = true, overrides } = {}) {
+  function define(key, { folder = '', store = false, liquid = false, craft = true, overrides } = {}) {
     const id = 'Stowage_' + key
     const item = {
       TranslationProperties: { Name: 'stowage.items.' + id + '.name', Description: 'stowage.items.' + id + '.description' },
       Icon: 'Icons/ItemsGenerated/' + id + '.png',
       MaxStack: store ? 64 : 1,
     }
-    if (store) {
-      item.Tags = { Infinite: ['ItemPort'] }
+    const pack = key.endsWith('_Pack')
+    if (store || liquid || pack) {
+      const component = liquid ? 'StowageCistern' : pack ? 'StowagePlacedPack' : 'StowageCabinet'
+      item.Tags = { Infinite: [liquid ? 'FluidPort' : 'ItemPort'] }
       item.BlockType = {
-        BlockEntity: { Components: { StowageCabinet: { Kind: id } } },
-        Interactions: { Use: { Interactions: [{ Page: { Id: 'StowageStore' } }] } },
+        BlockEntity: { Components: { [component]: { Kind: id } } },
+        Interactions: { Use: { Interactions: [{ Page: { Id: liquid ? 'StowageCistern' : 'StowageStore' } }] } },
       }
       write(join(cwd, 'build/stowage/previews', key + '.png'), render)
     }
-    if (key.endsWith('_Pack')) item.Tags = { Infinite: ['PortableStorage'] }
-    if (key.endsWith('_Pack') || key === 'Return_Tag') {
-      const Type = key === 'Return_Tag' ? 'StowageUseTag' : 'StowageOpenPack'
-      item.Interactions = { Secondary: { Interactions: [{ Type }] } }
+    if (pack) {
+      item.Tags.Infinite.push('PortableStorage')
+      item.Armor = { ArmorSlot: 'Chest', BaseDamageResistance: 0 }
+    }
+    if (pack || key === 'Return_Tag') {
+      item.Interactions = {
+        Primary: { Interactions: [{ Type: pack ? 'PlaceBlock' : 'StowageOpenPack' }] },
+        Secondary: { Interactions: [{ Type: pack ? 'StowageOpenPack' : 'StowageUseTag' }] },
+      }
     }
     if (craft) item.Recipe = {
       Input: [{ ResourceTypeId: 'Wood_Planks', Quantity: 2 }],
@@ -115,6 +122,26 @@ test('new families, language namespaces and multiple non-recipe entries round-tr
   assert.match(run('--check').stderr, /unused Stowage image Unused.png/)
 })
 
+test('liquid stores require their own component, port tag and menu', t => {
+  const { define, write, lang, run, output } = workshop(t)
+  write(join(lang, 'tank.lang'), 'name = Test Tank\ndescription = Example')
+  const path = define('Test_Tank', { liquid: true, overrides: {
+    TranslationProperties: { Name: 'tank.name', Description: 'tank.description' },
+  } })
+  assert.equal(run().status, 0)
+  const rows = JSON.parse(output('stowage.json'))
+  assert.equal(rows.find(i => i.id === 'Stowage_Test_Tank').component, 'StowageCistern')
+  const item = JSON.parse(readFileSync(path, 'utf8'))
+  write(path, JSON.stringify({ ...item, Tags: { Infinite: ['ItemPort'] } }))
+  assert.match(run().stderr, /missing FluidPort/)
+  item.BlockType.Interactions.Use.Interactions[0].Page.Id = 'StowageStore'
+  write(path, JSON.stringify(item))
+  assert.match(run().stderr, /StowageCistern/)
+  item.BlockType.BlockEntity.Components.StowageCistern.Kind = 'Stowage_Other'
+  write(path, JSON.stringify(item))
+  assert.match(run().stderr, /mismatched block kind/)
+})
+
 test('ambiguous or incomplete inputs fail before overwriting the snapshot', t => {
   const { define, write, lang, run, output } = workshop(t)
   const imported = run()
@@ -128,8 +155,10 @@ test('ambiguous or incomplete inputs fail before overwriting the snapshot', t =>
   assert.match(run().stderr, /Duplicate English translation extra.name/)
   write(join(lang, 'extra.lang'), 'name = A\ndescription = Example')
   const item = JSON.parse(readFileSync(file, 'utf8'))
-  write(file, JSON.stringify({ ...item, Tags: {} }))
+  write(file, JSON.stringify({ ...item, Tags: { Infinite: ['ItemPort'] } }))
   assert.match(run().stderr, /missing PortableStorage/)
+  write(file, JSON.stringify({ ...item, Armor: { ArmorSlot: 'Chest', BaseDamageResistance: 1 } }))
+  assert.match(run().stderr, /Stowage_Test_Pack/)
   write(file, JSON.stringify({ ...item, Recipe: {} }))
   assert.match(run().stderr, /unsupported bench/)
   const craft = define('Test_Pack', { overrides: { TranslationProperties: ref } })
