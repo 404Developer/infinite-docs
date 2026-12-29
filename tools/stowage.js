@@ -43,6 +43,9 @@ for (const file of paths(dir, '.json')) {
 // definitions separately so new families need no entry in this list.
 const layout = ['Field_Chest', 'Drawer', 'Store_Controller']
 const grades = ['Field', 'Copper', 'Iron', 'Gold', 'Cobalt', 'Adamantite']
+// PackCanvas.SWATCHES defines these six changes of shell. Keep the translated
+// display name (e.g. Indigo) separate from the colour in the asset ID (Blue).
+const canvasColours = ['Red', 'Yellow', 'Blue', 'Orange', 'Green', 'Violet']
 const firstTrip = [...layout, 'Field_Pack', 'Iron_Kit', 'Return_Tag', 'Pickup', 'Deposit', 'Restock', 'Iron_Pack']
   .map(key => 'Stowage_' + key)
 for (const id of firstTrip) assert.ok(definitions.has(id), 'Missing first-trip item ' + id)
@@ -79,16 +82,18 @@ function checkVisuals(block, label) {
 }
 
 // Existing packs and stores have required appearances as well as optional states.
-function checkModel(block, key) {
-  const path = 'Blocks/Infinite/Stowage/' + key
-  assert.equal(block?.CustomModel, path + '.blockymodel', key + ' block model')
-  assert.equal(block.CustomModelTexture?.[0]?.Texture, path + '.png', key + ' block texture')
+function checkModel(block, key, model = key) {
+  const folder = 'Blocks/Infinite/Stowage/'
+  assert.equal(block?.CustomModel, folder + model + '.blockymodel', key + ' block model')
+  assert.equal(block.CustomModelTexture?.[0]?.Texture, folder + key + '.png', key + ' block texture')
 }
 
 function readItem(id) {
   const key = id.slice('Stowage_'.length)
   const grade = grades.find(tier => key.startsWith(tier + '_'))
   const kind = grade && key.slice(grade.length + 1)
+  const colour = canvasColours.find(shade => kind === shade + '_Pack')
+  const basePack = colour && grade + '_Pack'
   const item = JSON.parse(readFileSync(definitions.get(id), 'utf8').replace(/^\uFEFF/, ''))
   const refs = item.TranslationProperties
   const name = labels.get(refs?.Name)
@@ -104,6 +109,12 @@ function readItem(id) {
   image(id + '.png', join(root, 'Common', item.Icon))
   if (item.Model !== undefined) checkAsset(item.Model, '.blockymodel', id)
   if (item.Texture !== undefined) checkAsset(item.Texture, '.png', id)
+  if (colour) {
+    assert.ok(definitions.has('Stowage_' + basePack), id + ' missing natural pack')
+    assert.equal(item.MaxStack, 1, id + ' canvas stack size')
+    assert.equal(item.Model, 'Items/Infinite/Stowage/' + basePack + '.blockymodel', id + ' worn model')
+    assert.equal(item.Texture, 'Items/Infinite/Stowage/' + key + '.png', id + ' canvas texture')
+  }
   const block = item.BlockType
   const components = block?.BlockEntity?.Components
   const types = ['StowageCabinet', 'StowageCistern', 'StowagePlacedPack'].filter(type => components?.[type])
@@ -116,19 +127,27 @@ function readItem(id) {
   }
   // A workbench may have its own menu or component and no storage port. Keep
   // storage checks mandatory even if a store loses its component during generation.
-  const storage = layout.includes(key) || /^(Chest|Barrel|Limited_Barrel_\d+|Cistern|Travel_Trunk|Pack)$/.test(kind)
+  // NetworkNode uses the cabinet component too. Access opens the normal
+  // tray, while passive links have a setup page and no item transfer port.
+  const passiveLink = key === 'Store_Connector' || key === 'Wall_Link'
+  const networkPage = passiveLink || ['Store_Input', 'Store_Output', 'Store_IO'].includes(key)
+  const node = networkPage || key === 'Store_Access'
+  const storage = layout.includes(key) || node || /^(Chest|Barrel|Limited_Barrel_\d+|Cistern|Travel_Trunk|Pack)$/.test(kind)
     || /^(Fluid_)?Drawer(_\d+)?$/.test(key) || page === 'StowageStore' || page === 'StowageCistern'
-  if (types.length || storage) {
+  if (types.length || storage || colour) {
     assert.equal(types.length, 1, id + ' needs one recognised storage component')
     const type = types[0]
     assert.equal(components[type].Kind, id, id + ' mismatched block kind')
+    if (node) assert.equal(type, 'StowageCabinet', id + ' network component')
     const liquid = type === 'StowageCistern'
     const tag = liquid ? 'FluidPort' : 'ItemPort'
-    assert.equal(page, liquid ? 'StowageCistern' : 'StowageStore', id)
-    assert.ok(item.Tags?.Infinite?.includes(tag), id + ' missing ' + tag)
+    assert.equal(page, networkPage ? 'StowageNetwork' : liquid ? 'StowageCistern' : 'StowageStore', id + ' menu')
+    if (passiveLink) assert.ok(!item.Tags?.Infinite?.includes(tag), id + ' unexpected ' + tag)
+    else assert.ok(item.Tags?.Infinite?.includes(tag), id + ' missing ' + tag)
     const states = key.endsWith('_Chest') ? ['JoinEast', 'JoinWest']
       : key.endsWith('_Barrel') ? ['Flat', 'Cedar', 'CedarFlat'] : []
     if (states.length || kind === 'Pack') checkModel(block, key)
+    if (colour) checkModel(block, key, basePack)
     for (const state of states) checkModel(block.State?.Definitions?.[state], key + '_' + state)
   }
   if (block) {
@@ -146,7 +165,7 @@ function readItem(id) {
   }
   const primary = item.Interactions?.Primary?.Interactions?.[0]?.Type
   const secondary = item.Interactions?.Secondary?.Interactions?.[0]?.Type
-  if (kind === 'Pack' || types[0] === 'StowagePlacedPack' || secondary === 'StowageOpenPack') {
+  if (kind === 'Pack' || colour || types[0] === 'StowagePlacedPack' || secondary === 'StowageOpenPack') {
     assert.equal(secondary, 'StowageOpenPack', id)
     assert.ok(item.Tags?.Infinite?.includes('PortableStorage'), id + ' missing PortableStorage')
     assert.equal(item.Armor?.ArmorSlot, 'Chest', id)
@@ -168,6 +187,7 @@ function readItem(id) {
   if (key === 'Finishing_Brush') assert.equal(secondary, 'StowageUseBrush', id + ' brush interaction')
 
   const row = { id, name, description, maxStack: item.MaxStack }
+  if (colour) row.canvas = { base: 'Stowage_' + basePack, colour }
   if (types.length) row.component = types[0]
   else if (finishing) row.component = 'StowageFinishingTable'
   else if (block) row.placeable = true
@@ -197,6 +217,9 @@ if (existsSync(recipeDir)) {
   }
 }
 addRecipes(rows, recipes)
+for (const row of rows) {
+  if (row.canvas) assert.ok(!pathsFor(row).length && !row.byproductOf, 'Review canvas acquisition for ' + row.id)
+}
 assert.equal(pathsFor(rows.find(row => row.id === 'Stowage_Iron_Pack')).length, 0, 'Review the in-place upgrade')
 const guide = 'data/stowage-guide.json'
 if (existsSync(guide)) withGuide(rows, JSON.parse(readFileSync(guide, 'utf8')))

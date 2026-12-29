@@ -92,6 +92,7 @@ const families = {
   StowageCabinet: 'Item stores',
   StowageCistern: 'Liquid stores',
   StowagePlacedPack: 'Packs',
+  canvas: 'Dyed packs',
   StowageFinishingTable: 'Finishing benches',
   blocks: 'Other blocks',
   tools: 'Tools and fittings',
@@ -103,6 +104,7 @@ function stationName({ id, categories, tier }) {
 }
 
 function acquisition(item, nameOf) {
+  if (item.canvas) return 'Dyed pack · Carry the ' + nameOf(item.canvas.base) + ' and choose Fittings → Canvas. Select the colour and press Dye.'
   if (item.byproductOf) return 'By-product of ' + item.byproductOf.map(nameOf).join(', ')
   const info = item.guide
   return info?.route ? routeLabels[info.route] + ' · ' + info.detail : 'Acquisition unconfirmed'

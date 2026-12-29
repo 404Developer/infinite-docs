@@ -8,6 +8,7 @@ export const workshopRecipes = recipeSummary(stowageItems)
 
 export function workshopGroup(item) {
   if (item.guide?.family) return 'family:' + item.guide.family
+  if (item.canvas) return 'canvas'
   return item.component ?? (item.placeable ? 'blocks' : 'tools')
 }
 
@@ -22,6 +23,8 @@ export function workshopCounts(rows) {
 }
 
 export const stowageCounts = workshopCounts(stowageItems)
+const dyedPacks = stowageItems.filter(item => item.canvas)
+const packSummary = dyedPacks.length ? 'six pack tiers with ' + dyedPacks.length + ' dyed variants' : 'six packs'
 
 // Keep previous diagnostic results separate from the current workshop catalogue.
 const standardWorkshop = 'Standard checkMods passed with the original launcher server and matching 0.8.3 assets. The solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.'
@@ -125,7 +128,7 @@ Confirm once|Choose *Confirm transfer*. Expect eight copper ore, 16 torches and 
   guide(
     'stowage-recipes',
     'Stowage workshop recipes',
-    `Unreleased. The workshop covers ${stowageCounts.items} items and ${workshopRecipes}. You can place ${stowageCounts.placeable} items, including the Finishing Bench, six packs, ${stowageCounts.stores} item stores and controllers, and ${stowageCounts.liquids} liquid stores.`,
+    `Unreleased. The workshop covers ${stowageCounts.items} items and ${workshopRecipes}. You can place ${stowageCounts.placeable} items, including the Finishing Bench, ${packSummary}, ${stowageCounts.stores} item stores and controllers, and ${stowageCounts.liquids} liquid stores.`,
     '',
     `
 In-place upgrade|Only the Field Pack has a recipe. Keep an Iron Kit in ordinary storage or on the hotbar. Hold the Field Pack, use *Secondary*, choose *Move* and click the kit once. This consumes the kit and upgrades the same pack. The five higher [pack tiers](#guide/stowage-controls) all use this method.
@@ -135,6 +138,7 @@ Outfit the workshop|Use a [Store Card](#guide/stowage-settings) to share persona
 Choose fittings|Use [pack and store fittings](#guide/stowage-fittings) to filter transfers or nest a pack. [Drawer hardware](#guide/stowage-drawers) has its own capacity and utility sockets. Entries marked *Recipe only* still await a gameplay check.
 !Looking in the launcher?|These items are outside pack 0.0.10 and its item and recipe counts. Return to [your first trip](#guide/stowage) or [check the controls](#guide/stowage-controls).`,
     { aliases: ['Stowage recipes', 'Stowage Workbench', ...tiers.slice(1).map(([tier]) => tier + ' Kit'), ...Object.values(materials).map(name => 'Stowage ' + name),
+      ...(dyedPacks.length ? ['Dyed packs', 'Pack canvas', ...dyedPacks.map(item => item.name)] : []),
       ...stowageItems.flatMap(item => [item.id, 'Stowage ' + item.name, item.description, item.guide?.family, item.guide?.route,
         ...pathsFor(item).flatMap(path => [item.name + ' recipe', 'Stowage ' + item.name + ' recipe', path.key,
           ...path.inputs.map(([id]) => id), ...path.stations.map(station => station.id)])]).filter(Boolean)] },

@@ -28,6 +28,7 @@ export function withGuide(rows, guide) {
       (entry.family !== undefined && !text(entry.family)) ||
       (entry.route !== undefined && (!Object.hasOwn(routeLabels, entry.route) || !text(entry.detail) || !text(entry.evidence))))
       throw new Error('Invalid family or acquisition evidence for ' + id)
+    if (entry.route && item.canvas) throw new Error('Conflicting canvas acquisition for ' + id)
     if (entry.route && (pathsFor(item).length || item.byproductOf))
       throw new Error('Review acquisition after recipe change for ' + id)
   }

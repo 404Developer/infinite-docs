@@ -416,6 +416,120 @@ test('alternative recipes, shared artwork and station requirements round-trip wi
   assert.match(run('--check').stderr, /Duplicate Stowage recipe/)
 })
 
+test('six translated canvas colours per tier share the natural model and add no recipes', t => {
+  const { cwd, define, run, write, output, lang, render } = workshop(t)
+  const common = join(cwd, 'mods/stowage/src/main/resources/Common')
+  const grades = ['Field', 'Copper', 'Iron', 'Gold', 'Cobalt', 'Adamantite']
+  const shades = { Red: 'Madder', Yellow: 'Saffron', Blue: 'Indigo', Orange: 'Amber', Green: 'Fern', Violet: 'Heather' }
+  const lines = []
+  const natural = []
+  const files = new Map()
+  for (const tier of grades) {
+    const base = tier + '_Pack'
+    const model = 'Items/Infinite/Stowage/' + base + '.blockymodel'
+    write(join(common, model), '{}')
+    if (!['Field', 'Iron'].includes(tier)) {
+      define(base, { craft: false })
+      natural.push('items.Stowage_' + base + '.name = ' + tier + ' Pack', 'items.Stowage_' + base + '.description = Natural')
+    }
+    for (const [colour, name] of Object.entries(shades)) {
+      const key = tier + '_' + colour + '_Pack'
+      const ref = 'items.Stowage_' + key
+      lines.push(ref + '.name = ' + tier + ' ' + name + ' Pack', ref + '.description = Dyed canvas')
+      const file = define(key, { craft: false })
+      const item = JSON.parse(readFileSync(file))
+      item.Model = model
+      item.Texture = 'Items/Infinite/Stowage/' + key + '.png'
+      write(join(common, item.Texture), render)
+      item.BlockType.CustomModel = 'Blocks/Infinite/Stowage/' + base + '.blockymodel'
+      item.TranslationProperties = { Name: 'stowagecanvas.' + ref + '.name', Description: 'stowagecanvas.' + ref + '.description' }
+      files.set(key, file)
+      write(file, JSON.stringify(item))
+    }
+  }
+  write(join(lang, 'stowage.lang'), readFileSync(join(lang, 'stowage.lang'), 'utf8') + '\n' + natural.join('\n'))
+  write(join(lang, 'stowagecanvas.lang'), lines.join('\n'))
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(run('--check').status, 0)
+  const snapshot = output('stowage.json')
+  const rows = JSON.parse(snapshot)
+  assert.equal(rows.filter(item => item.canvas).length, 36)
+  assert.deepEqual(workshopCounts(rows), { items: 50, recipes: 9, stores: 3, liquids: 0, placeable: 45 })
+  const html = stowageBills(rows, '', 'canvas')
+  assert.ok(stowageBench(rows).includes('<option value="canvas">Dyed packs</option>'))
+  assert.match(html, /Showing 36 of 50.*Carry the Copper Pack.*Fittings → Canvas.*press Dye/s)
+  assert.doesNotMatch(html, /Direct ingredients|Acquisition unconfirmed|Upgrade ·|#item\/Stowage_/)
+  assert.match(stowageBills(rows, '', 'StowagePlacedPack'), /Showing 6 of 50/)
+  for (const tier of grades) {
+    for (const [colour, name] of Object.entries(shades)) {
+      const key = tier + '_' + colour + '_Pack'
+      const item = rows.find(row => row.id === 'Stowage_' + key)
+      assert.equal(item.name, tier + ' ' + name + ' Pack')
+      assert.deepEqual(item.canvas, { base: 'Stowage_' + tier + '_Pack', colour })
+      assert.deepEqual(pathsFor(item), [])
+      assert.equal(item.component, 'StowagePlacedPack')
+      assert.ok(html.includes(item.name))
+      assert.deepEqual(output('stowage/' + key + '.png'), render)
+      assert.equal(byItem.has(item.id), false)
+    }
+  }
+  assert.match(stowageBills(rows, 'Indigo', 'canvas'), /Showing 6 of 50/)
+  assert.match(stowageBills(rows, 'Stowage_Field_Blue_Pack'), /Showing 1 of 50.*Field Indigo Pack/s)
+  assert.throws(() => withGuide(rows, { Stowage_Field_Blue_Pack: { route: 'loot', detail: 'test', evidence: 'test' } }),
+    /Conflicting canvas acquisition/)
+  const file = files.get('Field_Blue_Pack')
+  const original = JSON.parse(readFileSync(file))
+  for (const [change, error] of [
+    [item => { item.MaxStack = 2 }, /canvas stack size/],
+    [item => { item.Model = 'Items/Infinite/Stowage/Iron_Pack.blockymodel' }, /worn model/],
+    [item => { item.Texture = 'Items/Infinite/Stowage/Field_Red_Pack.png' }, /canvas texture/],
+    [item => { item.BlockType.CustomModel = 'Blocks/Infinite/Stowage/Iron_Pack.blockymodel' }, /block model/],
+    [item => { delete item.BlockType }, /recognised storage component/],
+    [item => { item.Recipe = { Input: [{ ItemId: 'Ingredient_Fibre' }], BenchRequirement: [{ Type: 'Crafting', Id: 'Workbench' }] } },
+      /Review canvas acquisition/],
+  ]) {
+    const item = structuredClone(original)
+    change(item)
+    write(file, JSON.stringify(item))
+    assert.match(run().stderr, error)
+    assert.deepEqual(output('stowage.json'), snapshot)
+  }
+})
+
+test('network definitions alongside packs keep passive links distinct from transfer ports', t => {
+  const { define, run, write, lang, output } = workshop(t)
+  write(join(lang, 'links.lang'), 'name = Item\ndescription = Example')
+  const files = new Map()
+  for (const key of ['Store_Access', 'Store_Connector', 'Wall_Link', 'Store_Input', 'Store_Output', 'Store_IO']) {
+    const file = define(key, { store: true, overrides: { TranslationProperties: { Name: 'links.name', Description: 'links.description' } } })
+    const item = JSON.parse(readFileSync(file))
+    if (key !== 'Store_Access') item.BlockType.Interactions.Use.Interactions[0].Page.Id = 'StowageNetwork'
+    if (['Store_Connector', 'Wall_Link'].includes(key)) delete item.Tags
+    write(file, JSON.stringify(item))
+    files.set(key, file)
+  }
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  const snapshot = output('stowage.json')
+  assert.deepEqual(workshopCounts(JSON.parse(snapshot)), { items: 16, recipes: 15, stores: 9, liquids: 0, placeable: 11 })
+  for (const [key, change, error] of [
+    ['Store_Access', item => { item.BlockType.Interactions.Use.Interactions[0].Page.Id = 'StowageNetwork' }, /Store_Access menu/],
+    ['Store_Connector', item => { item.Tags = { Infinite: ['ItemPort'] } }, /unexpected ItemPort/],
+    ['Store_Output', item => { delete item.Tags }, /missing ItemPort/],
+    ['Store_Input', item => { item.BlockType.Interactions.Use.Interactions[0].Page.Id = 'StowageStore' }, /Store_Input menu/],
+  ]) {
+    const file = files.get(key)
+    const previous = readFileSync(file)
+    const item = JSON.parse(previous)
+    change(item)
+    write(file, JSON.stringify(item))
+    assert.match(run().stderr, error)
+    assert.deepEqual(output('stowage.json'), snapshot)
+    write(file, previous)
+  }
+})
+
 test('only reviewed acquisition paths can label non-recipe items or create new workshop families', t => {
   const { define, write, output, lang, run, cwd } = workshop(t)
   const guide = {}

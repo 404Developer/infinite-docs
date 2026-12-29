@@ -98,7 +98,9 @@ The importer reads inline `Recipe` and `Recipes` entries and separate JSON files
 
 For an item without a recipe, record the exact ID in [stowage-guide.json](data/stowage-guide.json) with a reviewed `route` (`upgrade`, `loot` or `admin-only`), reader-facing `detail` and an `evidence` source. Unclassified items show “Acquisition unconfirmed”. A new recipe for a reviewed route needs reconciliation. An optional `family` sets a workshop filter independently of block type. Set `recipeOnly` to `true` for a confirmed recipe with unfinished behaviour. This hides provisional gameplay text in the workshop and search. Internal visual states belong under their parent item.
 
-The importer counts each item with a `BlockType` once. It checks storage components, port tags, menu bindings and portable item controls, and handles workstations separately.
+When importing a later workshop, the six reviewed colours in `PackCanvas` share the natural pack’s model for their tier. The importer checks the worn and placed models and the colour textures, keeps translated names and groups the variants under **Dyed packs**. They use **Fittings → Canvas** on a carried pack. A new recipe or by-product for a dyed pack stops the import for review.
+
+The importer counts each item with a `BlockType` once. It checks storage components, port tags, menu bindings and portable item controls, and handles workstations separately. Passive network links use a setup menu and carry no item port. Transfer ports still need their tags.
 
 The importer checks the local models, textures and animations referenced by each block and its inline states. It copies optional `<item>_<shape>_<body>_<trim>.png` renders for matching finish states. Shared textures and extra renders leave the item and recipe counts unchanged.
 
