@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Controls](#pack-and-store-controls) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Stores](#local-stores) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -19,7 +19,7 @@ The goal is to unload copper ore and top up your torches without moving your pic
 3. **Load the Field Pack.** Select it on your hotbar and use **Secondary**. In **Move**, click stacks to put in 48 copper ore in total. The diagnostic trip used **25 + 23**. If your stack limit differs, split the 48 to fit. Add three matching torches and an iron pickaxe. Choose **Protect** and click the pickaxe slot. A gold bar marks the slot.
 4. **Set the reserve.** Choose **Set list**, click the three torches and select **16**. Leave copper off the list.
 5. **Upgrade without unpacking.** Return to **Move** and click the Iron Kit in your inventory. The Iron Pack keeps your cargo, list, protected slots and any fitting. If you used Pickup on the trip, click its socket to recover it. Fit **Deposit** and **Restock**.
-6. **Bind the tag.** Keep the pack in your hotbar or ordinary storage. Hold the Return Tag, use the controller and select **Bind held Return Tag here**. Keep holding it and stay within six blocks of the controller’s centre. The tag gives no remote access.
+6. **Bind the tag.** Keep the Iron Pack on your hotbar or in ordinary storage and leave the Chest slot free of other packs. Hold the Return Tag, press **Use** on the controller and select **Bind held Return Tag here**. Keep holding it and stay within six blocks of the controller’s centre. The tag gives no remote access.
 7. **Choose Both.** This previews the trip without moving anything. The lower arrows page through five lines at a time. Expect **40 in** and **13 out**. The arrows below use the store’s point of view.
 
 | Before in the pack | Expected preview | After **Confirm transfer** |
@@ -48,18 +48,39 @@ For your first trip, choose **Workbench → Tinkering**. Each of the nine recipe
 | <img src="data/stowage/Stowage_Deposit.png" alt="" width="36"> Deposit | 1 Copper Bar + 1 Light Leather |
 | <img src="data/stowage/Stowage_Restock.png" alt="" width="36"> Restock | 1 Iron Bar + 1 Light Leather |
 
-<img src="data/stowage/Stowage_Iron_Pack.png" alt="" width="42"> **Iron Pack** has no Workbench recipe. Applying one Iron Kit to an open Field Pack consumes the kit. An Iron Pack cannot take a second kit.
+<img src="data/stowage/Stowage_Iron_Pack.png" alt="" width="42"> **Iron Pack** has no Workbench recipe. Applying one Iron Kit to an open Field Pack consumes the kit. [Higher tiers](#wear-and-upgrade-a-pack) work the same way.
 
 ## Pack and store controls
 
-### Carried packs
+### Wear and upgrade a pack
 
-- **Move** transfers as much of a stack as fits. Right-click for one. Keep the pack selected. A Field Pack has 27 slots and one socket. An Iron Pack has 54 slots and two sockets. The upper arrows switch between pages of 27 slots. Packs cannot go inside one another.
-- **Fittings** install when you click them in your inventory in **Move**. Click an occupied socket to recover its fitting with space free. Each type can go in once. A Field Pack can use one transfer fitting at a time.
+The unreleased workshop now has six pack tiers. The illustrations above cover the first trip.
+
+| Pack | Slots | Sockets |
+| --- | ---: | ---: |
+| Field | 27 | 1 |
+| Copper | 45 | 1 |
+| Iron | 54 | 2 |
+| Gold | 81 | 3 |
+| Cobalt | 108 | 5 |
+| Adamantite | 120 | 7 |
+
+1. **Choose how to carry it.** Hold the pack and press **Secondary** to open it. To wear it, put it in the **Chest** armour slot in your inventory. Every tier gives **zero damage resistance** and takes the place of chest armour or a Utility Pack.
+2. **Open it with a Return Tag.** Hold the tag and press **Primary**. Stowage checks the held pack first, then the worn pack, then the hotbar in slot order, then ordinary storage. With the tag in hand, your worn pack comes first. To inspect a different pack, hold that pack and press **Secondary**.
+3. **Skip straight to the tier you want.** At **Workbench → Tinkering**, make a kit with four bars of the target metal and two Light Leather. Open the pack, choose **Move** and click the kit in your inventory. One Gold Kit takes a Field Pack straight to Gold, skipping Copper and Iron. Only a higher tier works. Cargo, fittings, list and protected slots stay with the pack.
+4. **Choose fittings.** In **Move**, click a fitting in your inventory to install it. Click an occupied socket to recover its fitting with space free. Each type fits once. Iron has room for Deposit and Restock together. Gold adds a third socket for Pickup or Refill.
+
+**Move** transfers as much of a stack as fits. Right-click for one. The upper arrows switch between pages of up to 27 slots. Packs cannot go inside one another. Older Field and Iron Packs keep their protected slots when you first edit them.
+
+### Keep supplies on hand
+
 - **Pickup** matches an exact variant already in the pack or on its list. With custom screens closed, only the newly added quantity in ordinary storage is eligible. Existing stacks and hotbar additions stay put. Pickup can collect beyond a list target.
 - **Set list** copies the amount of a supply stack from your pack, inventory or hotbar. Each of the nine entries can request up to one native stack. Select an entry and use **-1**, **+1**, **16**, **Max** or **Clear**. Right-click an entry to remove it.
-- **Protect** toggles a slot, even an empty one. Automatic transfers skip that slot. Its contents still count towards the target. You can move them manually. Equipment, items with durability, fittings, Iron Kits and Return Tags are ineligible for the packing list and automatic transfers.
-- **Pack selection** starts with the held pack, then the first pack on the hotbar, then the first in ordinary storage. Holding the tag leaves the other hotbar slots first in line.
+- **Protect** toggles a slot, even an empty one. A gold bar marks it. Automatic transfers skip that slot. Its contents still count towards the target. You can move them manually. Equipment, items with durability, fittings, upgrade kits and Return Tags are ineligible for the packing list and automatic transfers.
+
+**Refill your hotbar.** Make **Refill** at **Workbench → Tinkering** with 2 Copper Bars and 2 Plant Fibre. If Pickup fills your only socket, remove it first. Fit Refill, put three torches on your hotbar, keep matching torches in the pack and set the torch target to **16**. Press **Refill matching hotbar stacks** in the pack. Up to 13 torches move from unprotected pack slots to the hotbar. Press again at 16 and that stack stays put.
+
+The button checks each existing hotbar stack. Unlisted supplies top up to their native stack limit. Empty slots stay empty. To bring more torches **into the pack** from a store, use [Restock](#local-stores).
 
 ### Local stores
 
@@ -85,7 +106,7 @@ Hold the Return Tag and use **Secondary** on a permitted face of a compatible in
 
 ## Future connections
 
-Worn or placed packs, chest pairs, wider networks, access points and the Travel Trunk are outside this build. Glyph’s Field Case and Circuitry’s Carry Case are separate items. The diagram shows two proposed integrations.
+The [pack walkthrough](#wear-and-upgrade-a-pack) covers worn and carried packs. Trials with placed packs, chest pairs, access points, wider networks and the Travel Trunk remain open. Glyph’s Field Case and Circuitry’s Carry Case are separate items. The diagram shows two proposed integrations.
 
 ![Proposed drawer wall. The Store Controller connects to a Lattice storage bus and a Glyph Link Port. Both read the same 64 copper ore.](src/stowage.svg)
 
@@ -98,7 +119,9 @@ Worn or placed packs, chest pairs, wider networks, access points and the Travel 
 
 ## Compatibility
 
-**Build results.** The default build passed 67 isolated inventory checks on Hytale 0.8.3 with test items. These covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip Iron Kits. A store with missing saved contents stays unavailable. See the [mod author notes](Stowage-API.md#what-the-development-build-exposes).
+**First trip build.** The default build passed 67 isolated inventory checks on Hytale 0.8.3 with test items. These covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip Iron Kits. A store with missing saved contents stays unavailable.
+
+**Six pack tiers.** Separate inventory checks covered every upgrade path and protection in slots 64, 65 and 120. See the [mod author notes](Stowage-API.md#what-the-development-build-exposes) for the save format. Equipping and opening a worn pack still need a client trial.
 
 **Diagnostic worlds.** The server trials used disposable void worlds on Hytale 0.8.3 with installed 0.7.7 assets. Only the diagnostic runs allowed asset errors. Strict server validation still fails even without mods. It needs matching assets.
 

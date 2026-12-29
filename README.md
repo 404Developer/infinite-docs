@@ -52,7 +52,7 @@ After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unr
 
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
 - [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lists ingredients and explains the in-place Iron Pack upgrade.
-- [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) explains Pickup, slot protection and drawer locks.
+- [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.
 - [Compatibility](http://127.0.0.1:4173/#guide/stowage-compatibility) tracks 18 open trials including the proposed Lattice storage bus.
 - [For mod authors](http://127.0.0.1:4173/#guide/stowage-api) covers item ports and the read-only Stowage stock view.
 

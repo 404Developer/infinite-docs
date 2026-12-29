@@ -67,7 +67,7 @@ import { glyphReader, glyphStand } from './glyph-reader.js'
 import { glyphWorkshop } from './glyph-workshop.js'
 import { glyphSharing } from './glyph-sharing.js'
 import { glyphPrograms } from './glyph-programs.js'
-import { stowageChecks, stowageCounts } from './stowage.js'
+import { packTiers, stowageChecks, stowageCounts } from './stowage.js'
 import { stowageBench, stowageLayout } from './stowage-workshop.js'
 import {
   dawnRoute, glyphChatLines, glyphChatShell, glyphDevices, glyphDigShell, glyphDjShell, glyphEditShell, glyphEquipmentShell, glyphFileShell, glyphGameShell, glyphGpsShell, glyphLibrary, glyphRoverPractice,
@@ -712,6 +712,7 @@ export function article(g) {
       <p class="lead">${g.id === 'rootstock' ? benchIcon : ''}${esc(g.summary)}</p>${tools('#guide/' + g.id)}
       ${g.id === 'stowage' ? stowageLayout() : ''}
       ${g.id === 'stowage-recipes' ? stowageBench() : ''}
+      ${g.id === 'stowage-controls' ? referenceTable(packTiers) : ''}
       ${g.id === 'stowage-compatibility' ? `<figure class="stowageWall">
         <img src="./stowage.svg" alt="One drawer holds 64 copper ore. A Store Controller would let a Lattice storage bus and a Glyph Link Port see the same 64." width="600" height="340">
         <figcaption>Future proposals only. A Lattice bus and a Glyph Display would each read the same 64 ore independently.</figcaption>
@@ -825,7 +826,7 @@ export function about() {
     <p>Launcher pack 0.0.10 for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, ${link('#mod/rootstock', 'Rootstock')} and ${link('#mod/glyph', 'Glyph')} at v0.9.0. The pack includes neither ${link('#guide/stowage', 'Stowage (unreleased)')} nor Lattice.</p>
     <p>Glyph covers 50 items and 42 Workbench recipes. Rootstock includes ${mods.rootstock.items.length} items and ${number(mods.rootstock.recipes.length)} recipes, including the Glyph recipes. ${mods.rootstock.availability} The four earlier catalog chapters retain their original comparison with v0.4.0.</p>
     ${note('Which version am I playing?', 'Check the mod versions in your launcher. The ' + link('#items?set=release', release.tag + ' filter') + ' shows items with definitions in that release. Their recipes and controls here reflect newer development work.')}
-    <h2>Inside the guide</h2><p>Explore ${number(items.length)} player items, ${number(recipes.length)} recipes and ${guides.length} guides, including the ${link('#guides?mod=stowage', 'Stowage preview')}. The ${stowageCounts.items} unreleased Stowage items and their ${link('#guide/stowage-recipes', stowageCounts.recipes + ' Workbench recipes')} are separate from the item and recipe totals. Charge levels, moving copies, cable spans and other automatic parts are counted separately from items you can collect.</p>
+    <h2>Inside the guide</h2><p>Explore ${number(items.length)} player items, ${number(recipes.length)} recipes and ${guides.length} guides, including the ${link('#guides?mod=stowage', 'Stowage preview')}. The illustrated workshop’s ${stowageCounts.items} unreleased Stowage items and their ${link('#guide/stowage-recipes', stowageCounts.recipes + ' Workbench recipes')} are separate from the item and recipe totals. Charge levels, moving copies, cable spans and other automatic parts are counted separately from items you can collect.</p>
     <p>Recipes cover Infinite additions, including shaped crafts, processing and tool interactions. The game and other mods can supply extra recipes. For example, a Powered Furnace accepts your world’s furnace recipes. Use the in-game crafting menu for those.</p>
     <p>Ingredient names and illustrations outside Infinite are reading aids based on recipe references. Your inventory may look different. Each item page gives the ID under At a glance.</p>
     <p>Unchanged item icons from the <a href="https://github.com/404Developer/infinite-mods">Infinite mods by 404Developer</a> are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

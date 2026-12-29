@@ -37,6 +37,8 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
   for (const [query, id] of [
     ['Stowage', 'stowage'], ['Return Tag', 'stowage'], ['stale preview', 'stowage'],
     ['Field Pack', 'stowage-controls'], ['Lock sample', 'stowage-controls'], ['Pickup', 'stowage-controls'],
+    ['worn pack', 'stowage-controls'], ['Adamantite Pack', 'stowage-controls'], ['Refill', 'stowage-controls'],
+    ['StowagePack', 'stowage-api'], ['ProtectedHigh', 'stowage-api'],
     ['Transfer one stack', 'stowage-controls'],
     ['Stowage Drawer recipe', 'stowage-recipes'], ['Stowage Workbench', 'stowage-recipes'],
     ['Travel Trunk', 'stowage-compatibility'], ['StockView', 'stowage-api'], ['PortableStorage', 'stowage-api'],
@@ -129,7 +131,7 @@ test('the first trip uses direct neighbours, split stacks and a single confirmed
   assert.match(controls, /Store matching stacks.*32 normal stacks.*Lock sample.*six sides.*no inventory.*without a tag/s)
   assert.match(controls, /locked samples first.*existing matches.*Short supply/s)
   for (const text of [controls, chapter]) {
-    assert.match(text, /Iron Kits and Return Tags.*packing list and automatic transfers/)
+    assert.match(text, /upgrade kits and Return Tags.*packing list and automatic transfers/)
     assert.match(text, /Transfer one stack.*controller binding.*Deposit.*Restock.*Confirm transfer.*The offer changed\. Preview again\./s)
   }
   const author = article(byGuide.get('stowage-api'))
@@ -137,6 +139,29 @@ test('the first trip uses direct neighbours, split stacks and a single confirmed
   for (const text of [author, notes]) {
     assert.match(text, /StockView\.read.*member ID.*Proposed catalogue.*revision/s)
     assert.match(text, /PortableStorage.*Containers\.holdsItems.*Released API 0\.9\.0 checks native container capacity only/s)
+  }
+})
+
+test('the six pack tiers, worn selection and hotbar refill agree across the walkthroughs', () => {
+  const controls = article(byGuide.get('stowage-controls'))
+  const tiers = [
+    ['Field', '27', '1'], ['Copper', '45', '1'], ['Iron', '54', '2'],
+    ['Gold', '81', '3'], ['Cobalt', '108', '5'], ['Adamantite', '120', '7'],
+  ]
+  const rows = controls.matchAll(/<th scope="row">(\w+)<\/th><td>(\d+)<\/td><td>(\d+)<\/td>/g)
+  assert.deepEqual(Array.from(rows, row => row.slice(1)), tiers)
+  const markdown = chapter.matchAll(/^\| (\w+) \| (\d+) \| (\d+) \|$/gm)
+  assert.deepEqual(Array.from(markdown, row => row.slice(1)), tiers)
+  for (const text of [controls, chapter]) {
+    assert.match(text, /Secondary.*Chest.*armour slot.*zero damage resistance.*Utility Pack/s)
+    assert.match(text, /Return Tag.*Primary.*held pack.*worn pack.*hotbar in slot order.*ordinary storage/s)
+    assert.match(text, /Gold Kit.*skipping Copper and Iron.*higher tier.*fittings.*protected slots/s)
+    assert.match(text, /Refill.*three torches on your hotbar.*16.*Refill matching hotbar stacks.*13 torches.*unprotected pack slots/s)
+    assert.match(text, /each existing hotbar stack.*native stack limit.*Empty slots stay empty.*Restock/s)
+  }
+  for (const text of [article(byGuide.get('stowage-api')), notes]) {
+    assert.match(text, /worn packs expose no block ports.*Stowage_Refill.*unprotected/s)
+    assert.match(text, /StowagePack.*Version 1 Field and Iron.*version 2 on the next write.*ProtectedHigh.*1–64.*65–120/s)
   }
 })
 
@@ -149,6 +174,7 @@ test('the default build, diagnostic worlds and outstanding validation are distin
     assert.deepEqual(text.match(/\b\d+ isolated inventory checks\b/g), [count])
     assert.match(text, /default .*build.*isolated inventory checks.*0\.8\.3.*test items/is)
     assert.match(text, /pack slot edits.*protected slots.*metadata.*once across overlapping/s)
+    assert.match(text, /every upgrade path.*slots 64, 65 and 120/s)
     assert.match(text, /Automatic transfers skip Iron Kits.*missing saved contents.*stays unavailable/s)
     assert.match(text, /diagnostic.*0\.8\.3.*0\.7\.7 assets/is)
     assert.match(text, /strict .*still fails even without mods.*matching assets/is)
@@ -210,7 +236,7 @@ test('all integration checks stay open until the full versioned trials', () => {
   assert.deepEqual(rows.map(([name]) => name.slice(0, 3)), expected)
   const html = article(byGuide.get('stowage-compatibility'))
   assert.match(html, /stowage\.svg.*Future proposals only.*Glyph_Field_Case.*Circuitry_Carry_Case/s)
-  assert.match(html, /Worn or placed packs.*access points.*wider networks.*Proposed network/s)
+  assert.match(html, /worn and carried packs.*placed packs.*access points.*wider networks.*Proposed network/s)
   for (const [name, target, versions, status] of rows) {
     assert.ok(target && html.includes(name))
     assert.equal(versions, 'None', name)

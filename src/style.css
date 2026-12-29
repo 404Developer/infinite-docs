@@ -828,7 +828,7 @@ details[open] > summary .icon {
 article:has(.tag.stowage) .steps {
   overflow-wrap: anywhere;
 }
-.stowageChecks {
+:is(.stowageChecks, .stowageTiers) {
   width: 100%;
   margin-block: 28px;
   border-collapse: collapse;
@@ -836,18 +836,23 @@ article:has(.tag.stowage) .steps {
   color: var(--text);
   font-size: 0.92rem;
 }
-.stowageChecks caption {
+:is(.stowageChecks, .stowageTiers) caption {
   color: var(--ink);
   text-align: left;
   font: 700 1.3rem Space, sans-serif;
 }
-.stowageChecks :is(th, td) {
+:is(.stowageChecks, .stowageTiers) :is(th, td) {
   padding: 12px 8px;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
-.stowageChecks tbody th {
+:is(.stowageChecks, .stowageTiers) tbody th {
   color: var(--gold);
+}
+.stowageTiers :is(th, td) {
+  padding-block: 6px;
+}
+.stowageChecks tbody th {
   width: 23%;
 }
 @media (max-width: 950px) {

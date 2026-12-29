@@ -6,18 +6,23 @@
 
 ## What the development build exposes
 
-These entries cover part of each gameplay group. The default `gradlew build` in the mod repository passed 67 isolated inventory checks on Hytale 0.8.3 with test items. They covered pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots.
+These entries cover part of each gameplay group. For the first trip, the default `gradlew build` in the mod repository passed 67 isolated inventory checks on Hytale 0.8.3 with test items. They covered pack slot edits, protected slots, item metadata and counting a store once across overlapping `StockView` snapshots.
 
 Automatic transfers skip Iron Kits and Return Tags. Neither can be a packing list target. A store with missing saved contents or a newer save format stays unavailable. Preserve the saved data when a store cannot be read.
 
 | Group | Behaviour to allow for |
 | --- | --- |
 | S01, F01, C01 | `Stowage_Field_Chest` holds 27 stacks. `Stowage_Drawer` holds 32 native stacks of one exact variant. A lock at zero retains a sample without adding stock. |
-| B01, B02, U01 | A carried pack stores its identity, cargo, fittings, nine targets and protection mask in `StowagePack` metadata. The Iron Kit preserves that identity. Neither pack exposes a block port. |
+| B01, U01 | All [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. |
+| B02 | `Stowage_Refill` tops up each existing hotbar stack on request from unprotected, exact matches in the pack. The limit per stack is its list target or, for an unlisted variant, its native stack limit. Restock supplies the pack from a store. |
 | U02 | Pickup observes successful additions to ordinary storage. It rechecks the source slot on the world thread before moving the new quantity to a matching pack. |
 | N01, N03 | `Stowage_Store_Controller` owns no cargo. Its item port visits accessible chests and drawers on the six adjacent faces, once per store UUID. It skips other controllers. A registered `MachinePermissions` check applies to the requested face, or every face for a whole-block query. Automation supplies a null actor. |
 | N04 | Ordinary inserts try a matching locked drawer, then existing matches, then eligible unassigned space. Pack Stow stops after matches. `canInsertAll` tests the ordered batch on copies. `previewInsertFrom` refuses overlapping Stowage groups. |
 | N06 | The tag records the bound controller UUID in `StowageHome`. A preview is single-use. Recheck reach, pack and tag, membership and revisions before committing. A stale confirmation moves nothing. [See the worked example](Stowage.md#your-first-trip-home). |
+
+**Pack metadata.** The item ID determines capacity. One higher `Stowage_<tier>_Kit` can skip tiers while preserving the `StowagePack` UUID, cargo, fittings, nine packing list entries and slot protection. Automatic transfers skip every tier of kit.
+
+Version 1 Field and Iron packs migrate to version 2 on the next write. The two 64-bit fields `Protected` and `ProtectedHigh` cover slots 1–64 and 65–120 respectively, counting from one. Bit zero of `ProtectedHigh` marks slot 65. Preserve unreadable metadata. Separate inventory checks covered every upgrade path and protection in slots 64, 65 and 120.
 
 **Stock readings.** The plugin registers item fullness with `SignalReadings` and summaries with the Probe. On the world thread, `com.hytaleinfinite.stowage.StockView.read(world, pos, face, actor)` takes a packed block position and returns a read-only snapshot or `null`. Each member reports its ID, revision, slots and balances by exact item variant. A balance carries a one-item example and a `long` quantity. Combine views in the same world by member ID. Re-read before use. Snapshots confer no transfer or reservation rights.
 
@@ -29,7 +34,7 @@ Count only the returned views. Use each view’s `storageBase` to count a physic
 
 **Return Tag on another mod’s inventory.** [Secondary previews one stack](Stowage.md#one-stack-at-another-inventory) at the hit face. The block and `storageBase` must both resolve to that position. A provider without a block entity needs a storage key that distinguishes successive placements. Deposit requires a simulated matching output as well as free input space. Restock reads `outputsOnly()`. The screen rechecks the exact offer, face permissions, rotation, identity, pack and tag before transfer. A preview reserves nothing.
 
-**Portable storage.** Both packs declare `"Tags": {"Infinite": ["PortableStorage"]}`. Use this item tag for a bag with a custom save format. The development version of `Containers.holdsItems(stack)` recognises tagged bags even when empty, so other mods can prevent nesting. The tag grants no access to the contents. Released API 0.9.0 checks native container capacity only.
+**Portable storage.** All six packs declare `"Tags": {"Infinite": ["PortableStorage"]}`. Use this item tag for a bag with a custom save format. The development version of `Containers.holdsItems(stack)` recognises tagged bags even when empty, so other mods can prevent nesting. The tag grants no access to the contents. Released API 0.9.0 checks native container capacity only.
 
 ## What the server trials established
 
