@@ -64,6 +64,8 @@ const output = [
   '',
   'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. Each gameplay group now has an example. Check the last column for the remaining work. ' + trialKey,
   '',
+  'For two people, [test a chest with a friend](Stowage.md#test-a-chest-with-a-friend). With Circuitry, [run water and lava through one pipe](Stowage.md#run-water-and-lava-through-one-pipe).',
+  '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',
   '<details>',

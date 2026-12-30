@@ -826,6 +826,71 @@ details[open] > summary .icon {
 .stowageExample p {
   margin: 6px 0 0;
 }
+.stowageMeters {
+  margin: 24px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #172030;
+}
+.stowageMeters label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stowageMeters select {
+  max-width: 100%;
+}
+.packReadings {
+  position: relative;
+  margin: 20px auto;
+  max-width: 460px;
+}
+.packReadings img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 25%;
+  height: auto;
+}
+.packReadings [role="status"] {
+  display: flex;
+  justify-content: space-between;
+}
+.packReadings [role="status"] > div {
+  width: 36%;
+  text-align: center;
+  color: #68e2e1;
+  font-variant-numeric: tabular-nums;
+}
+.packReadings [role="status"] > div + div {
+  color: #ffd266;
+}
+.packReadings strong {
+  display: block;
+  font-size: 0.9rem;
+}
+.packReadings small {
+  color: var(--text);
+}
+.packReadings .marks {
+  display: flex;
+  gap: 3px;
+  margin: 6px auto 0;
+  max-width: 120px;
+}
+.packReadings .marks i {
+  flex: 1;
+  height: 14px;
+  background: #34435a;
+  border-radius: 1px;
+}
+.packReadings .marks .lit {
+  background: currentColor;
+}
 .stowageChecklist dl > div {
   display: grid;
   grid-template-columns: minmax(130px, 32%) 1fr;

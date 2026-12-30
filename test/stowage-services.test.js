@@ -88,13 +88,13 @@ test('a forced process stop and an independent restore exercise different saves'
   assert.match(checklistResults('quarantined'), /F05 .*256 two-world rounds/s)
 })
 
-test('current results distinguish the workshop, the separate Lattice build and older evidence', () => {
+test('the archive keeps service and safety tests with their original workshop and Lattice builds', () => {
   for (const text of [...both('compatibility'), ...authors]) {
     const [current, archive] = text.split('Earlier workshop and Lattice evidence')
     assert.ok(current.includes('216-item workshop at ' + workshopRevision.slice(0, 9)))
-    assert.match(current, /headless players.*independent Trial.*test fixture.*114209113.*Stowage a96807f75/s)
-    assert.match(current, /1, 64 and 256 stores.*six races per size.*300 quiet.*1,800 edits.*populated server/s)
-    assert.doesNotMatch(current, /Personal pack playtest|Earlier workshop checks/)
+    assert.match(archive, /Service and safety checks.*ac85405ec.*headless players.*independent Trial.*test fixture.*114209113.*Stowage a96807f75/s)
+    assert.match(archive, /1, 64 and 256 stores.*six races per size.*300 quiet.*1,800 edits.*populated server/s)
+    assert.doesNotMatch(current, /Service and safety checks|Personal pack playtest|Earlier workshop checks/)
     assert.match(archive, /Personal pack playtest.*a96807f75.*25e6786d8.*720 changes.*<\/details>/s)
   }
 })

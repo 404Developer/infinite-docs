@@ -220,6 +220,7 @@ try {
     ['supply', 'Supply permissions', 2],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
+    ['flow', 'Which control chooses a cell?', 3],
     ['columns', 'Move 19,555 mB in one Column Case', 3], ['glyph', 'Copper stock alarm', 3],
     ['partners', 'Read the locked iron drawer', 3],
     ['harvest', 'Refill from five seeds', 4],
@@ -232,6 +233,8 @@ try {
     assert.equal(await page.locator('.stowageTiers tbody tr').count(), count)
     assert.equal(await page.locator('.stowageSetup img').count(), images)
     await decodeImages(page.locator('.stowageSetup img'))
+    if (id === 'flow') assert.match(await page.locator('article').innerText(), /500 mB per stroke.*Only cell 2.*1,502,094.*1,502,180.*first reading.*lever kept the motor stopped.*4,219 E.*14,017 mB/s)
+    if (id === 'liquids') assert.match(await page.locator('article').innerText(), /1,547 mB.*269 mB.*1,278 mB.*All cells.*Only cell 1.*Pause ports.*Resume ports/s)
     if (id === 'columns') assert.match(await page.locator('article').innerText(), /19,555 mB.*Pack column.*Confirm packing.*Pack drawer.*Refresh preview.*Deploy.*512 sections/s)
     if (id === 'glyph') {
       assert.equal(await page.getByRole('button', { name: /Copy Lua for/ }).count(), 2)
@@ -246,6 +249,7 @@ try {
     if (id === 'harvest') assert.match(await page.locator('article').innerText(), /bonus seed.*117 base crops.*eight Glyph Paper.*three Glyph Ink.*28b66017c.*124 crops.*counted the harvest once/s)
     if (id === 'recovery') assert.match(await page.locator('article').innerText(), /27-slot.*five Copper Bars.*Iron Pack.*whole save.*fresh copy.*original JARs.*16 boots/s)
     if (id === 'interop') {
+      assert.match(await page.locator('article').innerText(), /Charge the metered lens.*initial 512 E.*12,037 E.*4,100 mB.*6,675 E/s)
       assert.match(await page.locator('article').innerText(), /one Copper Bar.*725 mB.*Trial:Brine.*544.*Trial:Input.*13 base units.*172 Stowage Workbench/s)
       const baseline = page.locator('.stowageManifest')
       await baseline.locator('summary').press('Enter')
@@ -255,7 +259,25 @@ try {
       await baseline.locator('summary').press('Enter')
     }
     if (id === 'protection') assert.match(await page.locator('article').innerText(), /1\.25 blocks.*Protection.*despawn timer.*Lift pack.*seven Copper Bars.*nine.*six blocks.*ten ticks/s)
-    if (id === 'pump-test') assert.match(await page.locator('article').innerText(), /2,750 mB.*Right-click slot 3.*slot 5.*1,536 E.*Pull in.*750 mB.*250 mB.*2,750 mB/s)
+    if (id === 'pump-test') {
+      assert.match(await page.locator('article').innerText(), /2,750 mB.*Right-click slot 3.*slot 5.*1,536 E.*Pull in.*750 mB.*250 mB.*2,750 mB/s)
+      const gauges = page.locator('[data-stowage-meters]')
+      await decodeImages(gauges.locator('img'))
+      for (const [stage, water, energy, cyan, amber] of [
+        ['First trace', '1 mB', '1 E', 1, 1],
+        ['Full reservoir', '8,000 mB', '1,025 E', 10, 1],
+        ['After restart', '6,250 mB', '512 E', 7, 1],
+      ]) {
+        await gauges.getByLabel('Compare Gold Pack readings').selectOption({ label: stage })
+        const bars = gauges.getByRole('status').locator(':scope > div')
+        assert.equal(await bars.count(), 2)
+        for (const [i, level, marks] of [[0, water, cyan], [1, energy, amber]]) {
+          assert.equal(await bars.nth(i).locator('span').first().innerText(), level)
+          assert.equal(await bars.nth(i).locator('.lit').count(), marks)
+          assert.equal(await bars.nth(i).locator('small').innerText(), marks + ' of 10 lit')
+        }
+      }
+    }
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
     if (id === 'field-kit') {
@@ -298,6 +320,10 @@ try {
       await page.locator('article a[href="#guide/stowage-settings"]').first().click()
       await page.getByRole('heading', { name: 'Preview before applying' }).waitFor()
       await decodeImages(page.locator('.stowageExample img'))
+      await page.locator('article a[href="#guide/stowage-coop"]').first().click()
+      await page.getByRole('table', { name: 'Count all 11 Crude Torches' }).waitFor()
+      await decodeImages(page.locator('.stowageSetup img'))
+      assert.match(await page.locator('article').innerText(), /Sort by.*Source.*Hotbar first.*Crude Torch.*11 torches and three ore.*cropped screenshot/s)
       await page.locator('article a[href="#guide/stowage-finishes"]').first().click()
       const panel = page.locator('[data-stowage-finishes]')
       await panel.waitFor()
@@ -328,13 +354,14 @@ try {
   assert.equal(await page.locator('.stowageChecks tbody tr').count(), 18)
   const history = page.locator('article .stowageHistory')
   assert.equal(await history.evaluate(el => el.open), false)
-  assert.match(await page.locator('article').innerText(), /Service and safety checks.*headless players.*A08 · Eighteen races.*114209113.*1,800 edits/s)
+  assert.match(await page.locator('article').innerText(), /Routes and liquid stores.*headless players.*64 pending Restock.*804b7f212.*1,800 observed edits.*b61ab14de.*32 distinct Harness/s)
   await history.locator('summary').press('Enter')
   assert.equal(await history.evaluate(el => el.open), true)
   assert.match(await page.locator('article').innerText(), /Signals Hopper.*Circuitry Item Filter.*Glyph Terminal.*Link Port.*21 bars.*fresh preview moved five once/s)
   assert.match(await page.locator('article').innerText(), /1417ffc78.*152 Workbench outputs.*81 bars.*66cc27991.*9,001 copper ore.*797 more.*675 copper ore.*673.*Interface/s)
   assert.match(await page.locator('article').innerText(), /340a7821c.*172 Workbench outputs.*25e6786d8.*205 Stowage items.*720 changes/s)
   assert.match(await page.locator('article').innerText(), /396889fd1.*04b238a72.*LOW 9.*powered Rover.*delivered the bar once.*b4869ee39.*dough.*tankard.*675.*9f5583bba.*eight tested JARs.*28b66017c.*two Interfaces.*2,640 mB.*seven Lattice crops/s)
+  assert.match(await history.innerText(), /Service and safety checks.*A08 · Eighteen races.*114209113.*1,800 edits/s)
   const charging = page.locator('article section').filter({ has: page.getByRole('heading', { name: 'I05 · Drill charging' }) })
   assert.match(await charging.innerText(), /1,500 E.*512 E.*low-charge model.*988 E/s)
   assert.equal(await charging.getByRole('link', { name: 'Circuitry Electric Drill' }).getAttribute('href'), '#item/Circuitry_Electric_Drill')
@@ -348,7 +375,7 @@ try {
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
   assert.equal(await history.evaluate(el => el.open), false)
-  assert.match(await page.locator('article').innerText(), /ServiceDose.*ExperienceProvider\.Liquid.*FluidPort\.balance.*absolute.*1,800 edits/s)
+  assert.match(await page.locator('article').innerText(), /ServiceDose.*ExperienceProvider\.Liquid.*FluidPort\.balance.*absolute.*FaceCells.*PausedPorts.*1,800 observed edits.*stowageLatticeInterop/s)
   assert.match(await page.locator('article').innerText(), /ItemPort\.stockStamp\(\).*dynamic\(\).*WorkOrder.*CraftRecipeEvent\.Pre.*SupplySeed/s)
   assert.match(await page.locator('article').innerText(), /ColumnCase\.read.*Peripherals\.registerInventory.*stowageGlyphRestricted/s)
   assert.match(await page.locator('article').innerText(), /Stowage_Compression.*Ratios.*Balance.*restore the exact original chain.*stockInputs.*72 bars/is)

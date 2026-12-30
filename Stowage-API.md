@@ -57,6 +57,8 @@ On confirmation Stowage rechecks the watched inventory, hand, orientation and ex
 
 **Player records.** `StowagePreferences` holds the player’s default and up to 64 records keyed by the root store UUID. Explicit overrides take precedence over passive history. If all 64 records hold overrides, **Use here** names the oldest preset. **Replace oldest** rechecks the oldest store ID before replacing it. **Back** cancels. Packing a cabinet saves its stock, locks and finish in `StowageStore`. Placing it again assigns a new ID. Resolve ports again and look up preferences with the new ID.
 
+**Check two sessions.** In `StowageSessions` the driver withheld acknowledgement of a page update after the second viewer emptied the filtered slot. An old click could not withdraw the five replacement torches. After acknowledgement the new click succeeded. The driver supplied stock through a port and repeated the search after reconnect and restart. Replacing the chest at the same coordinates gave it a new identity and left the old override behind.
+
 **Sharing a preset.** The `Stowage_Store_Card` carries `StowagePreset` version 1. The four fields are `Version`, `Name`, `Order` and `Options`. The order selects Name, Source, Count or Tag. The options cover Hotbar first, Remember search and Remember open tab. Search and tab history, stock, store IDs and permissions stay off the card. Reading only previews the preset. An unsupported preset cannot be read or overwritten.
 
 **Tray search.** All terms must match the same stack. `@source` checks the asset pack or the item ID prefix before the first underscore. `#tag` checks tag keys, tag values, categories and subcategories. Plain terms match the localised name or ID. Try `@stowage #tools kit`. Tag sorting uses the first tag key alphabetically, falling back to category and then subcategory.
@@ -103,7 +105,15 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Placed connections.** Use `FluidLookup` for the Reservoir and `EnergyLookup` for the Energy Cell. Check the live placement, mounting UUID, flow, face and permissions on every transfer. Simulate first and re-resolve after changes. A tank shares one identity across faces. Each cell transfer is capped at 1,024 E or 4,096 E for Advanced.
 
+**Keep level changes separate.** In `PlacedPack`, `updateLevels` lets a liquid or energy transfer refresh the open menu without changing `cargoRevision()`. A real external slot change invalidates the old click. `PackGauges` draws ten marks per active unit. At zero none light. For a positive balance, round ten times the fill fraction down with a minimum of one. Ten requires full capacity. Pocket badges carry no fitting metadata and cannot be picked up.
+
+**Invalidate the mounting.** Changing a unit’s face, flow or pause state assigns a new mounting UUID. Restoring the previous setting cannot revive an old connection. In the placed pack trial changing the Reservoir side retired the tap while the cell cable still showed 512 E. Lifting removed both badges and retired both ports.
+
 **Charging contract.** The development API adds `Rechargeable.find` for a single item. An input-enabled pack cell can expose a chargeable item without opening the cargo. When servicing a tool inside a pack, re-read the returned item and require unchanged capacity and an exact increase before debiting the cell. Allow charge bands to change item IDs. In the trial `Circuitry_Electric_Drill` became `Circuitry_Electric_Drill_Low`.
+
+**Register a charger.** Call `Rechargeable.register` at setup and undo it on shutdown. Return `null` for unsupported stacks. The independent provider recognises `Trial_Lens` only with a valid `TrialCharge`. Give the writer the new total. Update a single copy and preserve its serial and other metadata. A filter or claim can still reject it.
+
+**Check the returned stack.** In `UnitChecks`, exceptions in either lookup or the writer, a missing or extra item, a changed capacity and a short credit all left the tool and its 900 E cell untouched. In `PartnerChargeTests` switching from input only to two-way flow retired both old taps. The new connections shared one balance. The pack retained 512 + 27,100 − 8,900 − 12,037 = 6,675 E.
 
 ### Camp and creature records
 
@@ -124,6 +134,10 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 **Follow the route.** `Routes` caches physical paths. Recheck the endpoint, controller, intervening faces and members on every operation. Direct marks take precedence over incidental neighbours. Reject stale placements and overlapping feedback. The permission `stowage.network.recover` gates Prune missing links and Clear orphan. Recovery requires loaded positions and cannot clear a live binding.
 
 **Check a single path.** At 6ce1b3863, `Routes.present` checks the cached path to an unpaired, unshared controller member. It still verifies block identities, claims, connector gaps and face restrictions. Resolve a fresh view if a check fails.
+
+**Rescan a region.** On the second press, `NetworkPage` scans the bounded area again. Compare the controller and the ordered targets with the preview. Checking only the original drawers misses a placement in an empty space. A different selection or a newly denied drawer cancels the whole edit.
+
+**Repeat the route test.** Run `./gradlew selfTest -PkineticTest=stowageRoutes` with JDK 25 and matching 0.8.3 files. The only gameplay JARs needed are Infinite API and Stowage. The two boots cover sessions, directions, a forced chunk unload and 64 pending Restock previews backed by separate inventory slots. Require one payment of 15 ore and none on retries.
 
 **Route liquids.** `FluidLookup.findAll` on the controller or a linked entrance exposes permitted cistern columns and Fluid Drawer cells through `FluidStore.gated`. Preserve the direction and access checks of each view. Count the same fluid identity once across entrances. Resolve the current liquid body and deduplicate it across physical sections. Placed pack tanks keep their own connections.
 
@@ -152,6 +166,8 @@ Count only the returned views. Use `storageKey` to count each backing store once
 **Implement a stamp.** Use an immutable opaque `token()` without live inventories or worlds. A preview leaves it unchanged. A committed edit to a member, a replacement or a membership change must invalidate the old view. If a policy or route can change independently, set `dynamic()` to true. Active observers refresh at their normal interval even if this stamp compares equal. Idle observers can skip enumerating the wall.
 
 **Recheck every request.** A stamp neither reserves stock nor grants access. Resolve the face again and check permissions, filters and power before each transfer. Stowage uses dynamic stamps for independent permissions, shared channels and liquid routes. Use `stockSources()` for a fresh count.
+
+**Observe an unloaded route.** After the far chunk unloaded, `StockView` retained two members and `unavailable()` flagged missing links. Repeated reads left the chunk unloaded. The controller’s `stockStamp()` changed on unload and on return. Both old input and output handles stayed invalid after reload. Resolve fresh handles and read the new view before committing.
 
 ### Compaction recipes
 
@@ -264,7 +280,7 @@ In a Compacting Drawer, a changed or missing chain leaves the base units recover
 
 ## Liquid ports
 
-Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) directly on the world thread. `FluidLookup.find` returns one channel. South, up, down or a null face starts at 1, east at 2, north at 3 and west at 4, wrapping for fewer channels. These are world faces. `FluidLookup.findAll` returns all permitted channels starting at that preference, then wraps in channel order.
+Resolve [cisterns and Fluid Drawers](Stowage.md#cisterns-and-fluid-drawers) directly on the world thread. With **All cells**, `FluidLookup.find` returns one channel. South, up, down or a null face starts at 1, east at 2, north at 3 and west at 4, wrapping for fewer channels. These are world faces. `FluidLookup.findAll` returns all permitted channels starting at that preference, then wraps in channel order.
 
 - Compare `FluidLookup.identity` by reference. Count each live column once even if a pipe reaches several sections. Preserve independent drawer channels. Use the original ports for transfers. On the development branch, `FluidLookup.storageKey(port, adjacentBase)` identifies the physical bank behind wrappers.
 - Check the exact fluid ID and simulate the amount in mB. A locked empty reservoir reports no stock and can still refuse an incompatible liquid. Re-query after joins, splits or permission changes. A denied section can close the whole view.
@@ -282,6 +298,18 @@ See [packing and deploying a column](Stowage.md#move-a-column-intact).
 
 **Combine face restrictions.** Apply each section’s restrictions to the column on the selected world face. A null face takes the intersection across all six faces. Never widen permissions through a controller, entrance or drawer utility. Recheck connected placements and permissions on every call.
 
+**Select cells by face.** `FaceCells` stores three bits per world face. Zero permits every cell in normal face order. A non-zero value selects one cell, numbered from 1. `FluidLookup.findAll` then offers at most that cell. A null face must satisfy every restriction. Different non-zero selections on two faces give no unsided port. A controller uses the actual contact face.
+
+**Retire previous connections.** `PausedPorts` closes machine access across the bank. Changing pause requires both ends loaded and edit permission for every member. Retain each section’s valves, selectors, type locks and fitting settings through packing and deployment. A valve or cell edit retires connections on the changed face and all unsided views. In the inventory check a West edit closed the unsided view while the existing East port still took 47 mB of lava. Re-resolve across the bank after a pause or fitting edit. Resuming cannot revive an older port.
+
+**Share one stroke.** On a normal Circuitry pipe, share 500 mB across the source cells on one pull face. Advance the first source after a successful move. In each receiver try compatible occupied cells before empty ones. Recheck both contacts for a null machine actor on each pipe or gravity transfer. Never treat a running motor as permission to drain its buffer.
+
+**Wait for the first signal.** When a signal driver is present the Circuitry pump waits for its first published level before spending energy. A level of zero before publication gives no permission to run. A saved stop must survive reload even if the motor ticks before Signals.
+
+**Check a split column.** `FlowBoundary` unloaded the upper section of a working Cobalt pair with its pipe and receiver. The lower 64,000 mB stayed accessible. Reloading resumed the pull. Source and receiver accounted for 94,133 mB. Handles saved before either the split or the join stayed invalid.
+
+**Read the actual contact.** With `SignalReadings.Kind.FLUID`, a Drawer Signal on a half-full two-cell bank switched the output between 15 and 0. Conflicting East and West selectors blocked an unsided reading. Through the North face, the controller still reported 16,000 of 32,000 mB and level 8.
+
 ## Glyph inventory extension
 
 See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyph) for complete Lua examples.
@@ -289,6 +317,8 @@ See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyp
 **Preserve inventory addresses.** On the development Glyph build call `Peripherals.registerInventory(lookup)` to extend a generic inventory. Explicit devices take priority. The primary type stays `inventory` and the address remains `inventory_…`. The extra type is `stowage`. Keep route enumeration out of discovery and close the returned registration on unload.
 
 **Respect operator restrictions.** Disabling either `inventory#list` or `inventory#getItemDetail` also withholds the inventory extension. The `stowageGlyphRestricted` run set `-Dinfinite.glyph.disabledGenericMethods=inventory#list` for both boots. Ordinary size and permitted detail remained available. Lua had no `list`, `getStockPage`, `getStockCount` or `stowage` type.
+
+**Check relay policy separately.** In the development Signals build, `SignalSettings.blockedCommands()` includes `glyph protect`, `glyph unprotect` and `glyph track` among the server-only exclusions. The Signals Command Relay rejects those commands. Other commands still require permission. The `signalsRails` checks cover this rule. In a separate test with Lattice a relay also refused `lattice grids export`, `lattice channelmode x2` and `lattice logging`.
 
 **Page visible stock.** `getStockPage(page, size)` defaults to page 1 with 16 rows. Use positive integers with a size of 1–32. A page past the end is empty. The result has `page`, `variants` across all pages, `hasMore` and `rows`. Each row has `name`, `count` and `nbt`. Sort by item ID then variant. Rows may move between calls.
 
@@ -300,11 +330,15 @@ See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyp
 
 ## Add-on providers and migration
 
-Read the [personal pack controls](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/PERSONAL.md) and [shared save rules](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/NETWORKS.md) for the current workshop. The [API standard](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/docs/standard.md) covers optional doses and tank payments. The [integration examples](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/114209113e5237182964e021d331704ff3bedc46/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
+Read the [personal pack controls](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PERSONAL.md) and [shared save rules](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/NETWORKS.md) for the current workshop. See the [column and container tests](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/COLUMNS.md) and [drawer controls](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/WORKSHOP.md) for the liquid cases.
+
+The [API standard](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/docs/standard.md) covers optional doses and tank payments. The [integration examples](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/b61ab14de79bde1c2ec74e7fade1faec1c3ebfe1/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
 
 **Connect an independent machine.** The [Trial Bench](Stowage.md#test-an-add-on-against-stowage) compiles against Infinite API alone. On setup it uses `ItemLookup.registerComponent`, `FluidLookup.registerComponent` and `EnergyLookup.registerProvider`. Keep registrations in `Registrations` and close them on shutdown. Recheck the live component and face on the world thread after a rotation, replacement or permission change.
 
 **Keep the socket local.** Map the world face to the current local side. A closed face may return no port. `FluidPorts.localFluidFaces()` lets the bench use local sockets. Compare `FluidLookup.identity` from `find` and `findAll` before calling `FluidLookup.move`. Transfers between two views of the same tank moved zero. For energy use `EnergyLookup.payment` and settle the returned amount.
+
+**Register a catalogue liquid.** A tank can hold an opaque ID. For a digital resource or sample canister, use a supported game asset or register a stable key and display name during setup. The test plug-in calls `com.hytaleinfinite.api.fluid.FluidContainers.register("Trial:Brine", "Brine")`. An unregistered liquid left all 1,250 mB at the bench. Test with the same player JARs when comparing providers.
 
 **Respect external claims.** Use `MachinePermissions.register` for player and machine contacts. The sealed Trial Bench denied untrusted access to its four horizontal neighbours. A retained item, fluid or energy port still had to check access. The controller’s `stockStamp()` stayed dynamic. Read a fresh `StockView` for the caller.
 
@@ -350,9 +384,9 @@ var finish = FinishPresets.register("Trial:Quayside", "Quayside",
     "Trial_Pearl", Set.of("Stowage_Field_Cistern"));
 ```
 
-**Reproduce the add-on run.** With JDK 25 and matching Hytale 0.8.3 files run `./gradlew :stowage:check selfTest -PkineticTest=stowageInterop`. Use `gradlew.bat` on Windows. The independent plug-in supplies a bench, claims, viewer, equipment, consumables and an XP provider. The separate Stowage test driver supplies the filter and reversible recipe. Run `stowageFamily` for the five companions.
+**Reproduce the add-on run.** With JDK 25 and matching Hytale 0.8.3 files run `./gradlew :stowage:check selfTest -PkineticTest=stowageInterop`. Use `gradlew.bat` on Windows. The independent plug-in supplies a bench, claims, viewer, equipment, metered lens, consumables and an XP provider. The separate Stowage test driver supplies the filter and reversible recipe. Run `stowageFamily` for the five companions.
 
-**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
+**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
 
 <details>
 <summary>Pack 0.0.10 · SHA-256 for the six original JARs</summary>
@@ -376,6 +410,27 @@ b8ca8e69c86b7260b7771d652e125069144f6ffbf5de7895877ac68efc52abbd  Infinite-Glyph
 
 ## What the server trials established
 
+**Routes and liquid stores.** The unreleased 216-item workshop at c8c18b197 passed strict checks with matching Hytale 0.8.3 assets and 8,218 offline checks. The 172 Workbench recipes remain separate from the released pack. With headless players, Infinite API and Stowage passed 3,391 checks and 307 on reload. Seven mods passed 6,112 and 608. The independent add-on passed 4,226 and 362. Physical clients still need to check the controls, timing and appearance together.
+
+**C01, C02 and N01–N06 · Shared controls.** The route suite passed 118 checks and 267 after restart. The reload count varies as chunks load. A delayed click left five replacement torches untouched. A new drawer cancelled a region review. Forced unload left two visible drawers. Only one of 64 pending Restock previews took the 15 reachable ore.
+
+**B06 · Pack services.** The placed pack gauges showed 6,250 mB and 512 E on reload. A cargo edit closed the menu. In a separate test, a claim stopped both fittings in a Gold Pack. After 100 rounds with the independent add-on and a restart, the metered lens held 12,037 E and the pack retained 4,100 mB of brine and 6,675 E.
+
+**S05, F02, F07 and F08 · Moving liquid.** A paused column kept its port settings through deployment. A partial pour left 1,278 mB in the held tank. A live capacity change stopped a drawer at 8,000 mB. Across an unload and reload, a working Cobalt pair and its receiver kept 94,133 mB.
+
+**I05–I07 · Partner checks.** A mixed Circuitry line moved both water and lava after restart. The saved lever held the pump off. A selected front changed the direct signal while the controller stayed at 8. Two players using a shared harvest restored six seeds per pack and stored the measured essence once. Signals refused the three restricted Glyph commands. A separate run with Lattice passed 1,991 checks including command permissions.
+
+**Separate Lattice builds.** The eight-mod run at 804b7f212 combined Stowage ac85405ec with Lattice from 4b724e0d8. It passed 3,029 checks and 1,939 on reload, including 1,800 observed edits. At b61ab14de the independent add-on suite passed 225 and 73 on each of two runs with the same eight player JARs. The driver and Trial plug-in are test fixtures.
+
+**A01 and A02 · Independent items.** Two Interfaces, a direct bus and the controller exposed 32 distinct Harness serials. Two routes quoted one piece and only one could take it. A new portable declaration blocked a pending insertion. At equal priority each drawer took 17 matching pearls before a barrel received 11. Both drawers reopened at 544 and refused the other maker’s pearls.
+
+**A03 and A05 · Filters and prices.** The placed pack retained 13 South pearls. A closed bench and then the wrong filter held 17 North pearls in the cell. Restoring the North filter after restart delivered all 17 once. In a separate compacting drawer, a new price left the original 67 pearls intact. Spending three and restoring the recipe yielded a single payment of 64 after restart.
+
+**A06 · Registered brine.** The independent bench supplied 350 mB and then a further 725 mB after a claim was lifted. On reload the drawer held 8,000 mB and the bench 175 mB. Other providers and populated servers still need their own tests.
+
+<details>
+<summary>Earlier workshop and Lattice evidence</summary>
+
 **Service and safety checks.** The unreleased 216-item workshop at ac85405ec passed strict validation with matching Hytale 0.8.3 assets and 8,194 offline checks. All seven JARs matched the playtest ZIP. The servers used headless players. Graphical controls, animations and listening still need a client.
 
 **First boot and restart.** Infinite API with Stowage passed 3,390 checks and 307 on reload. The seven-mod family passed 5,730 and 587. The independent Trial add-on passed 3,678 and 355. Its items belong to the test fixture. The workshop still has 172 Workbench recipes.
@@ -386,12 +441,9 @@ b8ca8e69c86b7260b7771d652e125069144f6ffbf5de7895877ac68efc52abbd  Infinite-Glyph
 
 **F05 and N05 · Two worlds.** In a separate six-boot recovery trial the server process stopped abruptly after 256 balanced rounds and one final withdrawal. Both Echo views stayed closed for two starts. Other stock remained usable. A complete backup restored ten bars. Taking one left nine across restart.
 
-**A08 · Eighteen races.** The separate eight-mod build 114209113 used Stowage a96807f75. With matching 0.8.3 assets, A01–A08 passed 3,029 checks and 1,939 after restart. At 1, 64 and 256 stores the Lattice crafting CPU, pipe, Glyph Rover and Return Tag each won at least once in six races per size. Revoking a claim at the far end blocked payment.
+**A08 · Eighteen races.** The separate eight-mod build 114209113 used Stowage a96807f75. On matching 0.8.3 assets the suite passed 3,029 checks and 1,939 after restart across A01–A08. At 1, 64 and 256 stores the Lattice crafting CPU, pipe, Glyph Rover and Return Tag each won at least once in six races per size. Revoking a claim at the far end blocked payment.
 
 **A08 · Stock changes.** Each size ran 300 quiet frames and 300 frames with alternating changes before and after restart. The bus observed all 1,800 edits. Measure responsiveness separately with physical clients on a populated server.
-
-<details>
-<summary>Earlier workshop and Lattice evidence</summary>
 
 **Personal pack playtest.** The unreleased 216-item workshop at a96807f75 passed strict validation with matching Hytale 0.8.3 assets and 7,113 isolated checks. All seven playtest JARs matched the tested archive. The headless servers simulated player input. Physical client controls, movement, rendering, audio and latency remain open.
 
@@ -566,7 +618,9 @@ A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe retu
 
 </details>
 
-**Reproduce the current races.** Use the separate `feature/stowage-lattice` build at 114209113, JDK 25 and matching Hytale 0.8.3 assets. Run `./gradlew selfTest -PkineticTest=stowageLattice`. In `build/selftest-server` compare `stowageLattice.jars.sha256` and both logs, `stowageLatticeFreeze.log` and `stowageLatticeResume.log`. Check each recipient and the physical stock after each race.
+**Reproduce the current races.** Use the separate `feature/stowage-lattice` build at 804b7f212, JDK 25 and matching Hytale 0.8.3 assets. Run `./gradlew selfTest -PkineticTest=stowageLattice`. In `build/selftest-server` compare `stowageLattice.jars.sha256` and both logs, `stowageLatticeFreeze.log` and `stowageLatticeResume.log`. Check each recipient and the physical stock after each race.
+
+**Repeat the independent bus trial.** At b61ab14de on the same combined branch run `./gradlew selfTest -PkineticTest=stowageLatticeInterop`. Under `build/selftest-server` check `stowageLatticeInterop.jars.sha256`, `stowageLatticeInteropFreeze.log` and `stowageLatticeInteropResume.log`. The eight player JARs match 804b7f212. Keep the test driver and `Trial:Interop` out of playtest installations.
 
 Graphical clients still need to check the native Field Case window and pack controls. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load.
 

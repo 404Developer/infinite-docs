@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*36 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*38 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*174/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*176/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -65,6 +65,12 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['ItemPort.stockStamp()', 'stowage-api'], ['Processing.elapsed', 'stowage-api'], ['SupplySeed', 'stowage-api'],
     ['U03', 'stowage-services'], ['Advanced Feeding', 'stowage-services'], ['Consumables', 'stowage-services'],
     ['Poison myself', 'stowage-services'], ['Enable auto', 'stowage-services'], ['Stop other host', 'stowage-services'],
+    ['Stowage co-op', 'stowage-coop'], ['11 torches', 'stowage-coop'], ['Only cell 2', 'stowage-flow'],
+    ['Pocket badges', 'stowage-pump-test'], ['PackGauges', 'stowage-api'], ['Signals Command Relay', 'stowage-partners'],
+    ['Mixed liquids', 'stowage-flow'], ['Pause ports', 'stowage-liquids'], ['Resume ports', 'stowage-liquids'],
+    ['64 previews', 'stowage-network'], ['Shared harvest', 'stowage-harvest'], ['stowageRoutes', 'stowage-api'],
+    ['stowageLatticeInterop', 'stowage-api'], ['FluidContainers.register', 'stowage-api'], ['Lattice brine', 'stowage-compatibility'],
+    ['Metered lens', 'stowage-interop'], ['PartnerChargeTests', 'stowage-interop'], ['Rechargeable.register', 'stowage-api'],
     ['Liquid XP', 'stowage-liquid-xp'], ['Balance XP with tank', 'stowage-liquid-xp'], ['ServiceDose', 'stowage-api'],
     ['Trial Lens', 'stowage-processing'], ['343 pearls', 'stowage-interop'], ['Interrupted save', 'stowage-shared'],
     ['U10 experience', 'stowage-experience'], ['Experience Pump', 'stowage-experience'], ['Balance to level', 'stowage-experience'],

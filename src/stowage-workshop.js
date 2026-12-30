@@ -142,6 +142,14 @@ const layouts = {
     stores: [['Compacting_Drawer_2', 'Bars and bundles'], ['Compacting_Drawer_3', 'Add crates'], ['Armoury', '4,096 individual pieces']],
     caption: 'Choose two fronts for Fibre and bales or three for bars, bundles and crates. The Armoury keeps equipment separate.',
   },
+  'stowage-flow': {
+    stores: [
+      ['Fluid_Drawer_2', 'Two liquids', 'Source drawer'],
+      ['Fluid_Drawer_2', 'Lock both cells', 'Receiving drawer'],
+      ['Stowage_Drawer_Puller', 'Optional intake', 'Drawer Puller'],
+    ],
+    caption: 'A pipe can pull from both cells. Use a Drawer Puller for a separate test with a neighbouring tank.',
+  },
   'stowage-columns': {
     stores: [
       ['Field_Cistern', 'Three sections'],
@@ -189,6 +197,14 @@ const layouts = {
       ['Gold_Green_Pack', '370 E stored'],
     ],
     caption: 'Stowage receivers after the Trial exchanges. Brine stays in a separate drawer. The pack has a Reservoir, an Energy Cell and the test filter.',
+  },
+  'stowage-coop': {
+    stores: [
+      ['Field_Chest', 'Share one tray', 'Field Chest'],
+      ['Iron_Blue_Pack', 'Check the view', 'Dyed Iron Pack'],
+      ['Field_Limited_Barrel_2', 'Check both fronts', 'Divided barrel'],
+    ],
+    caption: 'Start with the chest. Save the pack and barrel for the final visual check.',
   },
   'stowage-liquids': {
     stores: [['Field_Cistern', '8,000 mB'], ['Fluid_Drawer_2', '2 × 16,000 mB'], ['Fluid_Drawer_4', '4 × 8,000 mB']],
@@ -243,6 +259,41 @@ export function stowageFinishes() {
 export function updateStowageFinishes(panel) {
   const design = designs[panel.querySelector('select').selectedIndex]
   panel.querySelector('[role="status"]').innerHTML = comparison(design)
+}
+
+// StowageMeters uses a separate placed Gold Pack with standard units.
+const meterReadings = [
+  ['First trace', 1, 1],
+  ['Full reservoir', 8000, 1025],
+  ['After restart', 6250, 512],
+]
+
+function gauge(name, value, capacity, unit) {
+  const marks = value === 0 ? 0 : Math.max(1, Math.floor(10 * value / capacity))
+  const lit = Array.from({ length: 10 }, (_, i) => i < marks ? '<i class="lit"></i>' : '<i></i>')
+  return `<div><strong>${name}</strong><span>${value.toLocaleString('en-GB')} ${unit}</span>
+    <span class="marks" aria-hidden="true">${lit.join('')}</span><small>${marks} of 10 lit</small></div>`
+}
+
+function meterLevels([, water, energy]) {
+  return gauge('Reservoir', water, 8000, 'mB') + gauge('Energy Cell', energy, 100000, 'E')
+}
+
+export function stowageMeters() {
+  return `<figure class="stowageMeters" data-stowage-meters>
+    <label>Compare Gold Pack readings<select>${list(meterReadings, ([stage], i) =>
+      `<option${i === meterReadings.length - 1 ? ' selected' : ''}>${stage}</option>`)}</select></label>
+    <div class="packReadings">
+      <img src="./stowage/Gold_Pack.png" width="112" height="112" alt="">
+      <div role="status">${meterLevels(meterReadings.at(-1))}</div>
+    </div>
+    <figcaption>Guide illustration from a separate placed pack test. The standard Reservoir holds 8,000 mB and the Energy Cell holds 100,000 E.</figcaption>
+  </figure>`
+}
+
+export function updateStowageMeters(panel) {
+  const reading = meterReadings[panel.querySelector('select').selectedIndex]
+  panel.querySelector('[role="status"]').innerHTML = meterLevels(reading)
 }
 
 export function stowagePreset() {

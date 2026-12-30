@@ -70,7 +70,7 @@ import { glyphPrograms } from './glyph-programs.js'
 import { stowageChecks, stowageCounts, stowageGlyphExamples, stowageSignalExample, workshopRecipes, workshopTables } from './stowage.js'
 import { migrationManifest, stowageChecklist } from './stowage-checklist.js'
 import { trialKey } from './stowage-coverage.js'
-import { stowageBench, stowageFinishes, stowageLayout, stowagePreset } from './stowage-workshop.js'
+import { stowageBench, stowageFinishes, stowageLayout, stowageMeters, stowagePreset } from './stowage-workshop.js'
 import {
   dawnRoute, glyphChatLines, glyphChatShell, glyphDevices, glyphDigShell, glyphDjShell, glyphEditShell, glyphEquipmentShell, glyphFileShell, glyphGameShell, glyphGpsShell, glyphLibrary, glyphRoverPractice,
   glyphEntitySelectors, glyphFamilies, glyphFocusedShell, glyphModules, glyphMotion, glyphNestedShell, glyphPromptLines, glyphRomShell, glyphRoverMaterials, glyphRoverShell, glyphRunicShell, glyphScreenShell, glyphShell, glyphSpeakerShell,
@@ -716,7 +716,7 @@ function guideSteps(g) {
   })
   if (!['stowage-compatibility', 'stowage-api'].includes(g.id)) return render(steps)
 
-  const start = steps.findIndex(([title]) => title === 'Workshop build')
+  const start = steps.findIndex(([title]) => title === 'Service and safety checks')
   const end = steps.findIndex(([title]) => title === 'What still needs testing?' || title === 'Reproduce the current races')
   if (start < 0 || end <= start) return render(steps)
   return render(steps.slice(0, start)) +
@@ -738,6 +738,7 @@ export function article(g) {
       ${g.id === 'stowage-settings' ? stowagePreset() : ''}
       ${g.id === 'stowage-finishes' ? stowageFinishes() : ''}
       ${workshopTables[g.id] ? referenceTable(workshopTables[g.id]) : ''}
+      ${g.id === 'stowage-pump-test' ? stowageMeters() : ''}
       ${g.id === 'stowage-compatibility' ? `<p>${esc(trialKey)}</p>
         <p>Try the ${link('#guide/stowage-partners', 'delivery bench')}, ${link('#guide/stowage-harvest', 'harvest run')},
         ${link('#guide/stowage-recovery', 'recovery steps')} or ${link('#guide/stowage-interop', 'add-on tests')}.
