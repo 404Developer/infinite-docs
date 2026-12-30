@@ -2,6 +2,7 @@ import { byItem, label, matches, norm } from './catalog.js'
 import { materials, stowageItems as items, workshopGroup } from './stowage.js'
 import { pathsFor, routeLabels, tinkering } from './stowage-paths.js'
 import { esc, link, list } from './ui.js'
+import { frontExamples, frontReading } from './stowage-readouts.js'
 
 const layouts = {
   stowage: {
@@ -142,6 +143,10 @@ const layouts = {
     stores: [['Compacting_Drawer_2', 'Bars and bundles'], ['Compacting_Drawer_3', 'Add crates'], ['Armoury', '4,096 individual pieces']],
     caption: 'Choose two fronts for Fibre and bales or three for bars, bundles and crates. The Armoury keeps equipment separate.',
   },
+  'stowage-fronts': {
+    stores: [['Drawer_4', 'Aim at a pull', 'Drawer'], ['Field_Limited_Barrel_3', 'Try the wood', 'Barrel'], ['Fluid_Drawer_4', 'Open a cell', 'Fluid Drawer']],
+    caption: 'Crouch and Use the pull for one item or the surrounding wood for a stack. Fluid transfers use the menu.',
+  },
   'stowage-flow': {
     stores: [
       ['Fluid_Drawer_2', 'Two liquids', 'Source drawer'],
@@ -259,6 +264,33 @@ export function stowageFinishes() {
 export function updateStowageFinishes(panel) {
   const design = designs[panel.querySelector('select').selectedIndex]
   panel.querySelector('[role="status"]').innerHTML = comparison(design)
+}
+
+// The front of each block model starts at the top left of its texture.
+function labelTile(id) {
+  const shape = id.replace(/\d+$/, '')
+  return `<span class="frontTile tile${shape}"><img alt="" src="./stowage/Read${id}.png"></span>`
+}
+
+function drawerLabel(example) {
+  const { amount, capacity, unit, lock, fitted } = example
+  const { tiles, level } = frontReading(example)
+  return `<div class="frontTiles" aria-hidden="true">${tiles.map(labelTile).join('')}</div>
+    <strong>${amount.toLocaleString('en-GB')} of ${capacity.toLocaleString('en-GB')} ${unit}</strong>
+    <span>${level} of 8 lit${lock ? ' · Locked' : ''}${fitted ? ' · Capacity 8 fitted' : ''}</span>`
+}
+
+export function stowageReadout() {
+  return `<figure class="stowageMeters" data-stowage-readout>
+    <label>Compare front labels<select>${list(frontExamples, row => `<option>${row.title}</option>`)}</select></label>
+    <div class="drawerLabel" role="status">${drawerLabel(frontExamples[0])}</div>
+    <figcaption>Guide illustration using the original display textures. Gold dots count fittings. The padlock marks a locked sample.</figcaption>
+  </figure>`
+}
+
+export function updateStowageReadout(panel) {
+  const example = frontExamples[panel.querySelector('select').selectedIndex]
+  panel.querySelector('[role="status"]').innerHTML = drawerLabel(example)
 }
 
 // StowageMeters uses a separate placed Gold Pack with standard units.

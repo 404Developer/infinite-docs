@@ -10,7 +10,7 @@ const file = 'Stowage-Coverage.md'
 const source = 'https://github.com/404Developer/infinite-mods/blob/' + workshopRevision + '/docs/stowage/'
 const docs = 'https://github.com/404Developer/infinite-docs/tree/' + guideRevision
 const anchors = {
-  stores: 'local-stores', settings: 'personal-settings-and-store-cards', finishes: 'finish-a-store',
+  stores: 'local-stores', fronts: 'use-the-drawer-front', settings: 'personal-settings-and-store-cards', finishes: 'finish-a-store',
   liquids: 'cisterns-and-fluid-drawers', controls: 'pack-and-store-controls', compatibility: 'compatibility',
   fittings: 'fittings-and-filters', drawers: 'compacting-drawers-and-armoury',
   'pack-tools': 'open-and-equip-a-pack', network: 'link-a-storage-wall',
@@ -64,7 +64,7 @@ const output = [
   '',
   'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. Each gameplay group now has an example. Check the last column for the remaining work. ' + trialKey,
   '',
-  'For two people, [test a chest with a friend](Stowage.md#test-a-chest-with-a-friend). With Circuitry, [run water and lava through one pipe](Stowage.md#run-water-and-lava-through-one-pipe).',
+  'Try [a drawer front](Stowage.md#use-the-drawer-front) in Adventure mode. For two people, [test a chest with a friend](Stowage.md#test-a-chest-with-a-friend). With Circuitry, [run water and lava through one pipe](Stowage.md#run-water-and-lava-through-one-pipe).',
   '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',

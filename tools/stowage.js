@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { basename, isAbsolute, join } from 'node:path'
 import { pathsFor, recipeSummary, withGuide } from '../src/stowage-paths.js'
 import { addRecipes } from './stowage-recipes.js'
+import { frontExamples, frontReading } from '../src/stowage-readouts.js'
 
 const repo = process.argv.slice(2).find(arg => arg !== '--check') ?? '../infinite-mods'
 const root = join(repo, 'mods/stowage/src/main/resources')
@@ -96,6 +97,24 @@ function checkModel(block, key, model = key) {
   assert.equal(block.CustomModelTexture?.[0]?.Texture, folder + key + '.png', key + ' block texture')
 }
 
+// The Drawer hosts the world's numeric labels as block states. Validate the
+// whole alphabet, but only copy the original tiles used by the guide.
+function checkReadouts(states) {
+  const folder = 'Blocks/Infinite/Stowage/Readout/'
+  const examples = new Set(frontExamples.flatMap(row => frontReading(row).tiles))
+  for (const [group, start, end] of [['Digit', 0, 9], ['Pair', 0, 99], ['Level', 0, 8], ['Lock', 0, 0], ['Fitted', 1, 5]]) {
+    for (let n = start; n <= end; n++) {
+      const name = group === 'Lock' ? group : group + n
+      const state = states['Read' + name]
+      assert.equal(state?.CustomModel, folder + group + '.blockymodel', name + ' readout model')
+      const texture = folder + name + '.png'
+      assert.equal(state.CustomModelTexture?.[0]?.Texture, texture, name + ' readout texture')
+      if (examples.delete(name)) image('Read' + name + '.png', join(root, 'Common', texture))
+    }
+  }
+  assert.equal(examples.size, 0, 'Missing a front illustration')
+}
+
 function readItem(id) {
   const key = id.slice('Stowage_'.length)
   const grade = grades.find(tier => key.startsWith(tier + '_'))
@@ -160,7 +179,10 @@ function readItem(id) {
   }
   if (block) {
     checkVisuals(block, id)
-    for (const [state, visual] of Object.entries(block.State?.Definitions ?? {})) {
+    const appearances = block.State?.Definitions ?? {}
+    if (key === 'Drawer' && Object.keys(appearances).some(name => name.startsWith('Read')))
+      checkReadouts(appearances)
+    for (const [state, visual] of Object.entries(appearances)) {
       checkVisuals(visual, id + ' state ' + state)
       // The art generator renders selected finishes as <item>_<shape>_<body>_<trim>.
       if (state.includes('_Finish_')) {

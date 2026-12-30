@@ -843,6 +843,57 @@ details[open] > summary .icon {
 .stowageMeters select {
   max-width: 100%;
 }
+.drawerLabel {
+  margin: 14px 0;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.frontTiles {
+  /* One em represents a source pixel on the model's front face. */
+  font-size: 4px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 10px;
+  border: 2px solid #754b37;
+  border-radius: 4px;
+  background: #241628;
+}
+@media (max-width: 400px) {
+  .frontTiles {
+    font-size: 3px;
+  }
+}
+.frontTile {
+  overflow: hidden;
+  width: 5em;
+  height: 7em;
+}
+.frontTile img {
+  width: auto;
+  height: 16em;
+  max-width: none;
+  image-rendering: pixelated;
+}
+.tilePair {
+  width: 10em;
+}
+.tileLevel, .tileFitted {
+  width: 18em;
+  height: 4em;
+  margin-left: 2em;
+}
+.tileFitted {
+  width: 16em;
+}
+.tileLock {
+  width: 7em;
+  height: 8em;
+  margin-left: 2em;
+}
 .packReadings {
   position: relative;
   margin: 20px auto;

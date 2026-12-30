@@ -220,7 +220,7 @@ try {
     ['supply', 'Supply permissions', 2],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
-    ['flow', 'Which control chooses a cell?', 3],
+    ['fronts', 'Crouch and Use on a single compartment', 2], ['flow', 'Which control chooses a cell?', 3],
     ['columns', 'Move 19,555 mB in one Column Case', 3], ['glyph', 'Copper stock alarm', 3],
     ['partners', 'Read the locked iron drawer', 3],
     ['harvest', 'Refill from five seeds', 4],
@@ -233,6 +233,27 @@ try {
     assert.equal(await page.locator('.stowageTiers tbody tr').count(), count)
     assert.equal(await page.locator('.stowageSetup img').count(), images)
     await decodeImages(page.locator('.stowageSetup img'))
+    if (id === 'fronts') {
+      const panel = page.locator('[data-stowage-readout]')
+      const chooser = panel.getByLabel('Compare front labels')
+      const status = panel.getByRole('status')
+      for (const [label, text, tiles] of [
+        ['Start with seven', '7 of 200 Copper Ore', ['Digit7', 'Level1']],
+        ['Take one at the pull', '6 of 200 Copper Ore', ['Digit6', 'Level1']],
+        ['Empty a locked front', '0 of 8 lit · Locked', ['Digit0', 'Level0', 'Lock']],
+        ['Fill all eight stacks', '8 of 8 lit', ['Pair20', 'Digit0', 'Level8']],
+        ['Water in cell four', '1,234 of 8,000 mB', ['Pair12', 'Pair34', 'Level2']],
+        ['Lock and fit Capacity 8', '1 of 8 lit · Locked · Capacity 8 fitted', ['Pair12', 'Pair34', 'Level1', 'Lock', 'Fitted1']],
+        ['Drain the locked cell', '0 of 8 lit · Locked · Capacity 8 fitted', ['Digit0', 'Level0', 'Lock', 'Fitted1']],
+      ]) {
+        await chooser.selectOption({ label })
+        assert.ok((await status.innerText()).includes(text))
+        const sprites = status.locator('img')
+        await decodeImages(sprites)
+        assert.deepEqual(await sprites.evaluateAll(images => images.map(img => img.getAttribute('src'))),
+          tiles.map(tile => './stowage/Read' + tile + '.png'))
+      }
+    }
     if (id === 'flow') assert.match(await page.locator('article').innerText(), /500 mB per stroke.*Only cell 2.*1,502,094.*1,502,180.*first reading.*lever kept the motor stopped.*4,219 E.*14,017 mB/s)
     if (id === 'liquids') assert.match(await page.locator('article').innerText(), /1,547 mB.*269 mB.*1,278 mB.*All cells.*Only cell 1.*Pause ports.*Resume ports/s)
     if (id === 'columns') assert.match(await page.locator('article').innerText(), /19,555 mB.*Pack column.*Confirm packing.*Pack drawer.*Refresh preview.*Deploy.*512 sections/s)

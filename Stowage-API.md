@@ -55,6 +55,14 @@ On confirmation Stowage rechecks the watched inventory, hand, orientation and ex
 
 **Keep inspection separate.** The six public display switches change readouts only. Keep underlying per-front preferences when hiding a category. `stowage.network.inspect` permits placement IDs and revisions. `stowage.network.recover` also permits those diagnostics. Verify loaded placements, claims and identities before clearing an orphan. Leave the recovered store isolated.
 
+**Resolve the front.** `Fronts.target` converts the hit to the rotated front. A side hit or fallback at the block centre cannot move stock. `StoreControls.quick` requires a crouching Adventure player, a clear path within six blocks and a live permission check. Only an empty hand or cargo accepted by `Cargo.automatic` qualifies. Recheck the specific compartment. Keep the normal menu path for a tool, a shared store, an Echo channel or a compacting recipe.
+
+**Respect every viewer.** `FrontPanels` shares one scene per world. With a claims provider registered, check machine access and every viewer in that world before showing a label. A single denial hides it for all viewers. Keep player menu permissions separate. Covering the front, moving out of range or removing the host retires its display.
+
+**Limit the display.** Within twelve blocks allow 24 panels per viewer, up to 64 panels and 512 display entities per world. Fit complete panels into the remaining budget. Mount at most 72 new parts per batch. The normal sweep runs every ten ticks and checks every two while catching up. `FrontProp` holds no stock. Its sample omits stack metadata and cannot merge or be picked up.
+
+**Test a busy wall.** `FrontTests` used 256 four-part drawers. Two simulated viewers saw 42 complete panels using 504 parts. Changing one count updated a single digit pair in place. Behind the wall neither viewer saw any panels. When both moved away the display entities disappeared. The server also checked a blocked face, four rotations, denied access and a locked liquid cell at zero.
+
 **Player records.** `StowagePreferences` holds the player’s default and up to 64 records keyed by the root store UUID. Explicit overrides take precedence over passive history. If all 64 records hold overrides, **Use here** names the oldest preset. **Replace oldest** rechecks the oldest store ID before replacing it. **Back** cancels. Packing a cabinet saves its stock, locks and finish in `StowageStore`. Placing it again assigns a new ID. Resolve ports again and look up preferences with the new ID.
 
 **Check two sessions.** In `StowageSessions` the driver withheld acknowledgement of a page update after the second viewer emptied the filtered slot. An old click could not withdraw the five replacement torches. After acknowledgement the new click succeeded. The driver supplied stock through a port and repeated the search after reconnect and restart. Replacing the chest at the same coordinates gave it a new identity and left the old override behind.
@@ -120,6 +128,14 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 **Bind the mat.** B08 uses `StowageCamp` and `StowageCampSleep` on the deployed Bedroll. Match the placed pack and `StowageWilds` receipt by world, position and serial. Check both cells, occupancy, exit space and live permissions. Leave sleep and dismount to the server.
 
 **Keep one creature.** B09 stores a single-use receipt on the fitting, bound to the pack, keeper and capture world. The server unloads the original entity and archives its serialisable components under its UUID. Reject unknown data or a failed round trip. Release moves the same UUID and leash point, then retires the receipt. A copied shell cannot release twice.
+
+**Compare saved effects.** `WildsArchive.sameEntity` accepts a different order for `EffectController.ActiveEntityEffects` when the native codec reorders entries with unique `EntityEffectId` values. The cave spider kept its web and poison immunities. Require every effect and its values, all other fields and the order of unrelated arrays to match.
+
+**Test occupied packs.** Run `./gradlew selfTest -PkineticTest=stowageCarriers` with matching Hytale 0.8.3 files. `StowageCarriers` tried a `Trial_Bag` with a distinct `TrialStrap` in each creature’s chest slot. Capture failed without changing the animal, bag or strap. The tester then removed the bag. All 14 roles then survived placement and restart in separate packs. Release restored each UUID once. Replaying a receipt failed. A maximum-size grizzly failed the size check.
+
+**Repeat the terrain survey.** Run `./gradlew selfTest -PkineticTest=stowageSurvey` for a fresh world or add `-PstowageSeed=1798597021323`. Record the logged spawn and column coordinates. `StowageSurvey` fixes the 32 × 32 area around spawn before looking at any loot, scans heights 0–319 and uses the native block spawners. It never places chests or inserts supplies.
+
+**Compare both boots.** Seed `1798597021323` yielded ten Field Packs in 328 eligible stashes among 360 containers. Seed `1798597129259` yielded twelve in 295 among 349. The second boot compared every slot, item type, quantity and pack UUID. Each pack contained three Plant Fibre. Automatic NPC spawning was off. Use a separate population test for scouts.
 
 **Recover a live identity.** If capture fails after unloading, attempt to restore the original holder. After an interrupted release check for the same live UUID and role. Require the recovery permission, local use access, a target within five blocks and the second confirmation before retiring a matching receipt. Preserve an uncertain claim with its complete save for recovery.
 
@@ -320,6 +336,8 @@ See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyp
 
 **Check relay policy separately.** In the development Signals build, `SignalSettings.blockedCommands()` includes `glyph protect`, `glyph unprotect` and `glyph track` among the server-only exclusions. The Signals Command Relay rejects those commands. Other commands still require permission. The `signalsRails` checks cover this rule. In a separate test with Lattice a relay also refused `lattice grids export`, `lattice channelmode x2` and `lattice logging`.
 
+**Keep operator commands out of relays.** On combined build `66bf52adf`, reserve the Lattice channel mode setters, server tools, grid reports, inspection and logging for operators. Keep the normal permission checks for `lattice channelmode` with no argument, `lattice theme`, `lattice open` and `lattice palette`. The palette still requires Creative. Other Glyph commands also keep their own checks. Check the [combined relay rules](https://github.com/404Developer/infinite-mods/blob/66bf52adf3465616f21d29a893b7e1fc82280b85/mods/signals/src/main/java/com/hytaleinfinite/signals/SignalSettings.java) before testing.
+
 **Page visible stock.** `getStockPage(page, size)` defaults to page 1 with 16 rows. Use positive integers with a size of 1–32. A page past the end is empty. The result has `page`, `variants` across all pages, `hasMore` and `rows`. Each row has `name`, `count` and `nbt`. Sort by item ID then variant. Rows may move between calls.
 
 **Count variants.** `getStockCount(name)` combines variants. Pass the unchanged `row.nbt` to `getStockCount(name, nbt)` to select one. `Peripherals.itemVariant(stack)` returns the same opaque token. An empty string selects a plain item. Read fresh `StockView` members and count each accessible backing store once. Omit samples, private supply seeds and extra forms of a Compression balance.
@@ -330,9 +348,11 @@ See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyp
 
 ## Add-on providers and migration
 
-Read the [personal pack controls](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PERSONAL.md) and [shared save rules](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/NETWORKS.md) for the current workshop. See the [column and container tests](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/COLUMNS.md) and [drawer controls](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/WORKSHOP.md) for the liquid cases.
+See [FrontTests](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/tools/selftest/src/main/java/com/hytaleinfinite/selftest/FrontTests.java), [StowageCarriers](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/tools/selftest/src/main/java/com/hytaleinfinite/selftest/StowageCarriers.java) and [StowageSurvey](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/tools/selftest/src/main/java/com/hytaleinfinite/selftest/StowageSurvey.java) for the dedicated server checks.
 
-The [API standard](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/docs/standard.md) covers optional doses and tank payments. The [integration examples](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/b61ab14de79bde1c2ec74e7fade1faec1c3ebfe1/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
+Read the [personal pack controls](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PERSONAL.md) and [shared save rules](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/NETWORKS.md) for the current workshop. See the [column and container tests](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/COLUMNS.md) and [drawer controls](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/WORKSHOP.md) for the liquid cases.
+
+The [API standard](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/docs/standard.md) covers optional doses and tank payments. The [integration examples](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/b61ab14de79bde1c2ec74e7fade1faec1c3ebfe1/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
 
 **Connect an independent machine.** The [Trial Bench](Stowage.md#test-an-add-on-against-stowage) compiles against Infinite API alone. On setup it uses `ItemLookup.registerComponent`, `FluidLookup.registerComponent` and `EnergyLookup.registerProvider`. Keep registrations in `Registrations` and close them on shutdown. Recheck the live component and face on the world thread after a rotation, replacement or permission change.
 
@@ -386,7 +406,7 @@ var finish = FinishPresets.register("Trial:Quayside", "Quayside",
 
 **Reproduce the add-on run.** With JDK 25 and matching Hytale 0.8.3 files run `./gradlew :stowage:check selfTest -PkineticTest=stowageInterop`. Use `gradlew.bat` on Windows. The independent plug-in supplies a bench, claims, viewer, equipment, metered lens, consumables and an XP provider. The separate Stowage test driver supplies the filter and reversible recipe. Run `stowageFamily` for the five companions.
 
-**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
+**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
 
 <details>
 <summary>Pack 0.0.10 · SHA-256 for the six original JARs</summary>
@@ -409,6 +429,12 @@ b8ca8e69c86b7260b7771d652e125069144f6ffbf5de7895877ac68efc52abbd  Infinite-Glyph
 **Repeat with Lattice.** On `feature/stowage-lattice`, the same migration command adds a removal and restoration for `Lattice_Basic_Card`. Keep the original six JARs as the baseline. Check the optional seed and reprocessor recipes with Lattice absent and again after it returns.
 
 ## What the server trials established
+
+**Physical fronts and field kit.** The unreleased 216-item workshop at bc76bc0c5 uses matching Hytale 0.8.3 files. The server checked single items, stacks and claims on a four-part Drawer and rotated a Limited Barrel through all four directions. On a wall of 256 drawers, two simulated viewers saw 42 complete panels. Try the controls and label alignment on a graphical client.
+
+**B09 and B10 · Field checks.** The server rejected equipped animals in all 14 roles. Without the test gear all 14 returned once with their original UUIDs after restart. Two natural terrain surveys found 22 Field Packs in 623 eligible stashes. All 709 containers kept their slots and contents.
+
+**Command Relay scope.** The combined build at 66bf52adf reserves Lattice administration, reports and monitoring for operators. This is separate from the storage trials below.
 
 **Routes and liquid stores.** The unreleased 216-item workshop at c8c18b197 passed strict checks with matching Hytale 0.8.3 assets and 8,218 offline checks. The 172 Workbench recipes remain separate from the released pack. With headless players, Infinite API and Stowage passed 3,391 checks and 307 on reload. Seven mods passed 6,112 and 608. The independent add-on passed 4,226 and 362. Physical clients still need to check the controls, timing and appearance together.
 
@@ -455,7 +481,7 @@ b8ca8e69c86b7260b7771d652e125069144f6ffbf5de7895877ac68efc52abbd  Infinite-Glyph
 
 **B06 · Chosen slots.** The bucket in slot 3 and the drill in slot 5 had separate settings. A blocked pump moved nothing. Three permitted steps brought the Reservoir to 2,750 mB. With Circuitry, a direct charge paid 512 E and three timed charges paid another 1,536 E. Without Circuitry the cell retained all 2,048 E.
 
-**B07–B10 · Travel.** The Anvil used the chosen donor despite an earlier eligible sword. A sleeper disconnected and freed the Bedroll. Interrupted capture restored the original Pig. Reconnecting with a child editor open retained thirteen bars. An interrupted release left one live animal. Two controlled surveys covered 256 generated chests and 512 Trork Unarmed scouts. Natural terrain and biome frequencies remain unmeasured.
+**B07–B10 · Travel.** The Anvil used the chosen donor despite an earlier eligible sword. A sleeper disconnected and freed the Bedroll. Interrupted capture restored the original Pig. Reconnecting with a child editor open retained thirteen bars. An interrupted release left one live animal. Two controlled surveys covered 256 generated chests and 512 Trork Unarmed scouts. Those controlled runs did not measure natural terrain or biome frequencies.
 
 **F05, F07 and N05 · Inventory checks.** The isolated suite saved and reloaded 2,575 drawer and press configurations. It exercised 64 shared views, competing edits, a failed ledger write and an interrupted session. It reopened a ledger without a shutdown callback. A full host failure remains untested.
 
@@ -622,7 +648,7 @@ A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe retu
 
 **Repeat the independent bus trial.** At b61ab14de on the same combined branch run `./gradlew selfTest -PkineticTest=stowageLatticeInterop`. Under `build/selftest-server` check `stowageLatticeInterop.jars.sha256`, `stowageLatticeInteropFreeze.log` and `stowageLatticeInteropResume.log`. The eight player JARs match 804b7f212. Keep the test driver and `Trial:Interop` out of playtest installations.
 
-Graphical clients still need to check the native Field Case window and pack controls. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load.
+Graphical clients still need to check the native Field Case window and pack controls, label alignment, crouching on a pull and creature targeting. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load.
 
 ## Register a port in Infinite API 0.9.0
 

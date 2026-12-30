@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Protection and pickup](#protect-a-pack-and-collect-drops) · [Pack equipment](#open-and-equip-a-pack) · [Pump and drill test](#pump-water-and-charge-two-drills) · [Field kit](#open-the-field-kit) · [Feeding and consumables](#feeding-and-consumables) · [Portable trades](#portable-anvil-and-smithy) · [Experience](#store-experience-and-mend-gear) · [Liquid XP](#store-and-draw-liquid-xp) · [Field Reels](#listen-to-a-field-reel) · [Crafting and stonecutting](#keep-a-recipe-and-pack-the-costs) · [Furnaces and smokers](#smelt-ore-and-cook-with-fuel) · [Private supply](#issue-a-private-supply) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Compression](#link-slots-with-compression) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Two-player check](#test-a-chest-with-a-friend) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Mixed line](#run-water-and-lava-through-one-pipe) · [Column Case](#move-a-column-intact) · [Glyph alarm](#set-a-stock-alarm-with-glyph) · [Partners](#feed-a-drawer-and-read-its-signals) · [Crops](#bring-back-three-seeds) · [Recovery](#recover-a-pack-or-a-saved-world) · [Add-ons](#test-an-add-on-against-stowage) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Protection and pickup](#protect-a-pack-and-collect-drops) · [Pack equipment](#open-and-equip-a-pack) · [Pump and drill test](#pump-water-and-charge-two-drills) · [Field kit](#open-the-field-kit) · [Feeding and consumables](#feeding-and-consumables) · [Portable trades](#portable-anvil-and-smithy) · [Experience](#store-experience-and-mend-gear) · [Liquid XP](#store-and-draw-liquid-xp) · [Field Reels](#listen-to-a-field-reel) · [Crafting and stonecutting](#keep-a-recipe-and-pack-the-costs) · [Furnaces and smokers](#smelt-ore-and-cook-with-fuel) · [Private supply](#issue-a-private-supply) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Compression](#link-slots-with-compression) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Drawer fronts](#use-the-drawer-front) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Two-player check](#test-a-chest-with-a-friend) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Mixed line](#run-water-and-lava-through-one-pipe) · [Column Case](#move-a-column-intact) · [Glyph alarm](#set-a-stock-alarm-with-glyph) · [Partners](#feed-a-drawer-and-read-its-signals) · [Crops](#bring-back-three-seeds) · [Recovery](#recover-a-pack-or-a-saved-world) · [Add-ons](#test-an-add-on-against-stowage) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -255,9 +255,15 @@ Use three Gold Pack sockets for a Reservoir, an Energy Cell and a Pump. Give the
 
 **Check the role.** The basic carrier accepts `Bunny`, `Rabbit`, `Chicken`, `Cow`, `Pig`, `Sheep`, `Goat`, `Mouse` and `Squirrel`. Advanced adds `Spider`, `Spider_Cave`, `Scorpion`, `Rat` and `Bear_Grizzly`.
 
+**Check the animal’s size.** Even an **Advanced Creature Carrier** can refuse a large grizzly. Its whole body must fit the release area with room to spare. Leave an oversized bear where it is and look for a smaller one.
+
 **Catch one creature.** Lift the pack first. Aim directly at an eligible wild creature within five blocks, press **P** and choose **Field kit → Catch creature**. The panel shows the creature’s role and the first eight characters of its keeper’s ID. Players, bosses, companions, mounts and passengers, creatures with storage, equipment or cargo, and reserved, dying, invulnerable or despawning targets are excluded. Claims and incompatible saved data can also block capture.
 
 **Release.** Carry the pack back to the capture world. Aim at solid ground within five blocks, stand outside the landing area and choose **Release**. Leave a dry 3 × 3 area clear to a height of three blocks. Every cell must permit placement. A blocked release keeps the animal. Only its keeper or an authorised operator can release it.
+
+**Try a restart.** On a test world catch an eligible animal, place the occupied pack and save. Restart, lift the pack and release on a clear patch. Check that one animal returns and that the pack still opens. Try this on a client to check aiming and clearance.
+
+**What the server checked.** The server refused capture for all 14 roles while each animal wore a test add-on bag. After the bag was removed, each creature spent a restart in a separate placed pack. Each returned once with its original UUID. Copied receipts failed. A maximum-size grizzly stayed in the world.
 
 **If a transfer stops.** Keep the receipt and the matching world, player and carrier backups. A test moved the pack during capture. The original Pig returned and retrying caught it once. An interrupted release left one live Pig. Replaying the receipt failed. A disconnect with another pack’s child open preserved the two outer packs and the child’s thirteen Copper Bars.
 
@@ -278,6 +284,10 @@ Use three Gold Pack sockets for a Reservoir, an Energy Cell and a Pump. Give the
 **Spot a scout.** Eligible unarmoured scouts have a 1 in 128 chance on spawn to wear a Field Pack with three Plant Fibre and a Bedroll. Look for Trork Unarmed, Hunter or Sentry, or Outlander Hunter, Peon or Stalker. The equipped pack drops once on death.
 
 **Read the survey.** Two fresh void worlds used fixed locations and creature identities. Each had 128 generated chests and 256 Trork Unarmed scouts. Seed `20261230` gave two packs in chests and five worn packs. Seed `20261231` gave two and four respectively. The nine equipped scouts each dropped their original pack once. The next boot checked the chests and collected items. These samples cannot tell you how often a biome generates eligible stashes or scouts.
+
+**Check natural stashes.** Two fresh worlds used the default terrain generator. Each survey covered 1,024 chunk columns around spawn without placing containers or adding loot. Seed `1798597021323` contained 360 native containers, 328 eligible stashes and ten Field Packs. Seed `1798597129259` contained 349 containers, 295 eligible stashes and twelve packs.
+
+**Check after restart.** Each of the 22 distinct packs held three Plant Fibre. All 709 containers kept the same items and quantities in the same slots, including the original pack IDs. These are samples from 623 eligible stashes. Automatic NPC spawning was off, so the surveys tell us nothing about natural scout numbers.
 
 **Recover a drop.** With `stowage.wilds.recover`, open a pack and choose **Recover drop** within five blocks of a loose pack. This moves the original to the operator, subject to local access, inventory space and the carry limit. It cannot recreate lost inventory.
 
@@ -747,8 +757,37 @@ Press **Use** to open a store. Click an inventory or hotbar stack to deposit it,
 - **Find a stack.** In a chest, ordinary barrel or placed trunk, open **Controls** and type in **Find**. Combine a name or item ID with `@source` for a mod or ID prefix and `#tag` for a tag or category. Try `@stowage #tools kit` to find Stowage kits. Every term must match the same stack. Case makes no difference. Plain text checks the translated name and ID. A source can be an asset pack or the prefix before the first underscore. Tags include keys, values and subcategories. **Clear search** restores the full tray.
 - **Sort the tray.** Cycle **Sort by** through Name, Source, Count and Tag, then press **Sort**. This sorts the entire tray, including items outside the search. Reserved slots and slots marked **Skip in sort** stay put. Count puts larger stacks first. Tag uses the first tag key alphabetically, then falls back to category or subcategory. Enter a label of up to 28 characters and press **Name** to rename a store.
 - **Pick a front.** Item Drawers start with 32, 16, 10 or 8 native stacks per front for one, two, three or four fronts respectively. Aim at the front of a Drawer or Limited Barrel and press **Use**. Multi-front stores open in Controls by default. The grid shows up to one stack at a time. Select a numbered **Front** or sample icon to change compartments.
-- **Keep a sample.** Deposit a stack or hold a sample for an empty front. Choose **Lock** to remember the variant at zero. **Unlock** releases it. Use **Hide icon** or **Show icon** and cycle the readout between count, fill, both and no figures. A smaller sample at zero holds no stock. Locking consumes nothing and grants no ownership.
+- **Keep a sample.** Deposit a stack or hold a sample for an empty front. Choose **Lock** to remember the variant at zero. **Unlock** releases it. Use **Hide icon** or **Show icon** and cycle the readout between count, fill, both and no figures. A sample at zero holds no stock. Try [Crouch and Use](#use-the-drawer-front) to transfer supplies directly. Locking consumes nothing and grants no ownership.
 - **Put matches away.** **Stow like** moves eligible matches from ordinary storage to the selected half or front, leaving your hotbar and pack alone. On the Transfers screen, general stores offer **Store matching stacks**. Divided stores offer **Lock sample** or **Unlock sample**.
+
+### Use the drawer front
+
+| <img src="data/stowage/Drawer_4.png" width="140" alt="Four-part Drawer with a brass pull on each front"> | <img src="data/stowage/Field_Limited_Barrel_3.png" width="140" alt="Three-part Limited Barrel with one wide lower front"> | <img src="data/stowage/Fluid_Drawer_4.png" width="140" alt="Fluid Drawer with four cells"> |
+| :---: | :---: | :---: |
+| **Drawer** · aim at a pull | **Limited Barrel** · try the wood | **Fluid Drawer** · open a cell |
+
+In Adventure mode, stand within six blocks of an ordinary item Drawer or Limited Barrel with a clear view of the front. Hold supplies to store them. Empty your hand to take supplies out.
+
+**Crouch and Use on a single compartment**
+
+| Aim at | With supplies selected | With an empty hand |
+| --- | --- | --- |
+| Pull | Store one | Take one |
+| Wood around the pull | Store the held stack | Take up to one normal stack |
+
+**Try seven Copper Ore.** Put seven in the top left of a four-part Drawer. With an empty hand, **Crouch and Use** the pull. Look for six on the front and one in your inventory. Select the ore, aim at the wood on the same front and repeat to put it back. Check the front number and amount in the message. The other three compartments should stay unchanged.
+
+**Keep the surplus.** A lock, a mismatched variant, a claim or lack of space can stop a transfer. Any excess stays in your hand, even with a disposal fitting installed.
+
+**Open the menu.** Stand up and press **Use** on the part you want. Select a numbered front or cell on screen if your aim misses. A [Fluid Drawer](#cisterns-and-fluid-drawers) opens the selected cell for hand transfers. The shortcut cannot move liquids. Use the menu for tools, compacting recipes, shared stores and Echo channels.
+
+**Read an empty front.** Choose **Lock** on the copper, then take all seven. A locked front can still show a sample, padlock and zero. Its sample holds no stock. Under **Controls**, try **Hide icon** or **Show icon**. Cycle **Count + fill**, **Fill only**, **Count only** and **No figures**. Each item front remembers its choices.
+
+**Check the bar.** The first of eight segments lights as soon as there is stock. Only a full compartment lights the last one. In a four-cell Fluid Drawer, 1,234 mB of water lit two segments. Locking the water and fitting Capacity 8 raised the limit from 8,000 to 64,000 mB. The same 1,234 mB now lit one segment. Draining the locked cell left zero, the lock and one fitting mark. Try the [mixed pipe walkthrough](#run-water-and-lava-through-one-pipe) to watch two levels change.
+
+**If labels disappear.** Stand in front within twelve blocks and clear the block directly ahead. Check the [Linking Tool](#link-a-storage-wall) for hidden labels. A claim can hide them for everyone, even if you can open the menu. The menu checks your own access. On a large wall, look straight at the front you need. Nearby panels and those you aim at get priority.
+
+**Test on a client.** Turn a Limited Barrel and a Fluid Drawer, try every front, cover them and walk away. On return check the labels line up with the part you hit. Look for overlap, stuck labels or loose drops. The display models cannot be picked up. Report differences with your resolution and interface scale in the [co-op check](#test-a-chest-with-a-friend).
 
 ### Slots and pocket moves
 
@@ -1006,7 +1045,7 @@ Try this short co-op check on a test server with saving enabled. Use two Adventu
 
 **Try two clicks.** B returns four torches. Once A sees them, A right-clicks for one while B clicks for a stack. Either can go first. Count both inventories and the chest together. Expect **11 torches and three ore**.
 
-**Check the view.** On a separate wall, wear a [dyed Iron Pack](#open-and-equip-a-pack). Ask your friend to check its appearance. Press **Primary** with the Return Tag to open it while worn. Unequip it, hold it and press **Primary** to place it. Choose **Lift pack into inventory** and count one pack. Try both fronts of a divided barrel before and after rotating it. Check the item and lock on the front you hit.
+**Check the view.** On a separate wall, wear a [dyed Iron Pack](#open-and-equip-a-pack). Ask your friend to check its appearance. Press **Primary** with the Return Tag to open it while worn. Unequip it, hold it and press **Primary** to place it. Choose **Lift pack into inventory** and count one pack. Try both fronts of a divided barrel before and after rotating it. Check the item and lock on the front you hit. Try the [seven-ore check](#use-the-drawer-front) on a four-part Drawer.
 
 **Report a difference.** Include both Hytale builds, the ZIP name, whether it includes Lattice, the action, expected and actual counts and any change after rejoining. For a display problem include resolution, interface scale and a cropped screenshot. Remove account identifiers, addresses and sign-in details from logs.
 
@@ -1087,7 +1126,7 @@ Stack matching cisterns vertically for one liquid. Choose a Fluid Drawer for ind
 
 **Choose a drawer channel.** Each Fluid Drawer starts with 32,000 mB overall before [capacity fittings](#drawer-capacity-and-utilities). Choose one reservoir of 32,000 mB, two of 16,000 mB or four of 8,000 mB. Press **Select** beside the channel before pouring or collecting. Pour some liquid first, then choose **Lock type**. The channel remembers it even when empty. **Unlock type** releases an empty channel.
 
-**Choose one cell for a machine.** On a two-cell or four-cell drawer, press **Side** to pick a world face, starting at West. Cycle **All cells** through **Only cell 1**, **Only cell 2** and any remaining cells. Keep cycling to restore **All cells**. Changes apply immediately and survive a move. The large cell buttons still choose your hand transfer independently. The face order below applies with **All cells**.
+**Choose one cell for a machine.** On a two-cell or four-cell drawer, press **Side** to pick a world face, starting at West. Cycle **All cells** through **Only cell 1**, **Only cell 2** and any remaining cells. Keep cycling to restore **All cells**. Changes apply immediately and survive a move. The large cell buttons still choose your hand transfer independently. Press [Use on a front](#use-the-drawer-front) to open that cell. The face order below applies with **All cells**.
 
 **Choose a pipe face.** These are world directions. A single-port pipe sees one channel. A [multi-port connection](Stowage-API.md#liquid-ports) can see all permitted channels starting with the preferred one.
 
@@ -1283,7 +1322,9 @@ Feed the drawer from the side by funnel and from above by chute. The five bars l
 
 **Compare two fronts.** Fill one of two equal item fronts and leave the other empty. Under **Controls → Fittings**, fit and start a Drawer Signal. Select each front in turn. A direct Comparator reads 15 then 0 and the Lamp follows it. Pause the fitting for a reading of 8. The controller reads 8 throughout.
 
-**Check the Command Relay.** On this unreleased Signals build, a Command Relay refuses `/glyph protect`, `/glyph unprotect` and `/glyph track`. Existing server-only restrictions still apply. Other commands retain their permission checks.
+**Check the Command Relay.** On this unreleased Signals build, a Command Relay refuses `/glyph protect`, `/glyph unprotect` and `/glyph track`. Existing server-only restrictions still apply. Other Glyph commands retain their permission checks.
+
+**Check Lattice separately.** In the combined playtest at `66bf52adf`, Lattice administration and inspection are reserved for operators. A relay cannot change server settings, write grid reports or run monitoring commands. Showing the current channel mode, choosing a personal theme, opening a terminal and requesting the Creative palette still go through their usual access and game mode checks.
 
 **Read one channel.** Use the programme below with Bundled Wire. It checks slot 1 and writes all 16 channels. White means occupied and black stays on as a reference. The server checked every channel, including the return to empty. For totals across a wall, try the [Glyph stock alarm](#set-a-stock-alarm-with-glyph).
 
@@ -1453,9 +1494,11 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 These **18 checks** cover matching Hytale 0.8.3 server files and assets. Verified covers the stated headless result on the named build. Limited identifies a test fixture or a known restriction. The next check for each result is in the checklist. None establishes physical client support.
 
-The pack column describes the release. The build column identifies the development run. The [two-player check](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PLAYTEST.txt) uses a fresh chest. See [moving liquid stores](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/COLUMNS.md) and [drawer fittings](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/WORKSHOP.md) for the live line.
+See the [drawer controls](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/README.md#use-the-drawer-front), [carrier trial](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/WILDS.md#evidence) and [natural terrain results](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PERSONAL.md#natural-terrain) at bc76bc0c5. The [combined relay rules](https://github.com/404Developer/infinite-mods/blob/66bf52adf3465616f21d29a893b7e1fc82280b85/mods/signals/src/main/java/com/hytaleinfinite/signals/SignalSettings.java) are from 66bf52adf.
 
-Try [personal services](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/SERVICES.md) and [processing](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PROCESSING.md) on that build. See the [personal pack tests](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PERSONAL.md), [network tests](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/NETWORKS.md), [family workshop](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/c8c18b197f34a4e4d9a4447b9c73a2fdcda38648/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/b61ab14de79bde1c2ec74e7fade1faec1c3ebfe1/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
+The pack column describes the release. The build column identifies the development run. The [two-player check](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PLAYTEST.txt) uses a fresh chest. See [moving liquid stores](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/COLUMNS.md) and [drawer fittings](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/WORKSHOP.md) for the live line.
+
+Try [personal services](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/SERVICES.md) and [processing](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PROCESSING.md) on that build. See the [personal pack tests](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PERSONAL.md), [network tests](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/NETWORKS.md), [family workshop](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/b61ab14de79bde1c2ec74e7fade1faec1c3ebfe1/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested build | Status |
 | --- | --- | --- | --- | --- |
@@ -1477,6 +1520,12 @@ Try [personal services](https://github.com/404Developer/infinite-mods/blob/c8c18
 | A06 | Fluid drawers and cisterns | Outside the pack | Routes · 28b66017c + 918c8b774 + b61ab14de | Verified |
 | A07 | Loss of power or access | Outside the pack | Access · f2c1db4e4 | Verified |
 | A08 | Simultaneous requests and large networks | Outside the pack | Scale · 114209113 + 804b7f212 | Verified |
+
+**Physical fronts and field kit.** The unreleased 216-item workshop at bc76bc0c5 uses matching Hytale 0.8.3 files. The server checked single items, stacks and claims on a four-part Drawer and rotated a Limited Barrel through all four directions. On a wall of 256 drawers, two simulated viewers saw 42 complete panels. Try the controls and label alignment on a graphical client.
+
+**B09 and B10 · Field checks.** The server rejected equipped animals in all 14 roles. Without the test gear all 14 returned once with their original UUIDs after restart. Two natural terrain surveys found 22 Field Packs in 623 eligible stashes. All 709 containers kept their slots and contents.
+
+**Command Relay scope.** The combined build at 66bf52adf reserves Lattice administration, reports and monitoring for operators. This is separate from the storage trials below.
 
 **Routes and liquid stores.** The unreleased 216-item workshop at c8c18b197 passed strict checks with matching Hytale 0.8.3 assets and 8,218 offline checks. The 172 Workbench recipes remain separate from the released pack. With headless players, Infinite API and Stowage passed 3,391 checks and 307 on reload. Seven mods passed 6,112 and 608. The independent add-on passed 4,226 and 362. Physical clients still need to check the controls, timing and appearance together.
 
@@ -1523,7 +1572,7 @@ Try [personal services](https://github.com/404Developer/infinite-mods/blob/c8c18
 
 **B06 · Chosen slots.** The bucket in slot 3 and the drill in slot 5 had separate settings. A blocked pump moved nothing. Three permitted steps brought the Reservoir to 2,750 mB. With Circuitry, a direct charge paid 512 E and three timed charges paid another 1,536 E. Without Circuitry the cell retained all 2,048 E.
 
-**B07–B10 · Travel.** The Anvil used the chosen donor despite an earlier eligible sword. A sleeper disconnected and freed the Bedroll. Interrupted capture restored the original Pig. Reconnecting with a child editor open retained thirteen bars. An interrupted release left one live animal. Two controlled surveys covered 256 generated chests and 512 Trork Unarmed scouts. Natural terrain and biome frequencies remain unmeasured.
+**B07–B10 · Travel.** The Anvil used the chosen donor despite an earlier eligible sword. A sleeper disconnected and freed the Bedroll. Interrupted capture restored the original Pig. Reconnecting with a child editor open retained thirteen bars. An interrupted release left one live animal. Two controlled surveys covered 256 generated chests and 512 Trork Unarmed scouts. Those controlled runs did not measure natural terrain or biome frequencies.
 
 **F05, F07 and N05 · Inventory checks.** The isolated suite saved and reloaded 2,575 drawer and press configurations. It exercised 64 shared views, competing edits, a failed ledger write and an interrupted session. It reopened a ledger without a shutdown callback. A full host failure remains untested.
 
@@ -1683,6 +1732,6 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 
 </details>
 
-**Still open.** Graphical clients still need to check the native Field Case window and pack controls. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load. The active Rover restart covered one Copper Bar. Check longer routes and other items in transit separately.
+**Still open.** Graphical clients still need to check the native Field Case window and pack controls, label alignment, crouching on a pull and creature targeting. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load. The active Rover restart covered one Copper Bar. Check longer routes and other items in transit separately.
 
 For the item ports, development stock view and proposed shared catalogue, see [Stowage for mod authors](Stowage-API.md).

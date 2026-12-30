@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*38 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*39 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*176/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*177/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -65,6 +65,10 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['ItemPort.stockStamp()', 'stowage-api'], ['Processing.elapsed', 'stowage-api'], ['SupplySeed', 'stowage-api'],
     ['U03', 'stowage-services'], ['Advanced Feeding', 'stowage-services'], ['Consumables', 'stowage-services'],
     ['Poison myself', 'stowage-services'], ['Enable auto', 'stowage-services'], ['Stop other host', 'stowage-services'],
+    ['Drawer pull', 'stowage-fronts'], ['Crouch and Use', 'stowage-fronts'], ['No figures', 'stowage-fronts'],
+    ['Large grizzly', 'stowage-field-kit'], ['Natural stashes', 'stowage-field-kit'], ['1798597129259', 'stowage-field-kit'],
+    ['FrontPanels', 'stowage-api'], ['stowageSurvey', 'stowage-api'], ['stowageCarriers', 'stowage-api'],
+    ['Lattice relay', 'stowage-partners'], ['66bf52adf', 'stowage-partners'], ['bc76bc0c5', 'stowage-compatibility'],
     ['Stowage co-op', 'stowage-coop'], ['11 torches', 'stowage-coop'], ['Only cell 2', 'stowage-flow'],
     ['Pocket badges', 'stowage-pump-test'], ['PackGauges', 'stowage-api'], ['Signals Command Relay', 'stowage-partners'],
     ['Mixed liquids', 'stowage-flow'], ['Pause ports', 'stowage-liquids'], ['Resume ports', 'stowage-liquids'],

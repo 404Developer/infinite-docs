@@ -87,6 +87,36 @@ function workshop(t) {
   return { define, model, write, lang, run, output, render, cwd }
 }
 
+test('drawer states validate every readout but only illustrate the selected examples', t => {
+  const { cwd, define, write, run, output, render } = workshop(t)
+  const path = define('Drawer', { store: true })
+  const item = JSON.parse(readFileSync(path))
+  const common = join(cwd, 'mods/stowage/src/main/resources/Common')
+  const states = {}
+  const folder = 'Blocks/Infinite/Stowage/Readout/'
+  for (const [shape, count] of [['Digit', 10], ['Pair', 100], ['Level', 9], ['Lock', 1], ['Fitted', 5]]) {
+    const model = folder + shape + '.blockymodel'
+    write(join(common, model), '{}')
+    for (let i = 0; i < count; i++) {
+      const name = shape + (count === 1 ? '' : i + Number(shape === 'Fitted'))
+      const texture = folder + name + '.png'
+      write(join(common, texture), render)
+      states['Read' + name] = { CustomModel: model, CustomModelTexture: [{ Texture: texture }] }
+    }
+  }
+  item.BlockType.State = { Definitions: states }
+  write(path, JSON.stringify(item))
+  const imported = run()
+  assert.equal(imported.status, 0, imported.stderr)
+  assert.equal(JSON.parse(output('stowage.json')).length, 10)
+  assert.deepEqual(output('stowage/ReadLevel8.png'), render)
+  assert.throws(() => output('stowage/ReadPair99.png'), { code: 'ENOENT' })
+  assert.equal(run('--check').status, 0)
+  delete states.ReadPair99
+  write(path, JSON.stringify(item))
+  assert.match(run('--check').stderr, /Pair99 readout model/)
+})
+
 test('a Column Case requires its original art, single sealed group and Secondary deployment preview', t => {
   const { define, write, lang, run, output, render, cwd } = workshop(t)
   write(join(lang, 'cases.lang'), 'name = Column Case\ndetail = One sealed group')
