@@ -7,11 +7,11 @@ export default function basics(guide) {
     'Set up Hytale: Infinite',
     'Install the pack, pick a world and find the Infinite tab.',
     `
-Get ready on Windows|On Windows 10 or 11, install [Hytale](https://hytale.com) and sign in through the official Hytale Launcher. Close the game. Infinite manages packs and leaves game installation and sign-in to the official launcher.
-Open Infinite|Use the [Hytale: Infinite project](https://github.com/404Developer/hytale-infinite) for the launcher and installation instructions. If the project has no packaged release available, its README explains how to build it. Already have Infinite? Start it and open the selector beside *Play*.
-Install the pack|Choose *Browse modpacks*, find *Hytale: Infinite* and select *Install*. After installation, check that the selector shows the pack. Selecting plain *Hytale* starts your separate unmodded game.
+Get ready on Windows|On Windows 10 or 11, close any running Hytale game. Start every pack session in Hytale: Infinite. If Infinite opens the official Hytale Launcher for installation, an update or sign-in, complete the prompt and let Infinite continue.
+Open Infinite|Use the [Hytale: Infinite project](https://github.com/404Developer/hytale-infinite) for launcher installation instructions. The README also explains how to build it. Open the selector beside *Play*.
+Install the published pack|Choose *Browse modpacks*, find *Hytale: Infinite* and select *Install*. Check that the selector shows your installed pack. For a local Stowage file, follow the [separate playtest instructions](#guide/stowage-playtest).
 Check your version|Pack *0.0.10* for Hytale 0.8.x includes Infinite API, Kinetic, Circuitry, Signals, [Rootstock](#mod/rootstock) and [Glyph](#mod/glyph) at version *0.9.0*. Check that the mods you want are enabled in your world.
-Launch a test world|Press *Play* once. If the official launcher comes forward, finish signing in there. Choose a new Creative world for your first experiment. The pack enables its mods by default. In an existing world check the *Mods* tab in world settings.
+Launch a test world|Press *Play* once in Infinite. Leave it open while you play and until your session has finished. Choose a new Creative world for your first experiment. The pack enables its mods by default. In an existing world check the *Mods* tab in world settings.
 Find your first machine|Open the Creative library and select *Infinite*. Look for the @Infinite_Probe, a @Kinetic_Hand_Crank and a @Kinetic_Millstone. In Adventure start with the Workbench, using Tools for the Probe and Tinkering for machinery. Try [making flour](#guide/rotation).
 !Can’t find a block?|Check the instance and world settings. The older chapters compare their items with a previous release. [Check the version labels](#about) before reinstalling.`,
   )
@@ -23,7 +23,7 @@ Find your first machine|Open the Creative library and select *Infinite*. Look fo
     `
 Know your instance|An instance is one playable copy of a pack with its own worlds, mods and configs. Choose it beside Play. Infinite sets your regular worlds aside while the pack is running and restores them when you quit. Let the launcher finish before switching packs.
 Choose mods in two places|Open *Library* and the mods for the selected pack. Optional mods can be disabled here. Required dependencies stay on. When creating a world, tick *All mods* on its Mods tab to change individual choices. For an existing world, check that world’s own settings too.
-Update between sessions|Close Hytale first. Use the Update option for the installed pack. Infinite preserves your extra mods, toggles and edited settings. A new game version may temporarily leave a mod behind. Review the compatibility prompt before continuing.
+Update between sessions|Close Hytale first. Use the update option for the installed pack. Infinite preserves your extra mods, toggles and edited settings. For a [local Stowage preview](#guide/stowage-playtest), back up the test world and choose *Update from file…* on the *Instance* tab for the same preview. Review the compatibility prompt before continuing.
 Protect a long-running save|Keep a backup before changing a pack. If a required mod is unavailable, cancel and wait for a compatible build before opening a world full of its blocks. Use a disposable world to try a different lineup.
 !World missing?|Check the active instance first. A different pack or plain Hytale shows a different world list. Exit through the game and wait for the previous session to finish.`,
   )
@@ -33,10 +33,10 @@ Protect a long-running save|Keep a backup before changing a pack. If a required 
     'Add mods or share a pack',
     'Create a separate instance, install extras and export your choices.',
     `
-Create a workspace|From Library choose *New instance* for a fresh setup. Select its name beside Play, then open the gear button for mods and instance settings. Keep your main world in its original instance while testing.
-Add one mod at a time|Browse CurseForge from the instance, select a compatible file and check the required dependencies. If browsing asks for a key, use Library → Settings → CurseForge and keep your key private. If an author requires manual download, follow the file prompt. You can also add a local mod file or drop it into the mod list.
-Install the Infinite family separately|Use compatible files from the [mod releases](https://github.com/404Developer/infinite-mods/releases). Include Infinite API with any of Kinetic, Circuitry and Signals that are available for your build. In plain Hytale install them in the Mods folder under UserData, then enable them in the world’s Mods tab.
-Share a setup|From the instance, export an *.infpack* and review which mods and configs it includes. Install a received pack by opening that file, or use Browse modpacks to install from a link or pack folder. Check the selected instance before pressing Play.
+Create a workspace|For a custom setup use *New instance* in the selector beside *Play*. For a received ~.infpack~, install the file directly in Hytale: Infinite. This creates and selects a new instance. Leave your main worlds in their original instance.
+Add one mod at a time|For a custom instance, open the gear beside *Play* and browse CurseForge. Select a compatible file and check its dependencies. If browsing asks for a key, use Library → Settings → CurseForge and keep your key private. Follow any manual download prompt in Infinite. For individual [Infinite mod releases](https://github.com/404Developer/infinite-mods/releases), include the matching Infinite API and use the custom instance’s mod list.
+Use a local preview|Open the intact ~.infpack~ with Hytale: Infinite, check the filename in *Modpacks* and choose *Install*. Alternatively, select *Browse modpacks → Install from elsewhere → From a .infpack file…* and pick the file. Follow the [Stowage playtest](#guide/stowage-playtest) for the seven-mod and eight-mod choices.
+Share a setup|From the instance, export an ~.infpack~ and review which mods and configs it includes. For links or pack folders, use *Browse modpacks*. After installation, *Go play* closes the installer. Check the selected instance and press *Play* in Hytale: Infinite.
 !Need a dependency?|Open the affected mod’s details. Match its version to both your Hytale build and the other Infinite mods. Avoid installing two copies of Infinite API.`,
   )
 
@@ -45,7 +45,7 @@ Share a setup|From the instance, export an *.infpack* and review which mods and 
     'Troubleshooting',
     'Trace a stalled build from the source to the output.',
     `
-The pack will not start|Check that the official launcher can install and sign in to Hytale. Finish any sign-in prompt there. Close existing sessions and retry from Infinite. If an update blocked a mod, check the pack update and test a new world before using the old one.
+The pack will not start|Close the game and wait for the session to finish in Hytale: Infinite. Check the instance beside *Play*. For the [Stowage playtest](#guide/stowage-playtest), use Hytale 0.8.3 with the complete preview and a new disposable world. Press *Play* in Infinite and complete any official sign-in prompt it opens.
 The item is missing|Check the instance, mod list and world settings. Some entries describe newer development builds. For alternate methods open the item and compare the station and category under *How to make it*. Creative sources can stop when an Adventure player joins.
 The machine never starts|Right-click the controller with the @Infinite_Probe. Finish its outline, then check the rotating shaft or incoming cable. A lit wire often pauses an electric machine or opens a clutch. Disconnect the signal for a test. Keep both ends of long lines near players.
 It stops partway through|Clear all output trays, including space for possible extra products. Empty liquid outlets. Look for a blocked movement path or a mismatched sample. Try one complete batch, using the exact ingredients, heat level and order on the recipe page.

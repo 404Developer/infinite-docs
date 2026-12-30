@@ -91,7 +91,7 @@ for (const [title, rows] of sections) {
 }
 
 output.push('', '## Record a trial', '',
-  'Record the check ID, item or recipe path, both build revisions, server and asset versions, client or simulation, and any access restrictions. Give the steps, expected and observed quantities before and after restart, and a log or screenshot. Record remaining gaps even when a step passes.',
+  'For a [launcher playtest](Stowage.md#install-the-playtest-in-hytale-infinite), record the .infpack filename and instance name. Record the check ID, item or recipe path, both build revisions, server and asset versions, client or simulation, and any access restrictions. Give the steps, expected and observed quantities before and after restart, and a log or screenshot. Record remaining gaps even when a step passes.',
   '',
   'For shared storage, count each backing store once. Repeat a confirmation, change permissions during the preview and check for missing or duplicated items. For large networks, compare idle and busy runs at 1, 64 and 256 stores.',
   '',

@@ -6,7 +6,7 @@ A searchable handbook for players of [Hytale: Infinite](https://github.com/404De
 
 **[Rootstock v0.9.0](Rootstock.md)** · [Getting started](Rootstock.md#your-first-field) · [Crop growth](Rootstock.md#water-and-growth) · [Calculator](#rootstock) · [Living gear](Rootstock.md#living-gear)
 
-**[Stowage · Unreleased](Stowage.md)** · [First trip](Stowage.md#your-first-trip-home) · [Recipes](Stowage.md#workbench-recipes) · [Compatibility](Stowage.md#compatibility) · [For mod authors](Stowage-API.md)
+**[Stowage · Unreleased](Stowage.md)** · [Install the playtest](Stowage.md#install-the-playtest-in-hytale-infinite) · [First trip](Stowage.md#your-first-trip-home) · [Recipes](Stowage.md#workbench-recipes) · [Compatibility](Stowage.md#compatibility) · [For mod authors](Stowage-API.md)
 
 ![Infinite Field Guide with Rootstock and the earlier chapters](preview.png)
 
@@ -48,8 +48,11 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 
 [Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. The [standard workshop](Stowage.md#compatibility) passed validation and reload with a matching 0.8.3 server and assets. The [partner workshops](Stowage.md#partner-workshops) used headless servers. Physical clients and populated multiplayer servers still need checks.
 
+Open the intact `.infpack` with **Hytale: Infinite** on Hytale 0.8.3. Install it as a new instance, check the selected name, press **Play** in Infinite and start a new disposable world. Complete any official sign-in prompt that Infinite opens. Use `Infinite-Stowage-playtest.infpack` for seven mods or `Infinite-Stowage-Lattice-playtest.infpack` for eight.
+
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 
+- [Install the playtest](http://127.0.0.1:4173/#guide/stowage-playtest) shows the [launcher controls](Stowage.md#install-the-playtest-in-hytale-infinite) and links to [builds and pack IDs](Stowage-API.md#builds-and-pack-ids).
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
 - [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 216 unreleased items and 172 recipes by group, item or ingredient.
 - [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.
@@ -111,7 +114,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The thirty-nine Stowage pages bring the guide total to 177. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The forty Stowage pages bring the guide total to 178. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 

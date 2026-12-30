@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*39 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*40 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*177/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*178/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -1115,7 +1115,8 @@ test('local Stowage chapter links, heading anchors and offline guide routes reso
       }
       const target = files.get(path || name) ?? readFileSync(path, 'utf8')
       if (anchor) {
-        const headings = [...target.matchAll(/^#+ (.+)$/gm)].map(match => match[1].toLowerCase().replaceAll(' ', '-'))
+        // GitHub drops the colon in the launcher name when forming the heading anchor.
+        const headings = [...target.matchAll(/^#+ (.+)$/gm)].map(match => match[1].toLowerCase().replaceAll(':', '').replaceAll(' ', '-'))
         assert.ok(headings.includes(anchor), name + ' → ' + url)
       }
     }
