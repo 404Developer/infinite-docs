@@ -39,6 +39,24 @@ test('the .4 player files each pair with a distinct server archive of the same b
   }
 })
 
+test('the .4 last-bar check separates the two-player instructions from scripted results', () => {
+  const source = 'https://github.com/404Developer/infinite-mods/blob/4a8183b325e4c7fae1d145c76096d71c43dd4b5d/docs/stowage/network-trials.md'
+  for (const [file, id] of [['Stowage.md', 'compatibility'], ['Stowage-API.md', 'api']]) {
+    const markdown = readFileSync(file, 'utf8')
+    const html = article(byGuide.get('stowage-' + id))
+    for (const anchor of ['two-players-and-the-last-copper-bar', 'preview-4']) {
+      const url = source + '#' + anchor
+      assert.ok(markdown.includes('](' + url + ')'), file)
+      assert.ok(html.includes('href="' + url + '"'), id)
+    }
+    for (const text of [plain(markdown), plain(html)]) {
+      assert.match(text, /Two players and the last copper bar.*Return Tag.*1 out.*Blank Fitting.*Confirm transfer.*Things changed.*0 out.*pack should stay empty.*one fitting and no copper/s)
+      assert.match(text, /Scripted \.4 results.*18 scripted races.*exactly one winner.*test-only provider Trial:Interop.*Live multiplayer and other providers still need testing/s)
+    }
+  }
+  assert.equal(search('last copper bar')[0].href, '#guide/stowage-compatibility')
+})
+
 test('the menu and held Rover walkthrough asks for a .4 client check and scopes earlier Windows evidence', () => {
   for (const text of players) {
     assert.match(text, /0\.0\.10-stowage\.4 menu and Rover changes still need a client test.*native dropdown.*Circuitry machine.*Motor Speed.*Glyph screen.*Lattice.*terminal navigation icons/s)

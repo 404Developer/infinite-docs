@@ -154,7 +154,7 @@ export function rich(text, guide) {
     // Parse both together so a multiplication sign in a command stays literal.
     .replace(/~([^~]+)~|\*([^*]+)\*/g, (_, keys, bold) =>
       keys ? guideInput(keys, guide) : '<strong>' + bold + '</strong>')
-    .replace(/\[([^\]]+)\]\((#[\w/-]+|https:\/\/[\w./-]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\[([^\]]+)\]\((#[\w/-]+|https:\/\/[\w./-]+(?:#[\w-]+)?)\)/g, '<a href="$2">$1</a>')
 }
 export const crumbs = (...steps) =>
   '<nav class="crumb" aria-label="Breadcrumb">' +
