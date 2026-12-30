@@ -270,6 +270,7 @@ try {
     if (id === 'harvest') assert.match(await page.locator('article').innerText(), /bonus seed.*117 base crops.*eight Glyph Paper.*three Glyph Ink.*28b66017c.*124 crops.*counted the harvest once/s)
     if (id === 'recovery') assert.match(await page.locator('article').innerText(), /27-slot.*five Copper Bars.*Iron Pack.*whole save.*fresh copy.*original JARs.*16 boots/s)
     if (id === 'interop') {
+      assert.match(await page.locator('article').innerText(), /Count three forms.*107 loose pearls.*26 whole bundles.*eight whole caskets.*640 overlapping orders.*2,048 pearls/s)
       assert.match(await page.locator('article').innerText(), /Charge the metered lens.*initial 512 E.*12,037 E.*4,100 mB.*6,675 E/s)
       assert.match(await page.locator('article').innerText(), /one Copper Bar.*725 mB.*Trial:Brine.*544.*Trial:Input.*13 base units.*172 Stowage Workbench/s)
       const baseline = page.locator('.stowageManifest')
@@ -333,7 +334,11 @@ try {
       assert.match(await page.locator('article').innerText(), /Rain on Canvas.*Hearth Embers.*Pebble Shore.*Play.*Pause.*Resume.*Restart.*Shuffle.*ten blocks.*two simulated players/s)
       assert.equal(await page.locator('audio, video, embed, iframe').count(), 0)
     }
-    if (id === 'shared') assert.match(await page.locator('article').innerText(), /Copy code.*64 drawers.*Reset channel.*Channels\.bson.*Needs backup recovery.*Channels\.bson\.session.*Never delete.*second endpoint/s)
+    if (id === 'shared') {
+      const article = await page.locator('article').innerText()
+      assert.match(article, /Copy code.*64 drawers.*Reset channel.*Channels\.bson.*Needs backup recovery.*Channels\.bson\.session.*Never delete.*second endpoint/s)
+      assert.match(article, /version 1 save.*successful change.*Channels\.bson\.receipt.*clean stop.*Stop and preserve.*temporary files.*Restore a separate copy.*Check both ends/s)
+    }
     if (id === 'fittings') assert.match(await page.locator('article').innerText(), /Exact stack.*Outer pack.*Pick up in child first/s)
     if (id === 'drawers') assert.match(await page.locator('article').innerText(), /82 bars.*81 bars.*4,096 Harnesses.*2,575 combinations.*539 pearls.*203 and 220 mB.*Confirm discard/s)
     if (id === 'stores') {
@@ -395,6 +400,7 @@ try {
   await page.locator('.stowageChecks').first().waitFor()
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
+  assert.match(await page.locator('article').innerText(), /ChannelFiles.*actual bytes.*before calling the payer.*reverse order.*Channels\.bson\.receipt.*ChannelFaultChecks/s)
   assert.equal(await history.evaluate(el => el.open), false)
   assert.match(await page.locator('article').innerText(), /ServiceDose.*ExperienceProvider\.Liquid.*FluidPort\.balance.*absolute.*FaceCells.*PausedPorts.*1,800 observed edits.*stowageLatticeInterop/s)
   assert.match(await page.locator('article').innerText(), /ItemPort\.stockStamp\(\).*dynamic\(\).*WorkOrder.*CraftRecipeEvent\.Pre.*SupplySeed/s)

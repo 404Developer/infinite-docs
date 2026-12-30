@@ -112,6 +112,13 @@ test('drawer states validate every readout but only illustrate the selected exam
   assert.deepEqual(output('stowage/ReadLevel8.png'), render)
   assert.throws(() => output('stowage/ReadPair99.png'), { code: 'ENOENT' })
   assert.equal(run('--check').status, 0)
+  // A compact state uses the same model and texture as the original definition.
+  for (const [state, visual] of Object.entries(states))
+    visual.State = { Definitions: { [state]: '*Stowage_Drawer_State_Definitions_' + state } }
+  write(path, JSON.stringify(item))
+  const compact = run('--check')
+  assert.equal(compact.status, 0, compact.stderr)
+
   delete states.ReadPair99
   write(path, JSON.stringify(item))
   assert.match(run('--check').stderr, /Pair99 readout model/)

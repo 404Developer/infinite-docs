@@ -70,7 +70,7 @@ After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unr
 - [Chests, barrels, drawers and trunks](http://127.0.0.1:4173/#guide/stowage-stores) covers [conversion](Stowage.md#convert-a-small-chest), [joining, sorting, packing and port settings](Stowage.md#local-stores).
 - [Use the drawer front](http://127.0.0.1:4173/#guide/stowage-fronts) compares the original label textures and explains [one-item and stack transfers](Stowage.md#use-the-drawer-front).
 - [Link a storage wall](http://127.0.0.1:4173/#guide/stowage-network) shows how to [mark drawers, bridge gaps and choose a port](Stowage.md#link-a-storage-wall).
-- [Shared storage](http://127.0.0.1:4173/#guide/stowage-shared) covers [Link Keys, Echo frequencies and backups](Stowage.md#share-one-inventory).
+- [Shared storage](http://127.0.0.1:4173/#guide/stowage-shared) covers [Link Keys and Echo frequencies](Stowage.md#share-one-inventory). The [recovery steps](Stowage.md#move-and-back-up-shared-stores) explain why the version 2 receipt stays with the ledger. See [shared stock and backups](Stowage-API.md#shared-stock-and-backups) before moving a save.
 - [Compacting drawers and Armoury](http://127.0.0.1:4173/#guide/stowage-drawers) explains [metal forms](Stowage.md#compacting-drawers-and-armoury), [capacity and utilities](Stowage.md#drawer-capacity-and-utilities).
 - [Personal settings and Store Cards](http://127.0.0.1:4173/#guide/stowage-settings) explains [personal overrides and sharing a preset](Stowage.md#personal-settings-and-store-cards).
 - [Test a chest with a friend](http://127.0.0.1:4173/#guide/stowage-coop) is a [short two-player check](Stowage.md#test-a-chest-with-a-friend) for searches, competing withdrawals and reconnects.
@@ -85,7 +85,7 @@ After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unr
 - [Partner workshop](http://127.0.0.1:4173/#guide/stowage-partners) follows a filtered delivery, compares drawer signals and checks the Command Relay restrictions.
 - [Harvest and seed returns](http://127.0.0.1:4173/#guide/stowage-harvest) covers the 117 base crops, a shared five-bed row and the seven optional Lattice crops.
 - [Cases and recovery](http://127.0.0.1:4173/#guide/stowage-recovery) explains portable storage and how to restore a complete save.
-- [Independent add-ons](http://127.0.0.1:4173/#guide/stowage-interop) shows which transfers, claims and definitions the Trial plug-in exercised.
+- [Independent add-ons](http://127.0.0.1:4173/#guide/stowage-interop) covers transfers, claims and the Trial plug-in’s [three-form pearl recipe](Stowage.md#test-an-add-on-against-stowage).
 - [Preview checklist](http://127.0.0.1:4173/#guide/stowage-coverage) lets you search [45 gameplay groups and 18 trials](Stowage-Coverage.md) by code, family or progress.
 - [Compatibility](http://127.0.0.1:4173/#guide/stowage-compatibility) lists the tested builds, server results and limits for each of the 18 trials.
 - [For mod authors](http://127.0.0.1:4173/#guide/stowage-api) covers item and fluid ports, [catalogue change notifications](Stowage-API.md#watch-a-catalogue), portable storage and [processing and supply](Stowage-API.md#processing-and-supply).

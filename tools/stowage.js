@@ -182,6 +182,8 @@ function readItem(id) {
     const appearances = block.State?.Definitions ?? {}
     if (key === 'Drawer' && Object.keys(appearances).some(name => name.startsWith('Read')))
       checkReadouts(appearances)
+    // Compact states point back to themselves through a child State.Definitions.
+    // Read each visual once from the block, without following those references.
     for (const [state, visual] of Object.entries(appearances)) {
       checkVisuals(visual, id + ' state ' + state)
       // The art generator renders selected finishes as <item>_<shape>_<body>_<trim>.

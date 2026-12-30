@@ -973,17 +973,25 @@ Filter the [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) by 
 
 **Detach or retire.** **Clear tool** erases the saved code. To unlink stores, empty the group and confirm **Detach** on secondary views before the primary. To retire the whole empty group, confirm **Reset channel** at the primary. Choose **Clear retired** on the remaining shells. If a store says **Offline or retired**, check the server data before clearing anything.
 
-**Back up the channel.** Stop the server. Back up **Channels.bson** from the Stowage plugin data folder together with all worlds and player data. After a failed save, restore the matching set together. A world backup alone can miss the shared stock.
+**Back up the channel.** Stop the server before upgrading. The `Channels.bson` ledger stores shared inventories and their views. Keep the entire Stowage folder with all worlds and player data, other plug-in directories, configuration and matching mods. Use one server per save on a filesystem that supports atomic replacement in the same directory. Keep live file synchronisers away. If recovery is needed, restore the matching set.
 
-**Read the warning.** **Needs backup recovery** means the server cannot confirm that the channel and its other inventories were saved together. It keeps affected groups closed. A damaged marker or unreadable ledger closes all shared stock. An unavailable link cannot be reset or cleared as retired.
+**Upgrade a version 1 save.** Opening a menu leaves the old ledger untouched. The first successful change upgrades it to version 2. Keep `Channels.bson.receipt` even after a clean stop. It checks the ledger and session state. It contains no items and cannot rebuild a lost balance.
 
-**Save both files.** Stop the server and preserve the whole interrupted save, including `Channels.bson` and `Channels.bson.session`. The second file records channel IDs while the server runs. Never delete it to reopen stock. A later clean shutdown preserves earlier warnings.
+**Check before paying.** A preview does not reserve stock. Linking another view can invalidate it even if the count stays the same. The server checks the saved files before changing them and verifies the new files before asking for payment. If the files cannot be prepared, no payment is requested. When payment is refused, the server tries to undo the edit. If the outcome is uncertain, stop trading and recover the save before trying again.
 
-**Restore the group.** In a separate instance restore complete directories from the same clean backup, including worlds, players, plug-in data, configuration and matching mods. Restoring just the ledger risks paying twice or losing stock. Check the primary, a second endpoint and the player inventories against that backup before reopening. The backup returns the whole save to its timestamp.
+**Read the warning.** **Needs backup recovery** keeps interrupted channels closed. Other groups can still work. A damaged marker, unreadable ledger or missing or mismatched version 2 receipt closes the whole bank, including existing pipe connections. **Reset channel** and **Clear retired** cannot unlock it.
+
+**1. Stop and preserve.** Keep the whole interrupted save, including the entire plug-in folder and temporary files. `Channels.bson.session` lists channel IDs touched this session or still awaiting recovery. A clean stop removes only this session’s marks. The file can then be absent if there are no earlier warnings. Never delete or edit the marker or receipt to reopen stock.
+
+**2. Restore a separate copy.** Restore complete directories from one clean shutdown on a separate instance with the same mods and configuration. Overlaying files can leave a stale marker. Restoring only the ledger can duplicate a paid item or lose it.
+
+**3. Check both ends.** Compare the primary, a second endpoint and player inventories with the backup before reopening the world. All players and worlds return to the backup time. The receipt cannot detect a complete older save whose files agree.
 
 **Recognise an interrupted transfer.** In a six-boot test, two worlds exchanged a Copper Bar each way for 256 rounds. A final withdrawal reduced the Echo balance from ten to seven before the server process was stopped abruptly. Both drawers refused transfers on the next two starts. Only that channel was quarantined. An unrelated chest still paid out one bar and reopened with eleven. The shared pack kept twelve.
 
 **Check the restored copy.** The complete stopped backup restored ten bars in the Echo drawers, twelve in the chest and twelve in the pack. Taking one bar in the second world left nine visible from both drawers through another restart. This tests a stopped process. Failed drives and incomplete backups remain untested.
+
+**Compare the file trial.** In a separate test, a missing marker, a same-length older ledger and a truncated receipt each blocked new and existing ports in both worlds. Starting without the receipt also kept the bank closed. One pack withdrawal had already succeeded. After exact restoration the pack, controller and remote Echo each paid out one more bar. That left nine bars in the Echo, eleven in the chest and ten in the pack after restart.
 
 A [storage wall](#link-a-storage-wall) can reach several different trays. Two views of the same shared tray count once. Choose **Shared storage** in the [workshop](http://127.0.0.1:4173/#guide/stowage-recipes) for the Link Key and Echo Drawer recipes. For [liquids](#cisterns-and-fluid-drawers), use separate tanks and fluid connections.
 
@@ -1419,6 +1427,8 @@ Carry each filled container separately. The figures show the individual test loa
 
 **Roll back the whole save.** Restore the complete pre-upgrade backup with its original JARs. The rollback trial reopened a copy made before the upgrade. Opening an upgraded world with older JARs remains untested.
 
+**Check shared stock first.** Follow the [shared storage recovery steps](#move-and-back-up-shared-stores) before changing a linked store. Keep the version 2 receipt with the ledger even after a clean shutdown. At 76e94cec9 the 16-boot copied-save trial repeated the upgrade, individual removals and restorations, and rollback with the original six JARs.
+
 **What the server tested.** At 957039c62 the migration trial used 16 boots. It verified the six original Infinite 0.9.0 JARs from pack 0.0.10, seeded native chests and upgraded a copy. It removed and restored Kinetic, Circuitry, Signals, Rootstock, Glyph and the test-only Trial plug-in on separate copies. A separate 18-boot trial at 918c8b774 also removed and restored Lattice. The stamped Basic Card and the optional crop recipes returned. See [add-on checks](#test-an-add-on-against-stowage) for the items and recipe tests.
 
 ### Test an add-on against Stowage
@@ -1459,6 +1469,14 @@ Stowage receivers after the Trial exchanges. Brine stays in a separate drawer. T
 
 **Check a changed price on Lattice.** In the separate network trial, 16 bundles and three loose pearls counted as 67 pearls. Removing the recipe and installing a five-for-one replacement could not reprice them. Taking three pearls and restoring the original four-for-one recipe left 16 bundles. Two quotes after restart paid out 64 pearls only once.
 
+**Count three forms.** In a separate Lattice trial at 3d0541d00, the test plug-in exchanged four loose pearls for one bundle and three bundles for one casket. Three pearls, five bundles and seven caskets paid for 107 pearls in each of two stores. Read each balance as 107 loose pearls, 26 whole bundles or eight whole caskets. Never add the three readings.
+
+**Compare the two stores.** A three-front Compacting Drawer and a Gold Barrel with Compression each had a direct Storage Bus and a controller route. Both routes together listed 107 pearls once per store. Across 640 overlapping orders per boot, a withdrawal reduced the other quote. Returning the paid value restored each balance to 107 through restart.
+
+**Change the last price.** Removing the recipe or raising the casket cost from three bundles to four left the drawer’s loose pearls available. The barrel closed the affected Compression slots until the original recipe returned. This result covers the Trial items only.
+
+**Follow the separate Hopper.** An Advanced Hopper skipped seven Copper Ore. The first boot delivered 512 pearls and left 544 waiting in a full destination. After restart the run finished with all 2,048 pearls delivered once and none waiting.
+
 **Time a Hopper delivery.** Fit a Gold Barrel with Stack 4, Advanced Compactor and Advanced Hopper. Pull pearls from above and send only bundles down, 16 items every ten ticks. Put seven copper ore ahead of 343 pearls. At four pearls per bundle the Trial Bench below takes 68 bundles in four stacks of 17. The barrel keeps 17 bundles and three loose pearls. The ore stays put.
 
 **Make space after restart.** Remove seven bundles from the bench. The Hopper fills just those spaces, leaving ten bundles and three loose pearls in the barrel.
@@ -1494,32 +1512,36 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 These **18 checks** cover matching Hytale 0.8.3 server files and assets. Verified covers the stated headless result on the named build. Limited identifies a test fixture or a known restriction. The next check for each result is in the checklist. None establishes physical client support.
 
-See the [drawer controls](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/README.md#use-the-drawer-front), [carrier trial](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/WILDS.md#evidence) and [natural terrain results](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PERSONAL.md#natural-terrain) at bc76bc0c5. The [combined relay rules](https://github.com/404Developer/infinite-mods/blob/66bf52adf3465616f21d29a893b7e1fc82280b85/mods/signals/src/main/java/com/hytaleinfinite/signals/SignalSettings.java) are from 66bf52adf.
+See the [drawer controls](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/README.md#use-the-drawer-front), [carrier trial](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/WILDS.md#evidence) and [natural terrain results](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/PERSONAL.md#natural-terrain) at bc76bc0c5. The [combined relay rules](https://github.com/404Developer/infinite-mods/blob/66bf52adf3465616f21d29a893b7e1fc82280b85/mods/signals/src/main/java/com/hytaleinfinite/signals/SignalSettings.java) are from 66bf52adf.
 
-The pack column describes the release. The build column identifies the development run. The [two-player check](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PLAYTEST.txt) uses a fresh chest. See [moving liquid stores](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/COLUMNS.md) and [drawer fittings](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/WORKSHOP.md) for the live line.
+The pack column describes the release. The build column identifies the development run. The [two-player check](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/PLAYTEST.txt) uses a fresh chest. See [moving liquid stores](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/COLUMNS.md) and [drawer fittings](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/WORKSHOP.md) for the live line.
 
-Try [personal services](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/SERVICES.md) and [processing](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PROCESSING.md) on that build. See the [personal pack tests](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PERSONAL.md), [network tests](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/NETWORKS.md), [family workshop](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/bc76bc0c5159cb20917e435ceafc704481ee3f82/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/b61ab14de79bde1c2ec74e7fade1faec1c3ebfe1/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
+Try [personal services](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/SERVICES.md) and [processing](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/PROCESSING.md) on that build. See the [personal pack tests](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/PERSONAL.md), [network tests](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/NETWORKS.md), [family workshop](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/b61ab14de79bde1c2ec74e7fade1faec1c3ebfe1/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested build | Status |
 | --- | --- | --- | --- | --- |
 | I01 | Stowage with only Infinite API | Infinite API 0.9.0 | Solo · c8c18b197 | Verified |
 | I02 | Native containers and third-party ports | Hytale 0.8.x, add-ons separate | Trial · c8c18b197 | Verified |
 | I03 | Custom variants, fluids and recipes | Separate add-ons | Trial · c8c18b197 | Limited |
-| I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | Family · c8c18b197 | Verified |
-| I05 | Circuitry pipes, power and readings | 0.9.0 | Family · c8c18b197 | Verified |
-| I06 | Signals automation and fill levels | 0.9.0 | Family · c8c18b197 | Verified |
-| I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | Crops · c8c18b197 + 918c8b774 | Verified |
+| I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | Family · 76e94cec9 | Verified |
+| I05 | Circuitry pipes, power and readings | 0.9.0 | Family · 76e94cec9 | Verified |
+| I06 | Signals automation and fill levels | 0.9.0 | Family · 76e94cec9 | Verified |
+| I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | Crops · 76e94cec9 + 918c8b774 | Verified |
 | I08 | Glyph Terminal, Display and Rover | 0.9.0 | Glyph · 04b238a72 | Verified |
-| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · c8c18b197 | Limited |
-| I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | Migration · 957039c62 + 918c8b774 | Limited |
+| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · 76e94cec9 | Limited |
+| I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | Migration · 957039c62 + 918c8b774 + 76e94cec9 | Limited |
 | A01 | Lattice storage bus and overlapping views | Outside the pack | Routes · 28b66017c + 918c8b774 + b61ab14de | Verified |
 | A02 | Drawer and cell priority | Outside the pack | Routes · 28b66017c + 918c8b774 + b61ab14de | Verified |
 | A03 | Filtered imports and exports | Outside the pack | Routes · 28b66017c + 918c8b774 + b61ab14de | Verified |
 | A04 | Crafting reservations and cancellation | Outside the pack | Network · 918c8b774 | Verified |
-| A05 | Compacting and shared balances | Outside the pack | Chain · 918c8b774 + b61ab14de | Verified |
+| A05 | Compacting and shared balances | Outside the pack | Chain · 918c8b774 + b61ab14de + 3d0541d00 | Verified |
 | A06 | Fluid drawers and cisterns | Outside the pack | Routes · 28b66017c + 918c8b774 + b61ab14de | Verified |
 | A07 | Loss of power or access | Outside the pack | Access · f2c1db4e4 | Verified |
 | A08 | Simultaneous requests and large networks | Outside the pack | Scale · 114209113 + 804b7f212 | Verified |
+
+**Shared storage recovery.** The unreleased 216-item workshop at 76e94cec9 passed the strict seven-mod server run on matching Hytale 0.8.3 files, including restart. A copied save passed 16 boots through upgrade, individual partner removal and restoration, and rollback. See the [operator steps](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/NETWORKS.md#interrupted-shared-saves), [file checks](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/mods/stowage/src/inventoryChecks/java/com/hytaleinfinite/stowage/ChannelFaultChecks.java) and [two-world recovery test](https://github.com/404Developer/infinite-mods/blob/76e94cec958dc95ce37178ed57bcb75e7f0b507c/tools/selftest/src/main/java/com/hytaleinfinite/selftest/StowageRecovery.java) for separate recovery cases.
+
+**Three-form add-on trial.** On the separate combined build at 3d0541d00, [PartnerPearls](https://github.com/404Developer/infinite-mods/blob/3d0541d006c3d3d2a3196085a89b5c885903b65b/tools/selftest/src/main/java/com/hytaleinfinite/selftest/PartnerPearls.java) and [LatticePartnerTests](https://github.com/404Developer/infinite-mods/blob/3d0541d006c3d3d2a3196085a89b5c885903b65b/tools/selftest/src/main/java/com/hytaleinfinite/selftest/LatticePartnerTests.java) checked one test recipe at 4:1 then 3:1. Each store retained 107 pearls through competing orders and restart. Other providers, graphical clients and real multiplayer sessions remain open.
 
 **Physical fronts and field kit.** The unreleased 216-item workshop at bc76bc0c5 uses matching Hytale 0.8.3 files. The server checked single items, stacks and claims on a four-part Drawer and rotated a Limited Barrel through all four directions. On a wall of 256 drawers, two simulated viewers saw 42 complete panels. Try the controls and label alignment on a graphical client.
 
