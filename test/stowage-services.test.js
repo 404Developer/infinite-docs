@@ -37,6 +37,14 @@ test('each illustrated draw pays whole points and keeps one Rootstock balance', 
   assert.match(checklistResults('liquid XP'), /U10 .*Rootstock.*10 and 7 mB/s)
 })
 
+test('both saved balance sections link to the six-step Rootstock XP check', () => {
+  const url = 'https://github.com/404Developer/infinite-mods/blob/adecde0b6c347ddfacb1d4feb403eb66d41cc080/mods/stowage/SERVICES.md#check-a-rootstock-transfer-after-restart'
+  const markdown = field.split('**Check a saved balance.**')[1].split('\n')[0]
+  const html = page('liquid-xp').split('<h2>Check a saved balance</h2>')[1].split('</section>')[0]
+  assert.ok(markdown.includes('[six-step Rootstock XP check](' + url + ')'))
+  assert.ok(html.includes('href="' + url + '">six-step Rootstock XP check</a>'))
+})
+
 test('author examples settle a complete quote and keep consent on a single account', () => {
   for (const text of authors) {
     assert.match(text, /ServiceDose.*FOOD.*HEALTH.*STAMINA.*0\.2 seconds.*empty vessel.*Registrations\.undo.*ServiceDose\.register/s)

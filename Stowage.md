@@ -541,7 +541,7 @@ Use an Experience Pump and one compatible tank to save spare points or reach a t
 
 **Authorise one tank.** Choose **Enable auto** then **Confirm auto**. Follow the [personal service rules](#feeding-and-consumables). Losing access, replacing the tank or changing a column member stops transfers. Use **Stop other host** to clear the old binding before authorising the new one.
 
-**Check a saved balance.** In a separate Rootstock trial, 1,040 points remained in a capsule, 27 on the player, 1,050 mB under the barrel and 280 mB in the pack. At 10 mB per point those amounts account for the original 1,200 points after restart. See the [independent add-on](#test-an-add-on-against-stowage) for a seven-mB example.
+**Check a saved balance.** In a separate Rootstock trial, 1,040 points remained in a capsule, 27 on the player, 1,050 mB under the barrel and 280 mB in the pack. At 10 mB per point those amounts account for the original 1,200 points after restart. Follow the [six-step Rootstock XP check](https://github.com/404Developer/infinite-mods/blob/adecde0b6c347ddfacb1d4feb403eb66d41cc080/mods/stowage/SERVICES.md#check-a-rootstock-transfer-after-restart) to compare your balances after each transfer. See the [independent add-on](#test-an-add-on-against-stowage) for a seven-mB example.
 
 **No tank offer?** An ordinary pipe connection alone cannot settle a player payment. Check the tank, the filter, the provider and both permissions. For capsule use or Mending, choose an [item mode](#store-experience-and-mend-gear).
 
