@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { byGuide } from '../src/catalog.js'
+import { byGuide, search } from '../src/catalog.js'
 import { article } from '../src/pages.js'
 import { stowageItems } from '../src/stowage.js'
 import { checklistResults } from '../src/stowage-checklist.js'
@@ -43,6 +43,28 @@ test('the six-boot backup and file fault trials have distinct endpoints and limi
     assert.match(text, /six boots.*separate fault trial.*cached and fresh routes.*before payment.*previews and transfers failed.*four bars moved.*9, 11 and 10.*partial backups/s)
   assert.match(checklistResults('Channels.bson.receipt'), /N05 .*first paid change.*blocked the version 2 bank/s)
   assert.match(checklistResults('16-boot repeat'), /I10 .*76e94cec9/s)
+})
+
+test('the developer backup guide links both suites and makes the expected refusals searchable', () => {
+  const source = 'https://github.com/404Developer/infinite-mods/blob/17378d99fee5a708940518b7f24b81d18bd326aa/mods/stowage/NETWORKS.md'
+  const command = '.\\gradlew.bat selfTest -PkineticTest=stowageFileFaults'
+  const live = 'Stowage channel files unavailable or changed. Transfers suspended.'
+  const cold = 'Cannot load Stowage channels. Preserving the original file.'
+  for (const anchor of ['reproduce-an-interrupted-save', 'test-a-damaged-shared-save']) {
+    assert.ok(authors[0].includes('](' + source + '#' + anchor + ')'))
+    assert.ok(authors[1].includes('href="' + source + '#' + anchor + '"'))
+  }
+  for (const text of authors) {
+    const backup = text.split('Back up shared data')[1].split('Recovery from partial backups')[0]
+    const plain = backup.replace(/<[^>]*>|\x60/g, '')
+    assert.ok(plain.includes(command))
+    assert.match(plain, /own stopped backup and disposable copy.*no player save.*affected files untouched/s)
+    assert.ok(plain.includes(live + ' three times in stowageFileFaultsProbe.log'))
+    assert.ok(plain.includes(cold + ' once in stowageFileFaultsBlocked.log'))
+    assert.match(plain, /independently checked.*receipt.*ledger and session marker.*seven-mod \.4 preview/s)
+  }
+  for (const term of [command, 'stowageFileFaults', live, cold, 'Transfers suspended', 'Cannot load Stowage channels'])
+    assert.equal(search(term)[0].href, '#guide/stowage-api', term)
 })
 
 test('the Trial chain quotes alternative forms once per store across a restart', () => {
