@@ -122,6 +122,8 @@ try {
   assert.match(playtest, /Creative Crossroads.*Creative search.*Field Chest.*Secondary.*27-slot Field Pack/s)
   assert.match(playtest, /0\.0\.10-stowage\.2.*27 cargo spaces.*belt without red crosses.*64 empty Field Chests.*left 63.*Fittings and Back.*second opening worked/s)
   assert.match(playtest, /0\.0\.10-stowage\.3 defaults to I for Open Pack, L for Toggle Fitting and Y for Select Tool.*rebind saved shortcuts.*physical client test/s)
+  assert.match(playtest, /validated both archives offline.*0\.0\.10-stowage\.2 to 0\.0\.10-stowage\.3.*Only the Stowage JAR changed.*saves and settings.*pack IDs/s)
+  assert.match(playtest, /Pickup in the third hotbar slot.*Fittings.*Click Pickup on the hotbar.*Pause.*Back.*remove Pickup.*unused controls should disappear/s)
   assert.match(playtest, /one in the pack and seven.*Empty socket.*INSTALL A FITTING.*Press I.*L should ask.*Y should ask.*player saving disabled.*player saving enabled/s)
   await page.locator('article a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { name: 'Build the preview', exact: true }).waitFor()

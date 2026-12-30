@@ -70,6 +70,16 @@ test('launcher help, search and the preview checklist lead readers to the instal
     assert.match(text, /launcher playtest.*\.infpack filename and instance name/s)
 })
 
+test('the offline update kept both preview instances separate and preserved player data', () => {
+  for (const text of [install, preview, ...authors, read('Stowage-Coverage.md'), page('stowage-coverage')]) {
+    assert.match(text, /validated both archives offline.*updated each instance from .*0\.0\.10-stowage\.2.*to .*0\.0\.10-stowage\.3/s)
+    assert.match(text, /Only the Stowage JAR changed.*kept saves and settings.*rejected a switch between pack IDs/s)
+  }
+  assert.match(read('README.md'), /back up the world.*Update from file….*same pack.*kept saves and settings/s)
+  for (const query of ['Update Stowage', 'Stowage saves and settings', 'Pickup test'])
+    assert.equal(search(query)[0].href, link)
+})
+
 test('only the eight-mod preview has a confirmed Windows import and new-world activation', () => {
   for (const text of [field, page('stowage-compatibility'), ...authors])
     assert.match(text, /strict 0\.8\.3 server checks.*offline installer.*52 login asset packets/s)
@@ -79,7 +89,7 @@ test('only the eight-mod preview has a confirmed Windows import and new-world ac
   }
   for (const text of authors) {
     assert.match(text, /pack\.json.*Trial or SelfTest.*same pack ID.*published 0\.0\.10 pack/s)
-    assert.match(text, /accepted both packs offline.*preserved a save.*refused an update across pack IDs/s)
+    assert.match(text, /new worlds enabled seven or eight mods.*restored the original files/s)
     assert.match(text, /stowageLogin.*52 asset packets.*216 Stowage items.*packet contents.*still need gameplay tests/s)
   }
 })

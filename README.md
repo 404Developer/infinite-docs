@@ -52,6 +52,8 @@ In **Hytale: Infinite** on Windows, choose **Library → Browse modpacks → Fro
 
 Choose **Go play**, check for **7/7 mods** or **8/8 mods** with Lattice, then press **Play** in Infinite. Complete any official sign-in prompt it opens and start a new disposable world on Hytale 0.8.3. For restart tests use a dedicated world with player saving enabled. The prebuilt Creative Crossroads hub does not save players.
 
+To update a `.2` preview, back up the world and choose **Instance → Update from file…** for the same pack. Offline tests kept saves and settings for both previews. Install the other variant separately.
+
 Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. I and L still need a physical client test. Live multiplayer remains open.
 
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.

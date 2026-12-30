@@ -39,6 +39,7 @@ test('the .3 walkthrough checks the new shortcuts and keeps player saves out of 
     assert.match(text, /eight empty Field Chests.*27 cargo slots.*one socket.*nine packing list slots.*one in the pack and seven on the hotbar/s)
     assert.match(text, /Empty socket.*INSTALL A FITTING.*no paging arrows or blank buttons.*Back.*Close.*Press I.*one and seven/s)
     assert.match(text, /L should ask for a fitting in the first socket.*Y should ask for a .*Tool Selector/s)
+    assert.match(text, /Pickup in the third hotbar slot.*Fittings.*Click Pickup on the hotbar.*Pause.*Back.*remove Pickup.*unused controls should disappear/s)
     assert.match(text, /Leave simulation off in Creative Crossroads.*player saving disabled.*dedicated workshop world with player saving enabled/s)
   }
   assert.match(checklistResults('physical keyboard'), /B01 .*I and L/s)
@@ -63,7 +64,7 @@ test('the scripted eight-chest checks stay distinct from the physical Windows se
     assert.match(text, /BlockScreen\.HubInput.*owning world outside the write lock.*still being viewed.*Stowage\.ui/s)
     assert.match(text, /HubMenuTests.*simulated Creative player.*unacknowledged view.*Fittings.*Back.*pack held two and the hotbar six.*zero simulation steps/s)
     assert.match(text, /0\.0\.10-stowage\.3.*HubMenuTests.*unused controls.*page arrows.*amount controls.*Send.*Confirm/s)
-    assert.match(text, /INSTALL A FITTING.*scripted player.*on L and Y.*on I.*Installing Pickup.*Pause.*removing Pickup restored the hint/s)
+    assert.match(text, /INSTALL A FITTING.*scripted player.*on L and Y.*on I.*reopened .*Fittings.*clicked the third hotbar slot.*Installing Pickup.*Pause.*removing Pickup restored the hint.*unused controls were hidden/s)
   }
   assert.match(checklistResults('non-ticking hub'), /C01 .*stale click moved none/s)
 })
@@ -116,6 +117,19 @@ test('a loaded cartridge may leave old storage once and cannot be nested again',
     assert.match(text, /positive native container capacity.*Trial Satchel.*carried nor a placed pack.*17 North pearls.*seven South pearls.*providers and live multiplayer remain open/s)
   }
   assert.match(checklistResults('saved fluid cartridge'), /I09 .*17 North pearls.*other portable storage providers/s)
+})
+
+test('the two .3 walkthrough links accompany the hub checks and keep .2 restarts separate', () => {
+  for (const text of [field, page('compatibility'), ...authors]) {
+    const summary = plain(text)
+    assert.match(summary, /0\.0\.10-stowage\.2.*seven-mod workshop at 1cb569335.*after restart.*powered Lattice run at de02f0827.*after restart/s)
+    assert.match(summary, /0\.0\.10-stowage\.3.*cd6b7453a.*login and hub checks.*c3d9c8994.*isolated inventory checks.*packaged layout.*scripted player used I, L and Y.*physical client test/s)
+    for (const build of ['cd6b7453a', 'c3d9c8994']) {
+      const pin = new RegExp('/infinite-mods/blob/' + build + '[0-9a-f]{31}/mods/stowage/PLAYTEST\\.txt')
+      assert.match(text, pin)
+    }
+  }
+  assert.match(checklistResults('Clicking Pickup in the hotbar'), /C01 .*showed Pause.*empty socket hint/s)
 })
 
 test('hub, recipe and cartridge queries find the corresponding player and author pages', () => {
