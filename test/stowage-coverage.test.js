@@ -129,7 +129,7 @@ test('network trials separate powered routes from longer profiling and live chan
   assert.match(checklistResults('A04', 'Lattice'), /dough and an empty tankard to the drive/)
   assert.match(checklistResults('A05', 'Lattice'), /supply seeds stayed hidden.*Disposal barrel held 675.*preview and payment/s)
   assert.match(checklistResults('A07', 'Lattice'), /unload.*both bus directions.*19 copper/s)
-  assert.match(checklistResults('A08', 'Lattice', 'Under test'), /25e6786d8.*pipe.*Rover.*Return Tag.*CPU.*1, 64 and 256 stores.*720 changes.*control world.*populated servers/s)
+  assert.match(checklistResults('A08', 'Lattice', 'Verified'), /114209113.*18 races.*pipe.*Rover.*Return Tag.*CPU.*1, 64 and 256 stores.*claim.*1,800 edits.*restart.*populated servers/s)
   assert.match(checklistResults('', 'Lattice', 'Planned'), /No matches/)
   assert.match(checklistResults('Priority', 'Lattice', 'Verified'), /A02 · .*Priority/)
   assert.match(checklistResults('A06', 'Lattice', 'Verified'), /two faces.*1,250 mB.*2,640 mB.*1,960 mB/s)

@@ -704,8 +704,27 @@ function glyphExamples(programs) {
       </section>`)
 }
 
-export function article(g) {
+function guideSteps(g) {
   const steps = g.body.split('\n').map((line) => line.split('|'))
+  const render = rows => list(rows, ([title, text]) => {
+    if (title.startsWith('!')) return note(title.slice(1), rich(text, g))
+    if (title.startsWith('>'))
+      return (
+        '<div class="chain">' + list(text.split(' '), (id, n) => (n ? arrow : '') + itemLink(id)) + '</div>'
+      )
+    return '<section><h2>' + esc(title) + '</h2><p>' + rich(text, g) + '</p></section>'
+  })
+  if (!['stowage-compatibility', 'stowage-api'].includes(g.id)) return render(steps)
+
+  const start = steps.findIndex(([title]) => title === 'Workshop build')
+  const end = steps.findIndex(([title]) => title === 'What still needs testing?' || title === 'Reproduce the current races')
+  if (start < 0 || end <= start) return render(steps)
+  return render(steps.slice(0, start)) +
+    '<details class="stowageHistory"><summary>Earlier workshop and Lattice evidence' + icon('ChevronDown') +
+    '</summary>' + render(steps.slice(start, end)) + '</details>' + render(steps.slice(end))
+}
+
+export function article(g) {
   const family = guides.filter((x) => x.mod === g.mod),
     next = family[family.indexOf(g) + 1]
   return `<div class="wrap">${crumbs(['#guides', 'Guides'], [mods[g.mod] ? '#mod/' + g.mod : '#guides?mod=' + g.mod, modName(g.mod)], g.title)}
@@ -722,7 +741,8 @@ export function article(g) {
       ${g.id === 'stowage-compatibility' ? `<p>${esc(trialKey)}</p>
         <p>Try the ${link('#guide/stowage-partners', 'delivery bench')}, ${link('#guide/stowage-harvest', 'harvest run')},
         ${link('#guide/stowage-recovery', 'recovery steps')} or ${link('#guide/stowage-interop', 'add-on tests')}.
-        See the ${link('#guide/stowage-coverage', 'searchable checklist')} for remaining checks.</p>
+        See the ${link('#guide/stowage-coverage', 'searchable checklist')} for remaining checks and the
+        ${link('#guide/stowage-api', 'mod author notes')} for provider contracts.</p>
         ${list(stowageChecks, referenceTable)}
         <figure class="stowageWall">
         <img src="./stowage.svg" alt="One drawer holds 64 copper ore. A Store Controller would let a Lattice storage bus and a Glyph Link Port see the same 64." width="600" height="340">
@@ -761,14 +781,7 @@ export function article(g) {
       ${g.id === 'glyph-paint' ? glyphPaint() : ''}
       ${g.id === 'glyph-workshop' ? glyphWorkshop() : ''}
       ${g.id === 'glyph-runic' || g.id === 'glyph-relay' ? glyphRunicPair() : ''}
-      <div class="steps">${list(steps, ([title, text]) => {
-        if (title.startsWith('!')) return note(title.slice(1), rich(text, g))
-        if (title.startsWith('>'))
-          return (
-            '<div class="chain">' + list(text.split(' '), (id, n) => (n ? arrow : '') + itemLink(id)) + '</div>'
-          )
-        return '<section><h2>' + esc(title) + '</h2><p>' + rich(text, g) + '</p></section>'
-      })}</div>
+      <div class="steps">${guideSteps(g)}</div>
       ${g.id === 'rootstock' ? serverOptions() : ''}
       ${g.id === 'glyph' ? glyphAnimations() : ''}
       ${g.id === 'glyph-recipes' ? glyphBench() : ''}

@@ -76,6 +76,7 @@ After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unr
 - [Cisterns and Fluid Drawers](http://127.0.0.1:4173/#guide/stowage-liquids) explains [column capacity, channel selection and pipe faces](Stowage.md#cisterns-and-fluid-drawers).
 - [Move a column intact](http://127.0.0.1:4173/#guide/stowage-columns) walks through [tape costs, deployment and recovery](Stowage.md#move-a-column-intact).
 - [Glyph stock alarm](http://127.0.0.1:4173/#guide/stowage-glyph) includes [two Lua programmes](Stowage.md#set-a-stock-alarm-with-glyph) for the development builds.
+- [Store and draw liquid XP](http://127.0.0.1:4173/#guide/stowage-liquid-xp) walks through two payments with an Experience Pump and a cistern.
 - [Protect a pack](http://127.0.0.1:4173/#guide/stowage-protection) compares slot guards, drop protection and collection range.
 - [Pump water and charge two drills](http://127.0.0.1:4173/#guide/stowage-pump-test) shows how to choose two automatic service slots.
 - [Partner workshop](http://127.0.0.1:4173/#guide/stowage-partners) follows a filtered delivery and a Glyph status cable.
@@ -107,7 +108,7 @@ The **Items** version filter lists Rootstock and Glyph v0.9.0 separately. The fo
 | Glyph | 50 | 69 |
 | Launcher and general help | | 4 |
 
-The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The thirty-five Stowage pages bring the guide total to 173. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
+The chapters above have 1,711 illustrated player items, 3,981 recipes across 42 stations or processes, 26 multiblock layouts and 138 guides. The thirty-six Stowage pages bring the guide total to 174. The [unreleased workshop](Stowage.md#workbench-recipes) has separate item and recipe counts. Of 1,989 item definitions, 278 are automatic variants. Rootstock has 879 definitions, including the temporary Frosted Ice created by Frost Walker. That leaves 878 player items.
 
 The [earlier coverage report](data/coverage.json) counts 2,188 recipes in item and recipe files and 259 machine patterns, processing rules and interactions. The app adds [Rootstock’s recipes](data/rootstock.json) and [Glyph’s Workbench recipes](data/glyph.json) to that snapshot. Alternate machines for a shared recipe count once.
 

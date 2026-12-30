@@ -214,7 +214,8 @@ try {
     ['intake', 'Disposal and compaction recipes', 7], ['compression', 'Spend a balance of 100 Copper Bars', 4],
     ['automation', 'Timed transfer settings', 5],
     ['services', 'Personal service recipes', 5, 4], ['trades', 'Portable trade recipes', 2],
-    ['experience', 'Experience Pump operations', 4], ['reels', 'Reel Player and Field Reel recipes', 5, 5],
+    ['experience', 'Experience Pump operations', 4], ['liquid-xp', 'Draw to level 10 with Rootstock', 3],
+    ['reels', 'Reel Player and Field Reel recipes', 5, 5],
     ['processing', 'Crafting and stonecutting recipes', 2], ['heat', 'Furnace and smoker recipes', 6, 6],
     ['supply', 'Supply permissions', 2],
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
@@ -281,6 +282,10 @@ try {
     if (id === 'processing') assert.match(await page.locator('article').innerText(), /bench builders.*Keep grid.*Pack missing.*seven items.*Add to list.*Confirm once/s)
     if (id === 'heat') assert.match(await page.locator('article').innerText(), /bar silver.*ore silver.*three sticks.*charcoal.*eight blocks.*Confirm repeat.*no offline catch-up/s)
     if (id === 'supply') assert.match(await page.locator('article').innerText(), /stowage\.supply\.creative.*stowage\.supply\.survival.*Take stack.*25.*Return seed to cargo/s)
+    if (id === 'liquid-xp') {
+      assert.match(await page.locator('article').innerText(), /1,600 mB.*Draw XP from tank.*100 points.*60.*1,050 mB.*280 mB/s)
+      assert.equal(await page.getByRole('link', { name: 'independent add-on', exact: true }).getAttribute('href'), '#guide/stowage-interop')
+    }
     if (id === 'reels') {
       assert.match(await page.locator('article').innerText(), /Rain on Canvas.*Hearth Embers.*Pebble Shore.*Play.*Pause.*Resume.*Restart.*Shuffle.*ten blocks.*two simulated players/s)
       assert.equal(await page.locator('audio, video, embed, iframe').count(), 0)
@@ -321,6 +326,11 @@ try {
   await page.locator('.stowageWall img').evaluate(img => img.decode())
   await page.locator('.stowageChecks').first().waitFor()
   assert.equal(await page.locator('.stowageChecks tbody tr').count(), 18)
+  const history = page.locator('article .stowageHistory')
+  assert.equal(await history.evaluate(el => el.open), false)
+  assert.match(await page.locator('article').innerText(), /Service and safety checks.*headless players.*A08 · Eighteen races.*114209113.*1,800 edits/s)
+  await history.locator('summary').press('Enter')
+  assert.equal(await history.evaluate(el => el.open), true)
   assert.match(await page.locator('article').innerText(), /Signals Hopper.*Circuitry Item Filter.*Glyph Terminal.*Link Port.*21 bars.*fresh preview moved five once/s)
   assert.match(await page.locator('article').innerText(), /1417ffc78.*152 Workbench outputs.*81 bars.*66cc27991.*9,001 copper ore.*797 more.*675 copper ore.*673.*Interface/s)
   assert.match(await page.locator('article').innerText(), /340a7821c.*172 Workbench outputs.*25e6786d8.*205 Stowage items.*720 changes/s)
@@ -337,6 +347,8 @@ try {
   await page.locator('.stowageChecks').first().waitFor()
   await page.locator('main a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { level: 1, name: 'Stowage for mod authors' }).waitFor()
+  assert.equal(await history.evaluate(el => el.open), false)
+  assert.match(await page.locator('article').innerText(), /ServiceDose.*ExperienceProvider\.Liquid.*FluidPort\.balance.*absolute.*1,800 edits/s)
   assert.match(await page.locator('article').innerText(), /ItemPort\.stockStamp\(\).*dynamic\(\).*WorkOrder.*CraftRecipeEvent\.Pre.*SupplySeed/s)
   assert.match(await page.locator('article').innerText(), /ColumnCase\.read.*Peripherals\.registerInventory.*stowageGlyphRestricted/s)
   assert.match(await page.locator('article').innerText(), /Stowage_Compression.*Ratios.*Balance.*restore the exact original chain.*stockInputs.*72 bars/is)
@@ -416,10 +428,11 @@ try {
   await progress.selectOption({ label: 'Verified' })
   await findCheck.fill('A07')
   assert.match(await checklist.locator('dd').innerText(), /both bus directions.*19 copper.*Unlinking closed both directions.*four on restart/s)
-  await progress.selectOption({ label: 'Under test' })
+  await progress.selectOption({ label: 'Limited' })
   assert.match(await checklist.getByRole('status').innerText(), /No matches/)
+  await progress.selectOption({ label: 'Verified' })
   await findCheck.fill('A08')
-  assert.match(await checklist.locator('dd').innerText(), /25e6786d8.*1, 64 and 256 stores.*720 changes.*empty control/s)
+  assert.match(await checklist.locator('dd').innerText(), /18 races.*1, 64 and 256 stores.*1,800 edits.*populated servers/s)
   await findCheck.fill('')
   await progress.selectOption({ label: 'All stages' })
   assert.equal(await checklist.locator('dt').count(), 8)

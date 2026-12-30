@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*35 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*36 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*173/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*174/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -65,6 +65,8 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['ItemPort.stockStamp()', 'stowage-api'], ['Processing.elapsed', 'stowage-api'], ['SupplySeed', 'stowage-api'],
     ['U03', 'stowage-services'], ['Advanced Feeding', 'stowage-services'], ['Consumables', 'stowage-services'],
     ['Poison myself', 'stowage-services'], ['Enable auto', 'stowage-services'], ['Stop other host', 'stowage-services'],
+    ['Liquid XP', 'stowage-liquid-xp'], ['Balance XP with tank', 'stowage-liquid-xp'], ['ServiceDose', 'stowage-api'],
+    ['Trial Lens', 'stowage-processing'], ['343 pearls', 'stowage-interop'], ['Interrupted save', 'stowage-shared'],
     ['U10 experience', 'stowage-experience'], ['Experience Pump', 'stowage-experience'], ['Balance to level', 'stowage-experience'],
     ['U08', 'stowage-reels'], ['Advanced Reel Player', 'stowage-reels'], ['Field Reel Rain', 'stowage-reels'],
     ['Rain on Canvas', 'stowage-reels'], ['Hearth Embers', 'stowage-reels'], ['Pebble Shore', 'stowage-reels'],
@@ -449,7 +451,9 @@ test('timed and shared workshop trials keep the separate Lattice run reproducibl
     assert.match(text, /A03 · Bus direction.*five copper ore.*three iron bars.*Export Bus.*opposite direction/s)
     assert.match(text, /A04 · Autocrafting.*unpaid order.*one Copper Bar.*two Plant Fibre.*competing order failed.*Cancellation.*once.*restart.*one Blank Fitting/s)
     assert.match(text, /A07 · Lost access.*denied claim.*64 torches.*old handle stayed invalid.*A07 · Section boundary.*19 copper.*both bus directions.*old handle stayed invalid/s)
-    assert.doesNotMatch(text, /362ac99d8|Four trials have partial evidence|A08 (?:passed|verified)/i)
+    const earlier = text.split('Earlier workshop and Lattice evidence')[1]
+    assert.ok(earlier?.includes('25e6786d8'))
+    assert.doesNotMatch(earlier, /362ac99d8|Four trials have partial evidence|A08 (?:passed|verified)/i)
   }
 })
 
@@ -1214,7 +1218,7 @@ test('compatibility reports the evidence and build for each server check on both
     assert.equal(search(name.slice(0, 3))[0].href, '#guide/stowage-compatibility')
   }
   for (const text of [html, chapter]) {
-    assert.match(text, /Verified covers the stated headless result.*Limited.*Under test.*physical client support/s)
+    assert.match(text, /Verified covers the stated headless result.*Limited.*next check.*physical client support/s)
     assert.doesNotMatch(text, /All 18 integration checks remain open|I04 remains open|A01 remains open|None<\/td><td>Planned/i)
   }
   const checks = [...chapter.matchAll(/^\| ([IA]\d\d) \|[^|]+\|[^|]+\| (.+?) \| (.+?) \|$/gm)]

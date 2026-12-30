@@ -131,6 +131,8 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Stock readings.** On the world thread, `com.hytaleinfinite.stowage.StockView.read(world, pos, face, actor)` takes a packed block position and returns a read-only snapshot of output-enabled Cabinet members or `null`. It excludes placed packs and fluids. Each member reports its ID, revision, slots and balances by exact item variant. A balance carries a one-item example and a `long` quantity. Combine views in the same world by member ID. Re-read before use. Snapshots confer no transfer or reservation rights.
 
+**Respect hidden variants.** Return each accessible variant once. Apply the output filter to the read-only list and to Return Tag shortage checks. A Drawer Signal measures the chosen front. The controller measures the whole permitted route.
+
 **Overlapping routes.** Compare `storageKey` by equality. Two different member sets can share a drawer. With a single member, the controller’s `storageBase` points to that member. With several it stays at the controller. Parcel handlers use the channel UUID for shared trays and packs, the first tray for ordinary pairs and the root for larger groups.
 
 **Live stock sources.** The development API adds `ItemPort.stockSources()`. Use matching development builds of Infinite API, Kinetic and Circuitry. The default returns the port itself. A Stowage controller or joined chest returns one live withdrawal view per backing store that allows output. Preserve the original face, permissions, filters and lifetime checks on every view, including through a pass-through filter.
@@ -182,9 +184,13 @@ In a Compacting Drawer, a changed or missing chain leaves the base units recover
 
 **Check contention.** In isolated checks eight competing edits to seven items through 64 Echo views settled once. The checks covered a blocked disk write, a ledger reopened without a shutdown callback, a damaged marker and a restored backup. Operating system and hardware failures remain untested.
 
+**Reproduce an interrupted save.** On JDK 25 with matching 0.8.3 assets run `gradlew.bat selfTest -PkineticTest=stowageRecovery` in a disposable checkout. The harness stops its own child server before clean shutdown. Across six boots and two world threads, check both quarantined Echo views on two reopens, continued service on unrelated channels and a withdrawal from a fresh copy of the stopped backup. Keep the original save and `Channels.bson.session` intact.
+
 ### Disposal and compaction
 
 **Keep disposal local.** U04 stores `Manual`, `Collector`, `Whole` and `Armed` in the `Bin` record on `StowageFitting`. A pending review belongs to the open page, socket and exact fitting data. A changed filter or source invalidates it. Mounting a fitting clears its armed state. A paused rule has no effect.
+
+**Revalidate samples.** A custom stack needs an identical sample even under a wider comparison. Without it only an ordinary deposit is allowed. Exclude all 15 drawer capacity and utility fittings from automatic collection, Refill and Return Tag requests. Ignore older targets for those parts and disarm a saved Disposal rule that names one.
 
 **Count actual storage.** `Disposal.admit` handles a direct deposit or a local collector. Its receipt separates discarded and stored amounts. Never advertise deletion as free capacity on an `ItemPort`. Bulk commands, Return Tags and network transfers use ordinary storage. Test both simulation and commit with a full destination.
 
@@ -202,6 +208,8 @@ In a Compacting Drawer, a changed or missing chain leaves the base units recover
 
 **Expose one balance.** Use `stockInputs(sample)` for any eligible form. `insertStock` returns the number of those items accepted. Eight Copper Bundles add 72 bars. Use `stockSources()`, `visitStock` and `extractStock` for the base form only. The other slots show alternative withdrawals for the player. Simulate first and charge only the amount returned. Never add the displayed forms together.
 
+**Test a partner chain.** In the Trial fixture four `Trial_Pearl` make a bundle. A controller and direct port report 340 base pearls once. Manual withdrawal of 17 bundles spends 68 pearls. Extracting 270 by controller leaves two. Inserting 33 bundles adds 132, so both routes must reopen with 134. The [timed Hopper example](Stowage.md#test-an-add-on-against-stowage) uses a separate barrel.
+
 ### Transfer fittings
 
 **Time a transfer.** `Pipeline` stores the fitting’s face directions, interval, batch and advanced samples. `MachineFeed` checks the world tick, local port mode and permissions at both ends. A Hopper tries one push before one pull. A Pump makes one successful transfer per pulse through a store or a placed pack’s Reservoir.
@@ -216,13 +224,25 @@ In a Compacting Drawer, a changed or missing chain leaves the base units recover
 
 **Keep consent personal.** `StowageServices` stores a player’s `Food`, `Drink` and `Experience` bindings. Each identifies the host, fitting and mode. Experience also records the target level and provider name. Check the player, Adventure mode, active pack or placement range, claim and current filters on each attempt. A selected preview slot does not restrict automatic use. Harmful food requires `stowage.services.harmful` and manual confirmation. Keep the dose and native potion cooldowns together.
 
+**Register one serving.** Use `com.hytaleinfinite.api.entity.ServiceDose` for a plain consumable. Construct `ServiceDose(item, kind, effect, empty)` with one of `FOOD`, `HEALTH` or `STAMINA` and a named native effect that increases the relevant stat for at most 0.2 seconds. Use `null` for no return or name one empty vessel. Reserve space for the return before consuming. Damage, debuffs, lasting modifiers and scripted or random doses are ineligible.
+
+**Retire a serving.** In the Trial fixture, `new ServiceDose("Trial_Tonic", ServiceDose.Kind.HEALTH, "Trial_Restore", "Trial_Cup")` supplies the dose. Inside `registrations.record(...)` call `Registrations.undo(ServiceDose.register(dose))`. Close registrations at shutdown. Missing or conflicting declarations cannot authorise a serving. Automatic use needs an explicit Item type or Exact stack allowance. Recheck consent after disconnect and reload. Repeated screen closes must never reinstate a stopped service.
+
 **Register experience.** On the development Infinite API, implement `com.hytaleinfinite.api.entity.ExperienceProvider`. Keep a stable unique name and level curve. Save the `Runnable` returned by `ExperienceProvider.register` and run it on shutdown. `ExperienceProvider.current()` selects exactly one provider. With zero or several, suspend exchange. A negative `points` result means no usable account. Validate `level` and `threshold` for the target.
 
 **Quote and exchange.** Use `inspect` to check the exact vessel. Return a replacement from `fill` or a repair quote from `mend` without changing the input. Decline unsupported items. In `exchange`, compare the expected balance and reserve the replacement on the player’s world thread. Call the inventory commit once, synchronously. On false or exception, restore the old balance and leave inventory unchanged. Rootstock’s `PersonalExperience` rejects recursive exchange. Mending must preserve maximum durability.
 
+**Price liquid XP.** Optionally return an `ExperienceProvider.Liquid` from `liquid()` with the exact `name()` and a price of 1–1,000 mB per point. `Liquid.id()` gives `InfiniteXP:<provider>:<rate>`. A changed rate leaves the old liquid at its old price. Keep this fluid out of free sources. Each [tank operation](Stowage.md#store-and-draw-liquid-xp) moves whole points up to 1,000 mB.
+
+**Identify the tank.** Implement `FluidPort.balance(actor)` with a `Balance(identity, liquid, amount, capacity)`. Use a physical identity that survives a clean restart and changes on replacement or a change in column membership. Give each placed copy a fresh identity, including blocks cloned from a template. A position alone is insufficient. Bind automatic consent to that identity, provider, rate, host, fitting and target.
+
+**Settle a quote.** On the world thread recheck the player’s balance, level, provider and target. In `exchange(actor, expected, id, after)` check the entire tank quote and both face permissions for the player and automation. Set the **absolute** volume in mB. Decline stale or partial payments without mutation. The default methods refuse payment. This contract has no shared crash journal across player, world and plug-in files.
+
 **Register a Field Reel.** For U08, use the optional Stowage class `com.hytaleinfinite.stowage.ReelMedia`. Call `ReelMedia.register(itemId, recording)` with a `ReelMedia.Recording` containing a non-blank title of up to 42 characters without control characters, 1–1,024 ordered installed sound event IDs and an interval of 100–1,000 ms. Item and event IDs accept 1–140 letters or digits from the ASCII set, underscores, colons and hyphens. Duplicate registrations fail.
 
 **End a session safely.** Use short effects you have permission to distribute. Stowage sends one sound event at a time to the listener. Each built-in reel uses eight events spaced 550 ms apart. Never resolve a URL or path from item data. Keep the returned registration and call `close()` on plug-in unload. A loaded item can still be ejected after its recording is unregistered. Migrate saved items before removing the item definition.
+
+**Withdraw a recording.** Close the old registration before replacing it. Closing a retired handle again must leave its successor intact. The tagged partner reel stopped playing on replacement. Only **Play** started the new sequence. The bystander received no sound events. Both the original stamped item and its spare remained recoverable. Check timing and volume on a graphical client.
 
 ### Processing and supply
 
@@ -234,7 +254,11 @@ In a Compacting Drawer, a changed or missing chain leaves the base units recover
 
 **Handle crafting events.** Manual completion fires cancellable `CraftRecipeEvent.Pre` before payment and one `CraftRecipeEvent.Post` on success. Repeat requires an unrestricted recipe and emits no player events. The tested data and Rootstock provider offer no crafting XP award. The Experience Pump remains separate.
 
+**Check partner rewards.** The Trial fixture cancels a Lens craft in `Pre` when a Stopper occupies the last hotbar slot. Without it, three plain pearls buy one Lens and the partner awards 211 points in `Post` once. A maker-marked pearl cannot pay. Register the reward with the partner and keep repeated automatic work out of this path.
+
 **Guard private supply.** U11 checks game mode, live permissions and host access on the world thread. Check the host identity, revision and exact fitting on each action. Store one plain, stackable item in `SupplySeed` outside the tray. Recheck the grant before committing a seed edit or delivering copies. A packed store must keep that item.
+
+**Revoke a live grant.** With the supply screen open, remove the player from a temporary permission group and withdraw the grant. Neither use of a seed nor a new seed edit may rely on the old grant. A denied claim overrides a current grant. After restart check that neither a direct nor a group permission has returned.
 
 **Exclude virtual stock.** Never expose a seed or potential copies through item ports, controllers, Return Tags or catalogue totals. Deliver only the amount that fits the requesting player’s inventory, up to one native stack. Restore a seed once through the host input filter. A revoked grant also blocks seed return.
 
@@ -276,7 +300,7 @@ See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyp
 
 ## Add-on providers and migration
 
-Read the [personal pack controls](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PERSONAL.md) and [shared save rules](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/NETWORKS.md) for the current workshop. The [integration examples](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/f2c1db4e4af63fe4e9bcb2c696bdf329cb131fa9/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
+Read the [personal pack controls](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/PERSONAL.md) and [shared save rules](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/NETWORKS.md) for the current workshop. The [API standard](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/docs/standard.md) covers optional doses and tank payments. The [integration examples](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/114209113e5237182964e021d331704ff3bedc46/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
 
 **Connect an independent machine.** The [Trial Bench](Stowage.md#test-an-add-on-against-stowage) compiles against Infinite API alone. On setup it uses `ItemLookup.registerComponent`, `FluidLookup.registerComponent` and `EnergyLookup.registerProvider`. Keep registrations in `Registrations` and close them on shutdown. Recheck the live component and face on the world thread after a rotation, replacement or permission change.
 
@@ -301,6 +325,8 @@ registrations.record(() -> {
 
 **Close the bridge.** Call `registrations.close()` at shutdown. Closing one of two overlapping registrations leaves the other active. Asset tags still apply. The full Armoury test checked the serial, wear, maker, name and nested plate charge of 4,096 distinct Harnesses through restart. The registered Satchel, pocketed Harness and tagged Bag stayed out.
 
+**Invalidate cached choices.** Before reusing a cached `Containers.holdsItems` decision compare `Containers.portableRevision()` with the value from the same process when the decision was made. Adding or removing a bridge changes it. Changes to a portable rule, recipe or fitting registration also invalidate an earlier stock catalogue. Re-read the permitted variants.
+
 **Register a fitting.** Load the optional integration only with Stowage installed. Provide the partner assets, translations and recipes. In `com.hytaleinfinite.stowage`, pass a `FittingProviders.Definition` to `FittingProviders.register`. Give it a unique namespaced ID and an unstackable, non-portable partner item. Duplicate IDs or items fail. Close each returned handle on shutdown or partial setup failure.
 
 **Match saved definitions.** Choose `INPUT`, `OUTPUT`, `PICKUP` or `MAGNET`, the advanced flag and a non-empty subset of `PACK`, `CHEST`, `BARREL`, `TRUNK` and `LIMITED`. Socket and conflict rules still apply. The saved signature covers ID, item, role, grade and hosts. Remove fitted items before changing a live definition. Reusing its ID alone cannot reopen the store.
@@ -324,9 +350,9 @@ var finish = FinishPresets.register("Trial:Quayside", "Quayside",
     "Trial_Pearl", Set.of("Stowage_Field_Cistern"));
 ```
 
-**Reproduce the add-on run.** With JDK 25 and matching Hytale 0.8.3 files run `./gradlew :stowage:check selfTest -PkineticTest=stowageInterop`. Use `gradlew.bat` on Windows. The independent plug-in supplies a bench, claims, viewer and equipment. The separate Stowage test driver supplies the filter and reversible recipe. Run `stowageFamily` for the five companions.
+**Reproduce the add-on run.** With JDK 25 and matching Hytale 0.8.3 files run `./gradlew :stowage:check selfTest -PkineticTest=stowageInterop`. Use `gradlew.bat` on Windows. The independent plug-in supplies a bench, claims, viewer, equipment, consumables and an XP provider. The separate Stowage test driver supplies the filter and reversible recipe. Run `stowageFamily` for the five companions.
 
-**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
+**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
 
 <details>
 <summary>Pack 0.0.10 · SHA-256 for the six original JARs</summary>
@@ -349,6 +375,23 @@ b8ca8e69c86b7260b7771d652e125069144f6ffbf5de7895877ac68efc52abbd  Infinite-Glyph
 **Repeat with Lattice.** On `feature/stowage-lattice`, the same migration command adds a removal and restoration for `Lattice_Basic_Card`. Keep the original six JARs as the baseline. Check the optional seed and reprocessor recipes with Lattice absent and again after it returns.
 
 ## What the server trials established
+
+**Service and safety checks.** The unreleased 216-item workshop at ac85405ec passed strict validation with matching Hytale 0.8.3 assets and 8,194 offline checks. All seven JARs matched the playtest ZIP. The servers used headless players. Graphical controls, animations and listening still need a client.
+
+**First boot and restart.** Infinite API with Stowage passed 3,390 checks and 307 on reload. The seven-mod family passed 5,730 and 587. The independent Trial add-on passed 3,678 and 355. Its items belong to the test fixture. The workshop still has 172 Workbench recipes.
+
+**U03, U07 and U10 · Personal services.** Native drinks and fitted doses respected each other’s cooldowns. Closing screens again or reconnecting did not restore revoked consent. Cancelling a Lens cost nothing. One completed Lens paid 211 points. Separate liquid XP accounts balanced after restart at 7 mB per point for Trial and 10 for Rootstock.
+
+**U04, U06, U08 and U11 · Add-ons.** A marked pearl survived overflow. A timed Hopper replenished seven bundles. Compression exposed one balance of 134 pearls on reload. Withdrawing a recording left the original and spare intact. Removing a temporary permission group stopped supply on an open page.
+
+**F05 and N05 · Two worlds.** In a separate six-boot recovery trial the server process stopped abruptly after 256 balanced rounds and one final withdrawal. Both Echo views stayed closed for two starts. Other stock remained usable. A complete backup restored ten bars. Taking one left nine across restart.
+
+**A08 · Eighteen races.** The separate eight-mod build 114209113 used Stowage a96807f75. With matching 0.8.3 assets, A01–A08 passed 3,029 checks and 1,939 after restart. At 1, 64 and 256 stores the Lattice crafting CPU, pipe, Glyph Rover and Return Tag each won at least once in six races per size. Revoking a claim at the far end blocked payment.
+
+**A08 · Stock changes.** Each size ran 300 quiet frames and 300 frames with alternating changes before and after restart. The bus observed all 1,800 edits. Measure responsiveness separately with physical clients on a populated server.
+
+<details>
+<summary>Earlier workshop and Lattice evidence</summary>
 
 **Personal pack playtest.** The unreleased 216-item workshop at a96807f75 passed strict validation with matching Hytale 0.8.3 assets and 7,113 isolated checks. All seven playtest JARs matched the tested archive. The headless servers simulated player input. Physical client controls, movement, rendering, audio and latency remain open.
 
@@ -520,6 +563,10 @@ A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe retu
 **Reproduce the combined test.** On the combined `feature/stowage-lattice` branch at 66cc27991, run `./gradlew checkMods selfTest -PkineticTest=stowageLattice` with matching 0.8.3 assets.
 
 **Repeat the scale test.** For the boundary and scale trials at 25e6786d8, use JDK 25 on the same combined branch with matching assets. Run `./gradlew selfTest -PkineticTest=stowageLattice` and compare `stowageLattice.jars.sha256` and the Freeze and Resume logs in `build/selftest-server`.
+
+</details>
+
+**Reproduce the current races.** Use the separate `feature/stowage-lattice` build at 114209113, JDK 25 and matching Hytale 0.8.3 assets. Run `./gradlew selfTest -PkineticTest=stowageLattice`. In `build/selftest-server` compare `stowageLattice.jars.sha256` and both logs, `stowageLatticeFreeze.log` and `stowageLatticeResume.log`. Check each recipient and the physical stock after each race.
 
 Graphical clients still need to check the native Field Case window and pack controls. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load.
 

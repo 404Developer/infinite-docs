@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Protection and pickup](#protect-a-pack-and-collect-drops) · [Pack equipment](#open-and-equip-a-pack) · [Pump and drill test](#pump-water-and-charge-two-drills) · [Field kit](#open-the-field-kit) · [Feeding and consumables](#feeding-and-consumables) · [Portable trades](#portable-anvil-and-smithy) · [Experience](#store-experience-and-mend-gear) · [Field Reels](#listen-to-a-field-reel) · [Crafting and stonecutting](#keep-a-recipe-and-pack-the-costs) · [Furnaces and smokers](#smelt-ore-and-cook-with-fuel) · [Private supply](#issue-a-private-supply) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Compression](#link-slots-with-compression) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Column Case](#move-a-column-intact) · [Glyph alarm](#set-a-stock-alarm-with-glyph) · [Partners](#feed-a-drawer-and-read-its-signals) · [Crops](#bring-back-three-seeds) · [Recovery](#recover-a-pack-or-a-saved-world) · [Add-ons](#test-an-add-on-against-stowage) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Protection and pickup](#protect-a-pack-and-collect-drops) · [Pack equipment](#open-and-equip-a-pack) · [Pump and drill test](#pump-water-and-charge-two-drills) · [Field kit](#open-the-field-kit) · [Feeding and consumables](#feeding-and-consumables) · [Portable trades](#portable-anvil-and-smithy) · [Experience](#store-experience-and-mend-gear) · [Liquid XP](#store-and-draw-liquid-xp) · [Field Reels](#listen-to-a-field-reel) · [Crafting and stonecutting](#keep-a-recipe-and-pack-the-costs) · [Furnaces and smokers](#smelt-ore-and-cook-with-fuel) · [Private supply](#issue-a-private-supply) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Compression](#link-slots-with-compression) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Column Case](#move-a-column-intact) · [Glyph alarm](#set-a-stock-alarm-with-glyph) · [Partners](#feed-a-drawer-and-read-its-signals) · [Crops](#bring-back-three-seeds) · [Recovery](#recover-a-pack-or-a-saved-world) · [Add-ons](#test-an-add-on-against-stowage) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -343,13 +343,19 @@ Check the outer Input Filter first. Each child needs its own enabled Pickup and 
 
 **Leave room for the bottle.** Lesser and small potions return a small empty bottle. Other supported sizes and Antidote return an ordinary empty bottle. If the bottle cannot fit, the dose stays put. Try previewing a stack of two lesser potions with all other slots full.
 
+**Use an add-on serving.** For a registered plain food, health or stamina item, select one sample and preview it by hand. For automatic use, choose **Allow** and **Exact stack** or **Item type** for that sample before **Enable auto**. A broad rule cannot authorise the dose. Leave room for its empty vessel even when a second serving stays in the stack.
+
 **Wait for the cooldown.** Fitted doses share a three-second delay per player. Health potions also have a 15-second cooldown and stamina potions 30 seconds. Starting a native drink reserves the same category for that time plus two seconds, even if interrupted. A fitted potion also blocks a native drink of that category during its cooldown.
+
+**Test one serving.** On the headless server a fitted health dose blocked a native health drink. Starting a native stamina drink blocked a second stamina dose from the fitting. The test-only Tonic restored health and returned one Cup. The harmful Draught was refused. Neither a blocked return nor a repeated click during cooldown spent another dose.
 
 **Poison myself.** This Advanced Feeding option requires `stowage.services.harmful`. It needs an explicitly selected glowing mushroom, a warning and a second deliberate click. It applies two seconds of poison to your character. It cannot run automatically.
 
 **Enable automatic use.** For Feeding, Consumables or the [Experience Pump](#store-experience-and-mend-gear), choose **Enable auto** then **Confirm auto**. Close the page to start. This saves the condition or mode and target level for you, this fitting and this host. Automatic use checks all matching cargo here, even if you selected one slot for a manual preview.
 
 **Stay in range.** Checks run once a second in Adventure mode. Carry the active pack or stay within three blocks of the authorised placement. An open custom page, blocked lid, denied claim, paused fitting or missing host stops work. A store needs its automation sides open.
+
+**Check after reconnecting.** Open **Consumables** and choose **Stop auto** to withdraw approval. In the trial a saved approval worked after restart. Once stopped, low health and a second login spent nothing. Closing the page alone leaves an approved service enabled.
 
 **Withdraw consent.** Each player can enable one host per service. Choose **Stop auto** or **Stop other host** before changing settings or switching hosts. Handing over the pack or moving the fitting cannot transfer consent. [Portable trades](#portable-anvil-and-smithy) always need manual confirmation.
 
@@ -391,7 +397,7 @@ Check the outer Input Filter first. Each child needs its own enabled Pickup and 
 
 **Fit the pump.** At **Workbench → Tinkering**, combine 1 Blank Fitting, 3 Copper Bars, 2 Blue Crystal Shards and 2 Gold Bars. Install in an outer pack or store. Put a compatible capsule or Mending item in eligible cargo. In **Fittings**, select the socket, check the filter and choose **Experience** beside **Back**.
 
-**Set a target.** Cycle the operation with the top button. Enter a whole level from 0 to 999 or use the minus and plus buttons. Select a slot or use **First eligible slot**. Check the point totals in **Preview**, then **Confirm**. Each operation changes one vessel or piece of gear in its original slot. A full tray can work. A locked Limited Barrel must accept the changed vessel.
+**Set a target.** Cycle the operation with the top button. Enter a whole level from 0 to 999 or use the minus and plus buttons. Select a slot or use **First eligible slot**. Check the point totals in **Preview**, then **Confirm**. Each item operation changes one vessel or piece of gear in its original slot. A full tray can work. A locked Limited Barrel must accept the changed vessel.
 
 **Start with 1,200 XP.** To repeat the Rootstock trial, start with no personal XP and a full capsule in a Field Pack. **Draw XP to target** at level 10 moves 160 XP to you and leaves 1,040 in the capsule.
 
@@ -401,7 +407,43 @@ Check the outer Input Filter first. Each child needs its own enabled Pickup and 
 
 **Check the total.** After restart the two capsules held 1,141 and 28 points. The player held 27 and had spent four on Mending. Together they account for all 1,200 points.
 
+**Use a tank.** For the three liquid modes, [store and draw liquid XP](#store-and-draw-liquid-xp) using a fitted Reservoir or a compatible tank underneath. Start a separate example before combining balances.
+
 **If nothing moves.** A stale balance, missing provider, unsupported or altered container, denied access or satisfied target spends nothing. Automatic use stays tied to the original provider. Follow the [personal consent rules](#feeding-and-consumables) to stop it or change the target.
+
+### Store and draw liquid XP
+
+Use an Experience Pump and one compatible tank to save spare points or reach a target level. Try the Rootstock example with an Iron Barrel above a Field Cistern.
+
+| <img src="data/stowage/Stowage_Experience_Pump.png" alt="Experience Pump" width="106"> | <img src="data/stowage/Iron_Barrel.png" alt="Iron Barrel" width="106"> | <img src="data/stowage/Field_Cistern.png" alt="Field Cistern" width="106"> |
+| --- | --- | --- |
+| **Experience Pump** · Choose the target | **Iron Barrel** · Fit the pump here | **Field Cistern** · Place underneath |
+
+**Draw to level 10 with Rootstock**
+
+| Step | Personal XP | XP in tank |
+| --- | --- | --- |
+| Start at level 0 | 0 points | 1,600 mB |
+| First draw | 100 points | 600 mB |
+| Second draw | 160 points | 0 mB |
+
+**Choose one account.** The [Experience Pump](#store-experience-and-mend-gear) needs exactly one progression provider that supports liquid XP. Rootstock prices a point at 10 mB. Water, liquid from a different provider and liquid bought at an earlier rate cannot pay. If the provider disappears, leave the tank intact.
+
+**Connect one tank.** Place the barrel on a compatible tank. Install the Experience Pump in **Move** on a pack or in **Fittings** on the barrel. On a store or placed pack without a Reservoir, the pump checks the tank immediately underneath. Both faces must allow access for you and for automation. Keep all sections and both ends of a cistern column loaded.
+
+**Try a pack instead.** Fit both an Experience Pump and a Reservoir. The pack always checks its own Reservoir first, even when placed. If that unit is paused, closed or incompatible, the operation stops. To use the tank below instead, empty and remove the Reservoir first.
+
+**Pick a mode.** Select the pump in **Fittings**. Restore the default item filter, open **Experience** and cycle past the four item modes. Enter a target **level** from 0 to 999. **Store XP in tank** deposits points above the target. **Draw XP from tank** makes up a shortfall. **Balance XP with tank** checks which way to move each time.
+
+**Read the quote.** Choose **Preview**. Check the personal points before and after, the rate and the volume change. **Confirm** moves up to 1,000 mB in whole points. Each automatic pulse has the same limit. Leave any fraction of a point in the tank. Review again if the balance, level or host changes.
+
+**Make two draws.** With Rootstock, start at level 0 with 1,600 mB of matching XP in the tank. Set level 10. The first draw transfers 100 points. Preview again and take the remaining 60. Further draws at the target spend nothing. Moving liquid through a pipe alone gives no personal XP.
+
+**Authorise one tank.** Choose **Enable auto** then **Confirm auto**. Follow the [personal service rules](#feeding-and-consumables). Losing access, replacing the tank or changing a column member stops transfers. Use **Stop other host** to clear the old binding before authorising the new one.
+
+**Check a saved balance.** In a separate Rootstock trial, 1,040 points remained in a capsule, 27 on the player, 1,050 mB under the barrel and 280 mB in the pack. At 10 mB per point those amounts account for the original 1,200 points after restart. See the [independent add-on](#test-an-add-on-against-stowage) for a seven-mB example.
+
+**No tank offer?** An ordinary pipe connection alone cannot settle a player payment. Check the tank, the filter, the provider and both permissions. For capsule use or Mending, choose an [item mode](#store-experience-and-mend-gear).
 
 ### Listen to a Field Reel
 
@@ -426,6 +468,8 @@ Check the outer Input Filter first. Each child needs its own enabled Pickup and 
 **Stay near the player.** Only the listener receives the effects. Moving more than ten blocks from the placed pack or store, losing access or disconnecting ends the session. Keep a carried pack active.
 
 **Eject a reel.** Right-click its loaded slot to return it to cargo. Check the input filter and leave room. A second right-click on the empty slot returns nothing. Empty the player before removing the fitting.
+
+**When a recording changes.** A partner withdrawing a recording stops the queue. Replacing it under the same item ID stays silent until you press **Play** again. If the item definition is still installed, eject it normally. In a two-player test only the listener received playback packets. The stamped original and its spare both came back.
 
 **Listening checks.** The [server trial](#compatibility) checked packets for two simulated players. Sound quality, timing and the controls still need a graphical client. Mod authors can [register compatible reels](Stowage-API.md#personal-services-and-field-reels).
 
@@ -453,6 +497,8 @@ Check the outer Input Filter first. Each child needs its own enabled Pickup and 
 **Make once.** Check the offer and choose **Confirm once**. Six oak trunks and three rocks become one Builder’s Workbench. If stock changes, review the new offer before paying.
 
 **Try stonecutting.** Fit the Stonecutter and find `stone brick stairs`. Check the brick cost, then make one batch. Only Builders recipes for stone products with IDs starting `Rock_` qualify. Two players can preview the same last brick. Only one can spend it.
+
+**Check a partner recipe.** A server add-on can reward a completed manual batch. In the [independent test](#test-an-add-on-against-stowage), the Crafting Grid found `trial lens`. A Stopper in the last hotbar slot cancelled the recipe before payment. Removing it and choosing **Confirm once** spent three plain pearls, made one Lens and paid 211 points once. A fourth pearl marked by its maker stayed in the pack. These are test items and a test reward.
 
 **Missing a recipe?** Check recipe knowledge, Memories and the [processing limits](Stowage-API.md#processing-and-supply). Use ordinary materials in unprotected slots. Leave room for all returns. No crafting XP is awarded on the tested data.
 
@@ -501,6 +547,8 @@ Check the outer Input Filter first. Each child needs its own enabled Pickup and 
 **Before issuing a fitting.** Only issue these on a test server where unlimited copies are intentional. Neither has a Workbench recipe. An operator supplies `Stowage_Creative_Supply` or `Stowage_Infinite_Supply`. The survival recipe stays disabled pending an economy review. Anyone who receives copies can share them as ordinary items. Removing a grant does not recall delivered items.
 
 **Check authority.** Creative Supply needs a Creative operator with root permission and `stowage.supply.creative`. Infinite Supply needs an Adventure player with `stowage.supply.survival` and the issued fitting. Check both mode and grant before installation. A denied claim blocks use.
+
+**Check a group grant.** A server may give `stowage.supply.survival` to an Adventure player or a group. Only members inherit it. A test member received one stack of 25. Removing the temporary grant stopped an open page immediately. A denied claim still won with permission present. Neither the withdrawn direct grant nor the withdrawn group grant returned after restart.
 
 **Choose the host.** Use an outer pack or a compatible [local store](#local-stores). Open **Fittings** and select the supply. Both versions share one role. They cannot be combined or installed in a nested pack.
 
@@ -575,6 +623,8 @@ Use a fresh Field Barrel for each Disposal or Compactor example. For [Compressio
 **Stop deletion.** Choose **Disarm** to keep the settings or **Disable both** to switch off both sources. Changing the filter, source or disposal mode disarms the rule. Installing the fitting again requires a fresh review.
 
 **Check a receipt.** In the server trial a simulated player armed **Manual** and **Discard all matches** for copper ore. A right-click on a stack of seven offered one ore. The barrel reported **Discarded 1** and **Stored 0**. A port stored the other six. All six and three unrelated torches survived restart. Bulk commands, Return Tags, pipes and network ports bypass deletion.
+
+**Check overflow with a marked stack.** In a separate Trial barrel, 15 of 17 spaces were full. With **Manual** and **Overflow only** armed, seven plain pearls filled two spaces and permanently destroyed five. A maker-marked pearl stayed with its owner. A custom stack needs an identical sample even under a broader comparison. Otherwise only an ordinary deposit is possible and excess stays with you.
 
 #### Compact a tray
 
@@ -725,13 +775,15 @@ Use **Controls → Fittings** on an item drawer or press. Hold the fitting and p
 
 **Max** and **Single** each need all capacity sockets to themselves. The separate utility socket takes one plain part. Choose **Fit held utility**. It starts paused. For a timed action, choose the front, world side (initially Up) and interval of 30, 100 or 10 server ticks. Test **Run once** before **Paused / start**. Use **Running / pause** to stop it. Scheduled work needs loaded chunks. Press **Remove** with room for the part.
 
+**Move drawer parts by hand.** All 15 drawer capacity and utility fittings stack in manual storage. Pickup, Magnet, Refill and Return Tags skip them. An old packing list can still show a fitting but requests nothing. Right-click the entry to clear it without spending the fitting. A saved [Disposal rule](#disposal-and-compaction) naming one of these parts is disarmed on loading.
+
 **Choose a safe reduction.** Empty the affected compartments first. Inventory checks covered 343 ordered arrangements for each of four item and three liquid layouts and 87 for each of two presses. All 2,575 combinations included a save and reload. Removing capacity could never discard the excess.
 
 | Utility | Workbench materials | What to try |
 | --- | --- | --- |
 | Pusher or Puller | 2 planks plus 2 Iron or Gold Bars respectively | Send or receive up to 16 items or 250 mB per operation. A press uses the selected form. Check permissions and face settings. A neighbour can take less. A drawer cannot feed its own controller. |
 | Collector | 2 planks, 2 Copper Bars | Gather up to 16 loose items in the adjacent block. |
-| Signal | 2 planks, 2 Cobalt Bars | Enable to report one front’s fill while stock counts cover the whole drawer. |
+| Signal | 2 planks, 2 Cobalt Bars | Enable to report one front’s fill while stock counts cover the whole drawer. A controller measures the whole accessible route. Its read-only list shows each available variant once. |
 | Spring or Drip | 3 planks plus 3 Iron or Gold Bars respectively | Add up to 250 mB of water or 25 mB of lava to a Fluid Drawer. Put the corresponding source or an accessible tank with a full bucket on the selected side. The source stays in place. |
 | Drawer Obsidian | 3 planks, 3 Cobalt Bars | On an ordinary item drawer, put water on the selected side and lava opposite. Each operation grows one Obsidian. You can also craft one from 2 Basalt and 2 Volcanic Rock. |
 | Overflow | 2 planks, 2 Adamantite Bars | Hold matching plain supplies at a full locked item front. **Discard surplus** shows the amount. **Confirm discard** within 150 ticks destroys only the held stack. |
@@ -769,7 +821,7 @@ The Store Controller has no slots. It starts by checking the six adjacent faces 
 
 An item store can preview a pack transfer directly without a tag. A controller requires the bound tag. **Stow** uses Deposit to reserve the packing list and put away surplus, trying locked or remembered samples first and existing matches next. **Restock** uses Restock to fetch only the missing amounts. **Both** needs both fittings.
 
-**No matching store** means you may need to lock a drawer or seed a chest. **Filtered** points to a [fitting rule](#fittings-and-filters). **Protected** marks supplies that cannot move automatically. **Pack full** calls for space in unprotected slots. **Short supply** means the accessible stores cannot meet a target.
+**No matching store** means you may need to lock a drawer or seed a chest. **Filtered** points to a [fitting rule](#fittings-and-filters). **Protected** marks supplies that cannot move automatically. **Pack full** calls for space in unprotected slots. Stock hidden by an output filter stays out of the listing and the shortage check. **Short supply** means the accessible stores cannot meet a target.
 
 ### Link a storage wall
 
@@ -857,6 +909,10 @@ Filter the [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) by 
 **Save both files.** Stop the server and preserve the whole interrupted save, including `Channels.bson` and `Channels.bson.session`. The second file records channel IDs while the server runs. Never delete it to reopen stock. A later clean shutdown preserves earlier warnings.
 
 **Restore the group.** In a separate instance restore complete directories from the same clean backup, including worlds, players, plug-in data, configuration and matching mods. Restoring just the ledger risks paying twice or losing stock. Check the primary, a second endpoint and the player inventories against that backup before reopening. The backup returns the whole save to its timestamp.
+
+**Recognise an interrupted transfer.** In a six-boot test, two worlds exchanged a Copper Bar each way for 256 rounds. A final withdrawal reduced the Echo balance from ten to seven before the server process was stopped abruptly. Both drawers refused transfers on the next two starts. Only that channel was quarantined. An unrelated chest still paid out one bar and reopened with eleven. The shared pack kept twelve.
+
+**Check the restored copy.** The complete stopped backup restored ten bars in the Echo drawers, twelve in the chest and twelve in the pack. Taking one bar in the second world left nine visible from both drawers through another restart. This tests a stopped process. Failed drives and incomplete backups remain untested.
 
 A [storage wall](#link-a-storage-wall) can reach several different trays. Two views of the same shared tray count once. Choose **Shared storage** in the [workshop](http://127.0.0.1:4173/#guide/stowage-recipes) for the Link Key and Echo Drawer recipes. For [liquids](#cisterns-and-fluid-drawers), use separate tanks and fluid connections.
 
@@ -1238,6 +1294,14 @@ Stowage receivers after the Trial exchanges. Brine stays in a separate drawer. T
 
 **Reprice a bundle.** Three bundles of four and one loose pearl hold 13 base units. Removing `Trial:Bundle` or changing its ratio to five disabled bundle withdrawals. Taking three loose pearls left ten. Restoring the original ratio exposed two whole bundles and two loose pearls from that balance.
 
+**Time a Hopper delivery.** Fit a Gold Barrel with Stack 4, Advanced Compactor and Advanced Hopper. Pull pearls from above and send only bundles down, 16 items every ten ticks. Put seven copper ore ahead of 343 pearls. At four pearls per bundle the Trial Bench below takes 68 bundles in four stacks of 17. The barrel keeps 17 bundles and three loose pearls. The ore stays put.
+
+**Make space after restart.** Remove seven bundles from the bench. The Hopper fills just those spaces, leaving ten bundles and three loose pearls in the barrel.
+
+**Spend one balance.** In a separate Iron Barrel with Stack 4 and [Compression](#link-slots-with-compression), select Compression and then the first of two slots. Put in 17 pearls and two bundles, then add 315 pearls by controller. The controller sees 340 pearls. It cannot also withdraw bundles. Take 17 bundles by hand from the second slot, then 270 pearls through the controller. Two remain. Add 33 bundles through the direct port and check for 134 pearls on reload.
+
+**Price a different account.** The test [Lens recipe](#keep-a-recipe-and-pack-the-costs) awards 211 points worth 7 mB each. The 1,250 mB tank accepts 994 mB then 252 mB. The remaining 4 mB of space cannot hold another point. After drawing and balancing [liquid XP](#store-and-draw-liquid-xp), the account reopens with 30 points, 777 mB under the barrel and 140 mB in the pack.
+
 **Check a claim.** A stopper protected the four horizontal neighbours. A trusted viewer could still read the barrel. A denied player and an automated caller could not. Retained item, fluid and energy ports refused transfers. Removing the stopper restored access.
 
 **Check equipment and recipes.** A tagged `Trial_Bag` could not enter the barrel or displace a worn pack. The bag also blocked a pack from taking its chest slot. The independent read-only recipe viewer listed all 172 Stowage Workbench outputs and excluded non-recipe items.
@@ -1261,21 +1325,21 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 ## Compatibility
 
-These **18 checks** cover matching Hytale 0.8.3 server files and assets. Verified covers the stated headless result on the named build. Limited identifies a test fixture or a known restriction. Under test marks a scenario with outstanding steps. None establishes physical client support.
+These **18 checks** cover matching Hytale 0.8.3 server files and assets. Verified covers the stated headless result on the named build. Limited identifies a test fixture or a known restriction. The next check for each result is in the checklist. None establishes physical client support.
 
-The pack column describes the release. The build column identifies the development run. See the [personal pack tests](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PERSONAL.md), [network tests](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/NETWORKS.md), [family workshop](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/f2c1db4e4af63fe4e9bcb2c696bdf329cb131fa9/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
+The pack column describes the release. The build column identifies the development run. Try [personal services](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/SERVICES.md) and [processing](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/PROCESSING.md) on that build. See the [personal pack tests](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/PERSONAL.md), [network tests](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/NETWORKS.md), [family workshop](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/ac85405ecda1ab5c5d0ed5a41baae3c708bddd39/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/114209113e5237182964e021d331704ff3bedc46/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested build | Status |
 | --- | --- | --- | --- | --- |
-| I01 | Stowage with only Infinite API | Infinite API 0.9.0 | Solo · a96807f75 | Verified |
-| I02 | Native containers and third-party ports | Hytale 0.8.x, add-ons separate | Trial · a96807f75 | Verified |
-| I03 | Custom variants, fluids and recipes | Separate add-ons | Trial · a96807f75 | Limited |
-| I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | Family · a96807f75 | Verified |
-| I05 | Circuitry pipes, power and readings | 0.9.0 | Family · a96807f75 | Verified |
-| I06 | Signals automation and fill levels | 0.9.0 | Family · a96807f75 | Verified |
-| I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | Crops · a96807f75 + 918c8b774 | Verified |
+| I01 | Stowage with only Infinite API | Infinite API 0.9.0 | Solo · ac85405ec | Verified |
+| I02 | Native containers and third-party ports | Hytale 0.8.x, add-ons separate | Trial · ac85405ec | Verified |
+| I03 | Custom variants, fluids and recipes | Separate add-ons | Trial · ac85405ec | Limited |
+| I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | Family · ac85405ec | Verified |
+| I05 | Circuitry pipes, power and readings | 0.9.0 | Family · ac85405ec | Verified |
+| I06 | Signals automation and fill levels | 0.9.0 | Family · ac85405ec | Verified |
+| I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | Crops · ac85405ec + 918c8b774 | Verified |
 | I08 | Glyph Terminal, Display and Rover | 0.9.0 | Glyph · 04b238a72 | Verified |
-| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · a96807f75 | Limited |
+| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · ac85405ec | Limited |
 | I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | Migration · 957039c62 + 918c8b774 | Limited |
 | A01 | Lattice storage bus and overlapping views | Outside the pack | Routes · 28b66017c + 918c8b774 | Verified |
 | A02 | Drawer and cell priority | Outside the pack | Routes · 28b66017c + 918c8b774 | Verified |
@@ -1284,7 +1348,24 @@ The pack column describes the release. The build column identifies the developme
 | A05 | Compacting and shared balances | Outside the pack | Network · 918c8b774 | Verified |
 | A06 | Fluid drawers and cisterns | Outside the pack | Routes · 28b66017c + 918c8b774 | Verified |
 | A07 | Loss of power or access | Outside the pack | Access · f2c1db4e4 | Verified |
-| A08 | Simultaneous requests and large networks | Outside the pack | Scale · 25e6786d8 + 918c8b774 | Under test |
+| A08 | Simultaneous requests and large networks | Outside the pack | Scale · 114209113 | Verified |
+
+**Service and safety checks.** The unreleased 216-item workshop at ac85405ec passed strict validation with matching Hytale 0.8.3 assets and 8,194 offline checks. All seven JARs matched the playtest ZIP. The servers used headless players. Graphical controls, animations and listening still need a client.
+
+**First boot and restart.** Infinite API with Stowage passed 3,390 checks and 307 on reload. The seven-mod family passed 5,730 and 587. The independent Trial add-on passed 3,678 and 355. Its items belong to the test fixture. The workshop still has 172 Workbench recipes.
+
+**U03, U07 and U10 · Personal services.** Native drinks and fitted doses respected each other’s cooldowns. Closing screens again or reconnecting did not restore revoked consent. Cancelling a Lens cost nothing. One completed Lens paid 211 points. Separate liquid XP accounts balanced after restart at 7 mB per point for Trial and 10 for Rootstock.
+
+**U04, U06, U08 and U11 · Add-ons.** A marked pearl survived overflow. A timed Hopper replenished seven bundles. Compression exposed one balance of 134 pearls on reload. Withdrawing a recording left the original and spare intact. Removing a temporary permission group stopped supply on an open page.
+
+**F05 and N05 · Two worlds.** In a separate six-boot recovery trial the server process stopped abruptly after 256 balanced rounds and one final withdrawal. Both Echo views stayed closed for two starts. Other stock remained usable. A complete backup restored ten bars. Taking one left nine across restart.
+
+**A08 · Eighteen races.** The separate eight-mod build 114209113 used Stowage a96807f75. With matching 0.8.3 assets, A01–A08 passed 3,029 checks and 1,939 after restart. At 1, 64 and 256 stores the Lattice crafting CPU, pipe, Glyph Rover and Return Tag each won at least once in six races per size. Revoking a claim at the far end blocked payment.
+
+**A08 · Stock changes.** Each size ran 300 quiet frames and 300 frames with alternating changes before and after restart. The bus observed all 1,800 edits. Measure responsiveness separately with physical clients on a populated server.
+
+<details>
+<summary>Earlier workshop and Lattice evidence</summary>
 
 **Personal pack playtest.** The unreleased 216-item workshop at a96807f75 passed strict validation with matching Hytale 0.8.3 assets and 7,113 isolated checks. All seven playtest JARs matched the tested archive. The headless servers simulated player input. Physical client controls, movement, rendering, audio and latency remain open.
 
@@ -1453,6 +1534,8 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 **A07 · Live unlink.** The separate combined build f2c1db4e4 used the same eight player JARs as 918c8b774, including Stowage 957039c62. The bus previewed insertion and withdrawal. The Linking Tool then cut the route to seven copper ore. Neither the grid nor its old handles could insert or withdraw. The drawer retained all seven locally. After relinking, a new claim on the controller blocked payment. With permission restored the grid took three. The grid and drawer both showed four after restart. Power loss, bus replacement and section unload checks also passed. That suite ran 1,772 checks and 859 on reload. The earlier eight-mod build at 918c8b774 passed all 18 migration boots and 6,328 Lattice survival checks.
 
 **I07 · Optional crops.** Each of the seven Lattice crops returned a pack with three seeds. A drawer and its controller together showed one harvest on both boots. Withdrawing through the network emptied the drawer once. Returning the essence restored it without touching the seeds.
+
+</details>
 
 **Still open.** Graphical clients still need to check the native Field Case window and pack controls. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load. The active Rover restart covered one Copper Bar. Check longer routes and other items in transit separately.
 

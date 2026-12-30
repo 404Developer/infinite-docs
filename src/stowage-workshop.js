@@ -81,6 +81,14 @@ const layouts = {
     ],
     caption: 'In the Rootstock trial each store held a capsule. The player kept 27 XP and spent four on repairs.',
   },
+  'stowage-liquid-xp': {
+    stores: [
+      ['Stowage_Experience_Pump', 'Choose the target', 'Experience Pump'],
+      ['Iron_Barrel', 'Fit the pump here', 'Iron Barrel'],
+      ['Field_Cistern', 'Place underneath', 'Field Cistern'],
+    ],
+    caption: 'Keep the barrel’s bottom and the cistern’s top open to the transfer. A carried pack uses its own Reservoir.',
+  },
   'stowage-reels': {
     stores: [
       ['Reel_Player', 'One reel'],
