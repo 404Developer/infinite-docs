@@ -134,6 +134,38 @@ const layouts = {
     ],
     caption: 'Place the drawer and chest against the controller. The figure shows the two stock sources. Connect the controller to a Link Port on a free side.',
   },
+  'stowage-partners': {
+    stores: [
+      ['Kinetic_Item_Vault', 'Five stay behind', 'Item Vault', 'icons'],
+      ['Kinetic_Filtered_Funnel', 'Four by duct', 'Filtered Funnel', 'icons'],
+      ['Drawer', 'Seven in all'],
+    ],
+    caption: 'Feed the drawer from the side by funnel and from above by chute. The five bars left in the vault have different item data.',
+  },
+  'stowage-harvest': {
+    stores: [
+      ['Drawer', 'Essence only'],
+      ['Store_Controller', 'Bind the tag'],
+      ['Field_Chest', 'Five seeds'],
+    ],
+    caption: 'Place the controller between a locked drawer and a chest. Keep the seeds in the chest and lock the drawer to the matching essence.',
+  },
+  'stowage-recovery': {
+    stores: [
+      ['Glyph_Field_Case', '27 native slots', 'Field Case', 'glyph'],
+      ['Circuitry_Carry_Case', 'Four marked bars', 'Carry Case', 'icons'],
+      ['Column_Case', '409 mB sealed'],
+    ],
+    caption: 'Carry each filled container separately. The figures show the individual test loads. A sealed case has no world port.',
+  },
+  'stowage-interop': {
+    stores: [
+      ['Field_Barrel', 'Two variants'],
+      ['Fluid_Drawer', '725 mB of brine'],
+      ['Gold_Green_Pack', '370 E stored'],
+    ],
+    caption: 'Stowage receivers after the Trial exchanges. Brine stays in a separate drawer. The pack has a Reservoir, an Energy Cell and the test filter.',
+  },
   'stowage-liquids': {
     stores: [['Field_Cistern', '8,000 mB'], ['Fluid_Drawer_2', '2 × 16,000 mB'], ['Fluid_Drawer_4', '4 × 8,000 mB']],
     caption: 'Stack matching cisterns for one liquid. Choose a Fluid Drawer for independent reservoirs.',
@@ -143,8 +175,8 @@ const layouts = {
 export function stowageLayout(id) {
   const { stores, caption } = layouts[id]
   return `<figure class="stowageSetup">
-    <div data-count="${stores.length}">${list(stores, ([id, detail, title]) => `<div>
-      <img src="./stowage/${id}.png" alt="" width="320" height="320">
+    <div data-count="${stores.length}">${list(stores, ([id, detail, title, folder = 'stowage']) => `<div>
+      <img src="./${folder}/${id}.png" alt="" width="320" height="320">
       <strong>${esc(title ?? items.find(item => item.id === (id.startsWith('Stowage_') ? id : 'Stowage_' + id)).name)}</strong><small>${detail}</small>
     </div>`)}</div>
     <figcaption>${esc(caption)}</figcaption>

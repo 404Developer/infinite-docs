@@ -29,7 +29,7 @@ const packSummary = dyedPacks.length ? 'six pack tiers with ' + dyedPacks.length
 // Keep previous diagnostic results separate from the current workshop catalogue.
 const standardWorkshop = 'Standard checkMods passed with the original launcher server and matching 0.8.3 assets. At 5c390b148 the solo workshop with Infinite API and Stowage checked 111 Workbench outputs, completed the first trip and the bulk storage tests, then passed again after reload. This was a server test with simulated players. The same seven JARs supplied for the playtest also passed the strict 0.8.3 workshop and reload, including the pack and store fitting tests.'
 const networkTrial = 'The standalone storage wall test on the matching 0.8.3 server and assets passed before and after restart. Blocking a connector gap cut off the branch. A protected region stayed unchanged. Two access points shared the same six stores. After reload the locked drawer held 19 copper bars and the linked Fluid Drawer held 560 mB of water. The input still refused extraction.'
-const snapshotTrial = 'The earlier 166-item workshop at 9b45ce5aa passed isolated checks with test items. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients, multiplayer and full partner trials remain open.'
+const snapshotTrial = 'The earlier 166-item workshop at 9b45ce5aa passed isolated checks with test items. The full build and strict checkMods passed on matching 0.8.3 server files and assets. All seven JARs matched the playtest ZIP checksums. The seven-mod workshop passed before and after restart. Physical clients and longer multiplayer sessions remain open.'
 const currentTrials = `Earlier workshop checks|The 172-item workshop at 33feae103 passed isolated inventory checks covering channel ownership, conflicting edits, rollback and primary reset. Regeneration matched 1,153 resources and 183 previews byte for byte.
 Timed transfers|On matching Hytale 0.8.3, the strict API and Stowage workshop passed through restart. An Advanced Hopper moved four copper ore and left two torches behind. A barrel relayed 250 mB and left 750 mB at the source. A placed pack received two 250 mB pulses.
 Shared balances|The strict seven-mod workshop at 33feae103 passed through restart. All seven JARs matched the playtest ZIP checksums. The server refused a loaded chest as a primary and blocked a second player using the owner’s copied code. A second chest showed one paid transfer. The surviving chest and its controller still showed 12 copper bars after reload. Moving an Echo Drawer to another world on the same server left one balance of ten. Taking one of 13 bars from a carried pack left 12 in both views.
@@ -58,15 +58,22 @@ U07 · Saved heat|A placed pack stopped advancing when its section unloaded. A s
 216-item workshop|At 396889fd1 the combined Column Case and Glyph build passed the build, strict checkMods and isolated checks on matching Hytale 0.8.3. The solo and seven-mod runs checked 172 Workbench outputs and passed through restart. All seven tested JARs matched the playtest ZIP. The earlier column trials also passed both ways before the Glyph integration.
 S05 and F02 · Liquid moves|Two simulated viewers tested competing offers, a native veto, withdrawn access after payment, unloaded sections and rollback. Sealed and redeployed stock survived restart. Four Max cells each held 2,147,483,647 mB. Their case total was 8,589,934,588 mB.
 S06, S07 and F03 · Conversions and finishes|Six additional chest types kept their own stock after conversion and restart. Tests covered timber on all six tiers and network blocks, paid group finishes, a withdrawn preset and orphan recovery. A two-surface preset spent two ingredients and kept 315 mB. Client appearance, mouse targeting and recovery from a crash during an edit remain open.
-I08 · Glyph stock alarm|The earlier strict 0.8.3 runs at 04b238a72 passed with API and Stowage alone and with all seven mods. Each of the five companions also ran separately through restart. The restricted Glyph run disabled listing across both boots. Single-companion item transfers leave the full partner trials open.
+I08 · Glyph stock alarm|The earlier strict 0.8.3 runs at 04b238a72 passed with API and Stowage alone and with all seven mods. Each of the five companions also ran separately through restart. The restricted Glyph run disabled listing across both boots. Those single-companion runs checked item transfers. The later family workshop tested the machines together.
 I08 · Variants and access|A Terminal reached the controller over a Link Port. Seven Copper Bars plus four made eleven. With two differently worn Iron Pickaxes there were three variants. Pages of two returned two rows, one row and then none. A four-bar push and two-bar pull left nine at the wall and two in the barrel. The Display showed LOW 9. A tank read 1,750 mB. A claim change blocked a retained wrapper. Overlapping transfers moved zero.
 I08 · Active Rover|In the later Glyph test the powered Rover held one Copper Bar at shutdown. Eight remained at the wall and two in the barrel. On restart it delivered the bar once. The wall held nine, the barrel held two and the Rover was empty. All eleven bars were accounted for.
-Still to test|Physical clients, sleep alignment, movement feel, add-on creatures and equipment, interrupted recovery, sustained network load and full partner trials remain open.`
+Partner builds|The workshop at 957039c62 passed the build, isolated inventory checks and strict Hytale 0.8.3 validation with matching assets. API and Stowage ran alone and with Kinetic, Circuitry, Signals, Rootstock and Glyph. The independent Trial plug-in ran separately. All three suites passed through restart. These were headless servers with simulated player actions.
+I02 and I03 · Trial Bench|A native furnace returned one Copper Bar to a chest. The [independent bench](#guide/stowage-interop) kept two metadata variants distinct. A Fluid Drawer held 725 mB of brine. After two-way transfers the pack kept 250 mB water and 370 E. Old handles closed when the bench turned or was replaced. Removing a fitted definition closed the affected services.
+I04 and I05 · Delivery|The [delivery bench](#guide/stowage-partners) kept five different bars in the vault. Three matching bars came by chute and four by funnel. A Kinetic move left the seven bars and lock intact. Two links on another drawer offered eleven. Ordering twelve took nothing. A seven-bar parcel left four after restart. Separate lines delivered 825 mB water, 775 mB lava and 930 E to the permitted side.
+I06 · Bundled output|The Comparator and Machine Reader gave 0, 8 and 15. The other five Reader sides stayed silent. Glyph switched white on occupancy and held black on. The test checked all 16 channels back to empty.
+I07 · Base harvests|The [harvest trial](#guide/stowage-harvest) accelerated growth and checked all 117 base crops through restart. A locked drawer kept each harvest and a pack returned with exactly three seeds. The Grafting Bench paid eight Glyph Paper and three Ink.
+I09 · Cases and loops|The [native Field Case window](#guide/stowage-recovery) held five Copper Bars through reopening and refused an Iron Pack. A separate check invoked Secondary twice on the server. A recursive Rover mount failed. A re-placed Carry Case kept four marked bars. A cistern kept 511 mB lava. Two routes back to the same Echo stock left all seven items and the revision untouched.
+I10 · Restore a provider|The test-only Trial plug-in checked a claim, the recipe list and chest-slot equipment. The migration trial at 957039c62 used 16 boots and six original Infinite 0.9.0 JARs verified by SHA-256. Each missing partner had a separate save copy. Restoring the provider recovered the stamped stock and dependent recipes. Rollback reopened an untouched pre-upgrade copy. A separate 18-boot trial at 918c8b774 also removed and restored Lattice. The stamped Basic Card and the optional crop recipes returned. Physical clients and unrelated third-party mods still need their own tests.
+Still to test|Physical clients, sleep alignment, movement feel, add-on creatures, equipment from other providers, interrupted recovery and sustained network load remain open.`
 const drillTrial = 'A Gold Fern Pack started with 1,500 E in its Energy Cell. A [Circuitry Electric Drill](#item/Circuitry_Electric_Drill) in cargo slot 2 accepted exactly 512 E and switched to its low-charge model. The cell retained 988 E. The drill’s own limit kept this transfer below the standard cell limit of 1,024 E.'
 const portsTrial = 'Withdrawing permission blocked transfers through the existing liquid and energy ports. Lifting the pack closed both connections. Placing it again opened fresh ports. After restart, the Reservoir still held 1,750 mB of water and allowed access only from below. The cell still held 988 E and accepted input only.'
 const selectorTrial = 'The server simulated the P, Y and O actions. O paused the Advanced Tool Selector and Y left the hatchet in hand. With the selector active again and the player aiming at stone, Y selected the pickaxe. P opened the pack. A right-click in Fittings swapped the hatchet back. Both tools kept their durability and the active hotbar slot stayed the same.'
-const latticeTrials = `Lattice server tests|The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. A01–A08 have partial evidence. All eight remain open. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The separate eight-mod build at 25e6786d8 paired 205 Stowage items from 87aece213 with Lattice based on 4b724e0d8. It passed through restart on 0.8.3. The corrected pipe faced the controller. The timings below come from that 205-item run.
-A01 · Shared views|One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used stockSources() to count each physical store once, both readings were 11 before and after reload. A01 remains open. The preview left the ore in place.
+const latticeTrials = `Lattice server tests|The separate combined build 3324b9b9c paired Lattice 0.1.0 at 4b724e0d8 with seven 0.9.0 JARs from 9b45ce5aa. The follow-up at e25eb0903 included the network changes from 6ce1b3863. Both passed strict Hytale 0.8.3 server tests through restart. These earlier runs supplied partial evidence for A01–A08. The separate strict run at b1528a205 used the 178-item Stowage build and passed through restart. Combined build 66cc27991 passed strict Hytale 0.8.3 tests through restart with the 192-item workshop. The separate eight-mod build at 25e6786d8 paired 205 Stowage items from 87aece213 with Lattice based on 4b724e0d8. It passed through restart on 0.8.3. The corrected pipe faced the controller. The timings below come from that 205-item run.
+A01 · Shared views|One powered bus saw a controller and another saw its drawer directly. With 7 copper ore in the drawer and 4 in a chest, the network displayed 18 and previewed extracting 14. After Lattice used stockSources() to count each physical store once, both readings were 11 before and after reload. The preview left the ore in place.
 A01 · Overlapping buses|At e25eb0903 four buses connected to a drawer, its controller and two linked Store Access blocks. The powered terminal showed 64 torches and previewed 64 for a request of 96. The same check passed for a joined chest with 32 per half, two Echo Drawers sharing one balance, a Field Barrel and a placed Iron Pack. Removing the buses left the stock in place. Each network still showed and previewed 64 after reconnection and restart. At 66cc27991 a direct Armoury bus counted and previewed one Iron Pickaxe with 23 durability. The Armoury still needs testing through overlapping routes.
 A01 · Counted stock|At 66cc27991 a placed Iron Pack with Extreme Stack previewed a deposit of 9,001 copper ore and stayed empty. It accepted all 9,001 in one transfer. The ordinary stack view showed 25. The network counted and previewed all 9,001 without moving them. After restart one withdrawal took 9,001 and the next took zero.
 A02 · Priority|With 760 copper ore already in the priority drawer, it took 40 of 48 and the cell took eight. Withdrawing ten used all eight from the cell and two from the drawer. After reload the drawer held 798 and the cell was empty.
@@ -86,7 +93,12 @@ A08 · Empty control|At 256 stores the 95th percentile idle tick took 37.767 ms 
 215-item Lattice trial|The separate eight-mod build at b4869ee39 used Stowage 340a7821c and passed strict Hytale 0.8.3 testing through restart. It repeated the network checks and extended A04 and A05.
 A04 · Cooking returns|After the suspended order settled, a Cookingbench pattern took one flour from a locked drawer and two eggs and a filled tankard from the cell. The drive received one dough and one empty tankard. Neither locked ingredient drawer accepted either output.
 A05 · Private supply and disposal|Each supply fitting set one of two copper aside. Each bus took the remaining copper once. Revoking permission and restarting never exposed the seed. A barrel with a confirmed Disposal rule accepted 675 copper. Previewing and offering one more both returned zero. All 675 survived restart.
-216-item Lattice repeat|Combined build 9f5583bba paired the 216-item workshop at 396889fd1 with Lattice based on 4b724e0d8. The network suite passed strict Hytale 0.8.3 checks through restart with the Column Case and Glyph catalogue installed. All eight tested JARs matched the separate playtest ZIP. A01–A08 remain open.`
+216-item Lattice repeat|Combined build 9f5583bba paired the 216-item workshop at 396889fd1 with Lattice based on 4b724e0d8. The network suite passed strict Hytale 0.8.3 checks through restart with the Column Case and Glyph catalogue installed. All eight tested JARs matched the separate playtest ZIP. The follow-up covers more routes below.
+216-item Lattice routes|The separate eight-mod trial at 28b66017c extended 9f5583bba on matching Hytale 0.8.3. It used Stowage 396889fd1 and Lattice based on 4b724e0d8. The powered networks ran in one disposable world through restart. The separate eight-mod build at 918c8b774 repeated the network suite on Stowage 957039c62 with matching 0.8.3 assets. Strict validation and both boots passed. This run covered the seven optional crops, competing routes and the blocked export. The races repeated the result at 25e6786d8. The CPU took the last bar at one store, the pack at 64 and the pipe at 256. The bus again saw all 720 changes across both boots.
+A01, A03 and A07 · Tool identity|A direct Armoury bus, a controller and two Interfaces saw two iron pickaxes once each. Maker, attachment and durability distinguished them. A claim after preview blocked withdrawal. Removing the direct bus left the other route working. Its retired connection could no longer spend the tool.
+A02 and A03 · Remembered stock|At equal priority the eighth slot of a second chest took three copper ore ahead of the empty chest and cell. Removing all three kept the reservation and showed zero. In the blocked export test 675 ore in the barrel and three on the drive survived restart. Taking 673 let all three in once. Five remained in the barrel.
+A06 · Two liquid faces|Two adjacent buses counted four reservoirs once. Moving 1,250 mB of water out through one face and back through the other restored 2,640 mB of water and 1,960 mB of lava. A claim blocked a quoted transfer. An unpowered bus could not withdraw. Both balances survived reconnection and restart.
+I07 · Optional crops|Each of the seven Lattice crops returned a pack with three seeds. A drawer and its controller together showed one harvest on both boots. Withdrawing through the network emptied the drawer once. Returning the essence restored it without touching the seeds.`
 const conversionTrial = 'All six kits converted loaded small chests. Empty slots and exact variants survived the restart. Changed stock, a nested bag and denied placement each stopped conversion. A native chest with an active viewer refused conversion. When a claim denied placement after payment, the kit returned to its hotbar slot and the exact item variant returned to its original chest slot.'
 const settingsTrial = 'Two simulated players opened the same store with different settings. The first took torches into the hotbar. The second previewed a shared Store Card with Read card and kept their own settings until applying it. The first player’s search stayed private. The card survived restart. A combined source, category and name search found the right stack after sorting by tag.'
 const finishTrial = 'With Infinite API and Stowage, the brush finished both halves of a joined chest. Linked stores skipped the matching halves and charged for the barrel and drawer. A separate pass finished the controller. After restart the saved brush kept both colours and the moved drawer kept its finish, lock and nine items. A repacked chest joined a plain neighbour. The pair kept its separate finishes, stock and join through a Copper upgrade and restart.'
@@ -94,7 +106,7 @@ const diagnosticResults = 'The tests ran in separate disposable void worlds. Inf
 const workshopTrial = 'Both setups placed and reopened all 63 blocks in the tested build, including the Finishing Bench. They checked the inventories and fluid cells after restart. A joined pair upgraded to Cobalt and kept both trays. A turned cedar barrel retained its flat top and port mode. A taped three-front barrel kept separate stock and locks. A broken Travel Trunk returned its contents once.'
 const packTrial = 'A simulated player upgraded a worn Copper Pack to Adamantite and used Refill to take a hotbar stack from 3 to 16 torches. Slots 65 and 120 stayed protected after restart. Lifting the placed pack closed its old pipe connection. The testers broke a Field Pack and placed it again. It still held seven torches after restart.'
 const liquidTrial = 'Removing the middle of three Field Cisterns left 8,000 mB below and 3,000 mB above. Replacing it restored all 19,000 mB of water. Channel 3 of a Fluid Drawer accepted only 250 mB of an offered 1,000 mB. The column retained 18,750 mB after restart. The drained fourth channel kept its water lock and refused lava.'
-const kineticTrial = 'In the 0.8.3 diagnostic world, one link read the Store Controller and another read its Drawer directly. The network counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. I04 remains open for the full Kinetic trial.'
+const kineticTrial = 'In the 0.8.3 diagnostic world, one link read the Store Controller and another read its Drawer directly. The network counted 7 copper ore in the drawer and 4 in the chest as 11. An all-or-nothing order for 12 moved nothing. An order for 11 emptied both stores once. The later family test used labelled bars and a real parcel.'
 const externalTransfers = 'In both diagnostic setups, the Return Tag restocked torches from a native chest. An external test provider refused access through its closed face. The open face offered space for eight copper ore but accepted only three. The same pack kept the other five.'
 
 export const materials = {
@@ -327,6 +339,43 @@ export const workshopTables = {
       ['Count unavailable', 'Unknown', 'OFFLINE'],
     ],
   },
+  'stowage-partners': {
+    caption: 'Read the locked iron drawer', className: 'stowageTiers',
+    headers: ['Drawer', 'Comparator', 'Reader west'],
+    rows: [
+      ['Empty', '0', '0'],
+      ['Half full', '8', '8'],
+      ['Full', '15', '15'],
+    ],
+  },
+  'stowage-harvest': {
+    caption: 'Refill from five seeds', className: 'stowageTiers',
+    headers: ['Seeds already in pack', 'Take from chest', 'Leave in chest'],
+    rows: [
+      ['0', '3', '2'],
+      ['1', '2', '3'],
+      ['2', '1', '4'],
+      ['3', '0', '5'],
+    ],
+  },
+  'stowage-recovery': {
+    caption: 'What to restore', className: 'stowageTiers',
+    headers: ['Symptom', 'Check first', 'Recovery'],
+    rows: [
+      ['Case refuses a pack', 'Portable cargo', 'Carry separately'],
+      ['Store unavailable', 'Missing definition', 'Restore provider'],
+      ['Upgrade failed', 'Original backup', 'Restore whole save'],
+    ],
+  },
+  'stowage-interop': {
+    caption: 'Trial bench exchanges', className: 'stowageTiers',
+    headers: ['Supply', 'Sent from bench', 'Returned to bench'],
+    rows: [
+      ['Pearls', '11', '11'],
+      ['Water', '500 mB', '250 mB'],
+      ['Power', '500 E', '130 E'],
+    ],
+  },
   'stowage-liquids': {
     caption: 'Cistern capacity', className: 'stowageTiers',
     headers: ['Tier', 'mB per section'],
@@ -373,11 +422,30 @@ until not stock.hasMore`,
   },
 ]
 
+export const stowageSignalExample = [
+  {
+    title: 'Bundled stock indicator',
+    setup: 'Put a drawer in front of a Glyph Terminal and Bundled Wire on its right. Reserve the entire right output for this programme. Save it as startup.lua.',
+    code: `local drawer = assert(peripheral.wrap("front"))
+local last = -1
+while true do
+    local set = drawer.getItemDetail(1) and 32769 or 32768
+    if set ~= last then
+        rs.setBundledOutput("right", set)
+        print("mask "..set)
+        last = set
+    end
+    sleep(0.1)
+end`,
+    result: 'Empty gives mask 32768. Adding one bar changes it to 32769. Remove the bar to return to 32768. Black stays on and only white changes.',
+  },
+]
+
 export const stowageChecks = [...bySection(trials)].map(([section, rows]) => ({
   caption: section === 'Lattice' ? 'Lattice · optional network' : 'Pack and third-party mods',
   className: 'stowageChecks',
-  headers: ['Check', 'What to test', 'Tested versions', 'Status'],
-  rows: rows.map(({ id, name, next, versions, result }) => [id + ' · ' + name, next, versions, result]),
+  headers: ['Check', 'Headless result', 'Tested build', 'Status'],
+  rows: rows.map(({ id, name, now, versions, status }) => [id + ' · ' + name, now, versions, status]),
 }))
 
 export default function stowage(guide) {
@@ -551,7 +619,7 @@ Upgrade without unloading|Hold one higher [tier kit](#guide/stowage-recipes) and
 Move a loaded store|Unlink marked stores and split a pair first. Hold *Packing Tape* or *Reinforced Tape*, then choose *Pack up*. One seal keeps stock, locks and colours with the item. The placed store gets a new ID. Reinforced Tape makes four seals per recipe. Place it to reopen. If it cannot be packed safely, take some stock out. Breaking an ordinary store with up to 27 occupied stacks drops loose cargo. Above 27 it tries to pack automatically. If that fails, the contents drop separately.
 Take a Travel Trunk|Hold the trunk and press *Primary* to move stacks or single items. Place it to attach a pipe or apply a kit. *Pack up* uses no tape for a trunk. Breaking it normally keeps the contents inside. Keep other portable stores separate.
 Add a finish|Use a [Finishing Brush](#guide/stowage-finishes) for a single drawer, both halves of a chest or a group of linked stores.
-!Beyond item storage|Use [cisterns and Fluid Drawers](#guide/stowage-liquids) for liquids. Check [open trials](#guide/stowage-compatibility) before relying on a particular partner mod.`,
+!Beyond item storage|Use [cisterns and Fluid Drawers](#guide/stowage-liquids) for liquids. Check [tested builds](#guide/stowage-compatibility) before relying on a particular partner mod.`,
     { aliases: ['Travel Trunk', 'Limited Barrel', 'Stowage barrel', 'Join chest', 'Split pair', 'double chest', 'Other half',
       'Packing Tape', 'Reinforced Tape', 'Pack up', 'Apply held kit', 'Stow like', 'Hide icon', 'Stowage ports',
       '@stowage #tools kit', 'Find a stack', 'Stowage search', 'Sort by Tag',
@@ -964,12 +1032,84 @@ Move real stock|The page rows are never slot numbers. *Slot 1* is the next ordin
   )
 
   guide(
+    'stowage-partners',
+    'Stowage · Feed a drawer and read its signals',
+    'Unreleased. Collect seven matching bars, send one parcel and use a Glyph Terminal to report an empty drawer. Use the matching Kinetic, Circuitry, Signals and Glyph development builds for the steps you try.',
+    '',
+    `
+Build the line|Join two [Item Vault](#item/Kinetic_Item_Vault) sections for 40 slots. Point the arrows from the vault through a [Duct Fan](#item/Circuitry_Duct_Fan), [Duct Section](#item/Circuitry_Duct_Section), [Duct Cover](#item/Circuitry_Duct_Cover), [Item Filter](#item/Circuitry_Item_Filter) and [Filtered Funnel](#item/Kinetic_Filtered_Funnel) into a [Drawer](#guide/stowage-controls). Place a [Chute](#item/Kinetic_Chute) directly above it.
+Check the sample|Lock the drawer to one Copper Bar variant. Teach the filter that exact sample, including its metadata. Set the funnel to collect batches of exactly four. Load four matching bars and five with different data in the vault. Set the fan to item mode and *Always*. Add three matching bars through the chute. Check for seven in the drawer and five in the vault.
+Order one parcel|Start a separate drawer with eleven matching bars. Place a [Packager](#item/Kinetic_Packager) against it and another against its [Store Controller](#guide/stowage-network). Pair a [Stock Link](#item/Kinetic_Stock_Link) above each. The two links offer eleven bars in total. An order for twelve moves nothing. Order seven to get one parcel and leave four in the drawer through restart.
+Move the drawer safely|Kinetic refused to move the working drawer. Its seven bars, lock and port stayed intact. Check the @Infinite_Probe for packing advice. Unlink the store or split a pair as needed, then [pack it with tape](#guide/stowage-stores).
+Send two liquids|Run a separate fan line east from a [Fluid Tank](#item/Circuitry_Fluid_Tank) into the west side of a two-cell [Fluid Drawer](#guide/stowage-liquids). Use *Lock type* with water in the first cell and lava in the second. Drain both. Set the fan to *Fluid* and *Always*. Send 825 mB of water, then 775 mB of lava through the same duct. The locks sort the liquids even after you empty both cells.
+Check the reading|The screen and Probe show the two amounts in separate 16,000 mB cells. A [Machine Reader](#item/Circuitry_Machine_Reader) sees 1,600 of 32,000 mB. That gives 5% and an output of 1 out of 15.
+Charge a Utility Pack|Set the east face of a [Battery](#item/Circuitry_Battery) to *Export*. Run a third fan east in *Power* mode on *Always* towards a placed Iron Pack with an [Energy Cell](#guide/stowage-pack-tools). Select the cell in *Fittings*. On *Down*, all 930 E stay in the battery. Switch to *West* to take the charge. The east face stays closed.
+Lift and check|With the cell selected, click a [Utility Pack](#item/Circuitry_Utility_Pack) in cargo. It takes the 930 E. Choose *Lift pack into inventory*. The charge travels with the item and the world ports close. The trial placed the pack again and supplied a second 930 E to the cell before restart.
+Test the gauge|Put a [Signals Hopper](#item/Signals_Hopper) above a drawer locked to Iron Bars. Face a [Comparator](#item/Signals_Comparator) away from it. Put the Machine Reader to the west facing east. Compare the three levels in the table. The other five Reader faces stay silent. One extra bar waits in the Hopper when the drawer is full.
+Read one channel|Use the programme below with [Bundled Wire](#item/Signals_Bundled_Wire). It checks slot 1 and writes all 16 channels. White means occupied and black stays on as a reference. The server checked every channel, including the return to empty. For totals across a wall, try the [Glyph stock alarm](#guide/stowage-glyph).`,
+    { aliases: ['Stowage partner workshop', 'Delivery bench', 'Vault to drawer', 'Exact batch of four', 'Moving a drawer', 'Stowage Utility Pack', '930 E', '825 mB', '775 mB', 'Bundled stock indicator', 'Stock cable', 'mask 32769', 'Stowage Comparator', 'Kinetic parcel order', 'Stowage Machine Reader'] },
+  )
+
+  guide(
+    'stowage-harvest',
+    'Stowage · Bring back three seeds',
+    'Unreleased. Store the essence from a Rootstock harvest and leave with exactly three seeds. A seed you pick up on the way reduces the amount you need from the chest.',
+    '',
+    `
+Set up one crop|Fit *Deposit* and *Restock* to an [Iron Pack](#guide/stowage-controls). Add that crop’s seed to the packing list with a target of three. Bind a Return Tag to the controller. Check that the drawer accepts the essence and refuses the seed.
+Return from the plot|Collect a mature harvest in the pack. Choose *Both*. Preview the essence going in and only the missing seeds coming out. If you harvested a bonus seed, take two from the chest and leave three there. Confirm once. Other bonus drops stay in the pack. Repeating that confirmation cannot pay twice.
+What the family tested|The seven-mod test supplied starting seeds and accelerated growth for all 117 base crops. It checked the seed and reprocessor recipes, Kinetic’s seed mapping and Circuitry’s crop picker. Each harvest paid once. After restart each locked drawer held its measured essence and each pack in a native chest still held three seeds.
+Make eight Paper|At a [Grafting Bench](#item/Rootstock_Grafting_Bench), choose *Produce*. With Glyph present, pay three Nature Essence and one Wood Essence for eight [Glyph Paper](#item/Glyph_Paper).
+Make three Ink|Pay one Nature Essence and one Charcoal Essence for three [Glyph Ink](#item/Glyph_Ink). Six extra harvests supplied the two recipes in the trial. Previewing took nothing. Each complete payment produced one batch. The bench refused a second batch without fresh ingredients.
+Try the optional crops|The separate Lattice runs at 28b66017c and 918c8b774 included Silicon, Prism, Sky Stone, Ember Prism, Rift Dust, Phase Crystal and Matter Ball. That makes 124 crops in the combined test. Pack 0.0.10 still has 117.
+Check two bus routes|For each crop one powered Storage Bus faced the drawer and another faced its controller. For each of the seven crops the pack returned with three seeds. Both routes together counted the harvest once. Requesting one more essence than existed previewed and withdrew just the available amount. The drawer emptied, then took the same essence back. The seed count stayed unchanged. See the [tested builds](#guide/stowage-compatibility).`,
+    { aliases: ['Three seeds', 'Harvest return', 'Seed restock', 'Rootstock seed return', 'Lattice crops', 'Seven optional crops', '117 crops', 'Printing with essence', 'Essence to ink', 'Stowage Grafting Bench', 'Bonus seed'] },
+  )
+
+  guide(
+    'stowage-recovery',
+    'Stowage · Recover a pack or a saved world',
+    'Unreleased. If a case refuses a pack, check the nesting rules first. If a previously working store becomes unavailable after a mod change, preserve the save and restore the missing provider on a copy.',
+    '',
+    `
+Open a Field Case|Hold a [Glyph Field Case](#item/Glyph_Field_Case) and use *Secondary*. The native 27-slot window accepted five Copper Bars and refused an Iron Pack. Closing and reopening kept the bars. The server ran the registered interaction. Dragging items with a physical client still needs a test.
+Check before mounting|If an old Field Case already contains a pack, remove the pack by hand before mounting the case on a [Rover](#item/Glyph_Rover) or vehicle. The Rover refused to mount a recursive case. A safe case took seven more bars on top of five and returned them. The Rover itself can carry a case.
+Check both containers|A [Carry Case](#item/Circuitry_Carry_Case), Kinetic Toolbox, ordinary Stowage pack or store refuses portable cargo such as another bag, a packed Travel Trunk, a taped store, a sealed cistern or a [Column Case](#guide/stowage-columns). You can still withdraw a sealed cistern saved in the original format. New deposits are blocked.
+Use one nesting level|Only a pack fitted with [Nesting](#guide/stowage-fittings) can hold distinct Stowage child packs. Its own identity, repeated children, grandchildren and foreign cases are refused. After breaking and replacing the tested Carry Case and cistern, four marked bars and 511 mB of lava survived restart.
+Check the receiver|Two [Echo Drawers](#guide/stowage-shared) on one frequency share seven items in the trial. A Glyph transfer through Item Filters, a pipe into a collecting funnel and a duct back into the other drawer all left stock and revision unchanged. Use a different destination. Separate receivers each took seven with a refill between tests.
+Back up before changing mods|Stop the server. Copy the whole save, including every world, player data, mod data, configuration and matching JARs. Keep the original together. Use a fresh copy for each partner you remove. Check counts, names, tool wear and recipes before and after restart.
+Restore a missing definition|Leave the unavailable block or pack intact. Avoid substitutes and keep the only good save untouched. Restore the same provider and definition on a copy. Check the exact item data, dependent recipes and access before continuing.
+Roll back the whole save|Restore the complete pre-upgrade backup with its original JARs. The rollback trial reopened a copy made before the upgrade. Opening an upgraded world with older JARs remains untested.
+What the server tested|At 957039c62 the migration trial used 16 boots. It verified the six original Infinite 0.9.0 JARs from pack 0.0.10, seeded native chests and upgraded a copy. It removed and restored Kinetic, Circuitry, Signals, Rootstock, Glyph and the test-only Trial plug-in on separate copies. A separate 18-boot trial at 918c8b774 also removed and restored Lattice. The stamped Basic Card and the optional crop recipes returned. See [add-on checks](#guide/stowage-interop) for the items and recipe tests.`,
+    { aliases: ['Stowage recovery', 'Stowage backup', 'Migration copy', 'Roll back Stowage', 'Missing provider', 'Missing definitions', 'Unresolved items', 'Portable cases', 'Rover mount', 'Field Case window', 'StowageMigration.worlds.txt', 'Remove a companion', 'Stowage Echo loop'] },
+  )
+
+  guide(
+    'stowage-interop',
+    'Stowage · Test an add-on against Stowage',
+    'Unreleased. The independent Trial plug-in uses Infinite API alone. Its bench, items and equipment are test fixtures outside the playtest ZIP and the released catalogue. A separate test driver registers Stowage extensions.',
+    '',
+    `
+Start with native ports|The trial fed one copper ore from a native chest into the top of a furnace. Two charcoal went in from a barrel through the south side. The inputs and fuel stayed private. The bottom refused inserts and released one Copper Bar. The bar returned to the chest and survived restart.
+Rotate the Trial Bench|A stopper closed the service face, including existing connections. Removing it preserved the contents. Turning the bench east closed the old face. Replacing it with the same block type retired all prior item, liquid and power handles. Look up the new face again.
+Balance the transfers|Eleven pearls made a round trip. Starting with 1,250 mB of water and 1,200 E, the bench kept 1,000 mB and 830 E after the transfers above. The placed pack kept 250 mB and 370 E. The Fluid Drawer kept 725 mB of ~Trial:Brine~. Water and brine could not mix.
+Keep variants distinct|The barrel held North and South variants of ~Trial_Pearl~ with attachment 47. The item stacks to 17. A drawer took 17 North pearls, refused South and reported capacity for 32 × 17 = 544. The paid filter matched by ID, source, shared tag and exact variant. Only North matched the final exact sample after restart.
+Withdraw the provider|Removing ~Trial:Input~ closed the barrel and placed pack to transfers, including the pack’s liquid and power services. Registering the same ID for output left the fitted input filter unavailable. Restoring the original definition reopened it with the saved variants.
+Reprice a bundle|Three bundles of four and one loose pearl hold 13 base units. Removing ~Trial:Bundle~ or changing its ratio to five disabled bundle withdrawals. Taking three loose pearls left ten. Restoring the original ratio exposed two whole bundles and two loose pearls from that balance.
+Check a claim|A stopper protected the four horizontal neighbours. A trusted viewer could still read the barrel. A denied player and an automated caller could not. Retained item, fluid and energy ports refused transfers. Removing the stopper restored access.
+Check equipment and recipes|A tagged ~Trial_Bag~ could not enter the barrel or displace a worn pack. The bag also blocked a pack from taking its chest slot. The independent read-only recipe viewer listed all 172 Stowage Workbench outputs and excluded non-recipe items.
+Check a restored save|The migration test kept stamped samples in a Field Pack, barrel and drawer. With a definition absent, pack decoding and affected withdrawals stopped. Restoring it recovered the same items and metadata. Native chests kept damaged pickaxes. With Rootstock present, missing partners hid the dependent seed and reprocessor recipes. Removing Glyph hid Paper and Ink. Restoring each partner brought its recipes back.
+Repeat the test|For registration rules, build commands and the six baseline checksums, see [Stowage for mod authors](#guide/stowage-api). Follow [the recovery steps](#guide/stowage-recovery) on disposable saves. The fixture establishes behaviour for these providers. Check external bags, permissions and recipe viewers individually. Compare the [tested builds](#guide/stowage-compatibility).`,
+    { aliases: ['Trial Bench', 'Trial_Pearl', 'Trial:Brine', 'Trial_Stopper', 'Trial_Bag', 'Trial_Filter', 'Trial:Bundle', 'Independent ports', '725 mB', 'Stowage interop', 'stowageInterop', 'stowageMigration', 'Native furnace', 'Stowage recipe viewer', 'Trial:Input', 'Stowage add-on'] },
+  )
+
+  guide(
     'stowage-coverage',
     'Stowage preview checklist',
     'Unreleased. ' + coverageSummary,
     '',
     `
-Read the evidence|*Playable in part* covers the example shown. *Planned* means the full check still needs evidence here. The development branch may contain further work. *Diagnostic only* records limited evidence for an open trial. *Server tested* covers a workshop run. *Under test* marks an ongoing partner trial. Neither Stowage nor Lattice ships in pack 0.0.10.
+Read the evidence|*Playable in part* covers the example shown. *Planned* marks a gameplay group without a walkthrough. Neither Stowage nor Lattice ships in pack 0.0.10.
 Record a trial|Include the check ID, item or recipe path, both build revisions, server and asset versions, client or simulation, permissions and steps. Compare expected and observed stock before and after restart. Attach a log or screenshot and list gaps.
 Check shared storage|Count each backing store once. Repeat a confirmation and change permissions during the preview. Compare idle and busy runs at 1, 64 and 256 stores. See [the compatibility table](#guide/stowage-compatibility) and [mod author notes](#guide/stowage-api).`,
     { aliases: ['Stowage coverage', 'Stowage checklist', 'Stowage preview checklist', 'Stowage test plan',
@@ -979,7 +1119,7 @@ Check shared storage|Count each backing store once. Repeat a confirmation and ch
   guide(
     'stowage-compatibility',
     'Stowage compatibility',
-    'Unreleased. All 18 integration checks remain open. The seven-mod workshop tested shared storage and partner automation. A separate Lattice build has partial results for A01–A08.',
+    'Unreleased. These 18 results cover named builds on headless Hytale 0.8.3 servers with matching assets. Physical clients and populated servers need separate checks.',
     '',
     `
 Workshop build|The default build passed isolated inventory checks on Hytale 0.8.3 with test items and real inventory codecs. They covered pack slot edits, protected slots, item metadata and counting the same store only once across overlapping views. Automatic transfers skip upgrade kits. A store with missing saved contents stays unavailable.
@@ -1006,14 +1146,14 @@ Kinetic Stock Links|${kineticTrial}
 Other inventories|${externalTransfers}
 Scripted automation|A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe returned it. The testers switched off the Rover before saving. An earlier run with its startup program enabled gave an inconsistent stock count on reload.
 ${latticeTrials}
-What still needs testing?|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. The active Rover restart covered one Copper Bar. Check longer routes and other items in transit separately.
+What still needs testing?|Graphical clients still need to check the native Field Case window and pack controls. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load. The active Rover restart covered one Copper Bar. Check longer routes and other items in transit separately.
 What is in the pack?|[Pack 0.0.10](#guide/setup) ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](#mod/glyph) at 0.9.0. Neither Stowage nor Lattice is included. The unreleased workshop covers [worn, carried and placed packs](#guide/stowage-controls), [chest pairs, barrels and trunks](#guide/stowage-stores), [Store Cards](#guide/stowage-settings), [finishes](#guide/stowage-finishes) and [liquid stores](#guide/stowage-liquids). The [storage wall](#guide/stowage-network) now includes access points. Glyph’s @Glyph_Field_Case and Circuitry’s @Circuitry_Carry_Case are separate items.
 What still needs a client?|Try the [pack shortcuts and dyes](#guide/stowage-pack-tools) and the wall controls. Open workshop checks include client controls and labels, crafting, chest conversion on a matching client, finish colours and preset persistence for real players, equipment conflicts and appearance, more pipe and container types, active liquid flow across a restart and placing a Column Case with a real client.
 Read a Stowage wall|Try [the Glyph stock alarm](#guide/stowage-glyph) with eleven bars and a threshold of ten. Use the matching development builds.
 Planned network test|Lattice is the Applied Energistics 2 (AE2) project for Hytale. The four-bus test used torches. For a separate Glyph low-stock alert, put 64 ore in the drawer. Connect the drawer and controller to a powered network. Use a Glyph Link Port and Terminal to warn on a [Display](#guide/glyph-display) below 80 ore. Check that both the Display and the network terminal show 64 before a crafting job reserves any ore.
 Check a missing stack|For missing stock, check local access, the sample, available space and loaded neighbours before investigating network power or crafting reservations.
-!How to read the results|*Planned* means the trial is open. *Under test* records partial evidence. *Test double only* means a simulation exercised the interface. *Verified* needs a real pairing at the listed versions. *Limited* records a tested restriction. *Blocked* means an obstacle prevents the trial. See the [author notes](#guide/stowage-api) for the current ports.`,
-    { aliases: ['Lattice', 'Lattice bus', 'Lattice two-bus test', 'Lattice four-bus test', 'Lattice crafting CPU', 'checkMods', 'storage bus', 'Lattice priority', 'Lattice counted stock', 'Lattice equal priority', 'Lattice Export Bus', 'Lattice Interface', 'Lattice autocrafting', 'Rover race', 'Lattice Import Bus', 'Lattice cooking returns', 'Active Rover', 'Rover restart', 'Lattice scale', 'Lattice section boundary', 'Lattice Compression', 'Lattice race', 'drawer wall', 'Stowage diagnostic results', 'Stowage Stock Links', ...stowageChecks.flatMap(table => table.rows.map(([name, target]) => name + ' ' + target))] },
+!Check your own build|Match the build and the installed partners before relying on a result. See [the checklist](#guide/stowage-coverage) for remaining work and [the author notes](#guide/stowage-api) for the public ports.`,
+    { aliases: ['Lattice', 'Lattice bus', 'Lattice two-bus test', 'Lattice four-bus test', 'Lattice crafting CPU', 'checkMods', 'storage bus', 'Lattice priority', 'Lattice counted stock', 'Lattice equal priority', 'Lattice Export Bus', 'Lattice Interface', 'Lattice autocrafting', 'Rover race', 'Lattice Import Bus', 'Lattice cooking returns', 'Active Rover', 'Rover restart', 'Lattice scale', 'Lattice section boundary', 'Lattice Compression', 'Lattice race', 'drawer wall', 'Stowage diagnostic results', 'Stowage Stock Links', ...trials.flatMap(({ id, name, next, versions }) => [id, id + ' ' + name, next, versions])] },
   )
 
   guide(
@@ -1023,6 +1163,19 @@ Check a missing stack|For missing stock, check local access, the sample, availab
     '',
     `
 Use the existing port|Implement ItemPorts on your component and call ItemLookup.registerComponent(type) during setup, or use ItemLookup.registerProvider for an adapter. On the owning world thread call ItemLookup.find with the current face. A null result means no port. See the [0.9.0 standard](https://github.com/404Developer/infinite-mods/blob/v0.9.0/docs/standard.md).
+Connect an independent machine|The [Trial Bench](#guide/stowage-interop) compiles against Infinite API alone. On setup it uses ~ItemLookup.registerComponent~, ~FluidLookup.registerComponent~ and ~EnergyLookup.registerProvider~. Keep registrations in ~Registrations~ and close them on shutdown. Recheck the live component and face on the world thread after a rotation, replacement or permission change.
+Keep the socket local|Map the world face to the current local side. A closed face may return no port. ~FluidPorts.localFluidFaces()~ lets the bench use local sockets. Compare ~FluidLookup.identity~ from ~find~ and ~findAll~ before calling ~FluidLookup.move~. Transfers between two views of the same tank moved zero. For energy use ~EnergyLookup.payment~ and settle the returned amount.
+Respect external claims|Use ~MachinePermissions.register~ for player and machine contacts. The sealed Trial Bench denied untrusted access to its four horizontal neighbours. A retained item, fluid or energy port still had to check access. The controller’s ~stockStamp()~ stayed dynamic. Read a fresh ~StockView~ for the caller.
+Keep a recipe viewer read-only|The Trial inspector reads ~MachineRecipes.automatic(BenchType.Crafting)~, selects primary outputs with the ~Stowage_~ prefix and lists distinct IDs. It found 172 Workbench outputs. Trial assets and the test driver stay out of the playtest ZIP.
+Guard portable cargo|Tag portable inventories with ~Infinite~ → ~PortableStorage~. Use ~Containers.holdsItems~ on both sides, including swaps, mounts and collected machines. Never rely on another mod to block its own bag. Hidden private data has no universal marker. An unknown fallback can pass ~isValid()~. Check the definition before reading quantities or attachments.
+Register a fitting|Load the optional integration only with Stowage installed. Provide the partner assets, translations and recipes. In ~com.hytaleinfinite.stowage~, pass a ~FittingProviders.Definition~ to ~FittingProviders.register~. Give it a unique namespaced ID and an unstackable, non-portable partner item. Duplicate IDs or items fail. Close each returned handle on shutdown or partial setup failure.
+Match saved definitions|Choose ~INPUT~, ~OUTPUT~, ~PICKUP~ or ~MAGNET~, the advanced flag and a non-empty subset of ~PACK~, ~CHEST~, ~BARREL~, ~TRUNK~ and ~LIMITED~. Socket and conflict rules still apply. The saved signature covers ID, item, role, grade and hosts. Remove fitted items before changing a live definition. Reusing its ID alone cannot reopen the store.
+Try a reversible recipe|The driver registered ~Trial:Input~ for ~Trial_Filter~ on packs and barrels and ~Trial:Bundle~ for four pearls. For ~Compaction.register~, give two or three distinct forms smallest first and a whole ratio of 2 to 64 per step. Overlapping chains are refused. In this drawer, repricing blocked bundle access but left the original 13 base units available. [Compression slots](#guide/stowage-compression) freeze a changed chain until it returns.
+Offer an existing finish|Use ~FinishPresets.register~ with a supported design, ingredient and exact host IDs. A quote expires with that registration. Re-registering requires a fresh review. A painted cistern keeps its built-in finish. The example offer in the module notes illustrates the API.
+Reproduce the add-on run|With JDK 25 and matching Hytale 0.8.3 files run ~./gradlew :stowage:check selfTest -PkineticTest=stowageInterop~. Use ~gradlew.bat~ on Windows. The independent plug-in supplies a bench, claims, viewer and equipment. The separate Stowage test driver supplies the filter and reversible recipe. Run ~stowageFamily~ for the five companions.
+Reproduce the migration|Run ~./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"~. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/957039c62b0d499ce0cf7af11751cbb65baa8fd6/tools/selftest/pack-0.0.10.sha256). Inspect ~stowageMigration.worlds.txt~ and ~stowageMigration*.log~ under ~build/selftest-server~.
+Protect the original|In each native chest, check the stamped item in slot 1 and the worn pickaxe in slot 2. On the upgraded copy, slot 3 holds a Field Pack with a matching item in pack slot 6. Check one matching item in the barrel and one in the drawer. Reopen a full copy. Remove each partner on a fresh clone of the same upgrade snapshot and restore it on a copy of that reduced save. Verify tool wear, variants and dependent recipes. For [rollback](#guide/stowage-recovery) boot a clean copy of the original backup with the original JARs. Check both source snapshots against their digests.
+Repeat with Lattice|On ~feature/stowage-lattice~, the same migration command adds a removal and restoration for ~Lattice_Basic_Card~. Keep the original six JARs as the baseline. Check the optional seed and reprocessor recipes with Lattice absent and again after it returns.
 What Stowage exposes|Cabinet covers [chests, barrels, Limited Barrels, placed trunks and item drawers](#guide/stowage-stores) plus the Store Controller and six [network blocks](#guide/stowage-network). A controller starts with its six adjacent faces and includes the accessible partner of a joined chest. It skips duplicate store IDs, other controllers and placed packs. Linked Fluid Drawers use separate fluid ports.
 Resolve an entrance|Wall.open resolves a bound endpoint to one loaded controller. Verify both placement UUIDs and the reciprocal link. Store Access uses the controller UUID for StowageHome. Store Input, Store Output and Store IO are automation entrances. Neither a Store Connector nor a Wall Link exposes stock. Never extend discovery through an entrance.
 Follow the route|Routes caches physical paths. Recheck the endpoint, controller, intervening faces and members on every operation. Direct marks take precedence over incidental neighbours. Reject stale placements and overlapping feedback. The permission stowage.network.recover gates Prune missing links and Clear orphan. Recovery requires loaded positions and cannot clear a live binding.
@@ -1138,9 +1291,10 @@ ${currentTrials}
 ${latticeTrials}
 Reproduce the combined test|On the combined ~feature/stowage-lattice~ branch at 66cc27991, run ~./gradlew checkMods selfTest -PkineticTest=stowageLattice~ with matching 0.8.3 assets.
 Repeat the scale test|For the boundary and scale trials at 25e6786d8, use JDK 25 on the same combined branch with matching assets. Run ~./gradlew selfTest -PkineticTest=stowageLattice~ and compare ~stowageLattice.jars.sha256~ and the Freeze and Resume logs in ~build/selftest-server~.
-!Still open|Real clients, multiplayer, full pipe and Rover trials, crafting and Lattice need further testing. The testers switched off the Rover before saving in that earlier diagnostic run. The later active Rover test counted the item in transit. See the [preview checklist](#guide/stowage-coverage) for each remaining test.
-!Proposed catalogue|The optional interface still needs agreement with Lattice. It would page through permitted variants and fluids by persistent member ID. Keep visible, extractable and reserved amounts separate from capacity. Recheck caller, face, claim and revision before committing. Reject stale or repeated transfers. Refresh changed pages and release watchers on disconnect. See the [open trials](#guide/stowage-compatibility).`,
+!Still open|Graphical clients still need to check the native Field Case window and pack controls. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load. The testers switched off the Rover before saving in that earlier diagnostic run. The later active Rover test counted the item in transit. See the [preview checklist](#guide/stowage-coverage) for each remaining test.
+!Proposed catalogue|The optional interface still needs agreement with Lattice. It would page through permitted variants and fluids by persistent member ID. Keep visible, extractable and reserved amounts separate from capacity. Recheck caller, face, claim and revision before committing. Reject stale or repeated transfers. Refresh changed pages and release watchers on disconnect. See the [tested builds](#guide/stowage-compatibility).`,
     { aliases: ['FinishPresets', 'FinishPresets.register', 'Finish.barrel', 'Finish.frame', 'StowageColumn', 'ColumnCase.read', 'StowageDeployColumn',
+      'FittingProviders.register', 'FittingProviders.Definition', 'EnergyLookup.payment', 'MachinePermissions.register', 'Stowage provider registration', 'stowageBaseline',
       'Peripherals.registerInventory', 'Peripherals.itemVariant', 'Glyph inventory extension', 'stowageGlyph', 'disabledGenericMethods',
       'ItemPort.stockStamp()', 'stockStamp', 'StockStamp', 'WorkOrder', 'Processing.elapsed', 'SupplySeed', 'CraftRecipeEvent.Pre', 'CraftRecipeEvent.Post',
       'ExperienceProvider', 'ExperienceProvider.register', 'PersonalExperience', 'ReelMedia', 'ReelMedia.register', 'ReelMedia.Recording', 'StowageServices', 'ServiceHost', 'ServiceJob',

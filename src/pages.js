@@ -67,8 +67,9 @@ import { glyphReader, glyphStand } from './glyph-reader.js'
 import { glyphWorkshop } from './glyph-workshop.js'
 import { glyphSharing } from './glyph-sharing.js'
 import { glyphPrograms } from './glyph-programs.js'
-import { stowageChecks, stowageCounts, stowageGlyphExamples, workshopRecipes, workshopTables } from './stowage.js'
-import { stowageChecklist } from './stowage-checklist.js'
+import { stowageChecks, stowageCounts, stowageGlyphExamples, stowageSignalExample, workshopRecipes, workshopTables } from './stowage.js'
+import { migrationManifest, stowageChecklist } from './stowage-checklist.js'
+import { trialKey } from './stowage-coverage.js'
 import { stowageBench, stowageFinishes, stowageLayout, stowagePreset } from './stowage-workshop.js'
 import {
   dawnRoute, glyphChatLines, glyphChatShell, glyphDevices, glyphDigShell, glyphDjShell, glyphEditShell, glyphEquipmentShell, glyphFileShell, glyphGameShell, glyphGpsShell, glyphLibrary, glyphRoverPractice,
@@ -714,10 +715,16 @@ export function article(g) {
       ${g.id === 'stowage' || workshopTables[g.id] ? stowageLayout(g.id) : ''}
       ${g.id === 'stowage-recipes' ? stowageBench() : ''}
       ${g.id === 'stowage-coverage' ? stowageChecklist() : ''}
+      ${['stowage-interop', 'stowage-api'].includes(g.id) ? migrationManifest() : ''}
       ${g.id === 'stowage-settings' ? stowagePreset() : ''}
       ${g.id === 'stowage-finishes' ? stowageFinishes() : ''}
       ${workshopTables[g.id] ? referenceTable(workshopTables[g.id]) : ''}
-      ${g.id === 'stowage-compatibility' ? `<figure class="stowageWall">
+      ${g.id === 'stowage-compatibility' ? `<p>${esc(trialKey)}</p>
+        <p>Try the ${link('#guide/stowage-partners', 'delivery bench')}, ${link('#guide/stowage-harvest', 'harvest run')},
+        ${link('#guide/stowage-recovery', 'recovery steps')} or ${link('#guide/stowage-interop', 'add-on tests')}.
+        See the ${link('#guide/stowage-coverage', 'searchable checklist')} for remaining checks.</p>
+        ${list(stowageChecks, referenceTable)}
+        <figure class="stowageWall">
         <img src="./stowage.svg" alt="One drawer holds 64 copper ore. A Store Controller would let a Lattice storage bus and a Glyph Link Port see the same 64." width="600" height="340">
         <figcaption>Planned test with 64 ore. The separate two-bus trial used 11 ore and a real Lattice build.</figcaption>
       </figure>` : ''}
@@ -762,7 +769,6 @@ export function article(g) {
           )
         return '<section><h2>' + esc(title) + '</h2><p>' + rich(text, g) + '</p></section>'
       })}</div>
-      ${g.id === 'stowage-compatibility' ? list(stowageChecks, referenceTable) : ''}
       ${g.id === 'rootstock' ? serverOptions() : ''}
       ${g.id === 'glyph' ? glyphAnimations() : ''}
       ${g.id === 'glyph-recipes' ? glyphBench() : ''}
@@ -795,6 +801,7 @@ export function article(g) {
       ${g.id === 'glyph-lua' ? referenceTable(glyphLibrary) : ''}
       ${g.id === 'glyph-devices' ? referenceTable(glyphDevices) : ''}
       ${g.id === 'stowage-glyph' ? glyphExamples(stowageGlyphExamples) : ''}
+      ${g.id === 'stowage-partners' ? glyphExamples(stowageSignalExample) : ''}
       ${glyphPrograms[g.id] ? glyphExamples(glyphPrograms[g.id]) : ''}
       ${g.id === 'glyph-runic' ? glyphRunicEntities() : ''}
       ${g.id === 'glyph-shell' || g.id === 'glyph-files' ? referenceTable(glyphFileShell) : ''}

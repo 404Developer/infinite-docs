@@ -217,6 +217,10 @@ try {
     ['drawers', 'Workbench → Tinkering', 3], ['stores', 'Storage by tier', 6],
     ['network', 'Storage wall entrances', 4], ['shared', 'Shared storage limits', 3], ['liquids', 'Cistern capacity', 6],
     ['columns', 'Move 19,555 mB in one Column Case', 3], ['glyph', 'Copper stock alarm', 3],
+    ['partners', 'Read the locked iron drawer', 3],
+    ['harvest', 'Refill from five seeds', 4],
+    ['recovery', 'What to restore', 3],
+    ['interop', 'Trial bench exchanges', 3],
   ]) {
     await page.locator('article a[href="#guide/stowage-' + id + '"]').first().click()
     await page.waitForURL(new RegExp('#guide/stowage-' + id + '$'))
@@ -229,6 +233,22 @@ try {
       assert.equal(await page.getByRole('button', { name: /Copy Lua for/ }).count(), 2)
       assert.match(await page.locator('.glyphProgram code').first().innerText(), /getStockCount.*OFFLINE.*LOW /s)
       assert.match(await page.locator('.glyphProgram code').last().innerText(), /getStockPage.*row\.nbt/s)
+    }
+    if (id === 'partners') {
+      assert.match(await page.locator('article').innerText(), /40 slots.*exactly four.*seven in the drawer.*one parcel.*825 mB.*775 mB.*930 E/s)
+      assert.match(await page.locator('.glyphProgram code').innerText(), /getItemDetail\(1\) and 32769 or 32768.*setBundledOutput\("right", set\)/s)
+      assert.equal(await page.getByRole('button', { name: 'Copy Lua for Bundled stock indicator' }).count(), 1)
+    }
+    if (id === 'harvest') assert.match(await page.locator('article').innerText(), /bonus seed.*117 base crops.*eight Glyph Paper.*three Glyph Ink.*28b66017c.*124 crops.*counted the harvest once/s)
+    if (id === 'recovery') assert.match(await page.locator('article').innerText(), /27-slot.*five Copper Bars.*Iron Pack.*whole save.*fresh copy.*original JARs.*16 boots/s)
+    if (id === 'interop') {
+      assert.match(await page.locator('article').innerText(), /one Copper Bar.*725 mB.*Trial:Brine.*544.*Trial:Input.*13 base units.*172 Stowage Workbench/s)
+      const baseline = page.locator('.stowageManifest')
+      await baseline.locator('summary').press('Enter')
+      assert.equal(await baseline.locator('code').count(), 6)
+      assert.match(await baseline.innerText(), /Infinite-API-0\.9\.0\.jar.*Infinite-Glyph-0\.9\.0\.jar/s)
+      assert.ok(await baseline.evaluate(el => el.scrollWidth <= el.clientWidth))
+      await baseline.locator('summary').press('Enter')
     }
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
@@ -299,7 +319,7 @@ try {
   assert.match(await page.locator('article').innerText(), /Signals Hopper.*Circuitry Item Filter.*Glyph Terminal.*Link Port.*21 bars.*fresh preview moved five once/s)
   assert.match(await page.locator('article').innerText(), /1417ffc78.*152 Workbench outputs.*81 bars.*66cc27991.*9,001 copper ore.*797 more.*675 copper ore.*673.*Interface/s)
   assert.match(await page.locator('article').innerText(), /340a7821c.*172 Workbench outputs.*25e6786d8.*205 Stowage items.*720 changes/s)
-  assert.match(await page.locator('article').innerText(), /396889fd1.*04b238a72.*LOW 9.*powered Rover.*delivered the bar once.*b4869ee39.*dough.*tankard.*675.*9f5583bba.*eight tested JARs.*A01–A08 remain open/s)
+  assert.match(await page.locator('article').innerText(), /396889fd1.*04b238a72.*LOW 9.*powered Rover.*delivered the bar once.*b4869ee39.*dough.*tankard.*675.*9f5583bba.*eight tested JARs.*28b66017c.*two Interfaces.*2,640 mB.*seven Lattice crops/s)
   const charging = page.locator('article section').filter({ has: page.getByRole('heading', { name: 'I05 · Drill charging' }) })
   assert.match(await charging.innerText(), /1,500 E.*512 E.*low-charge model.*988 E/s)
   assert.equal(await charging.getByRole('link', { name: 'Circuitry Electric Drill' }).getAttribute('href'), '#item/Circuitry_Electric_Drill')
@@ -360,7 +380,18 @@ try {
   await findCheck.fill('N02')
   assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*eight blocks/s)
   await findCheck.fill('')
-  await progress.selectOption({ label: 'Under test' })
+  await section.selectOption({ label: 'Partner trials' })
+  await progress.selectOption({ label: 'Limited' })
+  await findCheck.fill('Trial:Brine')
+  assert.match(await checklist.locator('dt').innerText(), /I03.*Limited.*957039c62/s)
+  assert.equal(await checklist.locator('a').first().getAttribute('href'), '#guide/stowage-interop')
+  await findCheck.fill('I10')
+  assert.match(await checklist.locator('dd').innerText(), /172 outputs.*original JARs.*dependent recipes.*Rollback used the original backup/s)
+  await progress.selectOption({ label: 'Verified' })
+  await findCheck.fill('918c8b774')
+  assert.match(await checklist.locator('dt').innerText(), /I07.*Rootstock.*Verified/s)
+  await findCheck.fill('')
+  await progress.selectOption({ label: 'All stages' })
   await section.selectOption({ label: 'Lattice' })
   assert.equal(await checklist.locator('dt').count(), 8)
   assert.match(await checklist.locator('dd').first().innerText(), /displayed 18.*11 for both.*reload.*Four buses.*64 torches.*reconnection and restart.*Armoury/s)
@@ -376,6 +407,7 @@ try {
   assert.match(await checklist.locator('dd').innerText(), /Nine withdrawals of nine.*second balance of 82.*one after reload/s)
   await findCheck.fill('A06')
   assert.match(await checklist.locator('dd').innerText(), /250 of 1,000 mB.*9,000 mB stored and 7,000 mB free/s)
+  await progress.selectOption({ label: 'Under test' })
   await findCheck.fill('A07')
   assert.match(await checklist.locator('dd').innerText(), /both bus directions.*19 copper/s)
   await findCheck.fill('A08')
@@ -386,7 +418,7 @@ try {
   await findCheck.fill('priority')
   await checklist.getByRole('link', { name: 'Priority', exact: true }).click()
   await page.locator('.stowageChecks').first().waitFor()
-  console.log('Offline Stowage trip, recipes, artwork, Column Cases, Glyph alarms, pack equipment, storage walls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
+  console.log('Offline Stowage trip, recipes, artwork, Column Cases, Glyph alarms, partner workshops, migration, pack equipment, storage walls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -661,6 +693,10 @@ try {
     'guide/stowage-liquids',
     'guide/stowage-columns',
     'guide/stowage-glyph',
+    'guide/stowage-partners',
+    'guide/stowage-harvest',
+    'guide/stowage-recovery',
+    'guide/stowage-interop',
     'guide/stowage-coverage',
     'guide/stowage-compatibility',
     'guide/stowage-api',

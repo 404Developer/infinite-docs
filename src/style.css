@@ -939,6 +939,11 @@ article:has(.tag.stowage) .steps {
   overflow-wrap: break-word;
   font-variant-numeric: tabular-nums;
 }
+.stowageManifest dd {
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
 .stowageChecks tbody th {
   width: 23%;
 }
@@ -960,7 +965,7 @@ article:has(.tag.stowage) .steps {
     padding-top: 16px;
   }
   .stowageChecks td:nth-child(3)::before {
-    content: 'Tested versions · ';
+    content: 'Tested build · ';
   }
   .stowageChecks td:last-child {
     padding-bottom: 12px;

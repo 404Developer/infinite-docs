@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { bySection, coverageRows, coverageSummary, gameplay, trials, guideRevision, workshopRevision, workshopEvidence, latticeEvidence } from '../src/stowage-coverage.js'
+import { baselineManifest, bySection, coverageRows, coverageSummary, trialKey, gameplay, trials, guideRevision, workshopRevision, workshopEvidence, latticeEvidence } from '../src/stowage-coverage.js'
 
 const args = process.argv.slice(2)
 const repo = args.find(arg => arg !== '--check')
@@ -19,7 +19,9 @@ const anchors = {
   services: 'feeding-and-consumables', trades: 'portable-anvil-and-smithy',
   experience: 'store-experience-and-mend-gear', reels: 'listen-to-a-field-reel',
   processing: 'keep-a-recipe-and-pack-the-costs', supply: 'issue-a-private-supply',
-  columns: 'move-a-column-intact',
+  columns: 'move-a-column-intact', glyph: 'set-a-stock-alarm-with-glyph',
+  partners: 'feed-a-drawer-and-read-its-signals', harvest: 'bring-back-three-seeds',
+  recovery: 'recover-a-pack-or-a-saved-world', interop: 'test-an-add-on-against-stowage',
   'field-kit': 'open-the-field-kit', stacks: 'change-the-stack-limit',
 }
 const specific = {
@@ -31,9 +33,18 @@ const specific = {
 }
 
 if (repo) {
+  const pinned = path => execFileSync('git', ['-C', repo, 'show', workshopRevision + ':' + path], { encoding: 'utf8' }).replaceAll('\r', '')
+  assert.equal(baselineManifest, pinned('tools/selftest/pack-0.0.10.sha256').trimEnd(), 'Check the original migration JARs')
+  for (const [source, pattern, guide] of [
+    ['PARTNERS.md', /```lua\nlocal drawer = [\s\S]*?\n```/, 'Stowage.md'],
+    ['INTEROP.md', /```java\nvar filter = [\s\S]*?\n```/, 'Stowage-API.md'],
+  ]) {
+    const example = pinned('mods/stowage/' + source).match(pattern)
+    assert.ok(example && readFileSync(guide, 'utf8').replaceAll('\r', '').includes(example[0]), 'Compare ' + guide + ' with the example in ' + source)
+  }
   for (const [name, rows] of [['coverage', gameplay], ['compatibility', trials]]) {
     const path = 'docs/stowage/' + name + '.md'
-    const upstream = execFileSync('git', ['-C', repo, 'show', workshopRevision + ':' + path], { encoding: 'utf8' })
+    const upstream = pinned(path)
     // The separate results tables can repeat a subset of the formal trial IDs.
     const tables = upstream.split(/\r?\n\r?\n/).filter(block => block.startsWith('| ID |'))
     const ids = [...tables.join('\n').matchAll(/^\| ([A-Z]\d\d) \|/gm)].map(match => match[1])
@@ -50,24 +61,24 @@ const output = [
   '',
   '**' + coverageSummary + '** Pack 0.0.10 includes neither Stowage nor Lattice.',
   '',
-  'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. **Planned** means the full check still needs evidence here. The development branch may contain further work.',
+  'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. **Planned** marks a gameplay group without a walkthrough. ' + trialKey,
   '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',
   '**Server tested.** ' + workshopEvidence,
   '',
-  '**Under test.** ' + latticeEvidence,
+  '**Lattice.** ' + latticeEvidence,
   '',
   'Workshop source and previous guide · [mods ' + workshopRevision.slice(0, 9) + '](' + source + 'development.md) and [guide ' + guideRevision.slice(0, 7) + '](' + docs + '). See the [full plan](' + source + 'coverage.md), [registered variants](' + source + 'variants.md) and [partner tests](' + source + 'compatibility.md).',
 ]
 
 for (const [title, rows] of sections) {
   output.push('', '## ' + title, '', '| Check | Status | Current example or evidence | Still to build or test |', '| --- | --- | --- | --- |')
-  for (const { id, name, status, now, next, guide } of rows) {
+  for (const { id, name, status, now, next, guide, versions } of rows) {
     const anchor = specific[id] ?? anchors[guide?.slice(8)]
     if (guide) assert.ok(anchor, id + ' needs a Markdown walkthrough')
     const link = anchor ? '[' + name + '](Stowage.md#' + anchor + ')' : name
-    output.push('| ' + id + ' · ' + link + ' | ' + status + ' | ' + (now ?? '—') + ' | ' + next + ' |')
+    output.push('| ' + id + ' · ' + link + ' | ' + status + (versions ? ' · ' + versions : '') + ' | ' + (now ?? '—') + ' | ' + next + ' |')
   }
 }
 
