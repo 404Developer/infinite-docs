@@ -28,10 +28,27 @@ test('the physical .2 session drew the pack and moved one of 64 chests', () => {
   assert.match(checklistResults('missing Tool Selector'), /B05 .*Windows client/s)
 })
 
+test('the live eight-mod Workshop distinguishes Creative interactions from Adventure shortcuts', () => {
+  for (const text of [field, page('playtest'), page('compatibility'), ...authors].map(plain)) {
+    assert.match(text, /Workshop in Creative.*all eight installed JARs.*0\.0\.10-stowage\.3.*matched the login hashes/s)
+    assert.match(text, /Workshop world.*Secondary.*held Field Pack.*64 empty Field Chests.*left 63.*INSTALL A FITTING.*Pickup on the hotbar.*On and four filter sample slots/s)
+    assert.match(text, /Wear the pack in Adventure.*L paused Pickup.*loaded Field Pack to the Chest.*straps.*rotating the character.*backpack.*Hovering.*one stored Field Chest and the fitting/s)
+    assert.match(text, /Holding the 63 chests.*pressed I to open the worn pack.*Fittings showed Paused.*copied a sample.*left all 63 in hand.*Enable.*On and Match \/ Exact stack/s)
+    assert.match(text, /physical keyboard check covered I and L in Adventure.*shortcuts in Creative and a live tool swap still need testing.*rejected menu textures.*including Lattice/s)
+    assert.doesNotMatch(text, /I and L still need a physical client test|opening a worn pack still need a physical client trial|empty socket instructions and hidden buttons also need checking/)
+  }
+  for (const text of authors.map(plain))
+    assert.match(text, /sample rule.*copy with quantity one.*Default.*In stock.*Exact stack.*Enable resumed Pickup/s)
+  assert.match(checklistResults('rejected menu textures'), /C01 .*Lattice/s)
+  assert.match(checklistResults('actual tool swap'), /B05 .*physical client/s)
+  assert.match(checklistResults('INSTALL A FITTING'), /U01 .*Pickup on the hotbar.*four sample slots/s)
+  assert.match(checklistResults('Match / Exact stack'), /U02 .*63 chests.*Match \/ Exact stack/s)
+})
+
 test('the .3 walkthrough checks the new shortcuts and keeps player saves out of Crossroads', () => {
   for (const text of [...evidence, plain(read('README.md'))]) {
     assert.match(text, /0\.0\.10-stowage\.3 defaults to I for Open Pack, L for Toggle Fitting and Y for Select Tool/)
-    assert.match(text, /Controls.*rebind saved shortcuts.*I and L still need a physical client test/s)
+    assert.match(text, /Controls.*rebind saved shortcuts.*quick tap is missed.*one deliberate press/s)
     assert.match(text, /player saving enabled/)
     assert.doesNotMatch(text, /[Pp]ress P\b|O (?:still )?(?:pauses|toggles)|Stowage_Open_Pack \(P\)|Stowage_Toggle_Fitting \(O\)/)
   }
@@ -42,7 +59,7 @@ test('the .3 walkthrough checks the new shortcuts and keeps player saves out of 
     assert.match(text, /Pickup in the third hotbar slot.*Fittings.*Click Pickup on the hotbar.*Pause.*Back.*remove Pickup.*unused controls should disappear/s)
     assert.match(text, /Leave simulation off in Creative Crossroads.*player saving disabled.*dedicated workshop world with player saving enabled/s)
   }
-  assert.match(checklistResults('physical keyboard'), /B01 .*I and L/s)
+  assert.match(checklistResults('physical keyboard'), /B01 .*In Adventure.*L paused Pickup.*I opened the worn pack.*Next.*I and L.*in Creative/s)
 })
 
 test('current pack instructions use the same actions across shortcuts, swaps and the Field kit', () => {
@@ -123,7 +140,7 @@ test('the two .3 walkthrough links accompany the hub checks and keep .2 restarts
   for (const text of [field, page('compatibility'), ...authors]) {
     const summary = plain(text)
     assert.match(summary, /0\.0\.10-stowage\.2.*seven-mod workshop at 1cb569335.*after restart.*powered Lattice run at de02f0827.*after restart/s)
-    assert.match(summary, /0\.0\.10-stowage\.3.*cd6b7453a.*login and hub checks.*c3d9c8994.*isolated inventory checks.*packaged layout.*scripted player used I, L and Y.*physical client test/s)
+    assert.match(summary, /0\.0\.10-stowage\.3.*cd6b7453a.*login and hub checks.*c3d9c8994.*isolated inventory checks.*packaged layout.*scripted player used I, L and Y.*separate solo workshop.*after restart.*Workshop in Creative.*login hashes/s)
     for (const build of ['cd6b7453a', 'c3d9c8994']) {
       const pin = new RegExp('/infinite-mods/blob/' + build + '[0-9a-f]{31}/mods/stowage/PLAYTEST\\.txt')
       assert.match(text, pin)
@@ -134,7 +151,8 @@ test('the two .3 walkthrough links accompany the hub checks and keep .2 restarts
 
 test('hub, recipe and cartridge queries find the corresponding player and author pages', () => {
   for (const [id, queries] of [
-    ['playtest', ['Creative Crossroads', 'Non-ticking hub', 'Missing slot backgrounds', '0.0.10-stowage.3', 'Player saving', 'Empty socket']],
+    ['playtest', ['Creative Crossroads', 'Non-ticking hub', 'Missing slot backgrounds', '0.0.10-stowage.3', 'Player saving', 'Empty socket',
+      'Workshop in Creative', 'Adventure shortcuts', 'Menu textures', 'Pickup sample', 'Login hashes']],
     ['pack-tools', ['I Open Pack', 'L Toggle Fitting', 'Y Select Tool', 'Rebind shortcuts']],
     ['recipes', ['196 guide views', 'Kinetic recipe guide']],
     ['partners', ['Competing orders']],

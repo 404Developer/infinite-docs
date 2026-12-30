@@ -4,7 +4,7 @@
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
-The [standard workshop](#compatibility) passed with matching server and asset versions on Hytale 0.8.3, including a reload. The [partner trials](#partner-workshops) used headless servers. The Windows client moved a chest into a Field Pack in Creative Crossroads. For restart checks use a separate workshop world with player saving enabled. Live multiplayer remains open.
+The [standard workshop](#compatibility) passed with matching server and asset versions on Hytale 0.8.3, including a reload. The [partner trials](#partner-workshops) used headless servers. On the eight-mod preview, a player loaded the Field Pack in Creative, equipped it in Adventure and opened it with I. For restart checks use a separate workshop world with player saving enabled. Live multiplayer remains open.
 
 ## Install the playtest in Hytale: Infinite
 
@@ -32,13 +32,21 @@ Unreleased. Use Hytale 0.8.3 and the Hytale: Infinite launcher. Choose the local
 
 **What the update kept.** Hytale: Infinite validated both archives offline and updated each instance from `0.0.10-stowage.2` to `0.0.10-stowage.3`. Only the Stowage JAR changed. The launcher kept saves and settings and rejected a switch between pack IDs.
 
-**Check your shortcuts.** Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. I and L still need a physical client test. The empty socket instructions and hidden buttons also need checking in the client.
+**Check your shortcuts.** Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press.
 
-**Count eight empty chests.** In Creative Crossroads, search for `Stowage`. Put a Field Pack in the first hotbar slot and eight empty Field Chests in the next. Use **Secondary** and check the 27 cargo slots, one socket and nine packing list slots. In **Move**, right-click the chests once. Expect one in the pack and seven on the hotbar.
+**Workshop in Creative.** On Hytale 0.8.3 through Hytale: Infinite, all eight installed JARs in `0.0.10-stowage.3` matched the login hashes. In the Workshop world, **Secondary** opened a held Field Pack. Right-clicking a stack of 64 empty Field Chests moved one into the pack and left 63. **Fittings** showed **INSTALL A FITTING**. Clicking Pickup on the hotbar showed **On** and four filter sample slots.
+
+**Wear the pack in Adventure.** With the menu closed, **L** paused Pickup. The player dragged the loaded Field Pack to the **Chest** armour slot. The straps were visible, and rotating the character showed the backpack. Hovering over the pack listed one stored Field Chest and the fitting.
+
+**Sample the held stack.** Holding the 63 chests, the player pressed **I** to open the worn pack. One chest was still inside. **Fittings** showed **Paused**. Clicking the held stack copied a sample and left all 63 in hand. Choosing **Enable** showed **On** and **Match / Exact stack**.
+
+**What remains open.** The physical keyboard check covered I and L in Adventure. Keyboard shortcuts in Creative and a live tool swap still need testing. The client log reported rejected menu textures across the pack, including Lattice. Other screens and live multiplayer still need checks.
+
+**Repeat the scripted setup.** To try the separate eight-chest check, use Creative Crossroads and search for `Stowage`. Put a Field Pack in the first hotbar slot and eight empty Field Chests in the next. Use **Secondary** and check the 27 cargo slots, one socket and nine packing list slots. In **Move**, right-click the chests once. Expect one in the pack and seven on the hotbar.
 
 **Inspect the empty socket.** Choose **Fittings**. Look for **Empty socket** and **INSTALL A FITTING**. Leave it empty for this check. A single page should have no paging arrows or blank buttons. Choose **Back**, then **Close**.
 
-**Check each action.** Press **I** to reopen the pack. Check that the split is still one and seven, then choose **Close**. With the menus closed, **L** should ask for a fitting in the first socket. **Y** should ask for a [Tool Selector](#open-and-equip-a-pack). Record the preview version and any rebound keys.
+**Try the Creative shortcuts.** These keys still need a live check in Creative. Press **I** to reopen the pack. Check that the split is still one and seven, then choose **Close**. With the menus closed, **L** should ask for a fitting in the first socket. **Y** should ask for a [Tool Selector](#open-and-equip-a-pack). Record the preview version and any rebound keys.
 
 **Try Pickup.** Put **Pickup** in the third hotbar slot. Reopen the Field Pack with **Secondary** and choose **Fittings**. Click Pickup on the hotbar. Check that **Pause** replaces the installation hint. Choose **Back**, then click the occupied socket to remove Pickup. Open **Fittings** again. The empty socket hint should return and the unused controls should disappear.
 
@@ -177,9 +185,9 @@ Keep a dropped pack from expiring, lift a guarded pack and choose which loose su
 
 **Open the right pack.** Close other menus and press **I**. Stowage checks the held pack, then the worn pack, then the hotbar in slot order and finally ordinary storage. **L** pauses or enables the fitting in the first socket when it is safe to do so. Rebind these keys and **Y** in the game controls. You can still use **Secondary** with a pack or **Primary** with a Return Tag.
 
-**Check the bindings.** In `0.0.10-stowage.3`, look for **Open Pack**, **Toggle Fitting** and **Select Tool** in **Controls**. Personal bindings can survive a preview update. Rebind them if an earlier shortcut opens the player list or Creative. Use the [eight-chest check](#install-the-playtest-in-hytale-infinite) to try I and L. Both still need a physical client test.
+**Check the bindings.** In `0.0.10-stowage.3`, look for **Open Pack**, **Toggle Fitting** and **Select Tool** in **Controls**. Personal bindings can survive a preview update. Rebind them if an earlier shortcut opens the player list or Creative. In the [Workshop check](#install-the-playtest-in-hytale-infinite), **L** paused Pickup and **I** opened the worn pack in Adventure. If a quick tap is missed, give the key one deliberate press. Creative keyboard input and a live tool swap still need testing.
 
-**Check the tooltip.** Look for the pack name, occupied slots, fittings, gauges and first three stacks. Another mod’s display override can take precedence.
+**Check the tooltip.** Look for the pack name, occupied slots, fittings, gauges and first three stacks. In Adventure, rotate the character to see the loaded Field Pack and straps. Hover over the equipped pack to check the stored Field Chest and Pickup. Another mod’s display override can take precedence.
 
 | <img src="data/stowage/Iron_Orange_Pack.png" alt="Iron Amber Pack" width="148"> | <img src="data/stowage/Iron_Green_Pack.png" alt="Iron Fern Pack" width="148"> | <img src="data/stowage/Iron_Violet_Pack.png" alt="Iron Heather Pack" width="148"> |
 | --- | --- | --- |
@@ -367,7 +375,7 @@ The button checks each existing hotbar stack in slot order. Two stacks of torche
 
 At **Workbench → Tinkering**, combine one Copper Bar and two Plant Fibre for a **Blank Fitting**. Add one Light Leather for an **Input Filter** or one Iron Bar for an **Output Filter**. To make an advanced Pickup, Deposit, Restock, Refill, Input Filter or Output Filter, combine the basic fitting with one Gold Bar and one unit of Blue Crystal Shards. The [illustrated recipes](http://127.0.0.1:4173/#guide/stowage-recipes) mark fittings awaiting a gameplay check as **Recipe only**.
 
-1. **Pack.** Install or remove fittings in **Move**, then choose **Fittings** to edit them. With an empty socket selected in **Fittings**, click a fitting in your inventory or hotbar to install it. Select its socket to adjust it. To remove it, choose **Back** and click the occupied socket with space free. Type a label of up to 32 characters and press **Rename**. Save a blank label to restore the tier name.
+1. **Pack.** Install or remove fittings in **Move**, then choose **Fittings** to edit them. With an empty socket selected in **Fittings**, click a fitting in your inventory or hotbar to install it. Select its socket to adjust it. To remove it, choose **Back** and click the occupied socket with space free. For the [Adventure example](#install-the-playtest-in-hytale-infinite), choose paused Pickup, click a held Field Chest stack to copy a sample, then choose **Enable**. Check that **On** and **Match / Exact stack** appear. Type a label of up to 32 characters and press **Rename**. Save a blank label to restore the tier name.
 2. **Store.** Open **Fittings** above the inventory in a chest, ordinary or Limited Barrel or placed Travel Trunk. Click a compatible fitting in your inventory to install it. Right-click a socket to remove it. Each half of a chest pair has its own sockets. From Field to Adamantite, a store has **1, 1, 2, 3, 4 or 5** sockets. [Drawer hardware](#drawer-capacity-and-utilities) is separate.
 3. **Try a shortcut.** Hold an Input Filter and press **Secondary** on a nearby store or placed pack. Each role fits once, even across grades. Select a socket, use the arrows to swap positions and choose **Pause** or **Enable**. A paused fitting keeps its settings and occupies its socket. Leave space before removing a fitting. Its settings travel with it. [Disposal](#review-a-disposal-rule) always needs a fresh review after installation.
 4. **Try a copper filter.** Select the Input Filter, then click a Copper Bar in your inventory or the open tray. This copies a sample and switches Default or In stock to **Exact stack**. With **Allow**, try depositing copper and iron. Copper should go in and iron should stay with you. Switch to **Deny** to reverse the rule.
@@ -1609,9 +1617,17 @@ Try [personal services](https://github.com/404Developer/infinite-mods/blob/cd6b7
 
 **Server restart checks.** The first preview lacked slot backgrounds and ignored clicks in the non-ticking hub. In `0.0.10-stowage.2` the scripted client moved chests without advancing the simulation. A stale click moved nothing. A fresh click left two of eight chests in the pack and six outside. On matching Hytale 0.8.3 files the strict [seven-mod workshop at 1cb569335](https://github.com/404Developer/infinite-mods/blob/1cb569335bde7e9c74d3e42c2cf17f5cd57e380d/mods/stowage/PLAYTEST.txt) passed 13,181 checks and 617 after restart. The [powered Lattice run at de02f0827](https://github.com/404Developer/infinite-mods/blob/de02f0827302dc068fc13d983f0fe5ca6c96587c/mods/lattice/STOWAGE-TEST.md) passed 3,032 and 1,939 after restart.
 
-**Updated controls.** For `0.0.10-stowage.3`, the [216-item workshop at cd6b7453a](https://github.com/404Developer/infinite-mods/blob/cd6b7453a04f47a809a9ed87c602383ad4e34856/mods/stowage/PLAYTEST.txt) passed 239 login and hub checks. The [combined preview at c3d9c8994](https://github.com/404Developer/infinite-mods/blob/c3d9c8994e16f3dc67fae111f72d7312dd8b9353/mods/stowage/PLAYTEST.txt) passed 240. Both builds passed 10,237 isolated inventory checks. The test checked the packaged layout. With simulation off, the scripted player used I, L and Y, then installed and removed Pickup.
+**Updated controls.** For `0.0.10-stowage.3`, the [216-item workshop at cd6b7453a](https://github.com/404Developer/infinite-mods/blob/cd6b7453a04f47a809a9ed87c602383ad4e34856/mods/stowage/PLAYTEST.txt) passed 239 login and hub checks. The [combined preview at c3d9c8994](https://github.com/404Developer/infinite-mods/blob/c3d9c8994e16f3dc67fae111f72d7312dd8b9353/mods/stowage/PLAYTEST.txt) passed 240. Both builds passed 10,237 isolated inventory checks. The test checked the packaged layout. With simulation off, the scripted player used I, L and Y, then installed and removed Pickup. The separate solo workshop on 0.0.10-stowage.3 passed 3,530 checks and 312 after restart.
 
-**Check the current preview.** Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. I and L still need a physical client test. The empty socket instructions and hidden buttons also need checking in the client. Leave simulation off in Creative Crossroads. This prebuilt hub has player saving disabled. Use a separate, dedicated workshop world with player saving enabled for persistence and restart checks.
+**Workshop in Creative.** On Hytale 0.8.3 through Hytale: Infinite, all eight installed JARs in `0.0.10-stowage.3` matched the login hashes. In the Workshop world, **Secondary** opened a held Field Pack. Right-clicking a stack of 64 empty Field Chests moved one into the pack and left 63. **Fittings** showed **INSTALL A FITTING**. Clicking Pickup on the hotbar showed **On** and four filter sample slots.
+
+**Wear the pack in Adventure.** With the menu closed, **L** paused Pickup. The player dragged the loaded Field Pack to the **Chest** armour slot. The straps were visible, and rotating the character showed the backpack. Hovering over the pack listed one stored Field Chest and the fitting.
+
+**Sample the held stack.** Holding the 63 chests, the player pressed **I** to open the worn pack. One chest was still inside. **Fittings** showed **Paused**. Clicking the held stack copied a sample and left all 63 in hand. Choosing **Enable** showed **On** and **Match / Exact stack**.
+
+**What remains open.** The physical keyboard check covered I and L in Adventure. Keyboard shortcuts in Creative and a live tool swap still need testing. The client log reported rejected menu textures across the pack, including Lattice. Other screens and live multiplayer still need checks.
+
+**Check the current preview.** Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press. Leave simulation off in Creative Crossroads. This prebuilt hub has player saving disabled. Use a separate, dedicated workshop world with player saving enabled for persistence and restart checks.
 
 **Recipe and cartridge checks.** At 31265ee1b two Kinetic orders competed for one set of ingredients. One parcel survived restart. The Stowage checks at 39f9d5a7a used item and fluid samples. The separate combined test at 99d8e93fe kept 17 North pearls in a real Lattice cell and seven South pearls in a Field Pack. External providers still need their own tests.
 
@@ -1830,6 +1846,6 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 
 </details>
 
-**Still open.** Graphical clients still need to check the native Field Case window and pack controls, label alignment, crouching on a pull and creature targeting. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load. The active Rover restart covered one Copper Bar. Check longer routes and other items in transit separately.
+**Still open.** Graphical clients still need to check the native Field Case window, keyboard shortcuts in Creative, tool swaps, label alignment, crouching on a pull and creature targeting. Longer multiplayer runs should test live claims, interrupted transfers and sustained network load. The active Rover restart covered one Copper Bar. Check longer routes and other items in transit separately.
 
 For the item ports, development stock view and proposed shared catalogue, see [Stowage for mod authors](Stowage-API.md).
