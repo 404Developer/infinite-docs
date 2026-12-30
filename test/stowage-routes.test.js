@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { byGuide } from '../src/catalog.js'
+import { byGuide, search } from '../src/catalog.js'
 import { article } from '../src/pages.js'
 import { workshopTables } from '../src/stowage.js'
 import { checklistResults } from '../src/stowage-checklist.js'
@@ -104,6 +104,32 @@ test('a changed selection, a forced unload and racing confirmations need fresh v
     assert.match(text, /StockView.*unavailable\(\).*chunk unloaded.*stockStamp\(\).*old input and output handles/s)
   }
   assert.match(checklistResults('64 pending'), /N06 .*15 reachable ore/s)
+})
+
+test('the route guide scopes inputs and retires invalid paths across overlapping controllers', () => {
+  const source = 'https://github.com/404Developer/infinite-mods/blob/17378d99fee5a708940518b7f24b81d18bd326aa/tools/selftest/src/main/java/com/hytaleinfinite/selftest/RouteBoundaries.java'
+  assert.ok(notes.includes('[RouteBoundaries](' + source + ')'))
+  assert.ok(page('api').includes('href="' + source + '">RouteBoundaries</a>'))
+  for (const text of authors) {
+    const routes = text.split('Repeat the route test')[1].split('Route liquids')[0]
+    assert.match(routes, /stowageRoutes.*only the API and Stowage.*seven-mod \.4.*Lattice has separate trials/s)
+    assert.match(routes, /two headless Adventure sessions.*240 barrels.*UUID.*224 shared.*256 unique.*same tray/s)
+    assert.match(routes, /64 drawers.*cancelled the whole edit.*linked all 64.*linked none/s)
+    assert.match(routes, /stockInputs\(sample\).*exact variant.*Origin=Ridge.*refused plain ore.*one of 25.*remaining 24.*free front.*stockInputs\(sample\).*second lock now ranks first/s)
+    assert.match(routes, /92-store bridge.*machines.*preview valid.*Wall Link cancelled.*middle section.*both ends loaded.*gap unloaded.*old ports and previews stayed invalid/s)
+  }
+})
+
+test('detached previews, tagged reservations and the player pack retry have separate outcomes', () => {
+  for (const text of authors) {
+    const routes = text.split('Repeat the route test')[1].split('Route liquids')[0]
+    assert.match(routes, /64 pending Restock.*separate inventory slots.*15 ore.*12 competing Restock.*four of five tagged ore.*nested callback moved nothing.*returned all four once/s)
+    assert.match(routes, /Iron Pack.*5 in.*4 out.*Things changed.*moved nothing.*fresh preview.*five bars.*four plain ore.*after restart.*two bars, four plain ore.*three tagged ore/s)
+  }
+  for (const term of ['RouteBoundaries', 'scoped input', '224 shared barrels', '64 contested marks', '92-store bridge', '12 competing requests', '5 in/4 out'])
+    assert.equal(search(term)[0].href, '#guide/stowage-api', term)
+  for (const [id, term] of [['N01', '224 shared'], ['N02', '64 drawers'], ['N03', '92-store bridge'], ['N04', 'scoped input'], ['N06', '5 in, 4 out']])
+    assert.ok(checklistResults(term, 'Controllers and links', 'Playable in part').includes(id + ' · '), term)
 })
 
 test('two Nature packs share one harvest separately from the three-seed crop tests', () => {

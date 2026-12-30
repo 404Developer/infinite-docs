@@ -189,7 +189,19 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Rescan a region.** On the second press, `NetworkPage` scans the bounded area again. Compare the controller and the ordered targets with the preview. Checking only the original drawers misses a placement in an empty space. A different selection or a newly denied drawer cancels the whole edit.
 
-**Repeat the route test.** Run `./gradlew selfTest -PkineticTest=stowageRoutes` with JDK 25 and matching 0.8.3 files. The only gameplay JARs needed are Infinite API and Stowage. The two boots cover sessions, directions, a forced chunk unload and 64 pending Restock previews backed by separate inventory slots. Require one payment of 15 ore and none on retries.
+**Repeat the route test.** Run `./gradlew selfTest -PkineticTest=stowageRoutes` with JDK 25 and matching Hytale 0.8.3 files. Both boots passed strict checks using only the API and Stowage gameplay JARs from the seven-mod .4 preview. Lattice has separate trials. In the detached test, 64 pending Restock previews used separate inventory slots. One took 15 ore. Retries moved nothing.
+
+**Count overlapping stores.** [RouteBoundaries](https://github.com/404Developer/infinite-mods/blob/17378d99fee5a708940518b7f24b81d18bd326aa/tools/selftest/src/main/java/com/hytaleinfinite/selftest/RouteBoundaries.java) used two headless Adventure sessions. Each controller saw 240 barrels. Merge `StockView` members by UUID to count the 224 shared barrels once across 256 unique stores. A transfer back into the same tray through the other controller must fail.
+
+**Contest a region.** Two players previewed links from different controllers to the same 64 drawers. Denying one drawer cancelled the whole edit. After a fresh preview, one controller linked all 64 and the competing confirmation linked none.
+
+**Query the next input.** Each `stockInputs(sample)` view retains its direction and exact variant. An input for ore tagged `Origin=Ridge` refused plain ore. The first lock on a divided drawer took one of 25 bars, then refused the remaining 24 despite a free front. The second lock took all 24. Query `stockInputs(sample)` again when a priority fills. The second lock now ranks first.
+
+**Recheck access and loaded sections.** On a 92-store bridge, denying machines left the player’s preview valid. Denying the player at the Wall Link cancelled it. Restoring access did not revive it. Unloading the middle section left both ends loaded. One side saw one ore, the other 84. Reads left the gap unloaded. After reload both sides saw 92 again. Fresh routes worked and old ports and previews stayed invalid.
+
+**Test competing withdrawals.** Of 12 competing Restock requests through Store Access and the other controller, one took four of five tagged ore. Repeated confirmations and a nested callback moved nothing. Clearing the winner’s target and confirming Stow returned all four once.
+
+**Retry a player transfer.** A headless player chose **Both** with an Iron Pack. After another withdrawal reserved one plain ore, confirming **5 in** and **4 out** showed **Things changed** and moved nothing. Once the ore was back, confirming a fresh preview stored five bars and collected four plain ore. Repeating it changed nothing. On reconnect after restart the pack held two bars, four plain ore and the original three tagged ore.
 
 **Route liquids.** `FluidLookup.findAll` on the controller or a linked entrance exposes permitted cistern columns and Fluid Drawer cells through `FluidStore.gated`. Preserve the direction and access checks of each view. Count the same fluid identity once across entrances. Resolve the current liquid body and deduplicate it across physical sections. Placed pack tanks keep their own connections.
 
