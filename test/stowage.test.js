@@ -21,9 +21,9 @@ test('Stowage is a guide-only preview outside pack 0.0.10', () => {
     assert.doesNotMatch(directory(type, new URLSearchParams()), /value="(stowage|lattice)"/)
   assert.match(about(), /0\.0\.10.*#mod\/glyph.*0\.9\.0.*#guide\/stowage.*unreleased.*Lattice/i)
   const index = directory('guides', new URLSearchParams({ mod: 'stowage' }))
-  assert.match(index, /value="stowage" selected.*33 results.*Stowage · Unreleased/s)
+  assert.match(index, /value="stowage" selected.*35 results.*Stowage · Unreleased/s)
   const readme = readFileSync('README.md', 'utf8')
-  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*171/)
+  assert.match(readme, /1,711 illustrated player items, 3,981 recipes.*138 guides.*173/)
   for (const { id } of guides.filter(g => g.mod === 'stowage')) {
     assert.ok(readme.includes('/#guide/' + id + ')'))
     assert.ok(index.includes('href="#guide/' + id + '"'))
@@ -39,6 +39,10 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     ['Field Pack', 'stowage-controls'], ['Lock sample', 'stowage-controls'], ['Pickup', 'stowage-controls'],
     ['worn pack', 'stowage-controls'], ['Adamantite Pack', 'stowage-controls'], ['Refill', 'stowage-controls'],
     ['Pack canvas', 'stowage-pack-tools'], ['Stowage_Open_Pack', 'stowage-pack-tools'], ['Tool Selector', 'stowage-pack-tools'],
+    ['Dropped pack', 'stowage-protection'], ['B04', 'stowage-protection'], ['U02', 'stowage-protection'],
+    ['Cargo slot 3', 'stowage-pump-test'], ['Charge two drills', 'stowage-pump-test'], ['Service slot', 'stowage-pump-test'],
+    ['Channels.bson.session', 'stowage-shared'], ['Needs backup recovery', 'stowage-shared'], ['Live unlink', 'stowage-compatibility'],
+    ['256 drawers', 'stowage-network'], ['Loot survey', 'stowage-field-kit'], ['registerPortable', 'stowage-api'], ['TrialPocket', 'stowage-api'],
     ['Charge a drill', 'stowage-pack-tools'], ['Pack charging', 'stowage-pack-tools'],
     ['Manual tool swap', 'stowage-pack-tools'], ['Advanced Reservoir', 'stowage-pack-tools'], ['Energy Cell', 'stowage-pack-tools'],
     ['Field kit menu', 'stowage-field-kit'], ['Bedroll', 'stowage-field-kit'], ['Creature Carrier', 'stowage-field-kit'],
@@ -128,7 +132,7 @@ test('search distinguishes the local trip, controls, recipes and proposed connec
     assert.equal(search(key)[0].href, key.startsWith('B') ? '#guide/stowage-pack-tools' : '#guide/stowage-network')
     assert.ok(notes.includes(key), key)
   }
-  for (const key of ['B03', 'U01', 'U02', 'F04', 'F06', 'F07', 'F08']) {
+  for (const key of ['B03', 'U01', 'F04', 'F06', 'F07', 'F08']) {
     assert.equal(search(key)[0].href, key.startsWith('F') ? '#guide/stowage-drawers' : '#guide/stowage-fittings')
     assert.ok(notes.includes(key))
   }
@@ -607,10 +611,13 @@ test('the workshop keeps original art, distinct hardware groups and 99 hardware 
     assert.equal(html.match(/<li>/g).length, count, family)
     assert.doesNotMatch(html, /#item\/Stowage_/)
   }
-  const provisional = previewItems.filter(item => item.guide?.recipeOnly)
-  assert.deepEqual(provisional.map(item => item.id), ['Stowage_Advanced_Magnet', 'Stowage_Magnet', 'Stowage_Protection'])
-  for (const item of provisional) assert.match(stowageBills(previewItems, item.id), /Recipe only.*under development/)
-  assert.doesNotMatch(bench, /Collect eligible nearby loose items|Protect a dropped or placed pack/i)
+  for (const id of ['Stowage_Advanced_Magnet', 'Stowage_Magnet', 'Stowage_Protection']) {
+    const item = previewItems.find(row => row.id === id)
+    assert.ok(!item.guide.recipeOnly)
+    assert.ok(stowageBills(previewItems, id).includes(esc(item.description)))
+  }
+  assert.match(bench, /Collect eligible nearby loose items/i)
+  assert.match(bench, /Protect a dropped or placed pack/i)
 })
 
 for (const [page, family, size, costIndex, art] of [

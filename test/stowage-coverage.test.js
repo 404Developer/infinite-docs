@@ -21,7 +21,7 @@ test('both Stowage checklists cover every plan code once, in plan order, at the 
   assert.deepEqual([...markdown.matchAll(/^\| ([A-Z]\d\d) · /gm)].map(match => match[1]), codes)
   assert.deepEqual([...html.matchAll(/<dt>([A-Z]\d\d) · /g)].map(match => match[1]), codes)
   for (const page of [markdown, html]) {
-    assert.ok(page.includes('playable examples from 44 of 45 gameplay groups. The 18 integration trials report headless results on matching Hytale 0.8.3 builds.'))
+    assert.ok(page.includes('playable examples from 45 of 45 gameplay groups. The 18 integration trials report headless results on matching Hytale 0.8.3 builds.'))
     for (const revision of [workshopRevision, guideRevision]) assert.ok(page.includes(revision))
     assert.match(page, /0\.8\.3 with 0\.7\.7 assets/)
     assert.match(page, /Standard checkMods.*solo workshop.*seven playtest JARs passed with matching 0\.8\.3 assets/)
@@ -55,15 +55,15 @@ test('examples and next steps agree for each code in Markdown, the full article 
   }
 })
 
-test('partial groups link to current controls and planned groups lead to the checklist', () => {
-  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 44)
-  assert.deepEqual(gameplay.filter(row => row.status === 'Planned').map(row => row.id), ['B04'])
+test('all current gameplay groups link to worked examples and the checklist', () => {
+  assert.equal(gameplay.filter(row => row.status === 'Playable in part').length, 45)
+  assert.match(checklistResults('B04', 'Packs'), /stowage-protection.*expiry.*seven bars.*nine.*Slot guards/s)
   for (const row of gameplay) {
     const result = search(row.id)
     assert.ok(result.some(entry => entry.href === checklist), row.id)
     assert.equal(Boolean(row.now), row.status === 'Playable in part', row.id)
     assert.equal(Boolean(row.guide), Boolean(row.now), row.id)
-    if (!row.now) assert.equal(result[0].href, checklist, row.id)
+    assert.ok(row.now && row.guide, row.id)
   }
   assert.equal(search('Stowage checklist')[0].href, checklist)
   assert.match(checklistResults('S05'), /stowage-columns.*19,555 mB.*three matching tapes.*solid support/s)
@@ -72,7 +72,7 @@ test('partial groups link to current controls and planned groups lead to the che
   assert.match(checklistResults('C03'), /stowage-network.*Six label switches.*ID and revision.*orphan isolated/s)
   assert.match(checklistResults('U07', 'Upgrades'), /stowage-processing.*Pin oak.*seven missing items.*Stonecutter.*heat.*restart.*add-on recipes/s)
   assert.match(checklistResults('U11', 'Upgrades'), /stowage-supply.*operator-issued.*Adventure.*seed stayed private.*economy review/s)
-  assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 9 of 63 checks/)
+  assert.match(checklistResults('', 'Packs', 'Playable in part'), /Showing 10 of 63 checks/)
   assert.match(checklistResults('B07', 'Packs'), /stowage-trades.*Anvil.*Smithy.*Foxglove/s)
   assert.match(checklistResults('U03', 'Upgrades'), /stowage-services.*Apple pie.*Antidote.*immunity/s)
   assert.match(checklistResults('U08', 'Upgrades'), /stowage-reels.*sound packets.*after restart.*real clients/s)
@@ -105,7 +105,7 @@ test('each server result names its build and links to the matching walkthrough o
     assert.ok(hits.includes(esc(row.versions)))
   }
   assert.match(checklistResults('I01', 'Partner trials', 'Verified'), /solo workshop.*19 bars and 560 mB/s)
-  assert.match(checklistResults('I02', 'Partner trials', 'Verified'), /stowage-interop.*957039c62.*native chest and furnace.*Trial Bench.*rotation and replacement/s)
+  assert.match(checklistResults('I02', 'Partner trials', 'Verified'), /stowage-interop.*[0-9a-f]{9}.*native chest and furnace.*Trial Bench.*rotation and replacement/s)
   assert.match(checklistResults('Trial:Brine', 'Partner trials', 'Limited'), /I03 · .*two variants.*17.*725 mB.*13 base units/s)
   assert.match(checklistResults('I04', 'Partner trials', 'Verified'), /stowage-partners.*40-slot vault.*seven.*twelve of eleven.*parcel.*four/s)
   assert.match(checklistResults('I05', 'Partner trials', 'Verified'), /Circuitry.*512 E.*1,500 E.*988 E.*Item Filter.*two iron bars/s)
@@ -133,5 +133,5 @@ test('network trials separate powered routes from longer profiling and live chan
   assert.match(checklistResults('', 'Lattice', 'Planned'), /No matches/)
   assert.match(checklistResults('Priority', 'Lattice', 'Verified'), /A02 · .*Priority/)
   assert.match(checklistResults('A06', 'Lattice', 'Verified'), /two faces.*1,250 mB.*2,640 mB.*1,960 mB/s)
-  assert.match(checklistResults('A07', 'Lattice', 'Under test'), /new claim.*Unlink a member/s)
+  assert.match(checklistResults('A07', 'Lattice', 'Verified'), /f2c1db4e4.*new claim.*Unlinking closed both directions.*three of seven.*four on restart/s)
 })

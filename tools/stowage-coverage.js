@@ -22,7 +22,7 @@ const anchors = {
   columns: 'move-a-column-intact', glyph: 'set-a-stock-alarm-with-glyph',
   partners: 'feed-a-drawer-and-read-its-signals', harvest: 'bring-back-three-seeds',
   recovery: 'recover-a-pack-or-a-saved-world', interop: 'test-an-add-on-against-stowage',
-  'field-kit': 'open-the-field-kit', stacks: 'change-the-stack-limit',
+  'field-kit': 'open-the-field-kit', protection: 'protect-a-pack-and-collect-drops', stacks: 'change-the-stack-limit',
 }
 const specific = {
   N06: 'your-first-trip-home', S06: 'convert-a-small-chest', C01: 'slots-and-pocket-moves',
@@ -37,6 +37,7 @@ if (repo) {
   assert.equal(baselineManifest, pinned('tools/selftest/pack-0.0.10.sha256').trimEnd(), 'Check the original migration JARs')
   for (const [source, pattern, guide] of [
     ['PARTNERS.md', /```lua\nlocal drawer = [\s\S]*?\n```/, 'Stowage.md'],
+    ['INTEROP.md', /```java\nregistrations\.record\([\s\S]*?\n```/, 'Stowage-API.md'],
     ['INTEROP.md', /```java\nvar filter = [\s\S]*?\n```/, 'Stowage-API.md'],
   ]) {
     const example = pinned('mods/stowage/' + source).match(pattern)
@@ -61,7 +62,7 @@ const output = [
   '',
   '**' + coverageSummary + '** Pack 0.0.10 includes neither Stowage nor Lattice.',
   '',
-  'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. **Planned** marks a gameplay group without a walkthrough. ' + trialKey,
+  'Choose a section or find a code such as **F04**. A link opens the closest walkthrough. **Playable in part** covers only the example shown. Each gameplay group now has an example. Check the last column for the remaining work. ' + trialKey,
   '',
   [...sections.keys()].map(title => '[' + title + '](#' + slug(title) + ')').join(' · '),
   '',

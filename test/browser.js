@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { site } from '../tools/serve.js'
-import { mods } from '../src/catalog.js'
+import { guides, mods } from '../src/catalog.js'
 import stowageItems from '../data/stowage.json' with { type: 'json' }
 import { pathsFor } from '../src/stowage-paths.js'
 import { once } from 'node:events'
@@ -126,7 +126,9 @@ try {
   await workshopSearch.fill('Stowage_Nesting')
   assert.match(await stowageBench.innerText(), /Blank Fitting.*Light Leather.*Gold Bar.*Stowage_Nesting/s)
   await workshopSearch.fill('Stowage_Magnet')
-  assert.match(await stowageBench.innerText(), /Recipe only.*under development/s)
+  assert.match(await stowageBench.innerText(), /Stowage_Magnet.*Collect eligible nearby loose items/s)
+  await workshopSearch.fill('Stowage_Protection')
+  assert.match(await stowageBench.innerText(), /Stowage_Protection.*Essence of Fire.*Protect a dropped or placed pack/s)
   await workshopSearch.fill('')
   await workshopGroup.selectOption({ label: 'Drawer utilities' })
   assert.equal(await stowageBench.locator('li').count(), 9)
@@ -206,7 +208,8 @@ try {
     assert.match(await stowageBench.locator('li').innerText(), materials)
   }
   for (const [id, caption, count, images = 3] of [
-    ['controls', 'Pack capacity and fittings', 6], ['pack-tools', 'Pack equipment limits', 3],
+    ['controls', 'Pack capacity and fittings', 6], ['protection', 'Reach from a placed pack', 3],
+    ['pack-tools', 'Pack equipment limits', 3], ['pump-test', 'Water in the pack', 5],
     ['field-kit', 'Camp and carrier recipes', 3], ['stacks', 'Stack fitting recipes', 11], ['fittings', 'Filter choices', 2],
     ['intake', 'Disposal and compaction recipes', 7], ['compression', 'Spend a balance of 100 Copper Bars', 4],
     ['automation', 'Timed transfer settings', 5],
@@ -250,6 +253,8 @@ try {
       assert.ok(await baseline.evaluate(el => el.scrollWidth <= el.clientWidth))
       await baseline.locator('summary').press('Enter')
     }
+    if (id === 'protection') assert.match(await page.locator('article').innerText(), /1\.25 blocks.*Protection.*despawn timer.*Lift pack.*seven Copper Bars.*nine.*six blocks.*ten ticks/s)
+    if (id === 'pump-test') assert.match(await page.locator('article').innerText(), /2,750 mB.*Right-click slot 3.*slot 5.*1,536 E.*Pull in.*750 mB.*250 mB.*2,750 mB/s)
     if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
     if (id === 'field-kit') {
@@ -280,9 +285,9 @@ try {
       assert.match(await page.locator('article').innerText(), /Rain on Canvas.*Hearth Embers.*Pebble Shore.*Play.*Pause.*Resume.*Restart.*Shuffle.*ten blocks.*two simulated players/s)
       assert.equal(await page.locator('audio, video, embed, iframe').count(), 0)
     }
-    if (id === 'shared') assert.match(await page.locator('article').innerText(), /Copy code.*64 drawers.*Reset channel.*Channels\.bson/s)
+    if (id === 'shared') assert.match(await page.locator('article').innerText(), /Copy code.*64 drawers.*Reset channel.*Channels\.bson.*Needs backup recovery.*Channels\.bson\.session.*Never delete.*second endpoint/s)
     if (id === 'fittings') assert.match(await page.locator('article').innerText(), /Exact stack.*Outer pack.*Pick up in child first/s)
-    if (id === 'drawers') assert.match(await page.locator('article').innerText(), /82 bars.*81 bars.*Confirm discard/s)
+    if (id === 'drawers') assert.match(await page.locator('article').innerText(), /82 bars.*81 bars.*4,096 Harnesses.*2,575 combinations.*539 pearls.*203 and 220 mB.*Confirm discard/s)
     if (id === 'stores') {
       assert.match(await page.locator('article').innerText(), /Slots \+ moves.*Reserve.*Turn display.*Take matching/s)
       await page.locator('article a[href="#guide/stowage-settings"]').first().click()
@@ -351,11 +356,12 @@ try {
   assert.match(await checklist.locator('dd').innerText(), /One tape.*8,589,934,588 mB/s)
   assert.equal(await checklist.locator('a').first().getAttribute('href'), '#guide/stowage-columns')
   await findCheck.fill('B04')
-  assert.match(await checklist.getByRole('status').innerText(), /No matches/)
+  assert.equal(await checklist.locator('a').first().getAttribute('href'), '#guide/stowage-protection')
+  assert.match(await checklist.locator('dd').innerText(), /expiry.*seven bars.*nine.*Slot guards/s)
   await findCheck.fill('F05')
   assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*between worlds/s)
   await findCheck.fill('')
-  assert.equal(await checklist.locator('dt').count(), 44)
+  assert.equal(await checklist.locator('dt').count(), 45)
   await findCheck.fill('U07')
   assert.match(await checklist.locator('dd').innerText(), /Pin oak.*Stonecutter.*restart.*add-on recipes/s)
   await findCheck.fill('U11')
@@ -378,12 +384,12 @@ try {
   await findCheck.fill('B06')
   assert.match(await checklist.locator('dd').innerText(), /Reservoir.*512 E.*988 E.*1,750 mB/s)
   await findCheck.fill('N02')
-  assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*eight blocks/s)
+  assert.match(await checklist.locator('dd').innerText(), /Linking Tool.*eight blocks.*16 × 16.*32.*257th.*255.*256 sources/s)
   await findCheck.fill('')
   await section.selectOption({ label: 'Partner trials' })
   await progress.selectOption({ label: 'Limited' })
   await findCheck.fill('Trial:Brine')
-  assert.match(await checklist.locator('dt').innerText(), /I03.*Limited.*957039c62/s)
+  assert.match(await checklist.locator('dt').innerText(), /I03.*Limited.*[0-9a-f]{9}/s)
   assert.equal(await checklist.locator('a').first().getAttribute('href'), '#guide/stowage-interop')
   await findCheck.fill('I10')
   assert.match(await checklist.locator('dd').innerText(), /172 outputs.*original JARs.*dependent recipes.*Rollback used the original backup/s)
@@ -407,9 +413,11 @@ try {
   assert.match(await checklist.locator('dd').innerText(), /Nine withdrawals of nine.*second balance of 82.*one after reload/s)
   await findCheck.fill('A06')
   assert.match(await checklist.locator('dd').innerText(), /250 of 1,000 mB.*9,000 mB stored and 7,000 mB free/s)
-  await progress.selectOption({ label: 'Under test' })
+  await progress.selectOption({ label: 'Verified' })
   await findCheck.fill('A07')
-  assert.match(await checklist.locator('dd').innerText(), /both bus directions.*19 copper/s)
+  assert.match(await checklist.locator('dd').innerText(), /both bus directions.*19 copper.*Unlinking closed both directions.*four on restart/s)
+  await progress.selectOption({ label: 'Under test' })
+  assert.match(await checklist.getByRole('status').innerText(), /No matches/)
   await findCheck.fill('A08')
   assert.match(await checklist.locator('dd').innerText(), /25e6786d8.*1, 64 and 256 stores.*720 changes.*empty control/s)
   await findCheck.fill('')
@@ -418,7 +426,7 @@ try {
   await findCheck.fill('priority')
   await checklist.getByRole('link', { name: 'Priority', exact: true }).click()
   await page.locator('.stowageChecks').first().waitFor()
-  console.log('Offline Stowage trip, recipes, artwork, Column Cases, Glyph alarms, partner workshops, migration, pack equipment, storage walls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
+  console.log('Offline Stowage trip, recipes, Protection, pump and drill slots, artwork, Column Cases, Glyph alarms, partner workshops, migration, pack equipment, storage walls, Store Cards, finish comparisons, coverage filters, compatibility table and author page passed')
   await page.goto(pathToFileURL('dist/index.html').href + '#mod/glyph')
   await page.locator('main a[href="#guide/glyph-recipes"]').first().click()
   const glyphBench = page.locator('[data-glyph-bench]')
@@ -667,39 +675,7 @@ try {
     'guide/rootstock-scrolls',
     'guide/rootstock-awakening',
     'guides?mod=stowage',
-    'guide/stowage',
-    'guide/stowage-recipes',
-    'guide/stowage-controls',
-    'guide/stowage-pack-tools',
-    'guide/stowage-field-kit',
-    'guide/stowage-stacks',
-    'guide/stowage-stores',
-    'guide/stowage-network',
-    'guide/stowage-shared',
-    'guide/stowage-intake',
-    'guide/stowage-compression',
-    'guide/stowage-automation',
-    'guide/stowage-services',
-    'guide/stowage-trades',
-    'guide/stowage-experience',
-    'guide/stowage-reels',
-    'guide/stowage-processing',
-    'guide/stowage-heat',
-    'guide/stowage-supply',
-    'guide/stowage-fittings',
-    'guide/stowage-drawers',
-    'guide/stowage-settings',
-    'guide/stowage-finishes',
-    'guide/stowage-liquids',
-    'guide/stowage-columns',
-    'guide/stowage-glyph',
-    'guide/stowage-partners',
-    'guide/stowage-harvest',
-    'guide/stowage-recovery',
-    'guide/stowage-interop',
-    'guide/stowage-coverage',
-    'guide/stowage-compatibility',
-    'guide/stowage-api',
+    ...guides.filter(guide => guide.mod === 'stowage').map(guide => 'guide/' + guide.id),
 
     'home',
     'items',

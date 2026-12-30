@@ -23,6 +23,7 @@ Automatic transfers skip upgrade kits and Return Tags. Neither can be a packing 
 | B01, B10, U01 | All [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) can occupy the native Chest armour slot. Selection checks the held pack, worn pack, hotbar and ordinary storage in order. Carried and worn packs expose no block ports. |
 | B02 | `Stowage_Refill` tops up each existing hotbar stack on request from unprotected, exact matches in the pack. The limit per stack is its list target or, for an unlisted variant, its native stack limit. Restock supplies the pack from a store. |
 | B03 | [Nesting](Stowage.md#nest-a-pack) permits one level of manually inserted packs. Keep child inventories private and recheck the outer stack before a write. |
+| B04, U02 | [Protection and pickup](Stowage.md#protect-a-pack-and-collect-drops) cover guarded item entities, block damage, ordinary storage additions and placed collectors. |
 | B05 | A [Tool Selector](Stowage.md#select-a-tool) checks the selected hand, cargo slot, tool condition and fitting filters. Manual swaps use the outer pack. |
 | B06 | A [Reservoir or Energy Cell](Stowage.md#fit-a-reservoir-or-cell) costs nine slots per fitting. Only a placed pack offers block ports. |
 | B07 | [Portable Anvil and Smithy](Stowage.md#portable-anvil-and-smithy) use the pack’s gear, materials and live recipe access. |
@@ -90,7 +91,15 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 
 **Tool swaps.** Recheck the selected pack and hand before swapping. Both tools must be single, usable items. The outgoing slot must be unprotected and pass the selector and output rules. Check the incoming tool against the input rule. An empty hand needs no return slot.
 
-**Reservoirs and cells.** `PackUnit` stores the balance and a fresh mounting UUID on the fitting. Subtract nine slots per unit from the tier capacity. Reject occupied or protected slots in the removed range. A non-empty unit blocks pausing and removal. Automatic service checks only cargo slot 1.
+**Guard a physical pack.** B04 uses the active `Stowage_Protection` fitting. `PackProtection` cancels native damage to a loose pack and removes its despawn timer on arrival or later attachment. An occupied carrier also guards the loose item. Active Protection vetoes block damage and breaking on a placed pack. Use the authorised lift path. Slot guards alone cannot do this. World death rules, forced deletion and void loss are separate.
+
+**Check pickup limits.** Count worn packs and children. `PackPickupLimit` defers a native pickup if any eligible recipient could exceed four packs. A second arrival must see the first. Carried Pickup processes new quantities in ordinary storage and rechecks source identity before spending them. Ground speed uses the player’s current multipliers. Releasing the slowdown preserves other changes.
+
+**Reservoirs and cells.** `PackUnit` stores the balance and a fresh mounting UUID on the fitting. Subtract nine slots per unit from the tier capacity. Reject occupied or protected slots in the removed range. A non-empty unit blocks pausing and removal. A new unit starts in manual mode on slot 1. Each unit can select its own remaining cargo slot.
+
+**Choose a service slot.** Each fitting saves a zero-based `ServiceSlot`. Omission selects slot 1 in the interface. Refuse a capacity reduction that cuts off a selected slot. With `Automatic` on, try sockets in order every ten ticks. Stop at one successful service. Check the original against the output filter and the replacement against the input filter. Guarded slots, stacks and disabled flow block automatic service.
+
+**Exchange one item.** For a hotbar or pocket click, verify the source, original shell and live access again before replacing the pack. A changed source slot can require recovery. Return only the original item on failure or its paid replacement on success. In the interrupted bucket test only one bucket was recovered.
 
 **Placed connections.** Use `FluidLookup` for the Reservoir and `EnergyLookup` for the Energy Cell. Check the live placement, mounting UUID, flow, face and permissions on every transfer. Simulate first and re-resolve after changes. A tank shares one identity across faces. Each cell transfer is capped at 1,024 E or 4,096 E for Advanced.
 
@@ -101,6 +110,8 @@ Version 1 Field and Iron packs migrate to version 2 on the next write. The two 6
 **Bind the mat.** B08 uses `StowageCamp` and `StowageCampSleep` on the deployed Bedroll. Match the placed pack and `StowageWilds` receipt by world, position and serial. Check both cells, occupancy, exit space and live permissions. Leave sleep and dismount to the server.
 
 **Keep one creature.** B09 stores a single-use receipt on the fitting, bound to the pack, keeper and capture world. The server unloads the original entity and archives its serialisable components under its UUID. Reject unknown data or a failed round trip. Release moves the same UUID and leash point, then retires the receipt. A copied shell cannot release twice.
+
+**Recover a live identity.** If capture fails after unloading, attempt to restore the original holder. After an interrupted release check for the same live UUID and role. Require the recovery permission, local use access, a target within five blocks and the second confirmation before retiring a matching receipt. Preserve an uncertain claim with its complete save for recovery.
 
 **Back up carriers.** Stop the server and save the Stowage plugin data, including `Carriers/*.bson` and `Channels.bson`, with all world and player saves. Each animal has a versioned record. Keep retirement records. Atomic replacement of one file cannot commit the archive, entity and inventory together. If a record is missing, incompatible, malformed or interrupted, preserve the pack and reconcile the matching saves. Never delete or duplicate a record to unlock a receipt.
 
@@ -164,6 +175,12 @@ In a Compacting Drawer, a changed or missing chain leaves the base units recover
 **Commit once.** `Channels.commit` checks the current tray before publishing a change. A rejected inventory payment can roll back the saved update. Reject stale views and self-transfers. If the ledger is unreadable or an endpoint retired, keep stock unavailable and preserve the original data.
 
 **Back up shared data.** Stop the server and save `Channels.bson` from the Stowage plugin data folder together with every world and all player data. Replacing the channel file atomically does not also save the worlds. Restore the complete matching set after a failed save.
+
+**Record a channel write.** Before the first write to a channel in a session, `ChannelSession` saves its UUID in `Channels.bson.session`. The marker contains identifiers only. A failed ledger write stops payment. Editing membership invalidates an old preview even when stock is unchanged. A clean shutdown removes only the current session’s marks.
+
+**Quarantine interrupted writes.** On restart keep the listed channels unavailable. A damaged marker or unreadable ledger closes the entire bank. **Needs backup recovery** prevents reset and **Clear retired**. Preserve the interrupted save. Restore complete matching directories from a clean shutdown on a separate instance. Never remove the marker to force access.
+
+**Check contention.** In isolated checks eight competing edits to seven items through 64 Echo views settled once. The checks covered a blocked disk write, a ledger reopened without a shutdown callback, a damaged marker and a restored backup. Operating system and hardware failures remain untested.
 
 ### Disposal and compaction
 
@@ -259,7 +276,7 @@ See the [stock alarm and variant listing](Stowage.md#set-a-stock-alarm-with-glyp
 
 ## Add-on providers and migration
 
-The [integration examples](https://github.com/404Developer/infinite-mods/blob/957039c62b0d499ce0cf7af11751cbb65baa8fd6/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/957039c62b0d499ce0cf7af11751cbb65baa8fd6/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/28b66017c15c708a77173325f54813795898a57c/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
+Read the [personal pack controls](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PERSONAL.md) and [shared save rules](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/NETWORKS.md) for the current workshop. The [integration examples](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/INTEROP.md) use a separately compiled plug-in. Compare the [family run](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PARTNERS.md) and [optional Lattice trial](https://github.com/404Developer/infinite-mods/blob/f2c1db4e4af63fe4e9bcb2c696bdf329cb131fa9/docs/stowage/network-trials.md) on their own builds. The [compatibility table](Stowage.md#compatibility) lists each tested pairing.
 
 **Connect an independent machine.** The [Trial Bench](Stowage.md#test-an-add-on-against-stowage) compiles against Infinite API alone. On setup it uses `ItemLookup.registerComponent`, `FluidLookup.registerComponent` and `EnergyLookup.registerProvider`. Keep registrations in `Registrations` and close them on shutdown. Recheck the live component and face on the world thread after a rotation, replacement or permission change.
 
@@ -270,6 +287,19 @@ The [integration examples](https://github.com/404Developer/infinite-mods/blob/95
 **Keep a recipe viewer read-only.** The Trial inspector reads `MachineRecipes.automatic(BenchType.Crafting)`, selects primary outputs with the `Stowage_` prefix and lists distinct IDs. It found 172 Workbench outputs. Trial assets and the test driver stay out of the playtest ZIP.
 
 **Guard portable cargo.** Tag portable inventories with `Infinite` → `PortableStorage`. Use `Containers.holdsItems` on both sides, including swaps, mounts and collected machines. Never rely on another mod to block its own bag. Hidden private data has no universal marker. An unknown fallback can pass `isValid()`. Check the definition before reading quantities or attachments.
+
+**Bridge an untagged item.** In `com.hytaleinfinite.api.item.Containers`, use `registerPortable(item)` for a whole item ID or `registerPortable(item, metadataKey)` for a dual-purpose item. Use non-blank IDs and keys. Register in the bridge’s `Registrations` scope. `Containers.holdsItems` checks only for a top-level key. It never decodes the pocket or grants permission to open, mount or change it.
+
+**Try both declarations.** Inside `registrations.record(...)` call `Containers.registerPortable("Trial_Satchel")` and `Containers.registerPortable("Trial_Harness", "TrialPocket")`. A Satchel always counts. A Harness counts even with an empty pocket if the key exists. Without the key it is ordinary equipment. Keep the bridge loaded while the items are in use.
+
+```java
+registrations.record(() -> {
+    Containers.registerPortable("Trial_Satchel");
+    Containers.registerPortable("Trial_Harness", "TrialPocket");
+});
+```
+
+**Close the bridge.** Call `registrations.close()` at shutdown. Closing one of two overlapping registrations leaves the other active. Asset tags still apply. The full Armoury test checked the serial, wear, maker, name and nested plate charge of 4,096 distinct Harnesses through restart. The registered Satchel, pocketed Harness and tagged Bag stayed out.
 
 **Register a fitting.** Load the optional integration only with Stowage installed. Provide the partner assets, translations and recipes. In `com.hytaleinfinite.stowage`, pass a `FittingProviders.Definition` to `FittingProviders.register`. Give it a unique namespaced ID and an unstackable, non-portable partner item. Duplicate IDs or items fail. Close each returned handle on shutdown or partial setup failure.
 
@@ -296,7 +326,7 @@ var finish = FinishPresets.register("Trial:Quayside", "Quayside",
 
 **Reproduce the add-on run.** With JDK 25 and matching Hytale 0.8.3 files run `./gradlew :stowage:check selfTest -PkineticTest=stowageInterop`. Use `gradlew.bat` on Windows. The independent plug-in supplies a bench, claims, viewer and equipment. The separate Stowage test driver supplies the filter and reversible recipe. Run `stowageFamily` for the five companions.
 
-**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/957039c62b0d499ce0cf7af11751cbb65baa8fd6/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
+**Reproduce the migration.** Run `./gradlew selfTest -PkineticTest=stowageMigration "-PstowageBaseline=/path/to/pack-0.0.10-jars"`. Keep the six original Infinite 0.9.0 JARs in a separate directory. The runner creates disposable worlds and needs no player save. The runner verifies their SHA-256 digests against [the original manifest](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/tools/selftest/pack-0.0.10.sha256). Inspect `stowageMigration.worlds.txt` and `stowageMigration*.log` under `build/selftest-server`.
 
 <details>
 <summary>Pack 0.0.10 · SHA-256 for the six original JARs</summary>
@@ -319,6 +349,24 @@ b8ca8e69c86b7260b7771d652e125069144f6ffbf5de7895877ac68efc52abbd  Infinite-Glyph
 **Repeat with Lattice.** On `feature/stowage-lattice`, the same migration command adds a removal and restoration for `Lattice_Basic_Card`. Keep the original six JARs as the baseline. Check the optional seed and reprocessor recipes with Lattice absent and again after it returns.
 
 ## What the server trials established
+
+**Personal pack playtest.** The unreleased 216-item workshop at a96807f75 passed strict validation with matching Hytale 0.8.3 assets and 7,113 isolated checks. All seven playtest JARs matched the tested archive. The headless servers simulated player input. Physical client controls, movement, rendering, audio and latency remain open.
+
+**Strict reloads at a96807f75.** The first and second boots passed 3,351 and 298 checks with API and Stowage, 3,537 and 339 with the independent add-on, and 5,655 and 578 with the seven-mod family. The art checks compared 1,430 resources, 228 previews and six worn examples. The Trial equipment stays out of the playtest archive.
+
+**I01 and U01 · Adventure crafting.** The native Workbench refused each of 172 recipes one ingredient short and produced the expected output after payment. A taped Drawer with seven copper ore stayed intact when offered for an Echo Drawer.
+
+**B01–B05 and U02 · Personal gear.** The server checked 42 pack shells and a named pack through five upgrades. Five fittings worked together on a full chest. Two pickups left the old three bars in pockets. A dropped pack kept seven bars through expiry attempts and a placed pack kept nine after fire and breaking attempts. Both survived restart. The advanced selector chose a sword against a live Chicken.
+
+**B06 · Chosen slots.** The bucket in slot 3 and the drill in slot 5 had separate settings. A blocked pump moved nothing. Three permitted steps brought the Reservoir to 2,750 mB. With Circuitry, a direct charge paid 512 E and three timed charges paid another 1,536 E. Without Circuitry the cell retained all 2,048 E.
+
+**B07–B10 · Travel.** The Anvil used the chosen donor despite an earlier eligible sword. A sleeper disconnected and freed the Bedroll. Interrupted capture restored the original Pig. Reconnecting with a child editor open retained thirteen bars. An interrupted release left one live animal. Two controlled surveys covered 256 generated chests and 512 Trork Unarmed scouts. Natural terrain and biome frequencies remain unmeasured.
+
+**F05, F07 and N05 · Inventory checks.** The isolated suite saved and reloaded 2,575 drawer and press configurations. It exercised 64 shared views, competing edits, a failed ledger write and an interrupted session. It reopened a ledger without a shutdown callback. A full host failure remains untested.
+
+**F06, F08 and I03 · Independent add-on.** The test-only Trial plug-in supplied the portable Satchel, Harness and timed ports. The Armoury retained all 4,096 distinct items after restart. Overlapping declarations survived the first bridge closing. The two brine routes paid just 203 and 220 mB after space became available.
+
+**N02 · Marked wall.** Two simulated Adventure players tested a 16 × 16 wall. A competing link invalidated a region preview. The server refused radius 33 and link 257, returned all three Range Fittings after unlinking and retained 256 distinct sources after relinking and restarting.
 
 **Partner builds.** The workshop at 957039c62 passed the build, isolated inventory checks and strict Hytale 0.8.3 validation with matching assets. API and Stowage ran alone and with Kinetic, Circuitry, Signals, Rootstock and Glyph. The independent Trial plug-in ran separately. All three suites passed through restart. These were headless servers with simulated player actions.
 
@@ -464,6 +512,8 @@ A Glyph Rover took one copper ore from the drawer and a Circuitry Item Pipe retu
 **A02 and A03 · Remembered stock.** At equal priority the eighth slot of a second chest took three copper ore ahead of the empty chest and cell. Removing all three kept the reservation and showed zero. In the blocked export test 675 ore in the barrel and three on the drive survived restart. Taking 673 let all three in once. Five remained in the barrel.
 
 **A06 · Two liquid faces.** Two adjacent buses counted four reservoirs once. Moving 1,250 mB of water out through one face and back through the other restored 2,640 mB of water and 1,960 mB of lava. A claim blocked a quoted transfer. An unpowered bus could not withdraw. Both balances survived reconnection and restart.
+
+**A07 · Live unlink.** The separate combined build f2c1db4e4 used the same eight player JARs as 918c8b774, including Stowage 957039c62. The bus previewed insertion and withdrawal. The Linking Tool then cut the route to seven copper ore. Neither the grid nor its old handles could insert or withdraw. The drawer retained all seven locally. After relinking, a new claim on the controller blocked payment. With permission restored the grid took three. The grid and drawer both showed four after restart. Power loss, bus replacement and section unload checks also passed. That suite ran 1,772 checks and 859 on reload. The earlier eight-mod build at 918c8b774 passed all 18 migration boots and 6,328 Lattice survival checks.
 
 **I07 · Optional crops.** Each of the seven Lattice crops returned a pack with three seeds. A drawer and its controller together showed one harvest on both boots. Withdrawing through the network emptied the drawer once. Returning the essence restored it without touching the seeds.
 

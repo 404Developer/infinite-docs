@@ -12,9 +12,25 @@ const layouts = {
     stores: [['Field_Pack', 'One socket'], ['Iron_Pack', 'Deposit + Restock'], ['Gold_Pack', 'Add Refill']],
     caption: 'Use one kit to reach any higher tier. You can go straight from Field to Gold.',
   },
+  'stowage-protection': {
+    stores: [
+      ['Stowage_Protection', 'Guard the pack', 'Protection'],
+      ['Stowage_Pickup', 'Match nearby drops', 'Pickup'],
+      ['Stowage_Advanced_Magnet', 'Reach eight blocks', 'Advanced Magnet'],
+    ],
+    caption: 'Protection works on the pack itself. Use Pickup for matching supplies and a Magnet for a longer reach.',
+  },
   'stowage-pack-tools': {
     stores: [['Iron_Orange_Pack', 'Red + yellow'], ['Iron_Green_Pack', 'Blue + yellow'], ['Iron_Violet_Pack', 'Red + blue']],
     caption: 'Use one common flower of each colour. All three Iron packs start with 54 slots and two sockets.',
+  },
+  'stowage-pump-test': {
+    stores: [
+      ['Stowage_Reservoir', 'Bucket in slot 3', 'Reservoir'],
+      ['Stowage_Energy_Cell', 'Drill in slot 5', 'Energy Cell'],
+      ['Stowage_Pump', 'Pull from above', 'Pump'],
+    ],
+    caption: 'These standard fittings leave 63 of the Gold Pack’s 81 cargo slots. Lift the pack before connecting it somewhere else.',
   },
   'stowage-field-kit': {
     stores: [['Mat', 'Use at night', 'Deployed Bedroll'], ['Creature_Carrier', '9 cargo slots'], ['Advanced_Creature_Carrier', '18 cargo slots']],

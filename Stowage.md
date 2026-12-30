@@ -1,6 +1,6 @@
 # Stowage · Unreleased
 
-[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Pack equipment](#open-and-equip-a-pack) · [Field kit](#open-the-field-kit) · [Feeding and consumables](#feeding-and-consumables) · [Portable trades](#portable-anvil-and-smithy) · [Experience](#store-experience-and-mend-gear) · [Field Reels](#listen-to-a-field-reel) · [Crafting and stonecutting](#keep-a-recipe-and-pack-the-costs) · [Furnaces and smokers](#smelt-ore-and-cook-with-fuel) · [Private supply](#issue-a-private-supply) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Compression](#link-slots-with-compression) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Column Case](#move-a-column-intact) · [Glyph alarm](#set-a-stock-alarm-with-glyph) · [Partners](#feed-a-drawer-and-read-its-signals) · [Crops](#bring-back-three-seeds) · [Recovery](#recover-a-pack-or-a-saved-world) · [Add-ons](#test-an-add-on-against-stowage) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
+[Infinite Field Guide](README.md) · [First trip](#your-first-trip-home) · [Recipes](#workbench-recipes) · [Packs](#wear-and-upgrade-a-pack) · [Protection and pickup](#protect-a-pack-and-collect-drops) · [Pack equipment](#open-and-equip-a-pack) · [Pump and drill test](#pump-water-and-charge-two-drills) · [Field kit](#open-the-field-kit) · [Feeding and consumables](#feeding-and-consumables) · [Portable trades](#portable-anvil-and-smithy) · [Experience](#store-experience-and-mend-gear) · [Field Reels](#listen-to-a-field-reel) · [Crafting and stonecutting](#keep-a-recipe-and-pack-the-costs) · [Furnaces and smokers](#smelt-ore-and-cook-with-fuel) · [Private supply](#issue-a-private-supply) · [Stack limits](#change-the-stack-limit) · [Fittings](#fittings-and-filters) · [Disposal and compaction](#disposal-and-compaction) · [Compression](#link-slots-with-compression) · [Hoppers and pumps](#move-supplies-on-a-timer) · [Stores](#local-stores) · [Storage walls](#link-a-storage-wall) · [Shared storage](#share-one-inventory) · [Drawers](#compacting-drawers-and-armoury) · [Conversion](#convert-a-small-chest) · [Store Cards](#personal-settings-and-store-cards) · [Finishes](#finish-a-store) · [Liquids](#cisterns-and-fluid-drawers) · [Column Case](#move-a-column-intact) · [Glyph alarm](#set-a-stock-alarm-with-glyph) · [Partners](#feed-a-drawer-and-read-its-signals) · [Crops](#bring-back-three-seeds) · [Recovery](#recover-a-pack-or-a-saved-world) · [Add-ons](#test-an-add-on-against-stowage) · [Preview checklist](Stowage-Coverage.md) · [Compatibility](#compatibility) · [For mod authors](Stowage-API.md)
 
 **Development build only.** [Launcher pack 0.0.10](https://github.com/404Developer/hytale-infinite/blob/46f3360b18a03665658cec9bad68e4cdad76d44d/packs/hytale-infinite/pack.json) for Hytale 0.8.x ships Infinite API, Kinetic, Circuitry, Signals, Rootstock and [Glyph](Glyph.md) at [0.9.0](https://github.com/404Developer/infinite-mods/releases/tag/v0.9.0). Neither Stowage nor Lattice ships in this pack.
 
@@ -37,6 +37,8 @@ The goal is to unload copper ore and top up your torches without moving your pic
 ## Workbench recipes
 
 The [illustrated workshop](http://127.0.0.1:4173/#guide/stowage-recipes) lists **216 items and 172 Workbench recipes**. You can place 110 items, including 57 item stores, controllers and network blocks, nine liquid stores, six pack tiers with 36 dyed variants, the Finishing Bench and the deployed Bedroll. Choose a group or search for an item, ID or ingredient to see the materials for the recipes shown.
+
+**Use empty ingredients.** The Adventure test used the native Workbench for all 172 recipes. With one ingredient short the bench took nothing. A complete bill produced the expected output. The Echo Drawer recipe refused a taped Drawer containing seven copper ore. Keep the loaded Drawer and use an empty one for crafting.
 
 For your first trip, choose **Workbench → Tinkering**. Each of the nine recipes below makes one item. For one of each, including Pickup, gather **18 wood planks, 11 Plant Fibre, 8 Light Leather, 6 Copper Bars and 9 Iron Bars**.
 
@@ -89,11 +91,45 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 
 **Move** transfers as much of a stack as fits. Right-click for one. The upper arrows switch between pages of up to 27 slots. To carry another pack, install [Nesting](#nest-a-pack) first. Older Field and Iron Packs keep their protected slots when you first edit them.
 
-**Put a pack down.** Hold the pack itself and press **Primary** to place it. Press **Use** to open it. Item pipes can move only ordinary supplies in unprotected slots through permitted faces. Leave inventory space and choose **Lift pack into inventory** before applying a kit. Breaking it returns one pack with its contents.
+**Put a pack down.** Hold the pack itself and press **Primary** to place it. Press **Use** to open it. Item pipes can move only ordinary supplies in unprotected slots through permitted faces. Leave inventory space and choose **Lift pack into inventory** before applying a kit. An ordinary break returns one pack with its contents. Active [Protection](#protect-a-pack-and-collect-drops) blocks breaking. Fold a deployed Bedroll before lifting.
+
+### Protect a pack and collect drops
+
+Keep a dropped pack from expiring, lift a guarded pack and choose which loose supplies to collect.
+
+| <img src="data/stowage/Stowage_Protection.png" alt="Protection" width="106"> | <img src="data/stowage/Stowage_Pickup.png" alt="Pickup" width="106"> | <img src="data/stowage/Stowage_Advanced_Magnet.png" alt="Advanced Magnet" width="106"> |
+| --- | --- | --- |
+| **Protection** · Guard the pack | **Pickup** · Match nearby drops | **Advanced Magnet** · Reach eight blocks |
+
+**Reach from a placed pack**
+
+| Fitting | Maximum distance | Example |
+| --- | --- | --- |
+| Pickup | 1.25 blocks | At the pack |
+| Magnet | 4 blocks | Across a path |
+| Advanced Magnet | 8 blocks | Across a field |
+
+**Make Protection.** At **Workbench → Tinkering**, combine a Blank Fitting, three Iron Bars and one Essence of Fire. Open the pack in **Move** and click the fitting to install it. In **Fittings**, check that **Protection** is enabled.
+
+**Protect the pack.** On the ground, a guarded pack rejects native damage events and loses its despawn timer, even if the timer is added again after loading. A pack carrying a creature also has this safeguard while loose. On a placed pack, active Protection blocks ordinary damage and breaking. Use **Lift pack into inventory** instead. A freed socket can take [pack equipment](#open-and-equip-a-pack) once you remove Protection.
+
+**Protect one slot.** Choose **Protect** and click a cargo slot to mark it with a gold bar. Automation skips that slot. This costs no socket and gives the physical pack no extra protection. You can still move the item yourself.
+
+**Check after a restart.** The loose test pack kept seven Copper Bars. The placed one kept nine through block damage, a break attempt and fire in its cell. Removing Protection restored ordinary expiry and breaking where no other guard applied. One ordinary break returned one loaded pack.
+
+**Know the limits.** World death rules still apply. A Fire event alone does not establish whether an ordinary drop burns up. Void loss, forced deletion, administrative replacement and separate save rollbacks can still lose a pack. See [operator recovery](#open-the-field-kit) for a drop that still exists.
+
+**Collect at your feet.** Fit **Pickup** and give it a sample. With custom pages closed a carried pack can take just the new amount added to ordinary storage. Hotbar additions and equipment stay out. Moving or replacing the source cancels pending work. For a placed pack, measure contact range from its centre.
+
+**Reach a distant drop.** Make a Magnet from a Blank Fitting, three Iron Bars and one unit of Blue Crystal Shards. Upgrade it with a Gold Bar and another unit of shards. Select the Magnet in **Fittings** and choose samples. The basic filter takes four and the advanced filter takes nine.
+
+**Test six blocks away.** With a worn pack the basic Magnet left the iron alone. A claim stopped the advanced one too. With access, the advanced one collected four bars. A placed Pickup refused a different item. Both Magnets also work in placed packs.
+
+**Check a missed pickup.** Wait for the drop’s normal pickup delay. A collector takes at most one successful stack per ten ticks. Check source access, permission at the placed pack and the [input and fitting rules](#fittings-and-filters). To collect another pack yourself, check the [four-pack limit](#open-the-field-kit).
 
 ### Open and equip a pack
 
-**Open the right pack.** Close other menus and press **P**. Stowage checks the held pack, then the worn pack, then the hotbar in slot order and finally ordinary storage. **O** pauses or enables the fitting in the first socket. Rebind these keys and **Y** in the game controls. You can still use **Secondary** with a pack or **Primary** with a Return Tag.
+**Open the right pack.** Close other menus and press **P**. Stowage checks the held pack, then the worn pack, then the hotbar in slot order and finally ordinary storage. **O** pauses or enables the fitting in the first socket when it is safe to do so. Rebind these keys and **Y** in the game controls. You can still use **Secondary** with a pack or **Primary** with a Return Tag.
 
 **Check the tooltip.** Look for the pack name, occupied slots, fittings, gauges and first three stacks. Another mod’s display override can take precedence.
 
@@ -103,13 +139,15 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 
 **Dye the canvas.** Carry or wear the pack. Lift a placed one first. Open **Fittings → Canvas**, cycle to a colour and check the cost. Press **Dye**. Madder, Saffron and Indigo each cost one common red, yellow or blue flower respectively. For Amber use red and yellow, for Fern blue and yellow, and for Heather red and blue.
 
-**Wash or upgrade.** Select **Original** and press **Wash** for one Plant Fibre. Reapplying the current colour costs nothing. The six colours across six tiers give 36 dyed variants. Changing colour keeps the same pack, cargo, fittings and settings. A higher kit keeps the colour.
+**Wash or upgrade.** Select **Original** and press **Wash** for one Plant Fibre. Reapplying the current colour costs nothing. The six colours across six tiers give 36 dyed variants. Changing colour keeps the same pack, cargo, fittings and settings. A higher kit keeps the colour. The server checked all 42 chest-slot definitions. A named pack kept eleven Copper Bars through six dyes, washing and all five upgrades while worn.
 
 ### Select a tool
 
-**Select a tool.** In **Move**, install a **Tool Selector**. Put a pickaxe in unprotected cargo, then select an empty hotbar slot or hold a usable tool or weapon. Aim at a block within six blocks and press **Y** for the strongest suitable gathering tool. Aim at a creature for a weapon. An equally good tool stays in hand.
+**Select a tool.** In **Move**, install a **Tool Selector**. Put a pickaxe in unprotected cargo, then select an empty hotbar slot or hold a usable tool or weapon. Aim at a block within six blocks and press **Y** for the strongest suitable gathering tool. An equally good tool stays in hand. Aim at a creature within six blocks for the first eligible weapon in cargo order. A suitable weapon already in hand stays there if it passes the rule. An exact sample on the advanced selector can replace a different weapon. Ordinary supplies stay in your hand.
 
 **Swap by hand.** Press **P**, open **Fittings**, select the Tool Selector and right-click a tool in cargo. The previous tool takes its place. Use the outer pack and leave it out of your hand. Broken tools, protected slots and blocked matches are skipped. Check the selector and Output Filter for the tool coming out and the Input Filter for the one going back. The basic selector takes four samples and the advanced one takes nine.
+
+**Test a weapon sample.** In the server test a breastplate blocked the pack until the player freed the chest slot. Aiming at a Chicken and pressing **Y** put the matching sword in hotbar slot seven. The selector skipped an earlier protected copy.
 
 ### Fit a reservoir or cell
 
@@ -121,11 +159,11 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 | Energy Cell | 100,000 E | 500,000 E |
 | Cell transfer limit | 1,024 E per transfer | 4,096 E per transfer |
 
-**Exchange liquid.** Select the Reservoir in **Fittings**. Click a single compatible bucket or canister in an unprotected cargo slot. A full container pours into the tank and an empty one takes liquid out. Check the gauge. Only one liquid fits at a time and the container stays in its slot.
+**Exchange liquid.** Select the Reservoir in **Fittings**. Left-click a single compatible bucket or canister in your hotbar, pockets or unprotected cargo. Manual exchange still works with automatic flow off. A full container pours into the tank and an empty one takes liquid out. Check the gauge. Only one liquid fits at a time and the container stays in its slot.
 
-**Set up slot 1.** Switch **Cargo slot 1** from **Manual** to **Automatic**. Only the first slot is serviced. Protection there stops the exchange. Set **Flow** to **Input** to empty containers into the tank or **Output** to fill them. **Both** and **Off** leave automatic tank service idle.
+**Choose a service slot.** Each unit starts on **Cargo slot 1** in **Manual**. Right-click an unprotected cargo slot to select it, then switch to **Automatic**. The two units can use different slots. Set **Flow** to **Input** to empty containers into the tank or **Output** to fill them. **Both** and **Off** leave automatic tank service idle. **Off** also suspends automatic charging.
 
-**Connect a pipe or cable.** Choose **All faces** or a world face and set **Flow**. Only a placed pack exposes these connections. To try an Energy Cell, select it and click a single compatible rechargeable tool in unprotected cargo.
+**Connect a pipe or cable.** Choose **All faces** or a world face and set **Flow**. Only a placed pack exposes these connections. Select the Energy Cell and left-click one compatible tool in your hotbar, pockets or unprotected cargo. A tool can take less than the cell offers. Try [pumping water and charging two drills](#pump-water-and-charge-two-drills).
 
 **Check a charge.** With 1,500 E in the cell, the Circuitry Electric Drill took 512 E and left 988 E. The drill switched to its low-charge model. See the [seven-mod trial](#compatibility) for port settings after reload.
 
@@ -136,6 +174,40 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 | <img src="data/stowage/Stowage_Tool_Selector.png" alt="" width="36"> Tool Selector | 2 Iron Bars + 2 Light Leather | 1 Gold Bar + 1 unit of Blue Crystal Shards |
 | <img src="data/stowage/Stowage_Reservoir.png" alt="" width="36"> Reservoir | 4 Copper Bars + 2 units of Blue Crystal Shards | 4 Gold Bars + 4 units of Blue Crystal Shards |
 | <img src="data/stowage/Stowage_Energy_Cell.png" alt="" width="36"> Energy Cell | 4 Iron Bars + 3 units of Blue Crystal Shards | 5 Gold Bars + 5 units of Blue Crystal Shards |
+
+### Pump water and charge two drills
+
+Use three Gold Pack sockets for a Reservoir, an Energy Cell and a Pump. Give the bucket and the drill different cargo slots.
+
+| <img src="data/stowage/Stowage_Reservoir.png" alt="Reservoir" width="106"> | <img src="data/stowage/Stowage_Energy_Cell.png" alt="Energy Cell" width="106"> | <img src="data/stowage/Stowage_Pump.png" alt="Pump" width="106"> |
+| --- | --- | --- |
+| **Reservoir** · Bucket in slot 3 | **Energy Cell** · Drill in slot 5 | **Pump** · Pull from above |
+
+**Water in the pack**
+
+| Step | Change | Balance |
+| --- | --- | --- |
+| Hotbar bucket | +1,000 mB | 1,000 mB |
+| Fill a pocket bucket | −1,000 mB | 0 mB |
+| Pour it back | +1,000 mB | 1,000 mB |
+| Bucket in slot 3 | +1,000 mB | 2,000 mB |
+| Three pump strokes | +750 mB | 2,750 mB |
+
+**Start with an empty tank.** Fit the three parts in **Move**. Keep the last 18 cargo slots empty and unprotected before fitting the two units. In **Fittings** select the Reservoir. Left-click a full water bucket on your hotbar. Click an empty bucket in your pockets, then click it again. Each exchange replaces one bucket in its own slot.
+
+**Choose a bucket.** Put full buckets in cargo slots 1 and 3. Right-click slot 3 with the Reservoir selected. Switch **Cargo slot 3** to **Automatic** and set **Flow** to **Input**. Close the menu. Slot 3 should hold an empty bucket. The full one in slot 1 stays put.
+
+**Try a different slot.** Protect slot 4 and try to select it. The old selection stays in place. Unprotect a slot before choosing it. Use **Output** to fill an empty bucket. **Both** and **Off** suspend automatic bucket exchanges.
+
+**Charge two tools.** With Circuitry installed, start with 2,048 E in the cell and two empty Electric Drills. Select the cell and left-click one on your hotbar for 512 E. Put the second in cargo slot 5. Right-click that slot and choose **Automatic** with flow enabled. Close the menu. Three transfers of 512 E put 1,536 E in the second drill and empty the cell.
+
+**Read the gauges.** The standalone trial had no Circuitry drills and kept the full 2,048 E. Check the gauge and item preview for the balance. The outside of the pack stays the same as it fills.
+
+**Pull from above.** Place the pack and a Field Cistern containing 750 mB of water immediately above it. Allow input at the Reservoir’s top face. In the Pump’s [transfer settings](#move-supplies-on-a-timer), change the top face from closed to **Pull in**. Leave the other faces closed.
+
+**Check the result.** A denied neighbour kept all 750 mB. With permission, three steps of 250 mB emptied the cistern. Lifting the pack closed the old port. After placing it again and restarting, the Reservoir still held 2,750 mB.
+
+**One unit keeps waiting.** Every ten ticks the pack tries automatic slot service in socket order. One success ends the pulse. Move a busy socket later to give the other unit a turn. Check for a protected slot, stacked items, a blocked output or an incompatible replacement. See [pack equipment](#open-and-equip-a-pack) for capacities. A [creature carrier](#open-the-field-kit) reserves additional slots.
 
 ### Open the field kit
 
@@ -169,6 +241,8 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 
 **Release.** Carry the pack back to the capture world. Aim at solid ground within five blocks, stand outside the landing area and choose **Release**. Leave a dry 3 × 3 area clear to a height of three blocks. Every cell must permit placement. A blocked release keeps the animal. Only its keeper or an authorised operator can release it.
 
+**If a transfer stops.** Keep the receipt and the matching world, player and carrier backups. A test moved the pack during capture. The original Pig returned and retrying caught it once. An interrupted release left one live Pig. Replaying the receipt failed. A disconnect with another pack’s child open preserved the two outer packs and the child’s thirteen Copper Bars.
+
 **Keep the pack safe.** An occupied carrier stays enabled and cannot be removed. Its pack cannot go inside another pack or join shared storage. You can still place, lift or upgrade it and use the remaining slots. A dropped occupied pack resists damage and despawning. The world’s death rules still apply.
 
 #### Manage lists and load
@@ -177,11 +251,19 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 
 **Check your load.** Count worn, carried and nested packs. Up to two keep full speed. Three give 90% speed and four give 80%. This affects walking, running and crouching forwards, backwards and sideways. The sprint penalty applies only when moving forwards. Lifting, interactive pickup and operator recovery stop at four. If another inventory system adds more, each extra pack costs ten percentage points down to 50%. No pack is ejected. Lighten the load to restore speed.
 
+**Wait for a pickup.** Walking over a loose pack also checks the four-pack limit. If two drops arrive at once, only one can fill the last place. If someone nearby is at the limit, ask them to step away. A drop offered to several players waits until each has room. An ordinary drop can still expire while you wait.
+
+**Keep a speed bonus.** Stowage scales your current ground speed. Four packs turn a 1.25 multiplier into 1.00. Changing that bonus to 1.50 gives 1.20 with the same load. Lightening the load to two packs restores 1.50.
+
 **Look in stashes.** An eligible zone or portal stash has a 1 in 32 chance to add a Field Pack with three Plant Fibre. Its usual loot must already have generated, with something inside and a slot free.
 
 **Spot a scout.** Eligible unarmoured scouts have a 1 in 128 chance on spawn to wear a Field Pack with three Plant Fibre and a Bedroll. Look for Trork Unarmed, Hunter or Sentry, or Outlander Hunter, Peon or Stalker. The equipped pack drops once on death.
 
+**Read the survey.** Two fresh void worlds used fixed locations and creature identities. Each had 128 generated chests and 256 Trork Unarmed scouts. Seed `20261230` gave two packs in chests and five worn packs. Seed `20261231` gave two and four respectively. The nine equipped scouts each dropped their original pack once. The next boot checked the chests and collected items. These samples cannot tell you how often a biome generates eligible stashes or scouts.
+
 **Recover a drop.** With `stowage.wilds.recover`, open a pack and choose **Recover drop** within five blocks of a loose pack. This moves the original to the operator, subject to local access, inventory space and the carry limit. It cannot recreate lost inventory.
+
+**Confirm a live animal.** If the original animal has already returned, an operator with `stowage.wilds.recover` can aim at it within five blocks and choose **Field kit → Rescue animal** twice. The role, identity and local use permission must match. This clears the receipt without spawning anything. For a locked record with no visible original, preserve the save and check the coordinated backup.
 
 **Rescue an animal.** With the same permission, carry the occupied pack and choose **Rescue animal** twice. The same world and clearance checks apply. An already retired receipt can be cleared without creating a second creature. Both operator actions are logged. If a record is missing or interrupted, keep the original pack and [check the backups](Stowage-API.md#camp-and-creature-records).
 
@@ -194,6 +276,12 @@ For conversion, personal settings and finishes, use the same **Workbench → Tin
 **Refill your hotbar.** Make **Refill** at **Workbench → Tinkering** with 2 Copper Bars and 2 Plant Fibre. If Pickup fills your only socket, remove it first. Fit Refill, put three torches on your hotbar, keep matching torches in the pack and set the torch target to **16**. Press **Refill matching hotbar stacks** in the pack. Up to 13 torches move from unprotected pack slots to the hotbar. Press again at 16 and that stack stays put.
 
 The button checks each existing hotbar stack in slot order. Two stacks of torches can each reach 16 if you have enough supplies. Unlisted supplies top up to their native stack limit. Empty slots stay empty. To bring more torches **into the pack** from a store, use [Restock](#local-stores).
+
+**Try five rules together.** Fit Advanced Deposit, Advanced Restock, Refill, an Input Filter and an Advanced Output Filter in an Adamantite Pack. Start with nine Iron Bars and five Stone. Set targets of two Iron Bars, seven Copper Bars and four Plant Fibre.
+
+**Choose the samples.** In **Fittings**, allow iron and stone for Deposit, copper and fibre for Restock and copper and stone for Refill. Allow only copper through the Input Filter and only iron and copper through the Output Filter. The five Stone stay in the pack and the fibre stays in the chest.
+
+**Check the amounts.** Fill an Iron Chest with eight Copper Bars, nine Plant Fibre, a full stack of Iron Bars and enough Stone to fill every remaining space. Preview **Both** and confirm. The chest supplies seven Copper Bars and initially accepts no iron. Remove seven Iron Bars and repeat to let the chest take exactly seven. Press **Refill** twice on a hotbar stack of two Copper Bars. It takes five in total and leaves two in the pack.
 
 ### Fittings and filters
 
@@ -226,6 +314,8 @@ Click a sample to clear it. In a sample mode, an empty Allow list blocks everyth
 3. Try Nesting and Pickup in an Iron Pack and Pickup in a Field Pack. Add the same copper sample to both Pickup filters and nest the Field Pack. Select Nesting in **Fittings** and switch between **Pick up in parent first** and **Pick up in child first**. Close the screen and collect more copper. The first eligible pack takes what fits and the next can take the rest.
 
 Check the outer Input Filter first. Each child needs its own enabled Pickup and must pass its own input rule. Children are tried in slot order, skipping protected child slots. Nesting allows one level. A child cannot carry Nesting or another pack. Self-storage, duplicate identities, unsafe bags and automatic nesting are refused. Remove every child before pausing or removing Nesting.
+
+**Leave old stock alone.** The test started with three Iron Bars in pockets and two in the child. With child first, two additions of two and four took the child to eight. The three in pockets stayed there. A refused placement, retry and lift returned the same parent and child.
 
 ### Feeding and consumables
 
@@ -621,6 +711,8 @@ Put 82 copper bars in a three-front press. The fronts show **82 bars**, **nine b
 
 **Armoury.** Store up to 4,096 unstackable tools, weapons and armour pieces through the menu or external ports. Each keeps its condition and item data. Search for a piece and click it. Bulk pocket moves skip equipment. The Armoury takes no drawer fittings or tier kits.
 
+**Try two routes.** The independent test filled the Armoury through alternating direct and controller ports. All 4,096 Harnesses kept their own name, serial, wear, maker and charged plate through restart. A 4,097th would not fit. Two routes could preview one serial but only the first could withdraw it. The [test add-on](#test-an-add-on-against-stowage) returned the same piece before the next check.
+
 ### Drawer capacity and utilities
 
 Use **Controls → Fittings** on an item drawer or press. Hold the fitting and press **Fit held capacity upgrade**. On a [Fluid Drawer](#cisterns-and-fluid-drawers), use **Fit held capacity** below the reservoirs. Regular item and fluid drawers have four capacity sockets, presses have three. Click an occupied socket to recover the fitting. Take out excess stock or liquid before reducing capacity.
@@ -633,6 +725,8 @@ Use **Controls → Fittings** on an item drawer or press. Hold the fitting and p
 
 **Max** and **Single** each need all capacity sockets to themselves. The separate utility socket takes one plain part. Choose **Fit held utility**. It starts paused. For a timed action, choose the front, world side (initially Up) and interval of 30, 100 or 10 server ticks. Test **Run once** before **Paused / start**. Use **Running / pause** to stop it. Scheduled work needs loaded chunks. Press **Remove** with room for the part.
 
+**Choose a safe reduction.** Empty the affected compartments first. Inventory checks covered 343 ordered arrangements for each of four item and three liquid layouts and 87 for each of two presses. All 2,575 combinations included a save and reload. Removing capacity could never discard the excess.
+
 | Utility | Workbench materials | What to try |
 | --- | --- | --- |
 | Pusher or Puller | 2 planks plus 2 Iron or Gold Bars respectively | Send or receive up to 16 items or 250 mB per operation. A press uses the selected form. Check permissions and face settings. A neighbour can take less. A drawer cannot feed its own controller. |
@@ -642,6 +736,10 @@ Use **Controls → Fittings** on an item drawer or press. Hold the fitting and p
 | Drawer Obsidian | 3 planks, 3 Cobalt Bars | On an ordinary item drawer, put water on the selected side and lava opposite. Each operation grows one Obsidian. You can also craft one from 2 Basalt and 2 Volcanic Rock. |
 | Overflow | 2 planks, 2 Adamantite Bars | Hold matching plain supplies at a full locked item front. **Discard surplus** shows the amount. **Confirm discard** within 150 ticks destroys only the held stack. |
 | Provider | 3 planks, 3 Copper Bars | Creative mode is required for installation and use. Lock a plain sample and choose **Supply stack** for up to one stack. |
+
+**Watch a partial transfer.** On a timed run, a sealed Trial Bench stopped the Pusher. A Drawer Puller with 539 pearls in a 544-item compartment took only five. Once full, neither end kept spending stock. After restart the two item routes delivered exactly five and four more when that much space was freed.
+
+**Check the liquid left behind.** The brine routes filled gaps of 203 and 220 mB after restart. Spring and Drip restored the water and lava drawers to 32,000 mB each. Each source tank still held its original 1,000 mB. These checks used independent test ports.
 
 Overflow and Provider are manual only. Neither changes what a pipe can take. See the [illustrated drawer walkthrough](http://127.0.0.1:4173/#guide/stowage-drawers).
 
@@ -689,6 +787,10 @@ An item store can preview a pack transfer directly without a tag. A controller r
 
 **Link several drawers.** Choose **First corner** on one drawer, then **Link region** on the opposite corner. Check the count and press again to confirm. The box can cover up to 4,096 loaded blocks. A protected target or a changed selection stops the edit. A controller can hold up to 256 direct links.
 
+**Fill a wall.** Three Range Fittings reach 32 blocks along each axis. A 16 × 16 wall used all 256 links. A drawer at 33 blocks, a fourth fitting and a 257th link were refused. If someone links one drawer during your preview, the other 255 stay untouched. Review the region again.
+
+**Return the fittings.** Unlink the distant drawers, then choose **Recover range** for each fitting. The two-player Adventure test recovered all three. Refitting and linking the wall again left 256 distinct sources after restart.
+
 ### Choose a wall entrance
 
 | Entrance | Automation | Local pack transfers |
@@ -703,6 +805,8 @@ An item store can preview a pack transfer directly without a tag. A controller r
 **Use Store Access.** Hold the Return Tag and press **Use** on the controller or a linked **Store Access**. Choose **Bind held Return Tag here**. You can use the bound Return Tag at any of that controller’s access points. Preview and confirm within six blocks of the same entrance. For loose supplies, open **Controls**. **Stow held** can use eligible free space. **Stow matches** takes only matching supplies from ordinary storage. A locked drawer takes priority over a chest with the same sample.
 
 **Inspect or unlink.** Check the selected controller and target, then choose **Unlink** or press **Unlink region** twice. Unlinked stores stay isolated until you choose **Allow discovery** or link them again. A marked target must leave its old controller before joining another.
+
+**Check a live unlink.** In the separate Lattice trial, both directions were previewed with seven copper ore in a drawer. Unlinking left all seven available locally and closed the old connections. Relinking restored access. A claim on the controller blocked payment after preview. Once permitted, one withdrawal took three and left four after restart.
 
 **Inspect a front.** Use **Secondary** with the Linking Tool. Select a front to check its sample or toggle its lock. Use **Counts**, **Samples**, **Locks**, **Tiers**, **Upgrades** and **Fill** to change public labels. Hiding fill also hides the bar. Each front keeps its own settings when you hide an entire category.
 
@@ -747,6 +851,12 @@ Filter the [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) by 
 **Detach or retire.** **Clear tool** erases the saved code. To unlink stores, empty the group and confirm **Detach** on secondary views before the primary. To retire the whole empty group, confirm **Reset channel** at the primary. Choose **Clear retired** on the remaining shells. If a store says **Offline or retired**, check the server data before clearing anything.
 
 **Back up the channel.** Stop the server. Back up **Channels.bson** from the Stowage plugin data folder together with all worlds and player data. After a failed save, restore the matching set together. A world backup alone can miss the shared stock.
+
+**Read the warning.** **Needs backup recovery** means the server cannot confirm that the channel and its other inventories were saved together. It keeps affected groups closed. A damaged marker or unreadable ledger closes all shared stock. An unavailable link cannot be reset or cleared as retired.
+
+**Save both files.** Stop the server and preserve the whole interrupted save, including `Channels.bson` and `Channels.bson.session`. The second file records channel IDs while the server runs. Never delete it to reopen stock. A later clean shutdown preserves earlier warnings.
+
+**Restore the group.** In a separate instance restore complete directories from the same clean backup, including worlds, players, plug-in data, configuration and matching mods. Restoring just the ledger risks paying twice or losing stock. Check the primary, a second endpoint and the player inventories against that backup before reopening. The backup returns the whole save to its timestamp.
 
 A [storage wall](#link-a-storage-wall) can reach several different trays. Two views of the same shared tray count once. Choose **Shared storage** in the [workshop](http://127.0.0.1:4173/#guide/stowage-recipes) for the Link Key and Echo Drawer recipes. For [liquids](#cisterns-and-fluid-drawers), use separate tanks and fluid connections.
 
@@ -1114,6 +1224,10 @@ Stowage receivers after the Trial exchanges. Brine stays in a separate drawer. T
 
 **Start with native ports.** The trial fed one copper ore from a native chest into the top of a furnace. Two charcoal went in from a barrel through the south side. The inputs and fuel stayed private. The bottom refused inserts and released one Copper Bar. The bar returned to the chest and survived restart.
 
+**Recognise a portable item.** A bare Trial Harness fits in the Armoury. The same Harness with a pocket stays out, even if the pocket is empty. The independent Satchel also stays out. Its bridge declares the whole item portable. Keep the bridge installed while using those items. The Trial items exist only in this test.
+
+**Check the last space.** The driver filled all 4,096 Armoury spaces through alternating ports. A further Harness was refused. Both routes could see the same serial but only one could take it. After returning the original piece and restarting, every variant still matched. Try the same test with your own add-on and a copy of the world.
+
 **Rotate the Trial Bench.** A stopper closed the service face, including existing connections. Removing it preserved the contents. Turning the bench east closed the old face. Replacing it with the same block type retired all prior item, liquid and power handles. Look up the new face again.
 
 **Balance the transfers.** Eleven pearls made a round trip. Starting with 1,250 mB of water and 1,200 E, the bench kept 1,000 mB and 830 E after the transfers above. The placed pack kept 250 mB and 370 E. The Fluid Drawer kept 725 mB of `Trial:Brine`. Water and brine could not mix.
@@ -1149,19 +1263,19 @@ The unreleased workshop covers worn, carried and placed packs, chest pairs, barr
 
 These **18 checks** cover matching Hytale 0.8.3 server files and assets. Verified covers the stated headless result on the named build. Limited identifies a test fixture or a known restriction. Under test marks a scenario with outstanding steps. None establishes physical client support.
 
-The pack column describes the release. The build column identifies the development run. See the [family workshop](https://github.com/404Developer/infinite-mods/blob/957039c62b0d499ce0cf7af11751cbb65baa8fd6/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/957039c62b0d499ce0cf7af11751cbb65baa8fd6/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/28b66017c15c708a77173325f54813795898a57c/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
+The pack column describes the release. The build column identifies the development run. See the [personal pack tests](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PERSONAL.md), [network tests](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/NETWORKS.md), [family workshop](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/PARTNERS.md), [independent add-on trial](https://github.com/404Developer/infinite-mods/blob/a96807f756b2bfbc0dfcb29e91e27f734567d7bb/mods/stowage/INTEROP.md) and [separate Lattice tests](https://github.com/404Developer/infinite-mods/blob/f2c1db4e4af63fe4e9bcb2c696bdf329cb131fa9/docs/stowage/network-trials.md). The [searchable checklist](Stowage-Coverage.md) gives the result and remaining work for each check.
 
 | Check | Partner or setup | In pack 0.0.10 | Tested build | Status |
 | --- | --- | --- | --- | --- |
-| I01 | Stowage with only Infinite API | Infinite API 0.9.0 | Solo · 957039c62 | Verified |
-| I02 | Native containers and third-party ports | Hytale 0.8.x, add-ons separate | Trial · 957039c62 | Verified |
-| I03 | Custom variants, fluids and recipes | Separate add-ons | Trial · 957039c62 | Limited |
-| I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | Family · 957039c62 | Verified |
-| I05 | Circuitry pipes, power and readings | 0.9.0 | Family · 957039c62 | Verified |
-| I06 | Signals automation and fill levels | 0.9.0 | Family · 957039c62 | Verified |
-| I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | Crops · 957039c62 + 918c8b774 | Verified |
+| I01 | Stowage with only Infinite API | Infinite API 0.9.0 | Solo · a96807f75 | Verified |
+| I02 | Native containers and third-party ports | Hytale 0.8.x, add-ons separate | Trial · a96807f75 | Verified |
+| I03 | Custom variants, fluids and recipes | Separate add-ons | Trial · a96807f75 | Limited |
+| I04 | Kinetic chutes, funnels, Stock Links, parcels, moving builds and vaults | 0.9.0 | Family · a96807f75 | Verified |
+| I05 | Circuitry pipes, power and readings | 0.9.0 | Family · a96807f75 | Verified |
+| I06 | Signals automation and fill levels | 0.9.0 | Family · a96807f75 | Verified |
+| I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | Crops · a96807f75 + 918c8b774 | Verified |
 | I08 | Glyph Terminal, Display and Rover | 0.9.0 | Glyph · 04b238a72 | Verified |
-| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · 957039c62 | Limited |
+| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · a96807f75 | Limited |
 | I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | Migration · 957039c62 + 918c8b774 | Limited |
 | A01 | Lattice storage bus and overlapping views | Outside the pack | Routes · 28b66017c + 918c8b774 | Verified |
 | A02 | Drawer and cell priority | Outside the pack | Routes · 28b66017c + 918c8b774 | Verified |
@@ -1169,8 +1283,26 @@ The pack column describes the release. The build column identifies the developme
 | A04 | Crafting reservations and cancellation | Outside the pack | Network · 918c8b774 | Verified |
 | A05 | Compacting and shared balances | Outside the pack | Network · 918c8b774 | Verified |
 | A06 | Fluid drawers and cisterns | Outside the pack | Routes · 28b66017c + 918c8b774 | Verified |
-| A07 | Loss of power or access | Outside the pack | Routes · 28b66017c + 918c8b774 | Under test |
+| A07 | Loss of power or access | Outside the pack | Access · f2c1db4e4 | Verified |
 | A08 | Simultaneous requests and large networks | Outside the pack | Scale · 25e6786d8 + 918c8b774 | Under test |
+
+**Personal pack playtest.** The unreleased 216-item workshop at a96807f75 passed strict validation with matching Hytale 0.8.3 assets and 7,113 isolated checks. All seven playtest JARs matched the tested archive. The headless servers simulated player input. Physical client controls, movement, rendering, audio and latency remain open.
+
+**Strict reloads at a96807f75.** The first and second boots passed 3,351 and 298 checks with API and Stowage, 3,537 and 339 with the independent add-on, and 5,655 and 578 with the seven-mod family. The art checks compared 1,430 resources, 228 previews and six worn examples. The Trial equipment stays out of the playtest archive.
+
+**I01 and U01 · Adventure crafting.** The native Workbench refused each of 172 recipes one ingredient short and produced the expected output after payment. A taped Drawer with seven copper ore stayed intact when offered for an Echo Drawer.
+
+**B01–B05 and U02 · Personal gear.** The server checked 42 pack shells and a named pack through five upgrades. Five fittings worked together on a full chest. Two pickups left the old three bars in pockets. A dropped pack kept seven bars through expiry attempts and a placed pack kept nine after fire and breaking attempts. Both survived restart. The advanced selector chose a sword against a live Chicken.
+
+**B06 · Chosen slots.** The bucket in slot 3 and the drill in slot 5 had separate settings. A blocked pump moved nothing. Three permitted steps brought the Reservoir to 2,750 mB. With Circuitry, a direct charge paid 512 E and three timed charges paid another 1,536 E. Without Circuitry the cell retained all 2,048 E.
+
+**B07–B10 · Travel.** The Anvil used the chosen donor despite an earlier eligible sword. A sleeper disconnected and freed the Bedroll. Interrupted capture restored the original Pig. Reconnecting with a child editor open retained thirteen bars. An interrupted release left one live animal. Two controlled surveys covered 256 generated chests and 512 Trork Unarmed scouts. Natural terrain and biome frequencies remain unmeasured.
+
+**F05, F07 and N05 · Inventory checks.** The isolated suite saved and reloaded 2,575 drawer and press configurations. It exercised 64 shared views, competing edits, a failed ledger write and an interrupted session. It reopened a ledger without a shutdown callback. A full host failure remains untested.
+
+**F06, F08 and I03 · Independent add-on.** The test-only Trial plug-in supplied the portable Satchel, Harness and timed ports. The Armoury retained all 4,096 distinct items after restart. Overlapping declarations survived the first bridge closing. The two brine routes paid just 203 and 220 mB after space became available.
+
+**N02 · Marked wall.** Two simulated Adventure players tested a 16 × 16 wall. A competing link invalidated a region preview. The server refused radius 33 and link 257, returned all three Range Fittings after unlinking and retained 256 distinct sources after relinking and restarting.
 
 **Partner builds.** The workshop at 957039c62 passed the build, isolated inventory checks and strict Hytale 0.8.3 validation with matching assets. API and Stowage ran alone and with Kinetic, Circuitry, Signals, Rootstock and Glyph. The independent Trial plug-in ran separately. All three suites passed through restart. These were headless servers with simulated player actions.
 
@@ -1317,6 +1449,8 @@ The tests ran in separate disposable void worlds. Infinite API and Stowage ran c
 **A02 and A03 · Remembered stock.** At equal priority the eighth slot of a second chest took three copper ore ahead of the empty chest and cell. Removing all three kept the reservation and showed zero. In the blocked export test 675 ore in the barrel and three on the drive survived restart. Taking 673 let all three in once. Five remained in the barrel.
 
 **A06 · Two liquid faces.** Two adjacent buses counted four reservoirs once. Moving 1,250 mB of water out through one face and back through the other restored 2,640 mB of water and 1,960 mB of lava. A claim blocked a quoted transfer. An unpowered bus could not withdraw. Both balances survived reconnection and restart.
+
+**A07 · Live unlink.** The separate combined build f2c1db4e4 used the same eight player JARs as 918c8b774, including Stowage 957039c62. The bus previewed insertion and withdrawal. The Linking Tool then cut the route to seven copper ore. Neither the grid nor its old handles could insert or withdraw. The drawer retained all seven locally. After relinking, a new claim on the controller blocked payment. With permission restored the grid took three. The grid and drawer both showed four after restart. Power loss, bus replacement and section unload checks also passed. That suite ran 1,772 checks and 859 on reload. The earlier eight-mod build at 918c8b774 passed all 18 migration boots and 6,328 Lattice survival checks.
 
 **I07 · Optional crops.** Each of the seven Lattice crops returned a pack with three seeds. A drawer and its controller together showed one harvest on both boots. Withdrawing through the network emptied the drawer once. Returning the essence restored it without touching the seeds.
 
