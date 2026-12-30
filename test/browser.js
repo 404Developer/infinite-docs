@@ -116,9 +116,11 @@ try {
   await page.getByRole('heading', { level: 1, name: 'Stowage · Install the playtest in Hytale: Infinite' }).waitFor()
   const playtest = await page.locator('article').innerText()
   assert.match(playtest, /Infinite-Stowage-playtest\.infpack.*seven bundled JARs.*Infinite-Stowage-Lattice-playtest\.infpack.*eight bundled JARs/s)
-  assert.match(playtest, /Library → Browse modpacks → Install from elsewhere → From a \.infpack file….*installs immediately.*no extra Install step.*six-mod release/s)
+  assert.match(playtest, /Library → Browse modpacks → From a \.infpack file… under Install from elsewhere.*installs immediately.*no extra Install step.*six-mod release/s)
   assert.match(playtest, /Go play.*7\/7 mods.*8\/8 mods.*Press Play once.*new disposable world.*Update from file…/s)
   assert.match(playtest, /Windows.*Hytale: Infinite 0\.1\.0.*activated 8\/8 mods in a new Hytale 0\.8\.3 world.*multiplayer checks remain open/s)
+  assert.match(playtest, /Creative Crossroads.*Creative search.*Field Chest.*Secondary.*27-slot Field Pack/s)
+  assert.match(playtest, /0\.0\.10-stowage\.2.*slot backgrounds.*one in the pack and seven.*stale view.*Fittings.*Back.*two in the pack and six.*physical retest/s)
   await page.locator('article a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { name: 'Build the preview', exact: true }).waitFor()
   assert.match(await page.locator('article').innerText(), /stowagePlaytest.*hytale-infinite-stowage-lattice.*stowageLogin.*52 asset packets.*import and activation.*still need gameplay tests/s)
@@ -127,6 +129,7 @@ try {
   await page.locator('article a[href="#guide/stowage-recipes"]').first().click()
   const stowageBench = page.locator('.stowageBench')
   await stowageBench.waitFor()
+  assert.match(await page.locator('article').innerText(), /172 Workbench bills.*196 guide views.*475 ingredient lines.*175 output items.*Reinforced Tape makes four.*44 exclusions/s)
   const crafts = stowageItems.filter(item => pathsFor(item).length).length
   assert.equal(await stowageBench.locator('ul').first().locator('li').count(), crafts)
   assert.equal(await stowageBench.locator('ul').last().locator('li').count(), stowageItems.length - crafts)
@@ -275,12 +278,17 @@ try {
       assert.match(await page.locator('.glyphProgram code').last().innerText(), /getStockPage.*row\.nbt/s)
     }
     if (id === 'partners') {
+      assert.match(await page.locator('article').innerText(), /Advanced Deposit.*Shopping List.*East and West.*Send.*one parcel of ingredients.*128 RPM/s)
       assert.match(await page.locator('article').innerText(), /40 slots.*exactly four.*seven in the drawer.*one parcel.*825 mB.*775 mB.*930 E/s)
       assert.match(await page.locator('.glyphProgram code').innerText(), /getItemDetail\(1\) and 32769 or 32768.*setBundledOutput\("right", set\)/s)
       assert.equal(await page.getByRole('button', { name: 'Copy Lua for Bundled stock indicator' }).count(), 1)
     }
     if (id === 'harvest') assert.match(await page.locator('article').innerText(), /bonus seed.*117 base crops.*eight Glyph Paper.*three Glyph Ink.*28b66017c.*124 crops.*counted the harvest once/s)
-    if (id === 'recovery') assert.match(await page.locator('article').innerText(), /27-slot.*five Copper Bars.*Iron Pack.*whole save.*fresh copy.*original JARs.*16 boots/s)
+    if (id === 'recovery') {
+      const recovery = await page.locator('article').innerText()
+      assert.match(recovery, /27-slot.*five Copper Bars.*Iron Pack.*whole save.*fresh copy.*original JARs.*16 boots/s)
+      assert.match(recovery, /Lattice cartridge.*withdraw the original once.*17 North pearls.*seven South pearls.*fluid recovery case used test data/s)
+    }
     if (id === 'interop') {
       assert.match(await page.locator('article').innerText(), /Count three forms.*107 loose pearls.*26 whole bundles.*eight whole caskets.*640 overlapping orders.*2,048 pearls/s)
       assert.match(await page.locator('article').innerText(), /Charge the metered lens.*initial 512 E.*12,037 E.*4,100 mB.*6,675 E/s)

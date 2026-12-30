@@ -46,15 +46,15 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 
 ## Stowage preview
 
-[Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. The [standard workshop](Stowage.md#compatibility) passed validation and reload with a matching 0.8.3 server and assets. The [partner workshops](Stowage.md#partner-workshops) used headless servers. Physical clients and populated multiplayer servers still need checks.
+[Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. The [standard workshop](Stowage.md#compatibility) passed validation and reload with a matching 0.8.3 server and assets. The [partner workshops](Stowage.md#partner-workshops) used headless servers. In the first Windows session, Creative Crossroads opened in the isolated Stowage + Lattice instance. A player searched for Stowage and opened the 27-slot Field Pack with Secondary.
 
-In **Hytale: Infinite** on Windows, choose **Library → Browse modpacks → Install from elsewhere → From a .infpack file…**. Select `Infinite-Stowage-playtest.infpack` for Stowage or `Infinite-Stowage-Lattice-playtest.infpack` for Stowage + Lattice. The preview installs immediately in a new instance. The **Install** button on the available pack card is for the six-mod release.
+In **Hytale: Infinite** on Windows, choose **Library → Browse modpacks → From a .infpack file…** under **Install from elsewhere**. Select `Infinite-Stowage-playtest.infpack` for Stowage or `Infinite-Stowage-Lattice-playtest.infpack` for Stowage + Lattice. The preview installs immediately in a new instance. The **Install** button on the available pack card is for the six-mod release.
 
-Choose **Go play**, check for **7/7 mods** or **8/8 mods** with Lattice, then press **Play** in Infinite. Complete any official sign-in prompt it opens and start a new disposable world on Hytale 0.8.3.
+Choose **Go play**, check for **7/7 mods** or **8/8 mods** with Lattice, then press **Play** in Infinite. Complete any official sign-in prompt it opens and start a new disposable world on Hytale 0.8.3. For the menu retest, use local preview `0.0.10-stowage.2`. The server processed clicks with simulation stopped. Slot backgrounds, clicks and P, O and Y still need a client recheck. Live multiplayer remains open.
 
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 
-- [Install the playtest](http://127.0.0.1:4173/#guide/stowage-playtest) shows the [launcher controls](Stowage.md#install-the-playtest-in-hytale-infinite) and links to [builds and pack IDs](Stowage-API.md#builds-and-pack-ids).
+- [Install the playtest](http://127.0.0.1:4173/#guide/stowage-playtest) shows the [launcher controls and eight-chest retest](Stowage.md#install-the-playtest-in-hytale-infinite) and links to [builds and pack IDs](Stowage-API.md#builds-and-pack-ids).
 - [Your first trip home](http://127.0.0.1:4173/#guide/stowage) covers the layout, packing list, preview and second press.
 - [Workbench recipes](http://127.0.0.1:4173/#guide/stowage-recipes) lets you filter 216 unreleased items and 172 recipes by group, item or ingredient.
 - [Pack and store controls](http://127.0.0.1:4173/#guide/stowage-controls) compares [six pack tiers](Stowage.md#wear-and-upgrade-a-pack) and explains how to wear a pack, skip tiers and refill your hotbar.

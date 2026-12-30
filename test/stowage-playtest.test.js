@@ -36,11 +36,11 @@ test('the launcher and author pages agree on the two local pack identities and c
 })
 
 test('the Windows file picker starts the import without a second Install action', () => {
-  const path = 'Library → Browse modpacks → Install from elsewhere → From a .infpack file…'
+  const path = 'Library → Browse modpacks → From a .infpack file…'
   for (const text of [read('README.md'), page('packs'), install, preview, ...authors]) {
     assert.ok(text.includes(path))
     const steps = text.split(path)[1].replace(/<[^>]*>|[\x60*]/g, '')
-    assert.match(steps, /[Ss]elect.*installs .*immediately.*Go play.*7\/7 mods.*8\/8 mods.*[Pp]ress Play.*new disposable world/s)
+    assert.match(steps, /under Install from elsewhere.*[Ss]elect.*installs .*immediately.*Go play.*7\/7 mods.*8\/8 mods.*[Pp]ress Play.*new disposable world/s)
     assert.doesNotMatch(steps.split('Go play')[0], /(?:press|choose|click|select) Install\b/i)
   }
   for (const text of [read('README.md'), page('setup'), page('packs'), install, preview])
