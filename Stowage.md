@@ -14,15 +14,17 @@ Unreleased. Use Hytale 0.8.3 and the Hytale: Infinite launcher. Choose the local
 
 **Hytale: Infinite - Stowage + Lattice.** Choose `Infinite-Stowage-Lattice-playtest.infpack` for all eight bundled JARs. This preview adds Lattice to the same seven mods. Its pack ID is `hytale-infinite-stowage-lattice`.
 
-**Open one file.** Close the game. Keep the bundled JARs together. Open the intact `.infpack` with [Hytale: Infinite](https://github.com/404Developer/hytale-infinite). In **Modpacks**, check the filename and choose **Install**. Keep the companion ZIP for a dedicated test server.
+**Import the preview.** Close the game. In [Hytale: Infinite](https://github.com/404Developer/hytale-infinite), choose **Library → Browse modpacks → Install from elsewhere → From a .infpack file…**. Select the intact `.infpack` for your preview. It installs immediately as its own new instance. There is no extra **Install** step.
 
-**If the file does not open.** In Hytale: Infinite choose **Browse modpacks**. Under **Install from elsewhere** select **From a .infpack file…** and pick the same file. This starts installation immediately. Use just one of these two routes.
+**Which file to use.** The **Install** button on the Hytale: Infinite card under **Available packs** installs the six-mod release, pack 0.0.10. Keep the companion ZIP for a dedicated test server.
 
-**Check the new instance.** Infinite installs the preview as its own new instance and selects it. Choose **Go play** to close the installer. To check all seven or eight mods are enabled, open the gear beside **Play** and look in **Mods**. Check that the selected name matches your preview.
+**Check the new instance.** Choose **Go play** to close the installer. Check the selected name and mod count beside **Play**. Expect **7/7 mods** for Stowage or **8/8 mods** for Stowage + Lattice. If the count differs, check the instance and its **Mods** tab before starting.
 
 **Press Play once.** Start that instance with **Play** in Hytale: Infinite. If Infinite brings forward the official Hytale Launcher for sign-in or a game update, complete the prompt and let Infinite continue. Leave Infinite open until the game has closed and your other worlds are back.
 
 **Start a new disposable world.** Keep validation enabled and the test world in this preview instance. Try [your first trip home](#your-first-trip-home) or [test a chest with a friend](#test-a-chest-with-a-friend). For multiplayer, both players and the test server need the same build and the same choice of Lattice.
+
+**Windows check.** On Windows, Hytale: Infinite 0.1.0 imported the Stowage + Lattice preview and activated 8/8 mods in a new Hytale 0.8.3 world. Full client gameplay and live multiplayer checks remain open.
 
 **Update the same preview.** Close the game and back up the test world. Select that preview, open the gear beside **Play** and choose **Instance → Update from file…**. Pick the replacement `.infpack` for that preview. Install the other variant separately. To return to pack 0.0.10, select your regular instance.
 
@@ -1563,7 +1565,7 @@ Try [personal services](https://github.com/404Developer/infinite-mods/blob/7f4fb
 | A07 | Loss of power or access | Outside the pack | Access · f2c1db4e4 | Verified |
 | A08 | Simultaneous requests and large networks | Outside the pack | Scale · 114209113 + 804b7f212 | Verified |
 
-**Launcher checks.** The 216-item workshop at 7f4fb6275 builds the [seven-mod preview](https://github.com/404Developer/infinite-mods/blob/7f4fb62752aeb47f9fcaeedc5657cc560c26213c/mods/stowage/PLAYTEST.txt). The [combined branch at 3ce83fdb0](https://github.com/404Developer/infinite-mods/blob/3ce83fdb02a2df9b5af1e513aaa35790ae58df65/mods/lattice/STOWAGE-TEST.md) adds Lattice. The strict 0.8.3 server checks passed for both line-ups. Infinite’s offline installer accepted both previews. Separately, the server encoded and decoded 52 login asset packets for each build. These checks leave the actual game client and live multiplayer untested.
+**Launcher checks.** The 216-item workshop at 7f4fb6275 builds the [seven-mod preview](https://github.com/404Developer/infinite-mods/blob/7f4fb62752aeb47f9fcaeedc5657cc560c26213c/mods/stowage/PLAYTEST.txt). The [combined branch at 3ce83fdb0](https://github.com/404Developer/infinite-mods/blob/3ce83fdb02a2df9b5af1e513aaa35790ae58df65/mods/lattice/STOWAGE-TEST.md) adds Lattice. The strict 0.8.3 server checks passed for both line-ups. Infinite’s offline installer accepted both previews. Separately, the server encoded and decoded 52 login asset packets for each build. On Windows, Hytale: Infinite 0.1.0 imported the Stowage + Lattice preview and activated 8/8 mods in a new Hytale 0.8.3 world. Full client gameplay and live multiplayer checks remain open.
 
 **Shared storage recovery.** The unreleased 216-item workshop at 76e94cec9 passed the strict seven-mod server run on matching Hytale 0.8.3 files, including restart. A copied save passed 16 boots through upgrade, individual partner removal and restoration, and rollback. See the [operator steps](https://github.com/404Developer/infinite-mods/blob/7f4fb62752aeb47f9fcaeedc5657cc560c26213c/mods/stowage/NETWORKS.md#interrupted-shared-saves), [file checks](https://github.com/404Developer/infinite-mods/blob/7f4fb62752aeb47f9fcaeedc5657cc560c26213c/mods/stowage/src/inventoryChecks/java/com/hytaleinfinite/stowage/ChannelFaultChecks.java) and [two-world recovery test](https://github.com/404Developer/infinite-mods/blob/7f4fb62752aeb47f9fcaeedc5657cc560c26213c/tools/selftest/src/main/java/com/hytaleinfinite/selftest/StowageRecovery.java) for separate recovery cases.
 

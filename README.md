@@ -48,7 +48,9 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 
 [Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. The [standard workshop](Stowage.md#compatibility) passed validation and reload with a matching 0.8.3 server and assets. The [partner workshops](Stowage.md#partner-workshops) used headless servers. Physical clients and populated multiplayer servers still need checks.
 
-Open the intact `.infpack` with **Hytale: Infinite** on Hytale 0.8.3. Install it as a new instance, check the selected name, press **Play** in Infinite and start a new disposable world. Complete any official sign-in prompt that Infinite opens. Use `Infinite-Stowage-playtest.infpack` for seven mods or `Infinite-Stowage-Lattice-playtest.infpack` for eight.
+In **Hytale: Infinite** on Windows, choose **Library → Browse modpacks → Install from elsewhere → From a .infpack file…**. Select `Infinite-Stowage-playtest.infpack` for Stowage or `Infinite-Stowage-Lattice-playtest.infpack` for Stowage + Lattice. The preview installs immediately in a new instance. The **Install** button on the available pack card is for the six-mod release.
+
+Choose **Go play**, check for **7/7 mods** or **8/8 mods** with Lattice, then press **Play** in Infinite. Complete any official sign-in prompt it opens and start a new disposable world on Hytale 0.8.3.
 
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 

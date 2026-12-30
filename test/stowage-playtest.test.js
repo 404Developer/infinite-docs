@@ -35,11 +35,23 @@ test('the launcher and author pages agree on the two local pack identities and c
   }
 })
 
+test('the Windows file picker starts the import without a second Install action', () => {
+  const path = 'Library → Browse modpacks → Install from elsewhere → From a .infpack file…'
+  for (const text of [read('README.md'), page('packs'), install, preview, ...authors]) {
+    assert.ok(text.includes(path))
+    const steps = text.split(path)[1].replace(/<[^>]*>|[\x60*]/g, '')
+    assert.match(steps, /[Ss]elect.*installs .*immediately.*Go play.*7\/7 mods.*8\/8 mods.*[Pp]ress Play.*new disposable world/s)
+    assert.doesNotMatch(steps.split('Go play')[0], /(?:press|choose|click|select) Install\b/i)
+  }
+  for (const text of [read('README.md'), page('setup'), page('packs'), install, preview])
+    assert.match(text, /Install.*button.*card.*six-mod release/s)
+})
+
 test('players install a new instance in Infinite, then update only that variant', () => {
   for (const text of [install, preview]) {
-    assert.match(text, /intact .*\.infpack.*Hytale: Infinite.*Modpacks.*Install.*dedicated test server/s)
-    assert.match(text, /Browse modpacks.*Install from elsewhere.*From a \.infpack file….*installation immediately/s)
-    assert.match(text, /own new instance.*Go play.*close the installer.*Mods.*Play.*in Hytale: Infinite.*official Hytale Launcher.*sign-in.*let Infinite continue/s)
+    assert.match(text, /intact .*\.infpack.*installs immediately as its own new instance.*no extra .*Install.* step/s)
+    assert.match(text, /Available packs.*six-mod release.*0\.0\.10.*dedicated test server/s)
+    assert.match(text, /Go play.*close the installer.*7\/7 mods.*Stowage.*8\/8 mods.*Stowage \+ Lattice.*Press Play once.*in Hytale: Infinite.*official Hytale Launcher.*sign-in.*let Infinite continue/s)
     assert.match(text, /new disposable world.*same build.*back up the test world.*Instance → Update from file….*other variant separately.*0\.0\.10/s)
   }
   for (const text of [field, page('stowage-coop')])
@@ -58,12 +70,16 @@ test('launcher help, search and the preview checklist lead readers to the instal
     assert.match(text, /launcher playtest.*\.infpack filename and instance name/s)
 })
 
-test('offline installation and server packet checks remain separate from a real client pass', () => {
+test('only the eight-mod preview has a confirmed Windows import and new-world activation', () => {
   for (const text of [field, page('stowage-compatibility'), ...authors])
-    assert.match(text, /strict 0\.8\.3 server checks.*offline installer.*52 login asset packets.*game client and live multiplayer untested/s)
+    assert.match(text, /strict 0\.8\.3 server checks.*offline installer.*52 login asset packets/s)
+  for (const text of [install, preview, page('stowage-compatibility'), read('Stowage-Coverage.md'), page('stowage-coverage'), ...authors]) {
+    assert.match(text, /On Windows, Hytale: Infinite 0\.1\.0 imported the Stowage \+ Lattice preview and activated 8\/8 mods in a new Hytale 0\.8\.3 world.*Full client gameplay and live multiplayer checks remain open/s)
+    assert.doesNotMatch(text, /activated 7\/7 mods|actual game client and live multiplayer untested/)
+  }
   for (const text of authors) {
     assert.match(text, /pack\.json.*Trial or SelfTest.*same pack ID.*published 0\.0\.10 pack/s)
     assert.match(text, /accepted both packs offline.*preserved a save.*refused an update across pack IDs/s)
-    assert.match(text, /stowageLogin.*52 asset packets.*216 Stowage items.*Authentication.*still need a game client/s)
+    assert.match(text, /stowageLogin.*52 asset packets.*216 Stowage items.*packet contents.*still need gameplay tests/s)
   }
 })
