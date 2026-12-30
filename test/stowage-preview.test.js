@@ -33,6 +33,10 @@ test('the .4 player files each pair with a distinct server archive of the same b
   }
   for (const text of authors)
     assert.match(text, /0\.0\.10-stowage\.4.*stowagePlaytest.*server ZIP.*Mods\/.*SHA256SUMS\.txt.*pack\.json.*Trial:Interop and SelfTest.*excluded/s)
+  for (const text of [readFileSync('Stowage-API.md', 'utf8'), article(byGuide.get('stowage-api'))]) {
+    for (const revision of ['9400c9f98d6139c12179e93551735d422aa71248', 'a6238bbee928defee080c474f0e5f7653cc2d73a'])
+      assert.ok(text.includes('/blob/' + revision + '/build.gradle.kts'), revision)
+  }
 })
 
 test('the menu and held Rover walkthrough asks for a .4 client check and scopes earlier Windows evidence', () => {
@@ -44,7 +48,7 @@ test('the menu and held Rover walkthrough asks for a .4 client check and scopes 
   }
   for (const text of [...authors, field, page('compatibility')]) {
     assert.match(text, /9400c9f98.*a6238bbee.*strict validation on Hytale 0\.8\.3.*isolated inventory checks.*scripted hub.*server ZIP/s)
-    assert.match(text, /5456a4908.*ab5d68861.*17,573,051.*17,696,443.*25,165,824/s)
+    assert.match(text, /5456a4908.*ab5d68861.*before the final I09 update.*17,573,051.*17,696,443.*25,165,824/s)
     assert.match(text, /preview \.3 logged 1,616 rejected images.*115 native controls.*31 Lattice.*153 held Rover textures.*client log/s)
   }
   for (const text of authors) {
