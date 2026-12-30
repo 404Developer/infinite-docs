@@ -120,10 +120,13 @@ try {
   assert.match(playtest, /Go play.*7\/7 mods.*8\/8 mods.*Press Play once.*new disposable world.*Update from file…/s)
   assert.match(playtest, /Windows.*Hytale: Infinite 0\.1\.0.*activated 8\/8 mods in a new Hytale 0\.8\.3 world.*multiplayer checks remain open/s)
   assert.match(playtest, /Creative Crossroads.*Creative search.*Field Chest.*Secondary.*27-slot Field Pack/s)
-  assert.match(playtest, /0\.0\.10-stowage\.2.*slot backgrounds.*one in the pack and seven.*stale view.*Fittings.*Back.*two in the pack and six.*physical retest/s)
+  assert.match(playtest, /0\.0\.10-stowage\.2.*27 cargo spaces.*belt without red crosses.*64 empty Field Chests.*left 63.*Fittings and Back.*second opening worked/s)
+  assert.match(playtest, /0\.0\.10-stowage\.3 defaults to I for Open Pack, L for Toggle Fitting and Y for Select Tool.*rebind saved shortcuts.*physical client test/s)
+  assert.match(playtest, /one in the pack and seven.*Empty socket.*INSTALL A FITTING.*Press I.*L should ask.*Y should ask.*player saving disabled.*player saving enabled/s)
   await page.locator('article a[href="#guide/stowage-api"]').first().click()
   await page.getByRole('heading', { name: 'Build the preview', exact: true }).waitFor()
-  assert.match(await page.locator('article').innerText(), /stowagePlaytest.*hytale-infinite-stowage-lattice.*stowageLogin.*52 asset packets.*import and activation.*still need gameplay tests/s)
+  assert.match(await page.locator('article').innerText(), /stowagePlaytest.*hytale-infinite-stowage-lattice.*stowageLogin.*52 asset packets.*eight-mod preview opened the Field Pack.*one of 64 chests.*I and L bindings.*still need gameplay tests/s)
+  assert.match(await page.locator('article').innerText(), /0\.0\.10-stowage\.3.*HubMenuTests.*INSTALL A FITTING.*Installing Pickup.*Pause.*Stowage_Open_Pack \(I\).*Stowage_Toggle_Fitting \(L\).*Stowage_Select_Tool \(Y\)/s)
   await page.locator('article a[href="#guide/stowage-playtest"]').first().click()
   await page.locator('article a[href="#guide/stowage"]').first().click()
   await page.locator('article a[href="#guide/stowage-recipes"]').first().click()
@@ -320,7 +323,11 @@ try {
         }
       }
     }
-    if (id === 'pack-tools') assert.match(await page.locator('article').innerText(), /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
+    if (id === 'pack-tools') {
+      const packTools = await page.locator('article').innerText()
+      assert.match(packTools, /press I.*L pauses or enables.*Press I, open Fittings, select the Tool Selector/s)
+      assert.match(packTools, /Iron Fern Pack.*Tool Selector.*Cargo slot 1.*Circuitry Electric Drill.*512 E.*988 E/s)
+    }
     if (id === 'network') assert.match(await page.locator('article').innerText(), /Discover connected.*Link region.*Store Access.*Stow matches/s)
     if (id === 'field-kit') {
       const text = await page.locator('article').innerText()

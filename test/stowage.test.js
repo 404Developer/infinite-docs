@@ -359,7 +359,7 @@ test('pack walkthroughs explain shortcuts, dyes, tool swaps and the cost of both
   const equipment = article(byGuide.get('stowage-pack-tools'))
   assert.match(equipment, /Iron Amber Pack.*Iron Fern Pack.*Iron Heather Pack/s)
   for (const text of [chapter.split('### Open and equip a pack')[1].split('### Keep supplies')[0], equipment]) {
-    assert.match(text, /press .*P.*held pack.*worn pack.*hotbar.*ordinary storage.*O.*first socket.*game controls/s)
+    assert.match(text, /press .*\bI\b.*held pack.*worn pack.*hotbar.*ordinary storage.*\bL\b.*first socket.*game controls/s)
     assert.match(text, /first three stacks.*Fittings → Canvas.*Dye.*Madder.*Saffron.*Indigo.*Amber.*Fern.*Heather.*Wash.*one Plant Fibre/s)
     assert.match(text, /Tool Selector.*Y.*gathering tool.*weapon.*right-click a tool.*Broken tools.*protected slots.*Output Filter.*Input Filter/s)
     assert.match(text, /last nine cargo slots.*protection.*36 usable slots.*before pausing or removing/s)
@@ -682,7 +682,7 @@ for (const [page, family, size, costIndex, art] of [
 test('camp uses a placed pack, while the creature and its receipt travel with the keeper', () => {
   assert.equal(previewItems.some(item => item.id === 'Stowage_Mat'), false)
   for (const text of [chapter, article(byGuide.get('stowage-field-kit'))]) {
-    assert.match(text, /outer pack.*Field kit.*bottom right.*O.*first socket.*placed pack inspector.*stowed or deployed.*Move.*Secondary.*placed pack/s)
+    assert.match(text, /outer pack.*Field kit.*bottom right.*\bL\b.*first socket.*placed pack inspector.*stowed or deployed.*Move.*Secondary.*placed pack/s)
     assert.match(text, /north–south.*three blocks of headroom.*east or west.*Deploy bedroll.*respawn point stays unchanged/s)
     assert.match(text, /Fold bedroll.*sleeper blocks folding.*disconnect.*before removing the fitting, lifting the pack or breaking it/s)
     assert.match(text, /last nine cargo slots.*last 18.*nine more.*Reservoir or Energy Cell.*one usable slot.*Pausing keeps/s)
@@ -1152,7 +1152,7 @@ test('the default build, standard workshop, two-bus trial and earlier diagnostic
     assert.match(text, /seven JARs matched the playtest ZIP checksums.*seven-mod workshop passed before and after restart.*Physical clients.*remain open/s)
     assert.match(text, /I05 · Drill charging.*Gold Fern Pack.*1,500 E.*Circuitry Electric Drill.*slot 2.*512 E.*low-charge model.*988 E.*1,024 E/s)
     assert.match(text, /Withdrawing permission.*existing liquid and energy ports.*Lifting.*restart.*1,750 mB.*only from below.*988 E.*input only/s)
-    assert.match(text, /simulated the P, Y and O actions.*paused.*stone.*pickaxe.*right-click.*hatchet.*durability.*hotbar slot/s)
+    assert.match(text, /simulated opening the pack, selecting a tool and toggling a fitting.*paused.*stone.*pickaxe.*right-click.*hatchet.*durability.*hotbar slot/s)
     assert.doesNotMatch(text, /real charging trial remains open|preceded dedicated pack utility tests/i)
     assert.match(text, /combined build 3324b9b9c.*Lattice 0\.1\.0 at 4b724e0d8.*seven 0\.9\.0 JARs from 9b45ce5aa.*0\.8\.3.*partial evidence for A01–A08/s)
     assert.match(text, /Lattice 0\.1\.0 at 4b724e0d8.*7 copper ore.*4 in a chest.*displayed 18.*extracting 14.*stockSources\(\).*both readings were 11 before and after reload.*preview left the ore in place/s)

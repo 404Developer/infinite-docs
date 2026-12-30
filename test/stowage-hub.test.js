@@ -13,24 +13,59 @@ const field = read('Stowage.md')
 const authors = [read('Stowage-API.md'), page('api')]
 const item = name => stowageItems.find(i => i.id === 'Stowage_' + name)
 
-test('the first Windows session stops at opening the pack, with the revised hub awaiting a client recheck', () => {
-  for (const text of [field, page('playtest'), ...authors, page('compatibility'), read('Stowage-Coverage.md'), page('coverage')]) {
+const plain = text => text.replace(/<[^>]*>|[\x60*]/g, '')
+const evidence = [field, page('playtest'), ...authors, page('compatibility'), read('Stowage-Coverage.md'), page('coverage')].map(plain)
+
+test('the physical .2 session drew the pack and moved one of 64 chests', () => {
+  for (const text of evidence) {
     assert.match(text, /isolated Creative Crossroads.*Creative search.*Field Chest.*pack in hand.*Secondary.*27-slot Field Pack.*multiplayer checks remain open/s)
-    assert.match(text, /0\.0\.10-stowage\.2/)
+    assert.match(text, /Stowage \+ Lattice preview 0\.0\.10-stowage\.2.*Secondary.*27 cargo spaces, one socket, nine list entries and the belt without red crosses/s)
+    assert.match(text, /Right-clicking 64 empty Field Chests moved one.*left 63 on the hotbar.*Fittings and Back.*Close and a second opening worked.*empty socket still showed blank buttons/s)
+    assert.match(text, /P conflicted with the player list and O with Creative.*Y correctly asked for a missing Tool Selector/s)
+    assert.doesNotMatch(text, /slot backgrounds.*still need a client recheck|physical retest of P, O/)
   }
-  for (const text of [field, page('playtest')]) {
-    assert.match(text, /slot backgrounds missing and clicks unanswered.*client recheck/s)
+  assert.match(checklistResults('64 empty chests'), /C01 .*left 63/s)
+  assert.match(checklistResults('missing Tool Selector'), /B05 .*Windows client/s)
+})
+
+test('the .3 walkthrough checks the new shortcuts and keeps player saves out of Crossroads', () => {
+  for (const text of [...evidence, plain(read('README.md'))]) {
+    assert.match(text, /0\.0\.10-stowage\.3 defaults to I for Open Pack, L for Toggle Fitting and Y for Select Tool/)
+    assert.match(text, /Controls.*rebind saved shortcuts.*I and L still need a physical client test/s)
+    assert.match(text, /player saving enabled/)
+    assert.doesNotMatch(text, /[Pp]ress P\b|O (?:still )?(?:pauses|toggles)|Stowage_Open_Pack \(P\)|Stowage_Toggle_Fitting \(O\)/)
+  }
+  for (const text of [field, page('playtest')].map(plain)) {
     assert.match(text, /eight empty Field Chests.*27 cargo slots.*one socket.*nine packing list slots.*one in the pack and seven on the hotbar/s)
-    assert.match(text, /scripted server check.*stale view moved nothing.*Fittings.*Back.*two in the pack and six on the hotbar.*without advancing the simulation/s)
-    assert.match(text, /Close.*P.*first socket.*Tool Selector.*physical retest/s)
+    assert.match(text, /Empty socket.*INSTALL A FITTING.*no paging arrows or blank buttons.*Back.*Close.*Press I.*one and seven/s)
+    assert.match(text, /L should ask for a fitting in the first socket.*Y should ask for a .*Tool Selector/s)
+    assert.match(text, /Leave simulation off in Creative Crossroads.*player saving disabled.*dedicated workshop world with player saving enabled/s)
   }
-  for (const text of authors) {
-    assert.match(text, /Keycode.*PlayerInputActionEvent\.Started.*PackShortcutTests.*UpdateInputActionConfigs.*physical keyboard/s)
+  assert.match(checklistResults('physical keyboard'), /B01 .*I and L/s)
+})
+
+test('current pack instructions use the same actions across shortcuts, swaps and the Field kit', () => {
+  for (const text of [field, page('pack-tools')].map(plain))
+    assert.match(text, /press I.*held pack.*worn pack.*L pauses or enables.*Press I, open Fittings, select the Tool Selector/s)
+  for (const text of [field, page('field-kit')].map(plain))
+    assert.match(text, /Press I for your active carried pack.*L still toggles the first socket.*press I and choose Field kit → Catch creature/s)
+  for (const text of [field, page('fittings')].map(plain))
+    assert.match(text, /empty socket selected in Fittings.*inventory or hotbar.*choose Back and click the occupied socket/s)
+  const controls = plain(page('controls'))
+  assert.match(controls, /Press I to open the selected pack.*L toggles the first socket.*press Y to choose a tool/s)
+  assert.match(controls, /amount controls stay hidden until you select an entry/)
+})
+
+test('the scripted eight-chest checks stay distinct from the physical Windows session', () => {
+  for (const text of authors.map(plain)) {
+    assert.match(text, /Stowage_Open_Pack \(I\), Stowage_Toggle_Fitting \(L\) and Stowage_Select_Tool \(Y\)/)
+    assert.match(text, /Keycode.*PlayerInputActionEvent\.Started.*PackShortcutTests.*UpdateInputActionConfigs.*keycode or scancode.*physical keyboard/s)
     assert.match(text, /BlockScreen\.HubInput.*owning world outside the write lock.*still being viewed.*Stowage\.ui/s)
     assert.match(text, /HubMenuTests.*simulated Creative player.*unacknowledged view.*Fittings.*Back.*pack held two and the hotbar six.*zero simulation steps/s)
+    assert.match(text, /0\.0\.10-stowage\.3.*HubMenuTests.*unused controls.*page arrows.*amount controls.*Send.*Confirm/s)
+    assert.match(text, /INSTALL A FITTING.*scripted player.*on L and Y.*on I.*Installing Pickup.*Pause.*removing Pickup restored the hint/s)
   }
   assert.match(checklistResults('non-ticking hub'), /C01 .*stale click moved none/s)
-  assert.match(checklistResults('physical keyboard'), /B01 .*P, O and Y/s)
 })
 
 test('Kinetic paginates each Workbench bill separately and counts the full batch of tape', () => {
@@ -85,7 +120,8 @@ test('a loaded cartridge may leave old storage once and cannot be nested again',
 
 test('hub, recipe and cartridge queries find the corresponding player and author pages', () => {
   for (const [id, queries] of [
-    ['playtest', ['Creative Crossroads', 'Non-ticking hub', 'Missing slot backgrounds']],
+    ['playtest', ['Creative Crossroads', 'Non-ticking hub', 'Missing slot backgrounds', '0.0.10-stowage.3', 'Player saving', 'Empty socket']],
+    ['pack-tools', ['I Open Pack', 'L Toggle Fitting', 'Y Select Tool', 'Rebind shortcuts']],
     ['recipes', ['196 guide views', 'Kinetic recipe guide']],
     ['partners', ['Competing orders']],
     ['stores', ['French search']],
