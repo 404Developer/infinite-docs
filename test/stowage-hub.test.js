@@ -45,18 +45,19 @@ test('the live eight-mod Workshop distinguishes Creative interactions from Adven
   assert.match(checklistResults('Match / Exact stack'), /U02 .*63 chests.*Match \/ Exact stack/s)
 })
 
-test('the .3 walkthrough checks the new shortcuts and keeps player saves out of Crossroads', () => {
+test('the .4 walkthrough checks the new shortcuts and keeps player saves out of Crossroads', () => {
   for (const text of [...evidence, plain(read('README.md'))]) {
-    assert.match(text, /0\.0\.10-stowage\.3 defaults to I for Open Pack, L for Toggle Fitting and Y for Select Tool/)
+    assert.match(text, /0\.0\.10-stowage\.4 defaults to I for Open Pack, L for Toggle Fitting and Y for Select Tool/)
     assert.match(text, /Controls.*rebind saved shortcuts.*quick tap is missed.*one deliberate press/s)
     assert.match(text, /player saving enabled/)
     assert.doesNotMatch(text, /[Pp]ress P\b|O (?:still )?(?:pauses|toggles)|Stowage_Open_Pack \(P\)|Stowage_Toggle_Fitting \(O\)/)
   }
   for (const text of [field, page('playtest')].map(plain)) {
     assert.match(text, /eight empty Field Chests.*27 cargo slots.*one socket.*nine packing list slots.*one in the pack and seven on the hotbar/s)
-    assert.match(text, /Empty socket.*INSTALL A FITTING.*no paging arrows or blank buttons.*Back.*Close.*Press I.*one and seven/s)
-    assert.match(text, /L should ask for a fitting in the first socket.*Y should ask for a .*Tool Selector/s)
-    assert.match(text, /Pickup in the third hotbar slot.*Fittings.*Click Pickup on the hotbar.*Pause.*Back.*remove Pickup.*unused controls should disappear/s)
+    assert.match(text, /Empty socket.*INSTALL A FITTING.*no paging arrows or blank buttons.*Back.*Close.*Reopen the Field Pack with Secondary.*one and seven/s)
+    assert.match(text, /L should ask for a fitting in the empty first socket.*Y should ask for a .*Tool Selector/s)
+    assert.match(text, /Pickup in the third.*Fittings.*click Pickup on the hotbar.*Pause.*Back.*remove Pickup.*unused controls should disappear/s)
+    assert.match(text, /Test in Adventure.*Press L to pause Pickup.*Chest.*select the seven chests.*Press I.*Paused.*Enable.*all seven chests.*press Y/s)
     assert.match(text, /Leave simulation off in Creative Crossroads.*player saving disabled.*dedicated workshop world with player saving enabled/s)
   }
   assert.match(checklistResults('physical keyboard'), /B01 .*In Adventure.*L paused Pickup.*I opened the worn pack.*Next.*I and L.*in Creative/s)

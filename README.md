@@ -46,17 +46,19 @@ These three links open the app after you [start it locally](#open-the-guide). Th
 
 ## Stowage preview
 
-[Stowage](Stowage.md) is in development. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. The [standard workshop](Stowage.md#compatibility) passed validation and reload with a matching 0.8.3 server and assets. The [partner workshops](Stowage.md#partner-workshops) used headless servers. In Creative Crossroads on Windows, the Stowage + Lattice preview `0.0.10-stowage.2` displayed all 27 Field Pack slots. A right-click moved one of 64 empty Field Chests. Fittings and Back preserved the count.
+[Stowage](Stowage.md) is in development. The current workshop preview is `0.0.10-stowage.4`. Its menu textures and held Glyph Rover model still need an in-game check. Follow the Return Tag example with one Drawer and one Field Chest touching a Store Controller. The default build’s isolated inventory checks passed with test items. The [standard workshop](Stowage.md#compatibility) passed validation and reload with a matching 0.8.3 server and assets. The [partner workshops](Stowage.md#partner-workshops) used headless servers. In Creative Crossroads on Windows, the Stowage + Lattice preview `0.0.10-stowage.2` displayed all 27 Field Pack slots. A right-click moved one of 64 empty Field Chests. Fittings and Back preserved the count.
 
 In **Hytale: Infinite** on Windows, choose **Library → Browse modpacks → From a .infpack file…** under **Install from elsewhere**. Select `Infinite-Stowage-playtest.infpack` for Stowage or `Infinite-Stowage-Lattice-playtest.infpack` for Stowage + Lattice. The preview installs immediately in a new instance. The **Install** button on the available pack card is for the six-mod release.
 
 Choose **Go play**, check for **7/7 mods** or **8/8 mods** with Lattice, then press **Play** in Infinite. Complete any official sign-in prompt it opens and start a new disposable world on Hytale 0.8.3. For restart tests use a dedicated world with player saving enabled. The prebuilt Creative Crossroads hub does not save players.
 
-To update a `.2` preview, back up the world and choose **Instance → Update from file…** for the same pack. Offline tests kept saves and settings for both previews. Install the other variant separately.
+To update an existing preview, close the game, back up the world and choose **Instance → Update from file…** for the same pack. The offline update from `.3` to `.4` kept saves and settings. Install the other variant separately.
 
-Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press.
+For a dedicated test server, use `Infinite-Stowage-playtest.zip` or `Infinite-Stowage-Lattice-playtest.zip` from the same build as the player files. [Check the JARs and test the menus](Stowage.md#install-the-playtest-in-hytale-infinite) in a fresh world.
 
-In the eight-mod Workshop session, Creative showed the Pickup installation hint. In Adventure, **L** paused Pickup and **I** opened the worn Field Pack. Copying a filter sample left one Field Chest stored and 63 held. Creative shortcuts, a live tool swap and multiplayer remain open. The client log flagged rejected menu textures, including Lattice.
+Preview `0.0.10-stowage.4` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press.
+
+In the eight-mod `0.0.10-stowage.3` Workshop session, Creative showed the Pickup installation hint. In Adventure, **L** paused Pickup and **I** opened the worn Field Pack. Copying a filter sample left one Field Chest stored and 63 held. Creative shortcuts, a live tool swap and multiplayer remain open. The client log flagged rejected menu textures, including Lattice.
 
 After you [start the guide](#open-the-guide), choose **Guides → Stowage · Unreleased**.
 

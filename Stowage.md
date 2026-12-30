@@ -8,11 +8,11 @@ The [standard workshop](#compatibility) passed with matching server and asset ve
 
 ## Install the playtest in Hytale: Infinite
 
-Unreleased. Use Hytale 0.8.3 and the Hytale: Infinite launcher. Choose the local preview that matches your friends or test server. Both previews are separate from pack 0.0.10.
+Unreleased. Use Hytale 0.8.3 and the Hytale: Infinite launcher. Choose the same 0.0.10-stowage.4 preview as your friends or test server. Both variants are separate from pack 0.0.10.
 
-**Hytale: Infinite - Stowage.** Choose `Infinite-Stowage-playtest.infpack` for the seven bundled JARs. This workshop includes Infinite API, Kinetic, Circuitry, Signals, Rootstock, Glyph and Stowage. Its pack ID is `hytale-infinite-stowage`.
+**Hytale: Infinite - Stowage.** Choose `Infinite-Stowage-playtest.infpack` for the seven bundled JARs. This workshop includes Infinite API, Kinetic, Circuitry, Signals, Rootstock, Glyph and Stowage. Its pack ID is `hytale-infinite-stowage`. The matching server file is `Infinite-Stowage-playtest.zip`.
 
-**Hytale: Infinite - Stowage + Lattice.** Choose `Infinite-Stowage-Lattice-playtest.infpack` for all eight bundled JARs. This preview adds Lattice to the same seven mods. Its pack ID is `hytale-infinite-stowage-lattice`.
+**Hytale: Infinite - Stowage + Lattice.** Choose `Infinite-Stowage-Lattice-playtest.infpack` for all eight bundled JARs. This preview adds Lattice to the same seven mods. Its pack ID is `hytale-infinite-stowage-lattice`. The matching server file is `Infinite-Stowage-Lattice-playtest.zip`.
 
 **Import the preview.** Close the game. In [Hytale: Infinite](https://github.com/404Developer/hytale-infinite), choose **Library → Browse modpacks → From a .infpack file…** under **Install from elsewhere**. Select the intact `.infpack` for your preview. It installs immediately as its own new instance. There is no extra **Install** step.
 
@@ -24,15 +24,41 @@ Unreleased. Use Hytale 0.8.3 and the Hytale: Infinite launcher. Choose the local
 
 **Start a new disposable world.** Keep validation enabled and the test world in this preview instance. Try [your first trip home](#your-first-trip-home) or [test a chest with a friend](#test-a-chest-with-a-friend). For multiplayer, both players and the test server need the same build and the same choice of Lattice.
 
-**Windows check.** On Windows, Hytale: Infinite 0.1.0 imported the Stowage + Lattice preview and activated 8/8 mods in a new Hytale 0.8.3 world. In the isolated Creative Crossroads world, a player found Stowage in Creative search, saw a Field Chest and a pack in hand, and used Secondary to open the 27-slot Field Pack. Full client gameplay and live multiplayer checks remain open.
+**Update the same preview.** Close the game and back up the test world. Select the existing preview, open the gear beside **Play** and choose **Instance → Update from file…**. Pick the replacement `.infpack` for that preview. Install the other variant separately. To return to pack 0.0.10, select your regular instance.
+
+**Match the server ZIP.** Use `Infinite-Stowage-playtest.zip` for the seven-mod server or `Infinite-Stowage-Lattice-playtest.zip` for all eight. Match the base filename and build of every player’s `.infpack`. The Lattice archive includes `STOWAGE-TEST.md` for powered buses, cells and crafting. Keep all eight JARs together, including the matching API.
+
+**Dedicated test server only.** Start with a new server directory, matching Hytale 0.8.3 server files and assets, and a fresh world. Unpack the server ZIP separately. Check the JARs in `Mods/` against `SHA256SUMS.txt`. With the test server stopped, put the complete verified set in that server’s `mods/` directory. Keep validation on. Enable saving and simulation for machines and restart tests.
+
+**Check the new menus.** The `0.0.10-stowage.4` menu and Rover changes still need a client test. Open a native dropdown, a Circuitry machine, **Motor Speed** in Kinetic and a Glyph screen. Look for red crosses, missing buttons and unreadable text. With Lattice, also check the terminal navigation icons.
+
+**Compare a Rover.** Equip a Glyph Rover with attachments and paint its trim. Compare the held item with the placed block. Check the colours, equipment and alignment in both views.
+
+**Check the client log.** After joining, search the current client log for `Texture atlas rejected image` and `Texture width/height must be a multiple of 32`. Aim for zero matches for this pack. Report the preview version, affected asset paths, interface scale and a cropped screenshot. Remove account details, server addresses and credentials before sharing logs.
+
+**Check your shortcuts.** Preview `0.0.10-stowage.4` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press.
+
+**Check eight chests.** In Creative Crossroads, search for `Stowage`. Put a Field Pack in the first hotbar slot, eight empty Field Chests in the second and Pickup in the third. Use **Secondary** and check the 27 cargo slots, one socket and nine packing list slots. In **Move**, right-click the chests once. Expect one in the pack and seven on the hotbar.
+
+**Inspect the empty socket.** Choose **Fittings**. Look for **Empty socket** and **INSTALL A FITTING**. Leave it empty for this check. A single page should have no paging arrows or blank buttons. Choose **Back**, then **Close**.
+
+**Fit Pickup.** Reopen the Field Pack with **Secondary**. Check that the split is still one and seven. In **Fittings**, click Pickup on the hotbar. Look for **On**, four sample slots and the **Pause** button. Close the pack.
+
+**Test in Adventure.** Press **L** to pause Pickup. Drag the pack into the **Chest** slot and select the seven chests. Press **I** to reopen the worn pack. In **Fittings**, check for **Paused**. Click the held stack to copy a sample and choose **Enable**. Look for **Match / Exact stack** and all seven chests still in hand. Close and press **Y** without a Tool Selector. Expect a prompt to fit one.
+
+**Check removal.** In the pack, choose **Back** from **Fittings** and click the occupied socket to remove Pickup. Open **Fittings** again. The empty socket hint should return and the unused controls should disappear.
+
+**Try the Creative shortcuts.** These keys still need a live check in Creative. With the menus closed, **I** should reopen the pack, **L** should ask for a fitting in the empty first socket and **Y** should ask for a [Tool Selector](#open-and-equip-a-pack). Record the preview version and any rebound keys.
+
+**Where to test saves.** Leave simulation off in Creative Crossroads. This prebuilt hub has player saving disabled. Use a separate, dedicated workshop world with player saving enabled for persistence and restart checks.
+
+**Earlier Windows checks.** The Windows results below cover the earlier builds only. On Windows, Hytale: Infinite 0.1.0 imported the Stowage + Lattice preview and activated 8/8 mods in a new Hytale 0.8.3 world. In the isolated Creative Crossroads world, a player found Stowage in Creative search, saw a Field Chest and a pack in hand, and used Secondary to open the 27-slot Field Pack. Full client gameplay and live multiplayer checks remain open.
 
 **Windows hub check.** In the Stowage + Lattice preview `0.0.10-stowage.2`, **Secondary** opened the held Field Pack in Creative Crossroads. The client drew all 27 cargo spaces, one socket, nine list entries and the belt without red crosses. Right-clicking 64 empty Field Chests moved one into the pack and left 63 on the hotbar. **Fittings** and **Back** kept that count. **Close** and a second opening worked. An empty socket still showed blank buttons. **P** conflicted with the player list and **O** with Creative. **Y** correctly asked for a missing Tool Selector.
 
-**Update the same preview.** Close the game and back up the test world. Select the existing preview, open the gear beside **Play** and choose **Instance → Update from file…**. Pick the replacement `.infpack` for that preview. Install the other variant separately. To return to pack 0.0.10, select your regular instance.
-
 **What the update kept.** Hytale: Infinite validated both archives offline and updated each instance from `0.0.10-stowage.2` to `0.0.10-stowage.3`. Only the Stowage JAR changed. The launcher kept saves and settings and rejected a switch between pack IDs.
 
-**Check your shortcuts.** Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press.
+**Updating to .4.** On the offline update from .3 to .4, each variant replaced six JARs. Rootstock stayed unchanged in both. Lattice also stayed unchanged in the eight-mod build. The launcher kept saves and custom settings, refused the wrong pack ID and made no further changes when given the correct file again.
 
 **Workshop in Creative.** On Hytale 0.8.3 through Hytale: Infinite, all eight installed JARs in `0.0.10-stowage.3` matched the login hashes. In the Workshop world, **Secondary** opened a held Field Pack. Right-clicking a stack of 64 empty Field Chests moved one into the pack and left 63. **Fittings** showed **INSTALL A FITTING**. Clicking Pickup on the hotbar showed **On** and four filter sample slots.
 
@@ -41,16 +67,6 @@ Unreleased. Use Hytale 0.8.3 and the Hytale: Infinite launcher. Choose the local
 **Sample the held stack.** Holding the 63 chests, the player pressed **I** to open the worn pack. One chest was still inside. **Fittings** showed **Paused**. Clicking the held stack copied a sample and left all 63 in hand. Choosing **Enable** showed **On** and **Match / Exact stack**.
 
 **What remains open.** The physical keyboard check covered I and L in Adventure. Keyboard shortcuts in Creative and a live tool swap still need testing. The client log reported rejected menu textures across the pack, including Lattice. Other screens and live multiplayer still need checks.
-
-**Repeat the scripted setup.** To try the separate eight-chest check, use Creative Crossroads and search for `Stowage`. Put a Field Pack in the first hotbar slot and eight empty Field Chests in the next. Use **Secondary** and check the 27 cargo slots, one socket and nine packing list slots. In **Move**, right-click the chests once. Expect one in the pack and seven on the hotbar.
-
-**Inspect the empty socket.** Choose **Fittings**. Look for **Empty socket** and **INSTALL A FITTING**. Leave it empty for this check. A single page should have no paging arrows or blank buttons. Choose **Back**, then **Close**.
-
-**Try the Creative shortcuts.** These keys still need a live check in Creative. Press **I** to reopen the pack. Check that the split is still one and seven, then choose **Close**. With the menus closed, **L** should ask for a fitting in the first socket. **Y** should ask for a [Tool Selector](#open-and-equip-a-pack). Record the preview version and any rebound keys.
-
-**Try Pickup.** Put **Pickup** in the third hotbar slot. Reopen the Field Pack with **Secondary** and choose **Fittings**. Click Pickup on the hotbar. Check that **Pause** replaces the installation hint. Choose **Back**, then click the occupied socket to remove Pickup. Open **Fittings** again. The empty socket hint should return and the unused controls should disappear.
-
-**Where to test saves.** Leave simulation off in Creative Crossroads. This prebuilt hub has player saving disabled. Use a separate, dedicated workshop world with player saving enabled for persistence and restart checks.
 
 **Build the file yourself.** With JDK 25, run `./gradlew stowagePlaytest` in the `infinite-mods` repository. In `build/stowage-test/` use the seven-mod file from `feature/stowage` or the eight-mod file from `feature/stowage-lattice`. See [builds and pack IDs](Stowage-API.md#builds-and-pack-ids) for the two variants.
 
@@ -1487,6 +1503,12 @@ Carry each filled container separately. The figures show the individual test loa
 
 **Recover an older cartridge.** If a previous save already holds a loaded cartridge, back up the world and withdraw the original once. The new rules prevent putting it back while full. The separate Lattice trial kept 17 North pearls in the cell and seven South pearls in the pack. Neither could enter the other. Ordinary gear still passed. The fluid recovery case used test data.
 
+**Choose an ordinary slot.** In a build with the I09 changes, a combined inventory can show a bag’s pockets beside ordinary storage. Move a whole pack into a free ordinary slot. A pocket refuses the pack even when empty. Remove a pack or Return Tag from a bag before using it for a trip. Stowage’s installed Nesting fitting has its own [rules for child packs](#fittings-and-filters).
+
+**Recover older cargo.** If an add-on now recognises an old item as a bag, back up the world. Restore the original item definitions and open the outer inventory. Leave room for the whole stack and take it out by hand. A readable original can leave once. It cannot be split, fed to a machine, sampled or deposited again as ordinary cargo. If it cannot be read, keep the backup and recover with the original provider.
+
+**Refresh the preview.** If a storage provider changes between preview and payment, close the old view and make a fresh Return Tag preview. Removing the provider again does not revive the old offer.
+
 **Use one nesting level.** Only a pack fitted with [Nesting](#fittings-and-filters) can hold distinct Stowage child packs. Its own identity, repeated children, grandchildren and foreign cases are refused. After breaking and replacing the tested Carry Case and cistern, four marked bars and 511 mB of lava survived restart.
 
 **Check the receiver.** Two [Echo Drawers](#share-one-inventory) on one frequency share seven items in the trial. A Glyph transfer through Item Filters, a pipe into a collecting funnel and a duct back into the other drawer all left stock and revision unchanged. Use a different destination. Separate receivers each took seven with a refill between tests.
@@ -1522,6 +1544,10 @@ Stowage receivers after the Trial exchanges. Brine stays in a separate drawer. T
 **Start with native ports.** The trial fed one copper ore from a native chest into the top of a furnace. Two charcoal went in from a barrel through the south side. The inputs and fuel stayed private. The bottom refused inserts and released one Copper Bar. The bar returned to the chest and survived restart.
 
 **Recognise a portable item.** A bare Trial Harness fits in the Armoury. The same Harness with a pocket stays out, even if the pocket is empty. The independent Satchel also stays out. Its bridge declares the whole item portable. Keep the bridge installed while using those items. The Trial items exist only in this test.
+
+**Check a native pocket.** The I09 test uses a docked Trial Harness with native slots, including a harness without a declared capacity. An empty attached pocket still counts. Try a pack in an ordinary slot beside the pocket, then try to swap it into the pocket in both directions. Only ordinary cargo should enter the pocket. Check the harness’s wear, label and contents after removal.
+
+**Keep the fixture separate.** The dock and Trial items belong to the test-only `Trial:Interop` plug-in. Neither preview distributes it. Use the actual add-on’s items and permissions for a separate test.
 
 **Check the last space.** The driver filled all 4,096 Armoury spaces through alternating ports. A further Harness was refused. Both routes could see the same serial but only one could take it. After returning the original piece and restarting, every variant still matched. Try the same test with your own add-on and a copy of the world.
 
@@ -1598,7 +1624,7 @@ Try [personal services](https://github.com/404Developer/infinite-mods/blob/cd6b7
 | I06 | Signals automation and fill levels | 0.9.0 | Family · 76e94cec9 | Verified |
 | I07 | Rootstock harvests and seed returns | 0.9.0 with 117 crops. Seven more require Lattice. | Crops · 76e94cec9 + 918c8b774 | Verified |
 | I08 | Glyph Terminal, Display and Rover | 0.9.0 | Glyph · 04b238a72 | Verified |
-| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · 76e94cec9 + 39f9d5a7a + 99d8e93fe | Limited |
+| I09 | Cases, trunks, packs and nested inventories | Glyph and Circuitry cases | Cases · 76e94cec9 + 39f9d5a7a + 99d8e93fe + 9400c9f98 + a6238bbee | Limited |
 | I10 | Claims, recipe viewers and equipment add-ons | Separate add-ons | Migration · 957039c62 + 918c8b774 + 76e94cec9 | Limited |
 | A01 | Lattice storage bus and overlapping views | Outside the pack | Routes · 28b66017c + 918c8b774 + b61ab14de | Verified |
 | A02 | Drawer and cell priority | Outside the pack | Routes · 28b66017c + 918c8b774 + b61ab14de | Verified |
@@ -1627,7 +1653,13 @@ Try [personal services](https://github.com/404Developer/infinite-mods/blob/cd6b7
 
 **What remains open.** The physical keyboard check covered I and L in Adventure. Keyboard shortcuts in Creative and a live tool swap still need testing. The client log reported rejected menu textures across the pack, including Lattice. Other screens and live multiplayer still need checks.
 
-**Check the current preview.** Preview `0.0.10-stowage.3` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press. Leave simulation off in Creative Crossroads. This prebuilt hub has player saving disabled. Use a separate, dedicated workshop world with player saving enabled for persistence and restart checks.
+**Tested .4 archives.** The [216-item workshop at 9400c9f98](https://github.com/404Developer/infinite-mods/blob/9400c9f98d6139c12179e93551735d422aa71248/mods/stowage/PLAYTEST.txt) and [Lattice build at a6238bbee](https://github.com/404Developer/infinite-mods/blob/a6238bbee928defee080c474f0e5f7653cc2d73a/mods/lattice/STOWAGE-TEST.md) passed strict validation on Hytale 0.8.3. The [build record](https://github.com/404Developer/infinite-mods/blob/c26d0a8174c815e40e033f5ba469da4e2ebc12d6/docs/stowage/development.md#preview-4) covers 10,289 and 10,293 isolated inventory checks respectively. The server login and scripted hub suites passed 239 and 240 checks. Each run decoded 52 packets. The JARs matched the corresponding login run and server ZIP.
+
+**Menu checks for preview .4.** The [seven-mod change at 5456a4908](https://github.com/404Developer/infinite-mods/blob/5456a490864c7ec5b1329ef7cc2caf49076d23fa/mods/stowage/PLAYTEST.txt) and [eight-mod change at ab5d68861](https://github.com/404Developer/infinite-mods/blob/ab5d688616d84658a90d5ecab6f564d0bf20c70b/mods/stowage/PLAYTEST.txt) share the `0.0.10-stowage.4` menu changes. The seven-mod build used 17,573,051 pixels for 1,797 menu images. The eight-mod build used 17,696,443 for 1,828 images. The project budgets 25,165,824 pixels for these images. Hytale and other mods also use the atlas.
+
+**What still needs a client.** On Windows, preview .3 logged 1,616 rejected images, including 115 native controls and all 31 Lattice menu textures. The .4 build checks covered the packaged menus and 153 held Rover textures. Check the actual buttons, icons, Rover equipment and client log in a new world before judging the result.
+
+**Check the current preview.** Preview `0.0.10-stowage.4` defaults to **I** for **Open Pack**, **L** for **Toggle Fitting** and **Y** for **Select Tool**. Check **Controls** and rebind saved shortcuts if necessary. Close the menu before using a shortcut. If a quick tap is missed, give the key one deliberate press. Leave simulation off in Creative Crossroads. This prebuilt hub has player saving disabled. Use a separate, dedicated workshop world with player saving enabled for persistence and restart checks.
 
 **Recipe and cartridge checks.** At 31265ee1b two Kinetic orders competed for one set of ingredients. One parcel survived restart. The Stowage checks at 39f9d5a7a used item and fluid samples. The separate combined test at 99d8e93fe kept 17 North pearls in a real Lattice cell and seven South pearls in a Field Pack. External providers still need their own tests.
 
@@ -1705,6 +1737,10 @@ Try [personal services](https://github.com/404Developer/infinite-mods/blob/cd6b7
 **I07 · Base harvests.** The [harvest trial](#bring-back-three-seeds) accelerated growth and checked all 117 base crops through restart. A locked drawer kept each harvest and a pack returned with exactly three seeds. The Grafting Bench paid eight Glyph Paper and three Ink.
 
 **I09 · Cases and loops.** The [native Field Case window](#recover-a-pack-or-a-saved-world) held five Copper Bars through reopening and refused an Iron Pack. A separate check invoked Secondary twice on the server. A recursive Rover mount failed. A re-placed Carry Case kept four marked bars. A cistern kept 511 mB lava. Two routes back to the same Echo stock left all seven items and the revision untouched.
+
+**I09 · Native pockets.** The [native inventory changes](https://github.com/404Developer/infinite-mods/blob/c26d0a8174c815e40e033f5ba469da4e2ebc12d6/mods/stowage/INTEROP.md#recognise-a-native-inventory) protect item inventory slots in mixed views. A late registration invalidates an open offer. Readable older cargo can leave by hand as a whole stack. The family and independent partner workshops passed through restart with the same 26 changed source files before final texture packaging. The independent dock belongs to the test-only Trial plug-in. Repeat with the actual provider and server rules.
+
+**I09 · Copied saves.** A separate test removed and restored the provider. The unavailable pack retained its original contents. Rollback used an untouched copy. Keep the original world separate from the recovery test.
 
 **I10 · Restore a provider.** The test-only Trial plug-in checked a claim, the recipe list and chest-slot equipment. The migration trial at 957039c62 used 16 boots and six original Infinite 0.9.0 JARs verified by SHA-256. Each missing partner had a separate save copy. Restoring the provider recovered the stamped stock and dependent recipes. Rollback reopened an untouched pre-upgrade copy. A separate 18-boot trial at 918c8b774 also removed and restored Lattice. The stamped Basic Card and the optional crop recipes returned. Physical clients and unrelated third-party mods still need their own tests.
 
